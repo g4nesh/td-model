@@ -1,0 +1,391 @@
+{
+  "title": "Training dynamics prediction and adaptive experiment control",
+  "as_of": "2026-11-09",
+  "search_accounting": {
+    "workstreams": 4,
+    "search_calls": 41,
+    "requested_result_slots_including_duplicates": 303,
+    "note": "Search-result slots are not unique sources or fully read papers. Main claims were checked against original manuscripts, proceedings, official project pages and code. Experiments were not reproduced."
+  },
+  "conclusion": "The broad idea has close precedents in corpus-trained learning-curve prediction, action-conditioned training simulators and coding agents that modify active runs. A contribution needs a specific advance in intervention prediction, transfer, uncertainty, code representation or end-to-end compute efficiency.",
+  "research_direction": "Evaluate whether a calibrated action-conditioned dynamics model improves a coding agent's training decisions at fixed total cost. Prior art already includes action-conditioned forecasting; combining components alone is insufficient evidence of novelty.",
+  "proposed_evaluation": [
+    "Start with one workload family and a bounded set of mutable training controls.",
+    "Fork identical checkpoints including optimizer state and data/RNG state into candidate interventions; retain failures and no-change branches.",
+    "Predict a distribution over future metrics given history, state, configuration and proposed action; rank actions and abstain when uncertain.",
+    "Hold out entire tasks, architecture families and runs; do not split overlapping prefixes/windows across train and test.",
+    "Compare against coding-agent-only, strong schedules, classical HPO, population methods when relevant, and nearest learned forecasting/control baselines.",
+    "Measure actual quality per GPU/wall-clock cost including probes, LLM latency, failures, data collection and model training; distinguish amortized deployment cost from total development cost."
+  ],
+  "entries": [
+    {
+      "area": "Closest",
+      "title": "Forecasting Deep Learning Dynamics with Applications to Hyperparameter Tuning",
+      "date": "2019 manuscript",
+      "mechanism": "An autoregressive Transformer learns from training histories and changing hyperparameter schedules; policies are trained inside its simulated training environment.",
+      "boundary": "Direct conceptual predecessor. Task-specific experiments; no modern coding-agent integration. ICLR 2020 submission manuscript, acceptance not verified.",
+      "source": "https://openreview.net/pdf?id=ByxHJeBYDB",
+      "implementation": "https://scispace.com/pdf/forecasting-deep-learning-dynamics-with-applications-to-1xt19pennx.pdf"
+    },
+    {
+      "area": "Closest",
+      "title": "Dynamics of Learning: Generative Schedules from Latent ODEs",
+      "date": "2025",
+      "mechanism": "Learns loss, validation and learning-rate trajectories from sweeps, samples futures during a new run and chooses promising schedules.",
+      "boundary": "Separate model per dataset/architecture; 100 trajectories per combination. Does not establish general cross-task transfer or arbitrary code-change forecasts.",
+      "source": "https://arxiv.org/html/2509.23052v1",
+      "implementation": "https://github.com/SampsonML/DynamicLearningRateLODE"
+    },
+    {
+      "area": "Closest",
+      "title": "MetaPB2 / Meta-learning Population-based Methods for Reinforcement Learning",
+      "date": "2025",
+      "mechanism": "Transfers historical runs into a time-varying multitask GP predicting next-interval improvement to select hyperparameters during population training.",
+      "boundary": "Already combines run history, prediction and online intervention. Evaluated in RL; aligned continuous search spaces and multiple concurrent workers.",
+      "source": "https://openreview.net/forum?id=d9htascfP8",
+      "implementation": "https://github.com/automl/MetaPB2"
+    },
+    {
+      "area": "Closest",
+      "title": "Adam-PFN / Tune My Adam, Please!",
+      "date": "2025",
+      "mechanism": "Transformer trained on real TaskSet curves across Adam settings predicts future learning-curve points from partial curves and configurations; used inside freeze-thaw BO.",
+      "boundary": "Fixed hyperparameter space; allocates training across configurations, rather than forecasting arbitrary changes to the current training code. OOD advantage is budget-dependent.",
+      "source": "https://arxiv.org/html/2508.19733",
+      "implementation": ""
+    },
+    {
+      "area": "Closest",
+      "title": "NCPL / Configuration-to-Performance Scaling Law with Neural Ansatz",
+      "date": "2026",
+      "mechanism": "Fine-tunes Qwen3-1.7B on more than 3,000 training logs to predict final or intermediate loss from full configurations; supports joint hyperparameter selection.",
+      "boundary": "Configuration-to-outcome mapping, not live observed-prefix conditioning. Released retained logs exclude unstable, diverged and prematurely terminated runs.",
+      "source": "https://arxiv.org/html/2602.10300",
+      "implementation": "https://github.com/zhqwqwq/Configuration-to-Performance-Scaling-Law"
+    },
+    {
+      "area": "Closest",
+      "title": "NNGPT",
+      "date": "2025 preprint; CVPR workshop 2026",
+      "mechanism": "Combines LLM generation/HPO/execution with a trained code-aware predictor using code, task metadata and early validation metrics to predict final accuracy and stopping epoch.",
+      "boundary": "Closest integrated corpus-predictor plus code loop. Accepted paper reports component-level evidence; prediction is for continuation, not explicit alternative mid-run action effects.",
+      "source": "https://openaccess.thecvf.com/content/CVPR2026W/CVPR-NAS26/papers/Kochnev_NNGPT_Rethinking_AutoML_with_Large_Language_Models_CVPRW_2026_paper.pdf",
+      "implementation": "https://github.com/ABrain-One/NN-GPT"
+    },
+    {
+      "area": "Closest",
+      "title": "OPAL / Reactive Optimizers",
+      "date": "October 2026",
+      "mechanism": "A coding agent inspects training and rewrites executable optimizer and diagnostic programs during one run.",
+      "boundary": "No optimizer-specific meta-training or retained experience across runs. Author-reported examples and substantial agent latency on short jobs; not a separate learned dynamics model.",
+      "source": "https://arxiv.org/abs/2610.33826",
+      "implementation": "https://github.com/xingjian-bai/opal"
+    },
+    {
+      "area": "Closest",
+      "title": "RSI-Opt",
+      "date": "October 2026",
+      "mechanism": "An outer meta-agent evolves a prompt, playbook, optimizer code library and decision cadence from past runs for a within-run optimizer agent.",
+      "boundary": "LLM weights remain fixed. Transfer is selective; more evolution can specialize to the training suite. No separately learned numerical dynamics forecaster.",
+      "source": "https://arxiv.org/html/2610.32026",
+      "implementation": ""
+    },
+    {
+      "area": "Forecasting",
+      "title": "FT-PFN / ifBO",
+      "date": "ICML 2024",
+      "mechanism": "A pretrained Transformer provides probabilistic learning-curve extrapolation across configurations for start/pause/resume decisions.",
+      "boundary": "Trained on synthetic priors; resource allocation rather than mutation of the active trajectory.",
+      "source": "https://proceedings.mlr.press/v235/rakotoarison24a.html",
+      "implementation": "https://github.com/automl/ifBO"
+    },
+    {
+      "area": "Forecasting",
+      "title": "LC-PFN",
+      "date": "NeurIPS 2023",
+      "mechanism": "Synthetic-prior-trained Transformer forecasts distributions over future points of a partial learning curve.",
+      "boundary": "Single-curve forecasting, without general intervention planning.",
+      "source": "https://proceedings.neurips.cc/paper_files/paper/2023/file/3f1a5e8bfcc3005724d246abe454c1e5-Paper-Conference.pdf",
+      "implementation": "https://github.com/automl/lcpfn"
+    },
+    {
+      "area": "Forecasting",
+      "title": "Forecasting Model Search / FMS",
+      "date": "2024",
+      "mechanism": "Embeds checkpointed model weights with a graph metanetwork into a GP surrogate alongside configurations, budgets and loss trajectories.",
+      "boundary": "Useful evidence for richer state representations; still performance/model selection rather than arbitrary code intervention simulation.",
+      "source": "https://arxiv.org/html/2406.18630",
+      "implementation": "https://github.com/NVlabs/forecasting-model-search"
+    },
+    {
+      "area": "Forecasting",
+      "title": "DyHPO",
+      "date": "NeurIPS 2022",
+      "mechanism": "Deep-kernel GP uses partial curve dynamics to decide which configuration receives additional budget.",
+      "boundary": "Dynamic allocation among configurations should not be confused with general within-run mutation.",
+      "source": "https://proceedings.neurips.cc/paper_files/paper/2022/file/57b694fef23ae7b9308eb4d46342595d-Paper-Conference.pdf",
+      "implementation": "https://github.com/machinelearningnuremberg/DyHPO"
+    },
+    {
+      "area": "Forecasting",
+      "title": "Deep Power Laws / DPL",
+      "date": "NeurIPS 2023",
+      "mechanism": "Neural ensemble predicts power-law-shaped curves for efficient incremental configuration search.",
+      "boundary": "Structured curve assumptions; no arbitrary action effects.",
+      "source": "https://proceedings.neurips.cc/paper_files/paper/2023/file/945c781d7194ea81026148838af95af7-Paper-Conference.pdf",
+      "implementation": "https://github.com/machinelearningnuremberg/DPL"
+    },
+    {
+      "area": "Forecasting",
+      "title": "CMBO",
+      "date": "2024 preprint",
+      "mechanism": "Historical-curve-trained predictor and cost-sensitive multifidelity BO balance improvement with training cost.",
+      "boundary": "Configuration allocation and stopping, not code intervention modeling.",
+      "source": "https://arxiv.org/html/2405.17918v1",
+      "implementation": ""
+    },
+    {
+      "area": "Forecasting",
+      "title": "Predicting Deep Neural Network Training Outcomes from Early Training Telemetry",
+      "date": "August 2026 preprint",
+      "mechanism": "Gradient-boosted trees predict outcome/failure from early telemetry and hyperparameters across 23,788 generated runs.",
+      "boundary": "Small CNN/MLP/ResNet workloads on two image datasets, 15 epochs. No demonstrated intervention policy or universal transfer.",
+      "source": "https://arxiv.org/html/2608.03709",
+      "implementation": ""
+    },
+    {
+      "area": "Control",
+      "title": "PB2",
+      "date": "NeurIPS 2020",
+      "mechanism": "Time-varying GP predicts next-interval improvement and selects new settings during population-based training.",
+      "boundary": "Learns online within a population; population compute must be counted.",
+      "source": "https://arxiv.org/html/2002.02518v4",
+      "implementation": "https://github.com/jparkerholder/PB2"
+    },
+    {
+      "area": "Control",
+      "title": "PB2-Mix",
+      "date": "NeurIPS 2021",
+      "mechanism": "Joint categorical and continuous online control using a bandit and conditional GP.",
+      "boundary": "Predefined search space, not unrestricted program edits.",
+      "source": "https://proceedings.neurips.cc/paper_files/paper/2021/file/82debd8a12b498e765a11a8e51159440-Paper.pdf",
+      "implementation": ""
+    },
+    {
+      "area": "Control",
+      "title": "Dynamic Algorithm Configuration / DACBench",
+      "date": "2020–2022",
+      "mechanism": "Formalizes policies mapping algorithm state and problem instance to online configuration choices; supplies benchmark interfaces.",
+      "boundary": "Established umbrella term for the online-control component, broader than neural training.",
+      "source": "https://www.ijcai.org/proceedings/2021/0230.pdf",
+      "implementation": "https://github.com/automl/DACBench"
+    },
+    {
+      "area": "Control",
+      "title": "Learning an Adaptive Learning Rate Schedule",
+      "date": "2019",
+      "mechanism": "RL policy reads training-state features and selects multiplicative LR adjustments, with cross-task transfer experiments.",
+      "boundary": "Learned policy rather than explicit predictive dynamics model.",
+      "source": "https://arxiv.org/abs/1909.09712",
+      "implementation": ""
+    },
+    {
+      "area": "Control",
+      "title": "AutoLRS",
+      "date": "2021",
+      "mechanism": "Fits short-term validation-loss forecasts to evaluate learning rates using Bayesian optimization at training stages.",
+      "boundary": "No historical pretrained corpus; extra candidate training cost must be included.",
+      "source": "https://arxiv.org/abs/2105.10762",
+      "implementation": ""
+    },
+    {
+      "area": "Control",
+      "title": "Online Learning Rate Adaptation with Hypergradient Descent",
+      "date": "2017 / ICLR 2018",
+      "mechanism": "Updates learning rate using a gradient of training behavior with respect to the learning rate.",
+      "boundary": "Cheap local adaptation without a learned forecasting model; useful baseline.",
+      "source": "https://arxiv.org/abs/1703.04782",
+      "implementation": ""
+    },
+    {
+      "area": "Learned optimizers",
+      "title": "VeLO",
+      "date": "2022",
+      "mechanism": "Meta-trains a neural optimizer across tasks to produce parameter updates from gradient and state features.",
+      "boundary": "Update-level optimization, distinct from forecasting and experiment/code control. Expensive meta-training; broad superiority has been questioned in independent evaluation.",
+      "source": "https://arxiv.org/abs/2211.09760",
+      "implementation": "https://velo-code.github.io/"
+    },
+    {
+      "area": "Learned optimizers",
+      "title": "Celo2",
+      "date": "ICLR 2026",
+      "mechanism": "Learns a normalized update rule with inexpensive reported meta-training and evaluations up to a 1.3B LM.",
+      "boundary": "Retains tunable step size and schedule; does not solve universal scheduling.",
+      "source": "https://proceedings.iclr.cc/paper_files/paper/2026/file/12271b64c483ad8f6192eb6aaa102044-Paper-Conference.pdf",
+      "implementation": "https://github.com/amoudgl/celo2"
+    },
+    {
+      "area": "Predictive laws",
+      "title": "Opt-Laws",
+      "date": "2024/2025",
+      "mechanism": "Uses schedule-dependent features inspired by stochastic differential equations to predict training outcomes and choose schedules.",
+      "boundary": "Structured fitted laws, not universal corpus-pretrained code dynamics.",
+      "source": "https://arxiv.org/html/2409.04777v3",
+      "implementation": ""
+    },
+    {
+      "area": "Predictive laws",
+      "title": "A Multi-Power Law for Loss Curve Prediction Across Learning Rate Schedules",
+      "date": "ICLR 2025",
+      "mechanism": "Fits loss trajectories across schedule shapes and uses predicted losses to optimize schedules.",
+      "boundary": "Narrow structured surrogate; useful strong baseline for schedule control.",
+      "source": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/63e88a6ebfb1f68808a058a32b947e71-Abstract-Conference.html",
+      "implementation": ""
+    },
+    {
+      "area": "Predictive laws",
+      "title": "Effective Learning Rate Governs Loss Dynamics in Language Model Pretraining",
+      "date": "August 2026",
+      "mechanism": "Empirical LR/parameter-norm coordinate makes tested loss trajectories more predictable and improves transfer across norm-control interventions.",
+      "boundary": "Conditional finding dependent on normalization and timescale; not a universal law of arbitrary edits.",
+      "source": "https://arxiv.org/abs/2608.24814",
+      "implementation": ""
+    },
+    {
+      "area": "Agents and infrastructure",
+      "title": "OptFormer",
+      "date": "NeurIPS 2022",
+      "mechanism": "Transformer learns hyperparameter proposals and objective predictions from heterogeneous historical HPO studies.",
+      "boundary": "Trial-level HPO, not stepwise training dynamics or executable code edits.",
+      "source": "https://proceedings.neurips.cc/paper_files/paper/2022/file/cf6501108fced72ee5c47e2151c4e153-Paper-Conference.pdf",
+      "implementation": "https://research.google/blog/optformer-towards-universal-hyperparameter-optimization-with-transformers/"
+    },
+    {
+      "area": "Agents and infrastructure",
+      "title": "Interactive Training and Interactive Training 2",
+      "date": "2025 / July 2026",
+      "mechanism": "Exposes live training telemetry and typed actions to humans, scripts or LLM controllers with validated application points and journals.",
+      "boundary": "Execution substrate rather than a learned predictor. Five workflow demonstrations are system validation, not controlled optimizer superiority evidence.",
+      "source": "https://arxiv.org/html/2607.18314",
+      "implementation": "https://github.com/yuntian-group/interactive-training"
+    },
+    {
+      "area": "Agents and infrastructure",
+      "title": "AI Training Manager",
+      "date": "June 2026",
+      "mechanism": "LLM supervisor reads structured telemetry and applies constrained changes to rates, regularization, loss weights or exploration settings.",
+      "boundary": "No custom run-corpus model. Controlled small-model failure-mode studies.",
+      "source": "https://arxiv.org/html/2606.29871v1",
+      "implementation": ""
+    },
+    {
+      "area": "Agents and infrastructure",
+      "title": "LLMZero",
+      "date": "June 2026",
+      "mechanism": "MCTS over RL post-training paths; LLM interprets training curves, changes hyperparameters and selects checkpoint/restart branches.",
+      "boundary": "No separate learned surrogate. Main implementation restores model weights but resets optimizer and data-loader states.",
+      "source": "https://arxiv.org/html/2606.18388",
+      "implementation": ""
+    },
+    {
+      "area": "Agents and infrastructure",
+      "title": "Centaur / Can LLMs Beat Classical Hyperparameter Optimization Algorithms?",
+      "date": "2026",
+      "mechanism": "Passes CMA-ES internal state to an LLM. Hybrid performs best in the reported small-LM benchmark; classical methods beat pure fixed-space LLM HPO.",
+      "boundary": "One testbed, 3 seeds, 24-hour training budgets; LLM inference overhead excluded.",
+      "source": "https://arxiv.org/html/2603.24647v3",
+      "implementation": "https://github.com/ferreirafabio/autoresearch-automl"
+    },
+    {
+      "area": "Agents and infrastructure",
+      "title": "AIDE",
+      "date": "2025",
+      "mechanism": "Tree search over drafting, debugging, executing and improving ML code.",
+      "boundary": "Outer coding/experiment loop, without a dedicated training-dynamics predictor.",
+      "source": "https://github.com/WecoAI/aideml",
+      "implementation": ""
+    },
+    {
+      "area": "Agents and infrastructure",
+      "title": "MLE-STAR",
+      "date": "2025",
+      "mechanism": "Retrieval, ablation and targeted code refinement for ML engineering.",
+      "boundary": "Strong outer-loop agent baseline; benchmark medals are not directly comparable to within-run control.",
+      "source": "https://research.google/blog/mle-star-a-state-of-the-art-machine-learning-engineering-agents/",
+      "implementation": ""
+    },
+    {
+      "area": "Agents and infrastructure",
+      "title": "Auto Research with Specialist Agents",
+      "date": "May 2026",
+      "mechanism": "Training-recipe specialists share hypotheses, code diffs, evaluator outcomes and failure lineage across experiments.",
+      "boundary": "Across-run empirical program search; no learned within-run dynamics forecaster.",
+      "source": "https://arxiv.org/html/2605.05724v1",
+      "implementation": ""
+    },
+    {
+      "area": "Adjacent intervention prediction",
+      "title": "Predict Before You Modify",
+      "date": "October 2026",
+      "mechanism": "An improvement dynamics model forecasts consequences of agent-code changes before evaluation; forecasting programs evolve with past errors.",
+      "boundary": "Frozen-LLM/program-memory approach for agent programs, rather than a weight-trained neural-training simulator.",
+      "source": "https://arxiv.org/html/2610.13991v2",
+      "implementation": ""
+    },
+    {
+      "area": "Adjacent intervention prediction",
+      "title": "Target-Independent Micro-Interventions for Predicting Training Response Across Language-Model Families",
+      "date": "September 2026",
+      "mechanism": "Branches standardized training pulses from a checkpoint, builds a response state and predicts later action responses across held-out families.",
+      "boundary": "Useful evidence for intervention-based state representations; requires probe compute and does not establish arbitrary code control.",
+      "source": "https://arxiv.org/html/2609.08618",
+      "implementation": ""
+    },
+    {
+      "area": "Data",
+      "title": "NCPL Pretraining Logs",
+      "date": "2026",
+      "mechanism": "5,130 retained Marin/StepLaw logs; released final- and intermediate-loss models and code.",
+      "boundary": "Training subset has 3,225 runs; unstable/diverged/early-ended runs filtered. Add failures and controlled branches for intervention learning.",
+      "source": "https://huggingface.co/datasets/zhqwqwq/NCPL-Pretraining-Logs",
+      "implementation": "https://huggingface.co/OptimizerStudy/NCPL-intermediate"
+    },
+    {
+      "area": "Data",
+      "title": "TaskSet",
+      "date": "Public research dataset",
+      "mechanism": "Approximately 29 million learning curves with associated hyperparameters according to the official README.",
+      "boundary": "Mostly small/older tasks; old TensorFlow code. Large curve count does not imply coverage of modern LLM training.",
+      "source": "https://raw.githubusercontent.com/google-research/google-research/master/task_set/README.md",
+      "implementation": ""
+    },
+    {
+      "area": "Data",
+      "title": "LCBench",
+      "date": "2020",
+      "mechanism": "Original benchmark provides 2,000 configurations across 35 datasets.",
+      "boundary": "Useful static configuration-curve benchmark, not general intervention data.",
+      "source": "https://ar5iv.labs.arxiv.org/html/2006.13799",
+      "implementation": ""
+    },
+    {
+      "area": "Data",
+      "title": "YAHPO Gym",
+      "date": "Benchmark suite",
+      "mechanism": "Fast surrogate environments for evaluating HPO.",
+      "boundary": "Surrogate outputs must be distinguished from measured real-training traces.",
+      "source": "https://slds-lmu.github.io/yahpo_gym/",
+      "implementation": ""
+    },
+    {
+      "area": "Data",
+      "title": "HPOBench",
+      "date": "2021",
+      "mechanism": "Reproducible containerized, tabular and surrogate multifidelity benchmarks.",
+      "boundary": "Evaluation infrastructure, not a universal raw intervention corpus.",
+      "source": "https://arxiv.org/pdf/2109.06716v3.pdf",
+      "implementation": ""
+    }
+  ]
+}

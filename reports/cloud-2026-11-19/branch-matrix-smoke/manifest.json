@@ -1,0 +1,315 @@
+{
+  "branch_wall_seconds": 0.30011503000787343,
+  "compute_accounting": "gpu_seconds is single-device allocation elapsed time per parent and all branches, including initialization, restoration and checkpoint I/O; it is not kernel time. Per-branch wall_seconds is training plus evaluation only.",
+  "config_hash": "93a77b47139d70ecd35872f84dc153ec386c11a58771a701f2ae6b2774f25e3b",
+  "gpu_seconds": 0,
+  "implementation_sha256": "c9e7aecb59d92c79a911d3b7c90b7a2aabcce23c8774b0fffb166cf17e433086",
+  "limitations": [
+    "Synthetic-token runs are engineering fixtures, not language-training evidence.",
+    "Test partition is reserved; branches are compared using validation only.",
+    "Single-process float32 only; distributed and AMP restoration are not implemented."
+  ],
+  "numpy_version": "2.3.5",
+  "parent_compute": [
+    {
+      "allocated_gpu_seconds": 0,
+      "allocation_wall_seconds": 0.062128407000273,
+      "checkpoint_io_seconds": 0.005511944000318181,
+      "parent_id": "parent:22fd98c39bf9d82f85cb85980e474c14ea0cdcf746ed94f9e343aef52be81e92",
+      "setup_seconds": 0.001276626000617398,
+      "training_eval_gpu_seconds": 0,
+      "wall_seconds": 0.017585326000698842
+    },
+    {
+      "allocated_gpu_seconds": 0,
+      "allocation_wall_seconds": 0.06296332000056282,
+      "checkpoint_io_seconds": 0.004033804001664976,
+      "parent_id": "parent:e6bf84be8a36d7c61e24cec24eb669b0101eb6cff554869509d9311d408c2587",
+      "setup_seconds": 0.001757328001986025,
+      "training_eval_gpu_seconds": 0,
+      "wall_seconds": 0.018932187998871086
+    },
+    {
+      "allocated_gpu_seconds": 0,
+      "allocation_wall_seconds": 0.061348835999524454,
+      "checkpoint_io_seconds": 0.0037617960006173234,
+      "parent_id": "parent:1ca57ad3277611a4354326d7f2ebf58871a72cf1eebff8e23b0a24dd5c49ee77",
+      "setup_seconds": 0.0013585389970103279,
+      "training_eval_gpu_seconds": 0,
+      "wall_seconds": 0.01823383900045883
+    },
+    {
+      "allocated_gpu_seconds": 0,
+      "allocation_wall_seconds": 0.061004548999335384,
+      "checkpoint_io_seconds": 0.003999232001660857,
+      "parent_id": "parent:2bf021e520abfcbb090a46104881aec9717376d2ce08b75aa01b65c643b3a600",
+      "setup_seconds": 0.0013814630001434125,
+      "training_eval_gpu_seconds": 0,
+      "wall_seconds": 0.01808729000185849
+    },
+    {
+      "allocated_gpu_seconds": 0,
+      "allocation_wall_seconds": 0.18287665199750336,
+      "checkpoint_io_seconds": 0.12201545900097699,
+      "parent_id": "parent:d1cad1eea03f2fb6b6cd0515dd51626cdee8869a804c4a0ee09fc17337f8af74",
+      "setup_seconds": 0.0018000420022872277,
+      "training_eval_gpu_seconds": 0,
+      "wall_seconds": 0.019098886998108355
+    },
+    {
+      "allocated_gpu_seconds": 0,
+      "allocation_wall_seconds": 0.06102239599931636,
+      "checkpoint_io_seconds": 0.0037346360004448798,
+      "parent_id": "parent:ca60eaa59e021861ed451feb439665c482cddce6e0a64e46fc47ca4e4fe3c590",
+      "setup_seconds": 0.0014948940006433986,
+      "training_eval_gpu_seconds": 0,
+      "wall_seconds": 0.01821481099977973
+    },
+    {
+      "allocated_gpu_seconds": 0,
+      "allocation_wall_seconds": 0.06343037099941284,
+      "checkpoint_io_seconds": 0.004290569999284344,
+      "parent_id": "parent:3031f7748095d51f0f30b921ddaef9ca01a8c0d7f82acd82d9cc6bd024684501",
+      "setup_seconds": 0.0015217539985314943,
+      "training_eval_gpu_seconds": 0,
+      "wall_seconds": 0.018600719999085413
+    },
+    {
+      "allocated_gpu_seconds": 0,
+      "allocation_wall_seconds": 0.06268454100063536,
+      "checkpoint_io_seconds": 0.004193494998617098,
+      "parent_id": "parent:bb30568c4a20ce06d1a8123d333369b2a161581b04d0dde93da5039a9cf8a6a4",
+      "setup_seconds": 0.0014004119984747376,
+      "training_eval_gpu_seconds": 0,
+      "wall_seconds": 0.018714840996835846
+    },
+    {
+      "allocated_gpu_seconds": 0,
+      "allocation_wall_seconds": 0.06438089800212765,
+      "checkpoint_io_seconds": 0.004519553000136511,
+      "parent_id": "parent:55beca6711fa4af2970236da50eaa1af9315f59dc2782564689a20a02775c7ba",
+      "setup_seconds": 0.0016356250016542617,
+      "training_eval_gpu_seconds": 0,
+      "wall_seconds": 0.019178538001142442
+    },
+    {
+      "allocated_gpu_seconds": 0,
+      "allocation_wall_seconds": 0.06157932200221694,
+      "checkpoint_io_seconds": 0.004101537000678945,
+      "parent_id": "parent:c40d141faf1d78c7a724493ee58e1244b372f2512b488fa0eb23e8bc02532d46",
+      "setup_seconds": 0.0015511479978158604,
+      "training_eval_gpu_seconds": 0,
+      "wall_seconds": 0.018431855998642277
+    },
+    {
+      "allocated_gpu_seconds": 0,
+      "allocation_wall_seconds": 0.0618194320013572,
+      "checkpoint_io_seconds": 0.003988876997027546,
+      "parent_id": "parent:1568e5be112d3dd96229a3233ff7f6543109d3750745142268e8dda612532ebf",
+      "setup_seconds": 0.0014941020017431583,
+      "training_eval_gpu_seconds": 0,
+      "wall_seconds": 0.018510003999836044
+    },
+    {
+      "allocated_gpu_seconds": 0,
+      "allocation_wall_seconds": 0.06254590200114762,
+      "checkpoint_io_seconds": 0.003981735997513169,
+      "parent_id": "parent:2df6d1648610a585c99146c69e1e21f2345861d1f1e6eae973eb471d1814f885",
+      "setup_seconds": 0.001394031998643186,
+      "training_eval_gpu_seconds": 0,
+      "wall_seconds": 0.01858888200149522
+    }
+  ],
+  "parents": 12,
+  "preflight": {
+    "branch_outcomes": 36,
+    "limitations": [
+      "Counts include executed no-change branches, but exclude the small verification fixture.",
+      "Counts are optimizer steps, not measured GPU-hours or a dollar estimate."
+    ],
+    "no_change_reuse": false,
+    "optimizer_steps": 240,
+    "parents": 12,
+    "rows": [
+      {
+        "branch_outcomes": 3,
+        "branch_steps": 12,
+        "checkpoints": [
+          4
+        ],
+        "parent_config_hash": "430e9a833fc252cabfd28b82e2555177ed4687b3225505a62779a36b4b73749e",
+        "parent_steps": 8
+      },
+      {
+        "branch_outcomes": 3,
+        "branch_steps": 12,
+        "checkpoints": [
+          4
+        ],
+        "parent_config_hash": "784199f15ca7928e2c064fea482c3c6b74ca8ab11f41c18771da11858a1e776f",
+        "parent_steps": 8
+      },
+      {
+        "branch_outcomes": 3,
+        "branch_steps": 12,
+        "checkpoints": [
+          4
+        ],
+        "parent_config_hash": "57693baf76f6baa99da9fa59e402327f9b7e14141ee3a5c0cece463deaaae540",
+        "parent_steps": 8
+      },
+      {
+        "branch_outcomes": 3,
+        "branch_steps": 12,
+        "checkpoints": [
+          4
+        ],
+        "parent_config_hash": "90bd818887d24b5967ee2d39f6b3998cc95b536e4d460716ea3e3f48b83e45c5",
+        "parent_steps": 8
+      },
+      {
+        "branch_outcomes": 3,
+        "branch_steps": 12,
+        "checkpoints": [
+          4
+        ],
+        "parent_config_hash": "f6b2dad80e2bfcc5c5b346c2dbf0db2e2f17b6c443863800ca486d5518da0201",
+        "parent_steps": 8
+      },
+      {
+        "branch_outcomes": 3,
+        "branch_steps": 12,
+        "checkpoints": [
+          4
+        ],
+        "parent_config_hash": "ba41aaa9ae2ba170fa1391646124f3ed8f785279e9535fbf17fd07ea4da5dbbf",
+        "parent_steps": 8
+      },
+      {
+        "branch_outcomes": 3,
+        "branch_steps": 12,
+        "checkpoints": [
+          4
+        ],
+        "parent_config_hash": "2c0ecc61761e50c73d7f2b77d1778aa8f46c8589c474b0b0792862b81de9e306",
+        "parent_steps": 8
+      },
+      {
+        "branch_outcomes": 3,
+        "branch_steps": 12,
+        "checkpoints": [
+          4
+        ],
+        "parent_config_hash": "311460a2289f8d8650c490e40897479859d4ad5893d05635d8123cfbb2620463",
+        "parent_steps": 8
+      },
+      {
+        "branch_outcomes": 3,
+        "branch_steps": 12,
+        "checkpoints": [
+          4
+        ],
+        "parent_config_hash": "fc5caf99fc3107873f73aa573d06cfcb07be656f9626df626d75edc334e77590",
+        "parent_steps": 8
+      },
+      {
+        "branch_outcomes": 3,
+        "branch_steps": 12,
+        "checkpoints": [
+          4
+        ],
+        "parent_config_hash": "3745037dccf5b5b60530d059da677c3d385f8e3908b29306ac7b40fecaafa074",
+        "parent_steps": 8
+      },
+      {
+        "branch_outcomes": 3,
+        "branch_steps": 12,
+        "checkpoints": [
+          4
+        ],
+        "parent_config_hash": "369f1cdf6e0920fe61d0904592ddcad242b236374154079318d2c7e3b27a616d",
+        "parent_steps": 8
+      },
+      {
+        "branch_outcomes": 3,
+        "branch_steps": 12,
+        "checkpoints": [
+          4
+        ],
+        "parent_config_hash": "7565953248e0238028429c2974237af8bac0c88561a137b2315e85a42dcbaf4f",
+        "parent_steps": 8
+      }
+    ]
+  },
+  "python": "3.12.14",
+  "records": 36,
+  "records_sha256": "7fcab9114a75a5564e344aeefeb64ce11c38392b138f5eccf960b880bfcfbd0b",
+  "schema_version": 1,
+  "status": "completed",
+  "test_partition_used": false,
+  "torch_version": "2.15.0+cpu",
+  "total_collection_wall_seconds": 2.6275989129972004,
+  "verification": {
+    "absolute_tolerance": 0.0,
+    "checkpoint_unmodified": true,
+    "dropout": 0.1,
+    "fixture_config": {
+      "actions": {
+        "lr_multipliers": [
+          0.5,
+          1.0,
+          2.0
+        ],
+        "wd_multipliers": [
+          0.5,
+          1.0,
+          2.0
+        ]
+      },
+      "checkpoints": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "data": {
+        "kind": "synthetic",
+        "length": 256,
+        "name": "synthetic-byte-fixture"
+      },
+      "device": "cpu",
+      "model": {
+        "context_length": 8,
+        "dropout": 0.1,
+        "heads": 4,
+        "layers": 1,
+        "width": 16
+      },
+      "optimizer": {
+        "betas": [
+          0.9,
+          0.95
+        ],
+        "clip_norm": 1.0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.1
+      },
+      "precision": "float32",
+      "seed": 0,
+      "threads": 1,
+      "training": {
+        "batch_size": 2,
+        "eval_batches": 1,
+        "eval_every": 2,
+        "final_lr_ratio": 0.1,
+        "steps": 8,
+        "warmup_steps": 2
+      },
+      "verification_atol": 0.0
+    },
+    "precision": "float32",
+    "scope": "single-process deterministic fixture",
+    "sibling_order_independent": true,
+    "unchanged_resume_equal": true
+  },
+  "verification_wall_seconds": 0.9375576960010221
+}

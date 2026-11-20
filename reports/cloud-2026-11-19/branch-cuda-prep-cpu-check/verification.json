@@ -1,0 +1,67 @@
+{
+  "absolute_tolerance": 0.0,
+  "checkpoint_unmodified": true,
+  "device": "cpu",
+  "dropout": 0.1,
+  "fixture_config": {
+    "actions": {
+      "lr_multipliers": [
+        0.5,
+        1.0,
+        2.0
+      ],
+      "wd_multipliers": [
+        0.5,
+        1.0,
+        2.0
+      ]
+    },
+    "checkpoints": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "continuation_seeds": [],
+    "data": {
+      "kind": "synthetic",
+      "length": 256,
+      "name": "synthetic-byte-fixture"
+    },
+    "device": "cpu",
+    "max_wall_seconds": null,
+    "metadata": {},
+    "model": {
+      "context_length": 8,
+      "dropout": 0.1,
+      "heads": 4,
+      "layers": 1,
+      "width": 16
+    },
+    "optimizer": {
+      "betas": [
+        0.9,
+        0.95
+      ],
+      "clip_norm": 1.0,
+      "learning_rate": 0.001,
+      "weight_decay": 0.1
+    },
+    "precision": "float32",
+    "seed": 0,
+    "threads": 1,
+    "training": {
+      "batch_size": 2,
+      "eval_batches": 1,
+      "eval_every": 2,
+      "final_lr_ratio": 0.1,
+      "steps": 8,
+      "warmup_steps": 2
+    },
+    "verification_atol": 0.0
+  },
+  "precision": "float32",
+  "scope": "single-process deterministic fixture",
+  "sibling_order_independent": true,
+  "unchanged_resume_equal": true,
+  "wall_seconds": 1.0765866930014454
+}

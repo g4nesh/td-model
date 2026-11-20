@@ -1,119 +1,129 @@
-# First experiment: predicting the value of training interventions
+# Experiments for predicting the value of training interventions
 
-**Design status: 2026-11-09 proposal, retained for research context.** Collection, baseline fitting, and evaluation are now implemented. Public-log and CPU integration experiments have run; the proposed scientific GPU experiment has not. The narrower [GPU proof-of-concept protocol](gpu-poc-runbook.md) governs the initial real-text study and supersedes this page's workload for that run.
+> Implementation update: the public-log pipeline, predictor baselines, and controlled branch collector now exist. CPU experiments have run. The [bounded GPU proof of concept](gpu-poc-runbook.md) is an exploratory engineering study, not the confirmatory E2 study described here; GPU execution remains pending access from a local task. Its larger number of correlated branches does not satisfy the independent-family or power requirements below. The [initial proposal](initial-experiment-proposal.md) is retained as a historical design record.
 
-## Question and scope
+**Protocol design: November 10, 2026. Status: proposed, not executed under this staged protocol.** The implementation and CPU results noted above are separate engineering work; E2–E5 have not been completed. The protocol validator checks design consistency; it does not run experiments. Model/data revisions, hardware, resource caps, and confirmatory sample sizes for this protocol remain unresolved until profiling and registration.
 
-Can a model trained on controlled checkpoint branches predict which learning-rate and weight-decay intervention will improve a small language model's final validation loss, then improve a coding agent's decisions under a fixed compute budget?
+The goal is a convincing experiment affordable with a few GPUs: can a predictor trained on prior interventions choose useful changes to an ongoing language-model training run? The eventual claim concerns better decisions and lower total compute.
 
-The proposed contribution is transferred, uncertainty-aware intervention selection. Training-dynamics forecasting, adaptive schedules, checkpoint branching, and agentic hyperparameter changes already have substantial prior art. This experiment tests a narrow hypothesis; it does not establish a universal training controller or an ability to evaluate arbitrary code edits.
+## Protocol map
 
-## Pilot workload
-
-| Dimension | Proposed setting |
+| Document | Authoritative scope |
 | --- | --- |
-| Model sizes | Two small language-model sizes; exact architectures and parameter counts to be fixed before collection |
-| Data domains | Two distinct text domains with fixed training, validation, and final test partitions |
-| Independent trajectories | Eight independently specified configuration/seed trajectories per size–domain cell |
-| Parent runs | 2 sizes × 2 domains × 8 trajectories = **32 parents** |
-| Branch points | 25%, 50%, and 75% of each parent's prescribed token budget |
-| Actions | Learning-rate multiplier × weight-decay multiplier, each in `{0.5, 1, 2}` |
-| Branch outcomes | 32 parents × 3 checkpoints × 9 actions = **864 outcomes** |
+| This plan | Experiment sequence, claims, resource gates, and registration workflow |
+| [Branching protocol](branching-protocol.md) | Checkpoint state, actions, data partitions, lineage, terminal statuses, and accounting |
+| [Statistical analysis](statistical-analysis.md) | Estimands, independent units, uncertainty, power, missing outcomes, and decision rules |
+| [Baselines and ablations](baselines-and-ablations.md) | Benchmark fidelity, matched comparisons, tuning, ablations, and probes |
+| [Study template](../protocols/study-template.json) | Pilot grid/arithmetic and unresolved registration fields |
+| [Research assessment](../exa-results/novelty-assessment-2026-11-09/assessment.md) | Prior-art boundaries and inspected evidence through November 9 |
 
-The 864 outcomes are correlated observations from 32 parents, not 864 independent runs. This is a feasibility pilot. It is too small to support broad transfer claims or a claim to outperform all competing methods.
+These documents form one protocol. Before collection, freeze mutually consistent document, recipe, split, analysis-code, and runtime versions. A contradiction blocks that stage until resolved. Later changes create a new version and a deviations record; they do not retroactively change the registered evaluation.
 
-Profile a few representative continuations before committing to collection. Record measured GPU time, accelerator type, token count, and memory use; do not substitute an assumed runtime for a budget. Later checkpoints are cheaper to continue, so outcome counts alone are not a compute measure.
+## Scientific questions
 
-## Intervention semantics and data collection
+The primary hypothesis is that a frozen predictor chooses better one-time learning-rate/weight-decay interventions on new parent trajectories than a strong development-selected controller and unchanged training. Additional questions concern optimizer-state information, joint-action composition, transfer, and repeated control. Each needs its own comparison.
 
-Each branch starts from the same complete checkpoint: model weights, optimizer moments, scheduler state, random-number-generator states, data position/order, and mixed-precision scaler state where applicable. Verify that an unchanged resumed branch reproduces the uninterrupted continuation within the documented numerical tolerance.
+For successful matched continuations:
 
-Use a nonzero baseline weight decay. Apply each multiplier to the baseline policy for the remaining training horizon, preserving the scheduler's progress and the optimizer's accumulated state. Define this behavior explicitly in the runner; changing a scheduler's current learning rate alone must not allow the next scheduler step to undo the intervention.
+    advantage(s, a) = terminal_outcome_loss(s, unchanged)
+                      - terminal_outcome_loss(s, a)
+    interaction(s, A, B) = advantage(s, A+B)
+                           - advantage(s, A) - advantage(s, B)
 
-The `{1, 1}` action means continue unchanged. Each action is applied once and remains in effect through the original terminal token budget. Optimizer resets, data changes, architecture changes, and arbitrary code patches are outside this pilot's action space.
+The endpoint is the original terminal token budget, not an early minimum selected after observing curves. If unchanged training fails, finite paired advantage is undefined. If all actions fail, successful-action oracle regret is undefined. Those cases remain in failure-aware analyses; never impute a successful finite loss.
 
-At each parent checkpoint:
+Learning-rate and weight-decay interactions already have mathematical and empirical precedents. AdamW's decay contribution depends on their product. Compare learned interaction models with that explicit product and horizon features. Full-state branching or a purpose-trained Transformer does not itself establish novelty.
 
-1. Save the complete state and the telemetry prefix available at that point.
-2. Restore it separately for all nine actions, keeping the continuation data order and random states matched where the training implementation permits.
-3. Continue every action to the prescribed terminal horizon; record intermediate telemetry and final validation loss.
-4. Retain divergence, numerical failures, and interrupted runs with distinct terminal-status labels. Do not silently drop them or impute a successful final loss.
+## Experiment sequence
 
-An unchanged outcome may be reused from an exactly matched parent continuation after resume equivalence is verified; account for that reuse explicitly. Additional continuation seeds can assess stochastic action effects in a later study. A matched branch outcome is evidence for that checkpoint and continuation, not a guarantee over all training randomness.
+| ID | Purpose | Design | Gate before further expense |
+| --- | --- | --- | --- |
+| E0 | Correctness and profiling | Tiny deterministic workload, followed by representative small-LM continuations on intended hardware | Restore equivalence, sibling isolation, action persistence, evaluation purity, recovery, and accounting pass; resource measurements recorded |
+| E1 | Public-data reproduction | NCPL grouped splits and source-specific targets; optional full LCBench/TaskSet/PD1 when addressing a defined question | Reproduction differences explained, leakage audited, competitive cheap predictor established |
+| E2 | Engineering and signal pilot | 8 parents, one model size/domain, midpoint checkpoint, 9 actions; 72 planned outcome slots | Labels are trustworthy and action separation justifies more independent families; no confirmatory or transfer claim |
+| E3 | Prospective one-decision confirmation | Frozen candidate/comparators, fresh sealed independent families, one midpoint decision, same action menu and terminal horizon | Registered primary comparison and reliability guardrail pass with all unresolved outcomes and costs disclosed |
+| E4 | One specified transfer challenge | Joint-action, domain, or scale holdout with dedicated source/target allocation; architecture transfer requires a different family | That named transfer hypothesis passes its separately frozen analysis |
+| E5 | Closed-loop and system evaluation | Repeated decisions in fresh training under measured resource caps; agent comparison only afterward | Prospective quality/cost evidence includes probes, overhead, failures, and corpus amortization |
 
-## Prediction target and representation
+E0 and E1 can proceed independently once their own inputs are specified. E3–E5 are gated proposals, not a commitment to run every experiment. If the affordable sample cannot answer a question, report an exploratory result or narrow the claim before spending. Do not weaken the test afterward.
 
-For successful continuations, predict action advantage at checkpoint `s`:
+## E0 correctness and resource profiling
 
-```text
-advantage(s, a) = final_validation_loss(s, unchanged)
-                  - final_validation_loss(s, a)
-```
+Implement the acceptance checks in the [branching protocol](branching-protocol.md). Exercise interruptions, branch ordering, persistent multipliers across scheduler steps, and evaluation calls inserted between updates. Compare optimizer/scheduler/RNG/data state as well as weights; matching loss alone is insufficient.
 
-Positive advantage favors the intervention. Train failure prediction separately and report its effect on action selection. Report prediction intervals or ensemble uncertainty, then measure calibration on held-out groups; uncertainty estimates are not assumed to remain calibrated under distribution shift.
+Start with an exactly reproducible CPU smoke workload, then test the actual accelerator/runtime. Freeze accelerator tolerances from independent no-change replays before intervention outcomes are inspected. Do not widen tolerances to accommodate an interesting result. Define overflow, retry, optimizer-update, and token counters consistently.
 
-Start with the following inputs:
+Profile unchanged and extreme-grid continuations. Record accelerator model/count, precision, runtime/kernel versions, throughput, peak memory, checkpoint size, evaluation/I/O time, billed time, and price basis. Separate startup/JIT/warmup overhead. Repeat enough to characterize timing variation and record the conservative provisioning estimate and its basis. Outcome count is not a GPU-hour budget.
 
-- Static context: architecture and size, optimizer, data-domain descriptors, current configuration, and remaining token budget.
-- Recent history: training and validation losses, slopes and variability, learning-rate history, gradient norms, weight norms, update-to-weight ratios, and compact optimizer-state summaries.
-- Action: both multipliers, remaining horizon, and explicit state-preservation semantics.
+## E2 fixed pilot
 
-Use per-layer summaries or quantiles when layer counts differ. Fit preprocessing on the source training partition, and normalize a live trajectory using only its observed prefix. Neither future telemetry nor final outcomes may enter the input features.
-
-Begin with gradient-boosted trees and a small ensemble MLP. Add a temporal model only if history contains useful information beyond these baselines. Public passive-run logs can supply context or pretraining data, but cannot replace controlled branch labels for mid-run action effects.
-
-## Splits and leakage controls
-
-Assign parent trajectories to source training, development, and final evaluation groups before fitting predictors. Keep every checkpoint, action branch, telemetry window, and augmentation from a parent in the same group. Keep closely related configuration/seed families together where their shared construction would otherwise make evaluation trivial.
-
-Use development groups for feature choices, model selection, calibration, and decision thresholds. Freeze these choices before final evaluation. For external corpora, track provenance and group related runs by original experiment/source so near-duplicates cannot cross development and evaluation boundaries.
-
-Report distinct evaluations rather than one pooled score:
-
-- **New parent trajectories:** held-out configurations/seeds within represented size–domain cells.
-- **Held-out scale:** fit on the smaller size and evaluate on the larger size, with a separate development allocation.
-- **Held-out data domain:** fit on one domain and evaluate on the other; reverse the direction as a separate experiment.
-- **Held-out joint actions:** reserve selected multiplier pairs while exposing their individual component values during training. This tests combinations, not entirely unseen action types.
-- **Held-out architecture:** a later confirmatory dataset with a genuinely different architecture family. Two sizes of one family do not establish this result.
-
-With only 32 parents, the transfer evaluations are diagnostic and may be underpowered. Report parent-group uncertainty and per-cell results. Keep the final language-model test partition separate from the validation metrics used to select interventions.
-
-## Comparisons
-
-Use the same admissible action menu and observation access wherever applicable:
-
-| Comparator | Question it answers |
+| Dimension | Proposed value |
 | --- | --- |
-| Continue unchanged; tuned standard schedule | Does intervention improve an already reasonable training recipe? |
-| Random action; simple plateau controller | Is the learned decision better than inexpensive control? |
-| Nearest-neighbor retrieval of prior branch outcomes | Is learning a predictor better than reusing similar cases? |
-| Direct policy predicting the preferred action | Is explicit advantage prediction necessary? |
-| Absolute final-loss predictor | Does the matched advantage target improve action ranking? |
-| Configuration-only and scalar-curve-only predictors | Do internal telemetry and history add value? |
-| Task-specific dynamics model; suitable PB2-style controller | Does transfer improve on learning/control for the current task? |
-| Real short continuation probes | Is prediction better than spending the same budget on actual evidence? |
-| Same coding agent, with and without the predictor | Does the proposed intermediate model cause the system-level improvement? |
-| Oracle best fully executed branch | How much room remains within this action menu? |
+| Workload | One small decoder-only LM and one text domain; exact immutable recipe selected after E0 |
+| Parents | 8 trajectories with explicit recipe-family and seed identities |
+| Checkpoint | 50% of an even successful-optimizer-update horizon; fixed effective tokens per update |
+| Actions | Cartesian product of LR and weight-decay multipliers, each in {0.5, 1, 2} |
+| Control | (1, 1), continuing unchanged with complete state preserved |
+| Planned outcome slots | 8 × 1 × 9 = 72, including failure or censored slots |
+| Default execution | Complete unchanged parent while saving midpoint; fork 8 changed actions and reuse only a verified eligible unchanged outcome |
+| Permitted use | Engineering, development, noise assessment, and confirmatory planning |
 
-For the agent comparison, hold the base agent, prompt, candidate proposals, tool access, action menu, and budget fixed. Let the predictor change the ranking/selection evidence. Only integrate the agent after the offline action-ranking test works.
+Eight seed trajectories are not necessarily eight independent recipe families. Checkpoints, branches, repeats, windows, and augmentation do not add independent parents. Pre-checkpoint failures remain in the planned launch cohort with incurred cost; do not silently replace them. The one-decision estimand conditions on reaching an eligible checkpoint, with launch-to-checkpoint failures reported separately.
 
-## Metrics, compute accounting, and decision gates
+Use fixed cheap predictor recipes or family-grouped cross-validation for exploratory diagnostics. Tuning requires inner groups; outer reported predictions cannot train on their labels. When too few groups exist, use fixed recipes and descriptive held-parent predictions. Subsequent decisions may use all pilot outcomes, so no pilot parent can become an untouched E3 test case.
 
-The primary offline metric is **final-horizon action regret**: the chosen action's final validation loss minus the best successful action's loss at the same checkpoint. Specify a failure-aware selection rule before evaluation, and report failures separately rather than hiding them in a loss average. Also report pairwise action accuracy, frequency of harmful interventions versus unchanged training, failure prediction, and interval coverage.
+A small preselected repeat panel checks label noise: repeat unchanged and selected extreme/joint actions using new continuation seeds matched across actions. Register membership before action outcomes. Repeats remain clustered within parent and cost extra. Additional failure-driven diagnosis is exploratory. If action differences are below repeat noise, improve measurement or reconsider the horizon before fitting a larger model.
 
-Short-horizon forecast error is a diagnostic, not the success criterion. An action can improve early loss and worsen the eventual result. Test the selected actions in real closed-loop training, where successive decisions can produce states absent from the collection policy.
+## Budget and scheduling
 
-Compare systems under equal measured online GPU budgets, including real probes, abandoned branches, retries, and predictor overhead. Report agent inference cost separately. Also disclose the offline corpus and predictor-training cost, total end-to-end cost, and the number of deployments needed to amortize that investment.
+For complete unchanged parents with eligible controls reused:
 
-**Provisional engineering target, not a result:** at least 10% lower online GPU cost to reach a prespecified validation-loss target on held-out workloads, without a higher training-failure rate. Fix the target, failure criterion, and uncertainty analysis before running the final comparison; do not select a convenient target afterward.
+    E2 work = 8 × [1 + (9 - 1) × (1 - 0.5)] = 40 parent equivalents
+    Previous expanded design = 32 × [1 + 8 × (0.75 + 0.50 + 0.25)]
+                             = 416 parent equivalents
 
-Stop expansion if the simple predictor cannot improve held-out final-horizon regret over unchanged training and cheap controllers. Investigate missing state, action coverage, horizon mismatch, and distribution shift first. If the pilot succeeds, enlarge the independent-parent corpus, evaluate architecture transfer, and only then expand the intervention space.
+These are normalized token-work estimates, not GPU hours. If all nine continuations are rerun after completed parents, E2 costs 44 equivalents. Prefix-only execution followed by nine forks also costs 40, but is a different recorded route; its uninterrupted validation work is additional. Evaluation, repeat seeds, I/O, predictor fitting/tuning, probes, aborted work, and retries all add cost.
 
-## Closest primary references
+Before scheduling, bind hard GPU-hour and currency caps, hardware/rate basis, an uncertainty/recovery reserve, retry limits, and tuning allowances. Prioritize E0–E2 before extra scales, architectures, or larger predictors. Missing caps block scheduling. This protocol grants no GPU allocation.
 
-- [Forecasting Deep Learning Dynamics with Applications to Hyperparameter Tuning (2019)](https://openreview.net/pdf?id=ByxHJeBYDB): forecasts continuation from training history and hyperparameter schedules; learns tuning policies using the forecaster.
-- [Dynamics of Learning: Generative Schedules from Latent ODEs (2025)](https://arxiv.org/html/2509.23052v1): learns training dynamics from prior runs to generate adaptive learning-rate schedules.
-- [Meta-learning Population-based Methods for Reinforcement Learning (2025)](https://openreview.net/forum?id=d9htascfP8): transfers prior-run information into population-based hyperparameter control.
-- [Tune My Adam, Please! / Adam-PFN (2025)](https://arxiv.org/html/2508.19733): learns a partial-curve/configuration surrogate from real TaskSet runs for freeze-thaw optimization.
-- [Configuration-to-Performance Scaling Law with Neural Ansatz / NCPL (2026)](https://arxiv.org/html/2602.10300): predicts loss from training configurations using public pretraining logs; filtered failures limit its use for failure modeling.
-- [LLMZero (2026)](https://arxiv.org/html/2606.18388): agentic checkpoint-tree search with coordinated hyperparameter changes; its weight-only resume semantics differ from this pilot's complete-state branches.
+Reserve projected remaining cost for an entire balanced comparison block before starting it; reconcile actual costs after each job. Randomize action order independently of expected quality. Stop before the cap instead of quietly keeping only promising actions. Budget-exhausted blocks are incomplete observations, not algorithmic failures. Report provider billing separately from active device time, including idle reservations and failed launches.
+
+## Data and information boundaries
+
+Use disjoint LM data for optimization training, online control-validation telemetry, terminal outcome-validation labels, and final audit testing. Pin tokenizer, dataset revisions, filtering/deduplication, document splits, and packing/order policy. Deduplicate across partitions and group related provenance when near-duplicate leakage is possible.
+
+Inputs contain only allowed static context, observations available by the decision timestamp, remaining budget, and action semantics. Exclude future telemetry, terminal outcomes, completed-run extrema, later action results, and outcome-encoding identifiers. An unchanged parent may finish before branch labeling, but its future observations remain hidden from decision-time features and policy selection.
+
+Training, development selection, calibration, and final evaluation use disjoint family groups. Fit preprocessing, imputation, feature selection, encoders, retrieval indices, and failure models under those boundaries. Public pretraining corpora must be checked for source-family overlap. Missing telemetry cannot be replaced with a later-checkpoint measurement.
+
+Terminal outcome validation is the scientific decision endpoint. Access the final audit test only after policies and analysis are locked, for the selected policies/controls under the registered plan. Test scores must not choose actions, stopping points, predictors, or revised claims.
+
+## E3 registration and inference
+
+Freeze one predictor, the strongest eligible development comparator, unchanged control, and a common menu. Register the target population, construction/sampling of independent recipe families, one primary parent per family, source training/development/calibration allocation, and fresh sealed test allocation. Extra seeds measure within-family variation; they do not inflate the primary independent sample.
+
+The primary endpoint is a **failure-aware paired win score**. Success beats an algorithmic or preregistered action-induced resource failure. Among successful pairs, lower terminal outcome loss wins outside a predeclared practical/numerical tie threshold. Ties receive half a win. Infrastructure interruptions and study-budget exhaustion remain unresolved with explicit identification bounds; integrity-invalid blocks cannot support a claim. This prevents a survivor-only headline score from rewarding a controller that fails on difficult cases.
+
+The [statistical protocol](statistical-analysis.md) defines exact confidence bounds, ordered comparisons, and the failure-risk guardrail. Oracle regret, paired loss advantage, harmful-intervention frequency, calibration, and subgroup results remain mandatory secondary diagnostics with support/denominators stated. The fully executed action oracle is a diagnostic bound with unavailable future information, never a deployable baseline.
+
+Choose sample size with conservative power/sensitivity analysis using development data, including effect shrinkage, ties, family dependence, checkpoint eligibility, missingness, and rare failures. Freeze the planned launch-family count and endpoint before opening test outcomes. The one-decision analysis uses the designated primary parents that reach the checkpoint; report all launch failures separately and never replace them to obtain a favorable eligible cohort. Unknown eligibility needs the registered treatment in the statistical protocol. Eight pilot parents do not establish power. If the reliability margin requires more families than the budget permits, leave that claim inconclusive.
+
+Registration binds protocol/code hashes, dataset/tokenizer/runtime/recipe/split manifests, primary-parent allocations, seeds, practical/tie/reliability margins, failures, selection/calibration methods, tuning allowance, cost caps, power analysis, and final analysis-code hash. Unresolved template values stay null. Structural validation is necessary but does not inspect the actual referenced artifacts or certify scientific validity.
+
+## E4 transfer and E5 repeated control
+
+Choose one E4 shift first. For joint-action holdout, remove designated pairs from every supervised source/development/calibration route used by that predictor, retain component values in other pairs, and keep parent families disjoint. For domain/scale transfer, use explicit source-only selection/calibration. Target-label adaptation becomes a separate few-shot experiment with its labels and cost counted. Two sizes of one family do not establish architecture transfer.
+
+E5 needs new prospective collection because repeated decisions create states absent from single-change branches. Subsequent multipliers set policy relative to the original baseline schedule rather than silently compounding earlier interventions. Apply changes from the current update onward, preserving current optimizer state. Freeze cadence, allowed history/actions, probes, and remaining budget. Compare real complete controller trajectories; do not stitch favorable oracle branches into a fictitious run.
+
+Separate equal-terminal-token comparisons from equal-measured-cost comparisons. The specified successive-halving probe baseline promotes the chosen probe's complete state; a discard-and-restore variant is a separately named ablation. Charge every discarded probe and all measurement overhead in fixed-horizon tests, and debit them from the cap in budgeted tests. Predictor inference/tuning is also charged. Prespecify quality target and evaluation cadence; target misses cannot disappear from a fast-successes-only time average.
+
+Only then integrate a coding agent. Fixed-candidate offline ranking isolates the critic; online policies may diverge and generate different proposals. Keep agent version, prompt, tools, resource limits, and evaluation fixed. Do not assume identical online candidate lists after divergence. The baseline protocol distinguishes these experiments.
+
+## Stopping and reporting
+
+Stop or redesign if restoration fails, unchanged output depends on sibling order, labels leak future information, action variation is below noise, or the affordable sample cannot answer the registered question. Larger predictors are not the default response to a weak signal.
+
+Release compact configuration/lineage/split manifests, permitted derived telemetry, terminal-status counts, resource ledgers, pre-outcome predictions, analysis code, and deviations. Respect data licenses. Keep credentials, raw datasets, checkpoints, and bulky artifacts outside Git. Report negative results and exploratory iterations.
+
+The strongest eventual claim is improved intervention decisions and compute efficiency on a stated held-out population. A 10% deployment-cost saving can be a preregistered practical target. It is not a result or proof of amortized savings until offline collection, predictor training, and tuning costs are included.

@@ -1,0 +1,58 @@
+{
+  "corpus_sha256": "b105315cb463fb2032131afea533efb43be993aba0f43c441d267864b66f559a",
+  "count_note": "One record is one metric trajectory; groups and records are not guaranteed independent experiments.",
+  "curve_points": 180,
+  "curves_shorter_than_two": 0,
+  "duplicates_removed": 0,
+  "experiment_types": {
+    "controlled_intervention": 36
+  },
+  "groups": 12,
+  "input_records": 36,
+  "inputs": [
+    {
+      "path": "/workspace/td-model/runs/branch-matrix-smoke/records.jsonl",
+      "sha256": "7fcab9114a75a5564e344aeefeb64ce11c38392b138f5eccf960b880bfcfbd0b"
+    }
+  ],
+  "partitions": [
+    "partitions/controlled_intervention-a3704dc8/adamw-lr-wd-intervention-9766b94d.jsonl"
+  ],
+  "provenance_kinds": {
+    "synthetic": 36
+  },
+  "recipe_families": {
+    "adamw-lr-wd-intervention": 36
+  },
+  "records": 36,
+  "schema_version": 1,
+  "sources": {
+    "tdmodel-branches": 36
+  },
+  "statuses": {
+    "completed": 36
+  },
+  "task_details": {
+    "799e3d822820643c22a7ab62": {
+      "budget_axis": "steps",
+      "dataset": {
+        "name": "synthetic-byte-fixture",
+        "tokenizer": "byte256-v1",
+        "version": "f5d5ea34e961acb224c03bcda5e405b8338db98ef0c5907c4ddc0896289e1d9a"
+      },
+      "experiment_type": "controlled_intervention",
+      "metric": {
+        "direction": "min",
+        "name": "cross_entropy",
+        "split": "validation",
+        "unit": "nats_per_byte"
+      },
+      "model_family": "tdmodel-causal-transformer",
+      "source": "tdmodel-branches"
+    }
+  },
+  "tasks": {
+    "799e3d822820643c22a7ab62": 36
+  },
+  "trajectory_identifiers": 12
+}

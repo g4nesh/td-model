@@ -1,0 +1,206 @@
+{
+  "branch_wall_seconds": 0.04946148899762193,
+  "compute_accounting": "gpu_seconds includes same-device verification and single-device allocation elapsed time per parent and all branches, including initialization, restoration and checkpoint I/O; it is not kernel time. Per-branch wall_seconds is training plus evaluation only.",
+  "config_hash": "ee5b0d99a9d1d9eb131e29ca3caa67ad5db75f151e112d86deaab7ab2e66f4f3",
+  "determinism": {
+    "algorithms": true,
+    "cublas_workspace_config": null,
+    "cuda_attention_backend": "math",
+    "cuda_tf32": false
+  },
+  "gpu_seconds": 0,
+  "implementation_sha256": "be67bdb246b82c42c11a36ae1c1ef8f305124d3bdacbb48edd6d785024b10edc",
+  "limitations": [
+    "Synthetic-token runs are engineering fixtures, not language-training evidence.",
+    "Test partition is reserved; branches are compared using validation only.",
+    "Single-process float32 only; distributed and AMP restoration are not implemented."
+  ],
+  "numpy_version": "2.3.5",
+  "parent_compute": [
+    {
+      "allocated_gpu_seconds": 0,
+      "allocation_wall_seconds": 0.09302781799488002,
+      "checkpoint_io_seconds": 0.005804824999358971,
+      "parent_id": "parent:1725b3f534bfb0f4ff4d40963488e33f03aa3ecf78a618ec6740413ae7bc6614",
+      "peak_allocated_bytes": null,
+      "setup_seconds": 0.0011919000025955029,
+      "tokens_per_second_parent_training_eval": 7326.913543536923,
+      "training_eval_gpu_seconds": 0,
+      "wall_seconds": 0.017469839003751986
+    }
+  ],
+  "parents": 1,
+  "preflight": {
+    "branch_outcomes": 6,
+    "limitations": [
+      "Counts include executed no-change branches, but exclude the small verification fixture.",
+      "Counts are optimizer steps, not measured GPU-hours or a dollar estimate."
+    ],
+    "no_change_reuse": false,
+    "optimizer_steps": 32,
+    "parents": 1,
+    "rows": [
+      {
+        "branch_outcomes": 6,
+        "branch_steps": 24,
+        "checkpoints": [
+          4
+        ],
+        "continuation_replicas": 2,
+        "parent_config_hash": "bdd834e835c6d79ac46cf6d41c4dd396d5dc3255df57fbe86bbaaf04a694925d",
+        "parent_steps": 8
+      }
+    ]
+  },
+  "python": "3.12.14",
+  "records": 6,
+  "records_sha256": "a0f9e61f1fad3aae12750874818f4db6ffec2bbdc060727264883e1d54e6849e",
+  "schema_version": 1,
+  "status": "completed",
+  "stop_reason": null,
+  "test_partition_used": false,
+  "torch_version": "2.15.0+cpu",
+  "total_collection_wall_seconds": 2.285112110002956,
+  "verification": {
+    "absolute_tolerance": 0.0,
+    "checkpoint_unmodified": true,
+    "device": "cpu",
+    "dropout": 0.1,
+    "fixture_config": {
+      "actions": {
+        "lr_multipliers": [
+          0.5,
+          1.0,
+          2.0
+        ],
+        "wd_multipliers": [
+          0.5,
+          1.0,
+          2.0
+        ]
+      },
+      "checkpoints": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "continuation_seeds": [],
+      "data": {
+        "kind": "synthetic",
+        "length": 256,
+        "name": "synthetic-byte-fixture"
+      },
+      "device": "cpu",
+      "max_wall_seconds": null,
+      "metadata": {},
+      "model": {
+        "context_length": 8,
+        "dropout": 0.1,
+        "heads": 4,
+        "layers": 1,
+        "width": 16
+      },
+      "optimizer": {
+        "betas": [
+          0.9,
+          0.95
+        ],
+        "clip_norm": 1.0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.1
+      },
+      "precision": "float32",
+      "seed": 0,
+      "threads": 1,
+      "training": {
+        "batch_size": 2,
+        "eval_batches": 1,
+        "eval_every": 2,
+        "final_lr_ratio": 0.1,
+        "steps": 8,
+        "warmup_steps": 2
+      },
+      "verification_atol": 0.0
+    },
+    "precision": "float32",
+    "scope": "single-process deterministic fixture",
+    "sibling_order_independent": true,
+    "unchanged_resume_equal": true,
+    "wall_seconds": 1.0765866930014454
+  },
+  "verification_gpu_seconds": 0,
+  "verification_wall_seconds": 1.0765866930014454,
+  "verifications_by_device": [
+    {
+      "absolute_tolerance": 0.0,
+      "checkpoint_unmodified": true,
+      "device": "cpu",
+      "dropout": 0.1,
+      "fixture_config": {
+        "actions": {
+          "lr_multipliers": [
+            0.5,
+            1.0,
+            2.0
+          ],
+          "wd_multipliers": [
+            0.5,
+            1.0,
+            2.0
+          ]
+        },
+        "checkpoints": [
+          0.25,
+          0.5,
+          0.75
+        ],
+        "continuation_seeds": [],
+        "data": {
+          "kind": "synthetic",
+          "length": 256,
+          "name": "synthetic-byte-fixture"
+        },
+        "device": "cpu",
+        "max_wall_seconds": null,
+        "metadata": {},
+        "model": {
+          "context_length": 8,
+          "dropout": 0.1,
+          "heads": 4,
+          "layers": 1,
+          "width": 16
+        },
+        "optimizer": {
+          "betas": [
+            0.9,
+            0.95
+          ],
+          "clip_norm": 1.0,
+          "learning_rate": 0.001,
+          "weight_decay": 0.1
+        },
+        "precision": "float32",
+        "seed": 0,
+        "threads": 1,
+        "training": {
+          "batch_size": 2,
+          "eval_batches": 1,
+          "eval_every": 2,
+          "final_lr_ratio": 0.1,
+          "steps": 8,
+          "warmup_steps": 2
+        },
+        "verification_atol": 0.0
+      },
+      "precision": "float32",
+      "scope": "single-process deterministic fixture",
+      "sibling_order_independent": true,
+      "unchanged_resume_equal": true,
+      "wall_seconds": 1.0765866930014454
+    }
+  ],
+  "wall_time_budget": {
+    "enforcement": "cooperative checks between updates and validation batches; a kernel, file operation or cleanup can exceed the deadline",
+    "max_wall_seconds": 30
+  }
+}

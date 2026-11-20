@@ -1,0 +1,658 @@
+{
+  "corpus_sha256": "b105315cb463fb2032131afea533efb43be993aba0f43c441d267864b66f559a",
+  "environment": {
+    "joblib": "1.5.3",
+    "numpy": "2.3.5",
+    "python": "3.12.14",
+    "scikit-learn": "1.8.0"
+  },
+  "evaluated_tasks": 1,
+  "excluded": {},
+  "experiment": "matched_intervention_benefit",
+  "limitations": [
+    "Offline replay; not measured training compute savings.",
+    "Unknown completion records target their observed endpoint only.",
+    "No failure probability is estimated; failed and censored targets are excluded and counted.",
+    "Benefit ranking is conditional on successful observed branches; it does not measure avoidance of failed actions.",
+    "Model selection uses validation only; test is for the frozen comparison.",
+    "Uncertainty requires exchangeable groups and is not guaranteed under distribution shift."
+  ],
+  "schema_version": 1,
+  "settings": {
+    "allow_synthetic": true,
+    "allow_unknown": false,
+    "alpha": 0.1,
+    "bootstrap_samples": 30,
+    "feature_sets": [
+      "config",
+      "prefix",
+      "combined"
+    ],
+    "max_rows": null,
+    "models": [
+      "dummy",
+      "nearest",
+      "ridge",
+      "hist"
+    ],
+    "prefix_fraction": 0.25,
+    "seed": 17,
+    "target_kind": "benefit",
+    "task": null
+  },
+  "split_sha256": "2c28b15d65c10c96f1c4aeee65f476649dcbfb9b758b617c1f2cf8f40934e6b8",
+  "tasks": {
+    "799e3d822820643c22a7ab62": {
+      "candidates": {
+        "combined__dummy": {
+          "calibration": {
+            "alpha": 0.1,
+            "assumption": "exchangeable independent groups; no arbitrary-shift guarantee",
+            "finite_sample_rank": 2,
+            "groups": 1,
+            "method": "split_conformal_max_absolute_residual_per_validation_group",
+            "radius": null,
+            "status": "insufficient_validation_groups"
+          },
+          "fit_wall_seconds": 0.002575402999354992,
+          "model_path": "/workspace/td-model/runs/baseline-intervention-validation/experiment/1ce6740e4a9f3ae9/combined__dummy.joblib",
+          "model_sha256": "d420f5bbacd085c607e63fa2cfb128c85e4782e5bc16c6b9212219e668944f78",
+          "predictions_path": "/workspace/td-model/runs/baseline-intervention-validation/experiment/1ce6740e4a9f3ae9/combined__dummy.predictions.jsonl",
+          "test": {
+            "bootstrap_95pct": {
+              "mae": [
+                0.004867977566189236,
+                0.008891688452826606
+              ],
+              "replicates": 30,
+              "rmse": [
+                0.0051720301062079315,
+                0.010076708127982708
+              ],
+              "unit": "group_id"
+            },
+            "group_balanced_mae": 0.006879833009507921,
+            "groups": 2,
+            "mae": 0.006879833009507921,
+            "ranking": {
+              "caveat": "best observed endpoint is a noisy empirical reference, not a causal action oracle",
+              "comparable_horizon_buckets": 2,
+              "definition": "endpoint: same task/horizon across groups; benefit: sibling actions at same parent/checkpoint/horizon",
+              "harmful_intervention_fraction": 0.0,
+              "mean_empirical_selection_regret": 0.012130498886108398,
+              "pairs": 6,
+              "pairwise_accuracy_ties_half": 0.5,
+              "prediction_ties": 6
+            },
+            "rmse": 0.008009055565922676,
+            "rows": 6
+          },
+          "test_predict_wall_seconds": 0.0010556080014794134,
+          "validation_mae": 0.008887396918402778
+        },
+        "combined__hist": {
+          "calibration": {
+            "alpha": 0.1,
+            "assumption": "exchangeable independent groups; no arbitrary-shift guarantee",
+            "finite_sample_rank": 2,
+            "groups": 1,
+            "method": "split_conformal_max_absolute_residual_per_validation_group",
+            "radius": null,
+            "status": "insufficient_validation_groups"
+          },
+          "fit_wall_seconds": 0.05091434600035427,
+          "model_path": "/workspace/td-model/runs/baseline-intervention-validation/experiment/1ce6740e4a9f3ae9/combined__hist.joblib",
+          "model_sha256": "3f650a40bec8f96c53ee62035bf253a30294e9f65e51e7e7e2aaa1ee777cd36d",
+          "predictions_path": "/workspace/td-model/runs/baseline-intervention-validation/experiment/1ce6740e4a9f3ae9/combined__hist.predictions.jsonl",
+          "test": {
+            "bootstrap_95pct": {
+              "mae": [
+                1.8272179619183663e-06,
+                0.004528400849872203
+              ],
+              "replicates": 30,
+              "rmse": [
+                2.665083355907178e-06,
+                0.007628149689661396
+              ],
+              "unit": "group_id"
+            },
+            "group_balanced_mae": 0.002265114033917061,
+            "groups": 2,
+            "mae": 0.002265114033917061,
+            "ranking": {
+              "caveat": "best observed endpoint is a noisy empirical reference, not a causal action oracle",
+              "comparable_horizon_buckets": 2,
+              "definition": "endpoint: same task/horizon across groups; benefit: sibling actions at same parent/checkpoint/horizon",
+              "harmful_intervention_fraction": 0.0,
+              "mean_empirical_selection_regret": 0.0,
+              "pairs": 6,
+              "pairwise_accuracy_ties_half": 1.0,
+              "prediction_ties": 0
+            },
+            "rmse": 0.0053939167026637765,
+            "rows": 6
+          },
+          "test_predict_wall_seconds": 0.001967087999219075,
+          "validation_mae": 0.004529195578469208
+        },
+        "combined__nearest": {
+          "calibration": {
+            "alpha": 0.1,
+            "assumption": "exchangeable independent groups; no arbitrary-shift guarantee",
+            "finite_sample_rank": 2,
+            "groups": 1,
+            "method": "split_conformal_max_absolute_residual_per_validation_group",
+            "radius": null,
+            "status": "insufficient_validation_groups"
+          },
+          "fit_wall_seconds": 0.002423455000098329,
+          "model_path": "/workspace/td-model/runs/baseline-intervention-validation/experiment/1ce6740e4a9f3ae9/combined__nearest.joblib",
+          "model_sha256": "1bc013493e2c869f141a7b251a372c669671b72a0ca4ab10bbe79353f3ed3834",
+          "predictions_path": "/workspace/td-model/runs/baseline-intervention-validation/experiment/1ce6740e4a9f3ae9/combined__nearest.predictions.jsonl",
+          "test": {
+            "bootstrap_95pct": {
+              "mae": [
+                0.003786173714087958,
+                0.007756918565518311
+              ],
+              "replicates": 30,
+              "rmse": [
+                0.004314116107814151,
+                0.009392920221534592
+              ],
+              "unit": "group_id"
+            },
+            "group_balanced_mae": 0.005771546139803134,
+            "groups": 2,
+            "mae": 0.005771546139803134,
+            "ranking": {
+              "caveat": "best observed endpoint is a noisy empirical reference, not a causal action oracle",
+              "comparable_horizon_buckets": 2,
+              "definition": "endpoint: same task/horizon across groups; benefit: sibling actions at same parent/checkpoint/horizon",
+              "harmful_intervention_fraction": 0.0,
+              "mean_empirical_selection_regret": 0.0,
+              "pairs": 6,
+              "pairwise_accuracy_ties_half": 1.0,
+              "prediction_ties": 0
+            },
+            "rmse": 0.00730884902292471,
+            "rows": 6
+          },
+          "test_predict_wall_seconds": 0.001249319000635296,
+          "validation_mae": 0.00807092178641985
+        },
+        "combined__ridge": {
+          "calibration": {
+            "alpha": 0.1,
+            "assumption": "exchangeable independent groups; no arbitrary-shift guarantee",
+            "finite_sample_rank": 2,
+            "groups": 1,
+            "method": "split_conformal_max_absolute_residual_per_validation_group",
+            "radius": null,
+            "status": "insufficient_validation_groups"
+          },
+          "fit_wall_seconds": 0.002503374998923391,
+          "model_path": "/workspace/td-model/runs/baseline-intervention-validation/experiment/1ce6740e4a9f3ae9/combined__ridge.joblib",
+          "model_sha256": "b0876b9020ee743dabca0c9d8838eb58ae586d5def651c27d960b0146251a74e",
+          "predictions_path": "/workspace/td-model/runs/baseline-intervention-validation/experiment/1ce6740e4a9f3ae9/combined__ridge.predictions.jsonl",
+          "test": {
+            "bootstrap_95pct": {
+              "mae": [
+                0.0011988901429202036,
+                0.003293773525250359
+              ],
+              "replicates": 30,
+              "rmse": [
+                0.0015258070935409034,
+                0.0036159729817489953
+              ],
+              "unit": "group_id"
+            },
+            "group_balanced_mae": 0.0022463318340852816,
+            "groups": 2,
+            "mae": 0.0022463318340852816,
+            "ranking": {
+              "caveat": "best observed endpoint is a noisy empirical reference, not a causal action oracle",
+              "comparable_horizon_buckets": 2,
+              "definition": "endpoint: same task/horizon across groups; benefit: sibling actions at same parent/checkpoint/horizon",
+              "harmful_intervention_fraction": 0.0,
+              "mean_empirical_selection_regret": 0.0,
+              "pairs": 6,
+              "pairwise_accuracy_ties_half": 1.0,
+              "prediction_ties": 0
+            },
+            "rmse": 0.0027751889927929646,
+            "rows": 6
+          },
+          "test_predict_wall_seconds": 0.0010180909994232934,
+          "validation_mae": 0.0033188375379232574
+        },
+        "config__dummy": {
+          "calibration": {
+            "alpha": 0.1,
+            "assumption": "exchangeable independent groups; no arbitrary-shift guarantee",
+            "finite_sample_rank": 2,
+            "groups": 1,
+            "method": "split_conformal_max_absolute_residual_per_validation_group",
+            "radius": null,
+            "status": "insufficient_validation_groups"
+          },
+          "fit_wall_seconds": 0.010701593000703724,
+          "model_path": "/workspace/td-model/runs/baseline-intervention-validation/experiment/1ce6740e4a9f3ae9/config__dummy.joblib",
+          "model_sha256": "919fc7266674003bd81a5837a2bc6685ba80e431441b8ba93e1aab3e029c28c7",
+          "predictions_path": "/workspace/td-model/runs/baseline-intervention-validation/experiment/1ce6740e4a9f3ae9/config__dummy.predictions.jsonl",
+          "test": {
+            "bootstrap_95pct": {
+              "mae": [
+                0.004867977566189236,
+                0.008891688452826606
+              ],
+              "replicates": 30,
+              "rmse": [
+                0.0051720301062079315,
+                0.010076708127982708
+              ],
+              "unit": "group_id"
+            },
+            "group_balanced_mae": 0.006879833009507921,
+            "groups": 2,
+            "mae": 0.006879833009507921,
+            "ranking": {
+              "caveat": "best observed endpoint is a noisy empirical reference, not a causal action oracle",
+              "comparable_horizon_buckets": 2,
+              "definition": "endpoint: same task/horizon across groups; benefit: sibling actions at same parent/checkpoint/horizon",
+              "harmful_intervention_fraction": 0.0,
+              "mean_empirical_selection_regret": 0.012130498886108398,
+              "pairs": 6,
+              "pairwise_accuracy_ties_half": 0.5,
+              "prediction_ties": 6
+            },
+            "rmse": 0.008009055565922676,
+            "rows": 6
+          },
+          "test_predict_wall_seconds": 0.0009372890017402824,
+          "validation_mae": 0.008887396918402778
+        },
+        "config__hist": {
+          "calibration": {
+            "alpha": 0.1,
+            "assumption": "exchangeable independent groups; no arbitrary-shift guarantee",
+            "finite_sample_rank": 2,
+            "groups": 1,
+            "method": "split_conformal_max_absolute_residual_per_validation_group",
+            "radius": null,
+            "status": "insufficient_validation_groups"
+          },
+          "fit_wall_seconds": 0.03835681199780083,
+          "model_path": "/workspace/td-model/runs/baseline-intervention-validation/experiment/1ce6740e4a9f3ae9/config__hist.joblib",
+          "model_sha256": "67c50f8d8e2540cc1923a859949dd539c59fac765149f093f463debefd0f33fd",
+          "predictions_path": "/workspace/td-model/runs/baseline-intervention-validation/experiment/1ce6740e4a9f3ae9/config__hist.predictions.jsonl",
+          "test": {
+            "bootstrap_95pct": {
+              "mae": [
+                2.0199764041876944e-05,
+                0.0016314745165361105
+              ],
+              "replicates": 30,
+              "rmse": [
+                2.499816563062159e-05,
+                0.002490487655980336
+              ],
+              "unit": "group_id"
+            },
+            "group_balanced_mae": 0.0008258371402889937,
+            "groups": 2,
+            "mae": 0.0008258371402889937,
+            "ranking": {
+              "caveat": "best observed endpoint is a noisy empirical reference, not a causal action oracle",
+              "comparable_horizon_buckets": 2,
+              "definition": "endpoint: same task/horizon across groups; benefit: sibling actions at same parent/checkpoint/horizon",
+              "harmful_intervention_fraction": 0.0,
+              "mean_empirical_selection_regret": 0.0,
+              "pairs": 6,
+              "pairwise_accuracy_ties_half": 1.0,
+              "prediction_ties": 0
+            },
+            "rmse": 0.001761129420695044,
+            "rows": 6
+          },
+          "test_predict_wall_seconds": 0.0015619689984305296,
+          "validation_mae": 0.0016394011373712639
+        },
+        "config__nearest": {
+          "calibration": {
+            "alpha": 0.1,
+            "assumption": "exchangeable independent groups; no arbitrary-shift guarantee",
+            "finite_sample_rank": 2,
+            "groups": 1,
+            "method": "split_conformal_max_absolute_residual_per_validation_group",
+            "radius": null,
+            "status": "insufficient_validation_groups"
+          },
+          "fit_wall_seconds": 0.0017534670005261432,
+          "model_path": "/workspace/td-model/runs/baseline-intervention-validation/experiment/1ce6740e4a9f3ae9/config__nearest.joblib",
+          "model_sha256": "45e817c885c3ef0cf8a8969e6ffbfd6819898b2c23d450914c7285592f237fee",
+          "predictions_path": "/workspace/td-model/runs/baseline-intervention-validation/experiment/1ce6740e4a9f3ae9/config__nearest.predictions.jsonl",
+          "test": {
+            "bootstrap_95pct": {
+              "mae": [
+                0.00238123564852626,
+                0.0034049118457753756
+              ],
+              "replicates": 30,
+              "rmse": [
+                0.0025424010633299794,
+                0.003976441859852865
+              ],
+              "unit": "group_id"
+            },
+            "group_balanced_mae": 0.0028930737471508177,
+            "groups": 2,
+            "mae": 0.0028930737471508177,
+            "ranking": {
+              "caveat": "best observed endpoint is a noisy empirical reference, not a causal action oracle",
+              "comparable_horizon_buckets": 2,
+              "definition": "endpoint: same task/horizon across groups; benefit: sibling actions at same parent/checkpoint/horizon",
+              "harmful_intervention_fraction": 0.0,
+              "mean_empirical_selection_regret": 0.0,
+              "pairs": 6,
+              "pairwise_accuracy_ties_half": 1.0,
+              "prediction_ties": 0
+            },
+            "rmse": 0.003337356216499186,
+            "rows": 6
+          },
+          "test_predict_wall_seconds": 0.0010583510011201724,
+          "validation_mae": 0.0012245316219285645
+        },
+        "config__ridge": {
+          "calibration": {
+            "alpha": 0.1,
+            "assumption": "exchangeable independent groups; no arbitrary-shift guarantee",
+            "finite_sample_rank": 2,
+            "groups": 1,
+            "method": "split_conformal_max_absolute_residual_per_validation_group",
+            "radius": null,
+            "status": "insufficient_validation_groups"
+          },
+          "fit_wall_seconds": 0.002081088998238556,
+          "model_path": "/workspace/td-model/runs/baseline-intervention-validation/experiment/1ce6740e4a9f3ae9/config__ridge.joblib",
+          "model_sha256": "eccfbdb11d98b96ac678b261f589285870c22d6ebc3875f16662370fd566b547",
+          "predictions_path": "/workspace/td-model/runs/baseline-intervention-validation/experiment/1ce6740e4a9f3ae9/config__ridge.predictions.jsonl",
+          "test": {
+            "bootstrap_95pct": {
+              "mae": [
+                0.0014638976772227052,
+                0.003352906213059703
+              ],
+              "replicates": 30,
+              "rmse": [
+                0.001971043784173229,
+                0.0036319034969522056
+              ],
+              "unit": "group_id"
+            },
+            "group_balanced_mae": 0.002408401945141204,
+            "groups": 2,
+            "mae": 0.0024084019451412037,
+            "ranking": {
+              "caveat": "best observed endpoint is a noisy empirical reference, not a causal action oracle",
+              "comparable_horizon_buckets": 2,
+              "definition": "endpoint: same task/horizon across groups; benefit: sibling actions at same parent/checkpoint/horizon",
+              "harmful_intervention_fraction": 0.0,
+              "mean_empirical_selection_regret": 0.0,
+              "pairs": 6,
+              "pairwise_accuracy_ties_half": 1.0,
+              "prediction_ties": 0
+            },
+            "rmse": 0.0029219630909973504,
+            "rows": 6
+          },
+          "test_predict_wall_seconds": 0.0009549959977448452,
+          "validation_mae": 0.0034305798729185794
+        },
+        "prefix__dummy": {
+          "calibration": {
+            "alpha": 0.1,
+            "assumption": "exchangeable independent groups; no arbitrary-shift guarantee",
+            "finite_sample_rank": 2,
+            "groups": 1,
+            "method": "split_conformal_max_absolute_residual_per_validation_group",
+            "radius": null,
+            "status": "insufficient_validation_groups"
+          },
+          "fit_wall_seconds": 0.001765103999787243,
+          "model_path": "/workspace/td-model/runs/baseline-intervention-validation/experiment/1ce6740e4a9f3ae9/prefix__dummy.joblib",
+          "model_sha256": "2e3a8831181e1239f574e7918b4daa06ffd791658b29366060f85cc133a958ae",
+          "predictions_path": "/workspace/td-model/runs/baseline-intervention-validation/experiment/1ce6740e4a9f3ae9/prefix__dummy.predictions.jsonl",
+          "test": {
+            "bootstrap_95pct": {
+              "mae": [
+                0.004867977566189236,
+                0.008891688452826606
+              ],
+              "replicates": 30,
+              "rmse": [
+                0.0051720301062079315,
+                0.010076708127982708
+              ],
+              "unit": "group_id"
+            },
+            "group_balanced_mae": 0.006879833009507921,
+            "groups": 2,
+            "mae": 0.006879833009507921,
+            "ranking": {
+              "caveat": "best observed endpoint is a noisy empirical reference, not a causal action oracle",
+              "comparable_horizon_buckets": 2,
+              "definition": "endpoint: same task/horizon across groups; benefit: sibling actions at same parent/checkpoint/horizon",
+              "harmful_intervention_fraction": 0.0,
+              "mean_empirical_selection_regret": 0.012130498886108398,
+              "pairs": 6,
+              "pairwise_accuracy_ties_half": 0.5,
+              "prediction_ties": 6
+            },
+            "rmse": 0.008009055565922676,
+            "rows": 6
+          },
+          "test_predict_wall_seconds": 0.0008282960006908979,
+          "validation_mae": 0.008887396918402778
+        },
+        "prefix__hist": {
+          "calibration": {
+            "alpha": 0.1,
+            "assumption": "exchangeable independent groups; no arbitrary-shift guarantee",
+            "finite_sample_rank": 2,
+            "groups": 1,
+            "method": "split_conformal_max_absolute_residual_per_validation_group",
+            "radius": null,
+            "status": "insufficient_validation_groups"
+          },
+          "fit_wall_seconds": 0.034642727001482854,
+          "model_path": "/workspace/td-model/runs/baseline-intervention-validation/experiment/1ce6740e4a9f3ae9/prefix__hist.joblib",
+          "model_sha256": "54ee8a3fe957e67cfc776344a79379b96f4188d4d208bcc4dc04727beb4e4714",
+          "predictions_path": "/workspace/td-model/runs/baseline-intervention-validation/experiment/1ce6740e4a9f3ae9/prefix__hist.predictions.jsonl",
+          "test": {
+            "bootstrap_95pct": {
+              "mae": [
+                0.004503694029670192,
+                0.008872183822645133
+              ],
+              "replicates": 30,
+              "rmse": [
+                0.005054826662226359,
+                0.01007832418810624
+              ],
+              "unit": "group_id"
+            },
+            "group_balanced_mae": 0.006687938926157662,
+            "groups": 2,
+            "mae": 0.006687938926157662,
+            "ranking": {
+              "caveat": "best observed endpoint is a noisy empirical reference, not a causal action oracle",
+              "comparable_horizon_buckets": 2,
+              "definition": "endpoint: same task/horizon across groups; benefit: sibling actions at same parent/checkpoint/horizon",
+              "harmful_intervention_fraction": 0.0,
+              "mean_empirical_selection_regret": 0.012130498886108398,
+              "pairs": 6,
+              "pairwise_accuracy_ties_half": 0.5,
+              "prediction_ties": 6
+            },
+            "rmse": 0.007972574584966948,
+            "rows": 6
+          },
+          "test_predict_wall_seconds": 0.0018022110016318038,
+          "validation_mae": 0.008867892288221305
+        },
+        "prefix__nearest": {
+          "calibration": {
+            "alpha": 0.1,
+            "assumption": "exchangeable independent groups; no arbitrary-shift guarantee",
+            "finite_sample_rank": 2,
+            "groups": 1,
+            "method": "split_conformal_max_absolute_residual_per_validation_group",
+            "radius": null,
+            "status": "insufficient_validation_groups"
+          },
+          "fit_wall_seconds": 0.0016883589996723458,
+          "model_path": "/workspace/td-model/runs/baseline-intervention-validation/experiment/1ce6740e4a9f3ae9/prefix__nearest.joblib",
+          "model_sha256": "0061cd509c8319684349a4d3c79c542c669e81a5cabfd8fb74854692d9103bb5",
+          "predictions_path": "/workspace/td-model/runs/baseline-intervention-validation/experiment/1ce6740e4a9f3ae9/prefix__nearest.predictions.jsonl",
+          "test": {
+            "bootstrap_95pct": {
+              "mae": [
+                0.0045036739773220485,
+                0.008527384863959419
+              ],
+              "replicates": 30,
+              "rmse": [
+                0.00505482663916921,
+                0.01016262361360586
+              ],
+              "unit": "group_id"
+            },
+            "group_balanced_mae": 0.006515529420640733,
+            "groups": 2,
+            "mae": 0.006515529420640733,
+            "ranking": {
+              "caveat": "best observed endpoint is a noisy empirical reference, not a causal action oracle",
+              "comparable_horizon_buckets": 2,
+              "definition": "endpoint: same task/horizon across groups; benefit: sibling actions at same parent/checkpoint/horizon",
+              "harmful_intervention_fraction": 0.0,
+              "mean_empirical_selection_regret": 0.012130498886108398,
+              "pairs": 6,
+              "pairwise_accuracy_ties_half": 0.5,
+              "prediction_ties": 6
+            },
+            "rmse": 0.008025901540134732,
+            "rows": 6
+          },
+          "test_predict_wall_seconds": 0.0011651019995042589,
+          "validation_mae": 0.00852309332953559
+        },
+        "prefix__ridge": {
+          "calibration": {
+            "alpha": 0.1,
+            "assumption": "exchangeable independent groups; no arbitrary-shift guarantee",
+            "finite_sample_rank": 2,
+            "groups": 1,
+            "method": "split_conformal_max_absolute_residual_per_validation_group",
+            "radius": null,
+            "status": "insufficient_validation_groups"
+          },
+          "fit_wall_seconds": 0.002045145996817155,
+          "model_path": "/workspace/td-model/runs/baseline-intervention-validation/experiment/1ce6740e4a9f3ae9/prefix__ridge.joblib",
+          "model_sha256": "2529279c692441d93ab125c7cb9c7ccc6049878e7f21a536d005f66f80893053",
+          "predictions_path": "/workspace/td-model/runs/baseline-intervention-validation/experiment/1ce6740e4a9f3ae9/prefix__ridge.predictions.jsonl",
+          "test": {
+            "bootstrap_95pct": {
+              "mae": [
+                0.0046662003872611,
+                0.009058163861708048
+              ],
+              "replicates": 30,
+              "rmse": [
+                0.00507847081556629,
+                0.010076740104180994
+              ],
+              "unit": "group_id"
+            },
+            "group_balanced_mae": 0.006862182124484573,
+            "groups": 2,
+            "mae": 0.006862182124484573,
+            "ranking": {
+              "caveat": "best observed endpoint is a noisy empirical reference, not a causal action oracle",
+              "comparable_horizon_buckets": 2,
+              "definition": "endpoint: same task/horizon across groups; benefit: sibling actions at same parent/checkpoint/horizon",
+              "harmful_intervention_fraction": 0.0,
+              "mean_empirical_selection_regret": 0.012130498886108398,
+              "pairs": 6,
+              "pairwise_accuracy_ties_half": 0.5,
+              "prediction_ties": 6
+            },
+            "rmse": 0.007979083811809728,
+            "rows": 6
+          },
+          "test_predict_wall_seconds": 0.0008986009997897781,
+          "validation_mae": 0.00905310016325877
+        }
+      },
+      "completion_status_counts": {
+        "completed": 36
+      },
+      "counts": {
+        "test": 6,
+        "train": 24,
+        "validation": 6
+      },
+      "description": {
+        "budget": {
+          "axis": "steps",
+          "planned": 8
+        },
+        "dataset": {
+          "name": "synthetic-byte-fixture",
+          "tokenizer": "byte256-v1",
+          "version": "f5d5ea34e961acb224c03bcda5e405b8338db98ef0c5907c4ddc0896289e1d9a"
+        },
+        "experiment_type": "controlled_intervention",
+        "metric": {
+          "direction": "min",
+          "name": "cross_entropy",
+          "split": "validation",
+          "unit": "nats_per_byte"
+        },
+        "model": {
+          "context_length": 8,
+          "dropout": 0.1,
+          "family": "tdmodel-causal-transformer",
+          "heads": 4,
+          "layers": 1,
+          "parameter_count": 11632,
+          "width": 16
+        },
+        "source": {
+          "artifact_sha256": "c7fbcfd50542bba3fa1c8bdf0e402910cab68c012ceca9ed2142582616b07078",
+          "license": "unspecified",
+          "name": "tdmodel-branches",
+          "revision": "branch-runner-v1:430e9a833fc252cabfd28b82e2555177ed4687b3225505a62779a36b4b73749e",
+          "url": "urn:tdmodel:generated-branches:v1"
+        }
+      },
+      "groups": {
+        "test": 2,
+        "train": 8,
+        "validation": 2
+      },
+      "selected_by_validation_mae": "config__nearest",
+      "status": "evaluated",
+      "validation_partition": {
+        "calibration_groups": 1,
+        "calibration_rows": 3,
+        "method": "deterministic disjoint group halves; calibration labels never select a model",
+        "selection_groups": 1,
+        "selection_rows": 3
+      }
+    }
+  }
+}

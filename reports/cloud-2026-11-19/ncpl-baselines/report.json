@@ -1,0 +1,1634 @@
+{
+  "corpus_sha256": "665898a3846a9b62ffa372620a76dbf1f20c3796fa90a137fe51446869e2601d",
+  "environment": {
+    "joblib": "1.5.3",
+    "numpy": "2.3.5",
+    "python": "3.12.14",
+    "scikit-learn": "1.8.0"
+  },
+  "evaluated_tasks": 2,
+  "excluded": {
+    "unavailable_prefix": 202
+  },
+  "experiment": "observed_endpoint_forecasting",
+  "limitations": [
+    "Offline replay; not measured training compute savings.",
+    "Unknown completion records target their observed endpoint only.",
+    "No failure probability is estimated; failed and censored targets are excluded and counted.",
+    "Model selection uses validation only; test is for the frozen comparison.",
+    "Uncertainty requires exchangeable groups and is not guaranteed under distribution shift."
+  ],
+  "schema_version": 1,
+  "settings": {
+    "allow_synthetic": false,
+    "allow_unknown": true,
+    "alpha": 0.1,
+    "bootstrap_samples": 200,
+    "feature_sets": [
+      "config",
+      "prefix",
+      "combined"
+    ],
+    "max_rows": null,
+    "models": [
+      "dummy",
+      "nearest",
+      "ridge",
+      "hist",
+      "mlp"
+    ],
+    "prefix_fraction": 0.25,
+    "seed": 17,
+    "target_kind": "endpoint",
+    "task": null
+  },
+  "split_sha256": "3910e204674d03eac3544954d148b7a395e4e5d6ac09ded33d3e9b56ffca80a9",
+  "tasks": {
+    "c1c7a3d8b163c0a5d09cc2da": {
+      "candidates": {
+        "combined__dummy": {
+          "calibration": {
+            "alpha": 0.1,
+            "assumption": "exchangeable independent groups; no arbitrary-shift guarantee",
+            "finite_sample_rank": 94,
+            "groups": 103,
+            "method": "split_conformal_max_absolute_residual_per_validation_group",
+            "radius": 0.2564942123963663,
+            "status": "available"
+          },
+          "fit_wall_seconds": 0.02843507899888209,
+          "model_path": "/workspace/td-model/runs/ncpl-baselines/63043551e50d14b1/combined__dummy.joblib",
+          "model_sha256": "a28fcff781a915a173a3300b0287b99580827e970baeff28b321920683b8c616",
+          "predictions_path": "/workspace/td-model/runs/ncpl-baselines/63043551e50d14b1/combined__dummy.predictions.jsonl",
+          "test": {
+            "bootstrap_95pct": {
+              "mae": [
+                0.11754469976443438,
+                0.1485949380949714
+              ],
+              "replicates": 200,
+              "rmse": [
+                0.14786194434166702,
+                0.1835988527477907
+              ],
+              "unit": "group_id"
+            },
+            "group_balanced_mae": 0.14463489081220304,
+            "groups": 206,
+            "interval_group_coverage": 0.9077669902912622,
+            "interval_row_coverage": 0.9401041666666666,
+            "interval_width": 0.5129884247927325,
+            "mae": 0.13234800772414995,
+            "ranking": {
+              "caveat": "best observed endpoint is a noisy empirical reference, not a causal action oracle",
+              "comparable_horizon_buckets": 12,
+              "definition": "endpoint: same task/horizon across groups; benefit: sibling actions at same parent/checkpoint/horizon",
+              "harmful_intervention_fraction": null,
+              "mean_empirical_selection_regret": 0.21393118302027378,
+              "pairs": 11395,
+              "pairwise_accuracy_ties_half": 0.5,
+              "prediction_ties": 11395
+            },
+            "rmse": 0.16424732512030304,
+            "rows": 384
+          },
+          "test_predict_wall_seconds": 0.005563955997786252,
+          "validation_mae": 0.12533504469649634
+        },
+        "combined__hist": {
+          "calibration": {
+            "alpha": 0.1,
+            "assumption": "exchangeable independent groups; no arbitrary-shift guarantee",
+            "finite_sample_rank": 94,
+            "groups": 103,
+            "method": "split_conformal_max_absolute_residual_per_validation_group",
+            "radius": 0.029848888030676424,
+            "status": "available"
+          },
+          "fit_wall_seconds": 0.19663626799956546,
+          "model_path": "/workspace/td-model/runs/ncpl-baselines/63043551e50d14b1/combined__hist.joblib",
+          "model_sha256": "9ec832293cc4cff98cedd1d9666c54b77234e3c3a4252ecef2b5f6a69ec8c860",
+          "predictions_path": "/workspace/td-model/runs/ncpl-baselines/63043551e50d14b1/combined__hist.predictions.jsonl",
+          "test": {
+            "bootstrap_95pct": {
+              "mae": [
+                0.008092223906020957,
+                0.011549262008048967
+              ],
+              "replicates": 200,
+              "rmse": [
+                0.013034288511391445,
+                0.023609514284833523
+              ],
+              "unit": "group_id"
+            },
+            "group_balanced_mae": 0.009606100491586698,
+            "groups": 206,
+            "interval_group_coverage": 0.9271844660194175,
+            "interval_row_coverage": 0.9557291666666666,
+            "interval_width": 0.05969777606135285,
+            "mae": 0.009604275956962336,
+            "ranking": {
+              "caveat": "best observed endpoint is a noisy empirical reference, not a causal action oracle",
+              "comparable_horizon_buckets": 12,
+              "definition": "endpoint: same task/horizon across groups; benefit: sibling actions at same parent/checkpoint/horizon",
+              "harmful_intervention_fraction": null,
+              "mean_empirical_selection_regret": 0.0011447072029113399,
+              "pairs": 11395,
+              "pairwise_accuracy_ties_half": 0.9338745063624396,
+              "prediction_ties": 27
+            },
+            "rmse": 0.017762736041277514,
+            "rows": 384
+          },
+          "test_predict_wall_seconds": 0.009345894002763089,
+          "validation_mae": 0.011257015397797894
+        },
+        "combined__mlp": {
+          "calibration": {
+            "alpha": 0.1,
+            "assumption": "exchangeable independent groups; no arbitrary-shift guarantee",
+            "finite_sample_rank": 94,
+            "groups": 103,
+            "method": "split_conformal_max_absolute_residual_per_validation_group",
+            "radius": 0.025658522395622718,
+            "status": "available"
+          },
+          "fit_wall_seconds": 1.0303264549984306,
+          "model_path": "/workspace/td-model/runs/ncpl-baselines/63043551e50d14b1/combined__mlp.joblib",
+          "model_sha256": "1b9fd19c1dde32a840f48c6720366715a41599ee715555eafcb45f77ccafd64d",
+          "predictions_path": "/workspace/td-model/runs/ncpl-baselines/63043551e50d14b1/combined__mlp.predictions.jsonl",
+          "test": {
+            "bootstrap_95pct": {
+              "mae": [
+                0.010169187419299359,
+                0.0151832872209692
+              ],
+              "replicates": 200,
+              "rmse": [
+                0.01487083063202511,
+                0.024679519261485993
+              ],
+              "unit": "group_id"
+            },
+            "group_balanced_mae": 0.011158854329552464,
+            "groups": 206,
+            "interval_group_coverage": 0.8883495145631068,
+            "interval_row_coverage": 0.9036458333333334,
+            "interval_width": 0.051317044791245436,
+            "mae": 0.012285556913344547,
+            "ranking": {
+              "caveat": "best observed endpoint is a noisy empirical reference, not a causal action oracle",
+              "comparable_horizon_buckets": 12,
+              "definition": "endpoint: same task/horizon across groups; benefit: sibling actions at same parent/checkpoint/horizon",
+              "harmful_intervention_fraction": null,
+              "mean_empirical_selection_regret": 0.0,
+              "pairs": 11395,
+              "pairwise_accuracy_ties_half": 0.8956559894690653,
+              "prediction_ties": 0
+            },
+            "rmse": 0.019568599584040097,
+            "rows": 384
+          },
+          "test_predict_wall_seconds": 0.006229144000826636,
+          "validation_mae": 0.012741127344863965
+        },
+        "combined__nearest": {
+          "calibration": {
+            "alpha": 0.1,
+            "assumption": "exchangeable independent groups; no arbitrary-shift guarantee",
+            "finite_sample_rank": 94,
+            "groups": 103,
+            "method": "split_conformal_max_absolute_residual_per_validation_group",
+            "radius": 0.06316582657796666,
+            "status": "available"
+          },
+          "fit_wall_seconds": 0.023504706001403974,
+          "model_path": "/workspace/td-model/runs/ncpl-baselines/63043551e50d14b1/combined__nearest.joblib",
+          "model_sha256": "68a8ff22bc565a2fa3e96dcaff22aa5da70b3b36c04ef9951efa71dac77ca7cb",
+          "predictions_path": "/workspace/td-model/runs/ncpl-baselines/63043551e50d14b1/combined__nearest.predictions.jsonl",
+          "test": {
+            "bootstrap_95pct": {
+              "mae": [
+                0.014174996430541275,
+                0.02227445178736224
+              ],
+              "replicates": 200,
+              "rmse": [
+                0.024965190283643322,
+                0.04195240886565172
+              ],
+              "unit": "group_id"
+            },
+            "group_balanced_mae": 0.016745972333737348,
+            "groups": 206,
+            "interval_group_coverage": 0.912621359223301,
+            "interval_row_coverage": 0.9375,
+            "interval_width": 0.1263316531559333,
+            "mae": 0.0176896599024259,
+            "ranking": {
+              "caveat": "best observed endpoint is a noisy empirical reference, not a causal action oracle",
+              "comparable_horizon_buckets": 12,
+              "definition": "endpoint: same task/horizon across groups; benefit: sibling actions at same parent/checkpoint/horizon",
+              "harmful_intervention_fraction": null,
+              "mean_empirical_selection_regret": 0.0037027597427367795,
+              "pairs": 11395,
+              "pairwise_accuracy_ties_half": 0.8538832821412901,
+              "prediction_ties": 0
+            },
+            "rmse": 0.03372383060154391,
+            "rows": 384
+          },
+          "test_predict_wall_seconds": 0.008392791998630855,
+          "validation_mae": 0.019984685196807548
+        },
+        "combined__ridge": {
+          "calibration": {
+            "alpha": 0.1,
+            "assumption": "exchangeable independent groups; no arbitrary-shift guarantee",
+            "finite_sample_rank": 94,
+            "groups": 103,
+            "method": "split_conformal_max_absolute_residual_per_validation_group",
+            "radius": 0.03809574956235107,
+            "status": "available"
+          },
+          "fit_wall_seconds": 0.025475554997683503,
+          "model_path": "/workspace/td-model/runs/ncpl-baselines/63043551e50d14b1/combined__ridge.joblib",
+          "model_sha256": "81845c266d26c3813ad6e25165d6b567eddd9388797180bc197178ebfc58fcd2",
+          "predictions_path": "/workspace/td-model/runs/ncpl-baselines/63043551e50d14b1/combined__ridge.predictions.jsonl",
+          "test": {
+            "bootstrap_95pct": {
+              "mae": [
+                0.014212441207137641,
+                0.021289786839091655
+              ],
+              "replicates": 200,
+              "rmse": [
+                0.021497461628230165,
+                0.03279798319865898
+              ],
+              "unit": "group_id"
+            },
+            "group_balanced_mae": 0.017107836874764686,
+            "groups": 206,
+            "interval_group_coverage": 0.883495145631068,
+            "interval_row_coverage": 0.9010416666666666,
+            "interval_width": 0.07619149912470213,
+            "mae": 0.017275834369750814,
+            "ranking": {
+              "caveat": "best observed endpoint is a noisy empirical reference, not a causal action oracle",
+              "comparable_horizon_buckets": 12,
+              "definition": "endpoint: same task/horizon across groups; benefit: sibling actions at same parent/checkpoint/horizon",
+              "harmful_intervention_fraction": null,
+              "mean_empirical_selection_regret": 0.0005518198013305294,
+              "pairs": 11395,
+              "pairwise_accuracy_ties_half": 0.8675734971478719,
+              "prediction_ties": 0
+            },
+            "rmse": 0.02765107562715664,
+            "rows": 384
+          },
+          "test_predict_wall_seconds": 0.005434121001599124,
+          "validation_mae": 0.014433509795294565
+        },
+        "config__dummy": {
+          "calibration": {
+            "alpha": 0.1,
+            "assumption": "exchangeable independent groups; no arbitrary-shift guarantee",
+            "finite_sample_rank": 94,
+            "groups": 103,
+            "method": "split_conformal_max_absolute_residual_per_validation_group",
+            "radius": 0.2564942123963663,
+            "status": "available"
+          },
+          "fit_wall_seconds": 0.03343766299803974,
+          "model_path": "/workspace/td-model/runs/ncpl-baselines/63043551e50d14b1/config__dummy.joblib",
+          "model_sha256": "5072be4a00cb27dcd2c2f63a78a410b59fd158740f7a61960cae91b84805404b",
+          "predictions_path": "/workspace/td-model/runs/ncpl-baselines/63043551e50d14b1/config__dummy.predictions.jsonl",
+          "test": {
+            "bootstrap_95pct": {
+              "mae": [
+                0.11754469976443438,
+                0.1485949380949714
+              ],
+              "replicates": 200,
+              "rmse": [
+                0.14786194434166702,
+                0.1835988527477907
+              ],
+              "unit": "group_id"
+            },
+            "group_balanced_mae": 0.14463489081220304,
+            "groups": 206,
+            "interval_group_coverage": 0.9077669902912622,
+            "interval_row_coverage": 0.9401041666666666,
+            "interval_width": 0.5129884247927325,
+            "mae": 0.13234800772414995,
+            "ranking": {
+              "caveat": "best observed endpoint is a noisy empirical reference, not a causal action oracle",
+              "comparable_horizon_buckets": 12,
+              "definition": "endpoint: same task/horizon across groups; benefit: sibling actions at same parent/checkpoint/horizon",
+              "harmful_intervention_fraction": null,
+              "mean_empirical_selection_regret": 0.21393118302027378,
+              "pairs": 11395,
+              "pairwise_accuracy_ties_half": 0.5,
+              "prediction_ties": 11395
+            },
+            "rmse": 0.16424732512030304,
+            "rows": 384
+          },
+          "test_predict_wall_seconds": 0.004361696999694686,
+          "validation_mae": 0.12533504469649634
+        },
+        "config__hist": {
+          "calibration": {
+            "alpha": 0.1,
+            "assumption": "exchangeable independent groups; no arbitrary-shift guarantee",
+            "finite_sample_rank": 94,
+            "groups": 103,
+            "method": "split_conformal_max_absolute_residual_per_validation_group",
+            "radius": 0.029923461394860684,
+            "status": "available"
+          },
+          "fit_wall_seconds": 0.16302165100205457,
+          "model_path": "/workspace/td-model/runs/ncpl-baselines/63043551e50d14b1/config__hist.joblib",
+          "model_sha256": "fa0a6cbeeaa413810dd898cfd9faced0a35df1c647a50900b92e2dc6f17a3020",
+          "predictions_path": "/workspace/td-model/runs/ncpl-baselines/63043551e50d14b1/config__hist.predictions.jsonl",
+          "test": {
+            "bootstrap_95pct": {
+              "mae": [
+                0.010694448843929361,
+                0.01694918569392592
+              ],
+              "replicates": 200,
+              "rmse": [
+                0.01704979090549136,
+                0.04365326696673232
+              ],
+              "unit": "group_id"
+            },
+            "group_balanced_mae": 0.013383511792578195,
+            "groups": 206,
+            "interval_group_coverage": 0.8932038834951457,
+            "interval_row_coverage": 0.9348958333333334,
+            "interval_width": 0.05984692278972137,
+            "mae": 0.013439349373882553,
+            "ranking": {
+              "caveat": "best observed endpoint is a noisy empirical reference, not a causal action oracle",
+              "comparable_horizon_buckets": 12,
+              "definition": "endpoint: same task/horizon across groups; benefit: sibling actions at same parent/checkpoint/horizon",
+              "harmful_intervention_fraction": null,
+              "mean_empirical_selection_regret": 0.0011447072029113399,
+              "pairs": 11395,
+              "pairwise_accuracy_ties_half": 0.9154014918824046,
+              "prediction_ties": 38
+            },
+            "rmse": 0.030022485185409672,
+            "rows": 384
+          },
+          "test_predict_wall_seconds": 0.009868553999694996,
+          "validation_mae": 0.012339424972316725
+        },
+        "config__mlp": {
+          "calibration": {
+            "alpha": 0.1,
+            "assumption": "exchangeable independent groups; no arbitrary-shift guarantee",
+            "finite_sample_rank": 94,
+            "groups": 103,
+            "method": "split_conformal_max_absolute_residual_per_validation_group",
+            "radius": 0.030976803567916544,
+            "status": "available"
+          },
+          "fit_wall_seconds": 1.2958672019994992,
+          "model_path": "/workspace/td-model/runs/ncpl-baselines/63043551e50d14b1/config__mlp.joblib",
+          "model_sha256": "1affbf3fd98242365ccdcfb7c72e31aee5ebdcf195462ec828dbb95c748baeed",
+          "predictions_path": "/workspace/td-model/runs/ncpl-baselines/63043551e50d14b1/config__mlp.predictions.jsonl",
+          "test": {
+            "bootstrap_95pct": {
+              "mae": [
+                0.011513074243967705,
+                0.01682807049153198
+              ],
+              "replicates": 200,
+              "rmse": [
+                0.018015270746156945,
+                0.03319307816114974
+              ],
+              "unit": "group_id"
+            },
+            "group_balanced_mae": 0.014304152657736647,
+            "groups": 206,
+            "interval_group_coverage": 0.883495145631068,
+            "interval_row_coverage": 0.921875,
+            "interval_width": 0.06195360713583309,
+            "mae": 0.01417747814158287,
+            "ranking": {
+              "caveat": "best observed endpoint is a noisy empirical reference, not a causal action oracle",
+              "comparable_horizon_buckets": 12,
+              "definition": "endpoint: same task/horizon across groups; benefit: sibling actions at same parent/checkpoint/horizon",
+              "harmful_intervention_fraction": null,
+              "mean_empirical_selection_regret": 0.0006267229715982333,
+              "pairs": 11395,
+              "pairwise_accuracy_ties_half": 0.8913558578323826,
+              "prediction_ties": 0
+            },
+            "rmse": 0.02534795038288597,
+            "rows": 384
+          },
+          "test_predict_wall_seconds": 0.004449359003046993,
+          "validation_mae": 0.01293760331407548
+        },
+        "config__nearest": {
+          "calibration": {
+            "alpha": 0.1,
+            "assumption": "exchangeable independent groups; no arbitrary-shift guarantee",
+            "finite_sample_rank": 94,
+            "groups": 103,
+            "method": "split_conformal_max_absolute_residual_per_validation_group",
+            "radius": 0.0799242181745412,
+            "status": "available"
+          },
+          "fit_wall_seconds": 0.01795351100008702,
+          "model_path": "/workspace/td-model/runs/ncpl-baselines/63043551e50d14b1/config__nearest.joblib",
+          "model_sha256": "af10dfbd8b8e6c498eddc44e2a15e09f7052cd6f3e336ea3cb0c7ffddb7cf1e1",
+          "predictions_path": "/workspace/td-model/runs/ncpl-baselines/63043551e50d14b1/config__nearest.predictions.jsonl",
+          "test": {
+            "bootstrap_95pct": {
+              "mae": [
+                0.02300821505409971,
+                0.031601093024702966
+              ],
+              "replicates": 200,
+              "rmse": [
+                0.040658148899442935,
+                0.059067197457024746
+              ],
+              "unit": "group_id"
+            },
+            "group_balanced_mae": 0.027061237539066616,
+            "groups": 206,
+            "interval_group_coverage": 0.8446601941747572,
+            "interval_row_coverage": 0.9114583333333334,
+            "interval_width": 0.1598484363490824,
+            "mae": 0.02704096894693514,
+            "ranking": {
+              "caveat": "best observed endpoint is a noisy empirical reference, not a causal action oracle",
+              "comparable_horizon_buckets": 12,
+              "definition": "endpoint: same task/horizon across groups; benefit: sibling actions at same parent/checkpoint/horizon",
+              "harmful_intervention_fraction": null,
+              "mean_empirical_selection_regret": 0.009345034758249882,
+              "pairs": 11395,
+              "pairwise_accuracy_ties_half": 0.8120666959192628,
+              "prediction_ties": 35
+            },
+            "rmse": 0.0486441392937617,
+            "rows": 384
+          },
+          "test_predict_wall_seconds": 0.006864424001832958,
+          "validation_mae": 0.02591420654124115
+        },
+        "config__ridge": {
+          "calibration": {
+            "alpha": 0.1,
+            "assumption": "exchangeable independent groups; no arbitrary-shift guarantee",
+            "finite_sample_rank": 94,
+            "groups": 103,
+            "method": "split_conformal_max_absolute_residual_per_validation_group",
+            "radius": 0.1091066280864994,
+            "status": "available"
+          },
+          "fit_wall_seconds": 0.018720941996434703,
+          "model_path": "/workspace/td-model/runs/ncpl-baselines/63043551e50d14b1/config__ridge.joblib",
+          "model_sha256": "21b6e84f2917993cc8430a62a416e1217ec6b939545cd7eee429a310a9df433e",
+          "predictions_path": "/workspace/td-model/runs/ncpl-baselines/63043551e50d14b1/config__ridge.predictions.jsonl",
+          "test": {
+            "bootstrap_95pct": {
+              "mae": [
+                0.03702403889003925,
+                0.047755526463089455
+              ],
+              "replicates": 200,
+              "rmse": [
+                0.049725599276123744,
+                0.06807600389992402
+              ],
+              "unit": "group_id"
+            },
+            "group_balanced_mae": 0.04375402042466855,
+            "groups": 206,
+            "interval_group_coverage": 0.9320388349514563,
+            "interval_row_coverage": 0.9609375,
+            "interval_width": 0.2182132561729988,
+            "mae": 0.04167078869394589,
+            "ranking": {
+              "caveat": "best observed endpoint is a noisy empirical reference, not a causal action oracle",
+              "comparable_horizon_buckets": 12,
+              "definition": "endpoint: same task/horizon across groups; benefit: sibling actions at same parent/checkpoint/horizon",
+              "harmful_intervention_fraction": null,
+              "mean_empirical_selection_regret": 0.012843012809753418,
+              "pairs": 11395,
+              "pairwise_accuracy_ties_half": 0.7988591487494515,
+              "prediction_ties": 0
+            },
+            "rmse": 0.058335006651475244,
+            "rows": 384
+          },
+          "test_predict_wall_seconds": 0.0038785520009696484,
+          "validation_mae": 0.04260202276397224
+        },
+        "prefix__dummy": {
+          "calibration": {
+            "alpha": 0.1,
+            "assumption": "exchangeable independent groups; no arbitrary-shift guarantee",
+            "finite_sample_rank": 94,
+            "groups": 103,
+            "method": "split_conformal_max_absolute_residual_per_validation_group",
+            "radius": 0.2564942123963663,
+            "status": "available"
+          },
+          "fit_wall_seconds": 0.011940573996980675,
+          "model_path": "/workspace/td-model/runs/ncpl-baselines/63043551e50d14b1/prefix__dummy.joblib",
+          "model_sha256": "509c83f4d1a3da3a2b88027608e9ea79e08641a8c207de5935fe17080c157e6a",
+          "predictions_path": "/workspace/td-model/runs/ncpl-baselines/63043551e50d14b1/prefix__dummy.predictions.jsonl",
+          "test": {
+            "bootstrap_95pct": {
+              "mae": [
+                0.11754469976443438,
+                0.1485949380949714
+              ],
+              "replicates": 200,
+              "rmse": [
+                0.14786194434166702,
+                0.1835988527477907
+              ],
+              "unit": "group_id"
+            },
+            "group_balanced_mae": 0.14463489081220304,
+            "groups": 206,
+            "interval_group_coverage": 0.9077669902912622,
+            "interval_row_coverage": 0.9401041666666666,
+            "interval_width": 0.5129884247927325,
+            "mae": 0.13234800772414995,
+            "ranking": {
+              "caveat": "best observed endpoint is a noisy empirical reference, not a causal action oracle",
+              "comparable_horizon_buckets": 12,
+              "definition": "endpoint: same task/horizon across groups; benefit: sibling actions at same parent/checkpoint/horizon",
+              "harmful_intervention_fraction": null,
+              "mean_empirical_selection_regret": 0.21393118302027378,
+              "pairs": 11395,
+              "pairwise_accuracy_ties_half": 0.5,
+              "prediction_ties": 11395
+            },
+            "rmse": 0.16424732512030304,
+            "rows": 384
+          },
+          "test_predict_wall_seconds": 0.002961314999993192,
+          "validation_mae": 0.12533504469649634
+        },
+        "prefix__hist": {
+          "calibration": {
+            "alpha": 0.1,
+            "assumption": "exchangeable independent groups; no arbitrary-shift guarantee",
+            "finite_sample_rank": 94,
+            "groups": 103,
+            "method": "split_conformal_max_absolute_residual_per_validation_group",
+            "radius": 0.04373656107707813,
+            "status": "available"
+          },
+          "fit_wall_seconds": 0.11557024599824217,
+          "model_path": "/workspace/td-model/runs/ncpl-baselines/63043551e50d14b1/prefix__hist.joblib",
+          "model_sha256": "04d2ea493dcdd889ff5e9b977a4ba1ffdae7dab05dc8fead56f8ab257db341ef",
+          "predictions_path": "/workspace/td-model/runs/ncpl-baselines/63043551e50d14b1/prefix__hist.predictions.jsonl",
+          "test": {
+            "bootstrap_95pct": {
+              "mae": [
+                0.013535183792689745,
+                0.023151105992840412
+              ],
+              "replicates": 200,
+              "rmse": [
+                0.021041665740743478,
+                0.03774688957058871
+              ],
+              "unit": "group_id"
+            },
+            "group_balanced_mae": 0.016513958403027832,
+            "groups": 206,
+            "interval_group_coverage": 0.8980582524271845,
+            "interval_row_coverage": 0.9088541666666666,
+            "interval_width": 0.08747312215415626,
+            "mae": 0.01766780336569017,
+            "ranking": {
+              "caveat": "best observed endpoint is a noisy empirical reference, not a causal action oracle",
+              "comparable_horizon_buckets": 12,
+              "definition": "endpoint: same task/horizon across groups; benefit: sibling actions at same parent/checkpoint/horizon",
+              "harmful_intervention_fraction": null,
+              "mean_empirical_selection_regret": 0.004812836647033654,
+              "pairs": 11395,
+              "pairwise_accuracy_ties_half": 0.8475647213690215,
+              "prediction_ties": 156
+            },
+            "rmse": 0.02982812798785093,
+            "rows": 384
+          },
+          "test_predict_wall_seconds": 0.006460972999775549,
+          "validation_mae": 0.01683462744607979
+        },
+        "prefix__mlp": {
+          "calibration": {
+            "alpha": 0.1,
+            "assumption": "exchangeable independent groups; no arbitrary-shift guarantee",
+            "finite_sample_rank": 94,
+            "groups": 103,
+            "method": "split_conformal_max_absolute_residual_per_validation_group",
+            "radius": 0.11237651748581712,
+            "status": "available"
+          },
+          "fit_wall_seconds": 0.7091955110008712,
+          "model_path": "/workspace/td-model/runs/ncpl-baselines/63043551e50d14b1/prefix__mlp.joblib",
+          "model_sha256": "80a74cc8be035b25ae113356330ac0db847b13ec694e6a111dce2333c040d655",
+          "predictions_path": "/workspace/td-model/runs/ncpl-baselines/63043551e50d14b1/prefix__mlp.predictions.jsonl",
+          "test": {
+            "bootstrap_95pct": {
+              "mae": [
+                0.024067088304832878,
+                0.03344736798427138
+              ],
+              "replicates": 200,
+              "rmse": [
+                0.03908318355155101,
+                0.052220755552973834
+              ],
+              "unit": "group_id"
+            },
+            "group_balanced_mae": 0.03127431469663779,
+            "groups": 206,
+            "interval_group_coverage": 0.9271844660194175,
+            "interval_row_coverage": 0.953125,
+            "interval_width": 0.22475303497163424,
+            "mae": 0.028701816102249773,
+            "ranking": {
+              "caveat": "best observed endpoint is a noisy empirical reference, not a causal action oracle",
+              "comparable_horizon_buckets": 12,
+              "definition": "endpoint: same task/horizon across groups; benefit: sibling actions at same parent/checkpoint/horizon",
+              "harmful_intervention_fraction": null,
+              "mean_empirical_selection_regret": 0.037292261918385715,
+              "pairs": 11395,
+              "pairwise_accuracy_ties_half": 0.8200526546731023,
+              "prediction_ties": 1
+            },
+            "rmse": 0.04577896034561385,
+            "rows": 384
+          },
+          "test_predict_wall_seconds": 0.003598013001465006,
+          "validation_mae": 0.02981398499977801
+        },
+        "prefix__nearest": {
+          "calibration": {
+            "alpha": 0.1,
+            "assumption": "exchangeable independent groups; no arbitrary-shift guarantee",
+            "finite_sample_rank": 94,
+            "groups": 103,
+            "method": "split_conformal_max_absolute_residual_per_validation_group",
+            "radius": 0.12510492100729387,
+            "status": "available"
+          },
+          "fit_wall_seconds": 0.01725072399858618,
+          "model_path": "/workspace/td-model/runs/ncpl-baselines/63043551e50d14b1/prefix__nearest.joblib",
+          "model_sha256": "bf65268d84bfd916e65ad0eb1e7be78bf82d6ed69fd8b297372f29a2a47a14a0",
+          "predictions_path": "/workspace/td-model/runs/ncpl-baselines/63043551e50d14b1/prefix__nearest.predictions.jsonl",
+          "test": {
+            "bootstrap_95pct": {
+              "mae": [
+                0.01684084925685629,
+                0.025412366554199553
+              ],
+              "replicates": 200,
+              "rmse": [
+                0.031724500671505396,
+                0.048128490427484856
+              ],
+              "unit": "group_id"
+            },
+            "group_balanced_mae": 0.023093760151142183,
+            "groups": 206,
+            "interval_group_coverage": 0.9563106796116505,
+            "interval_row_coverage": 0.9765625,
+            "interval_width": 0.25020984201458774,
+            "mae": 0.020997363467683505,
+            "ranking": {
+              "caveat": "best observed endpoint is a noisy empirical reference, not a causal action oracle",
+              "comparable_horizon_buckets": 12,
+              "definition": "endpoint: same task/horizon across groups; benefit: sibling actions at same parent/checkpoint/horizon",
+              "harmful_intervention_fraction": null,
+              "mean_empirical_selection_regret": 0.04234522581100449,
+              "pairs": 11395,
+              "pairwise_accuracy_ties_half": 0.8394032470381746,
+              "prediction_ties": 2
+            },
+            "rmse": 0.03964361955718925,
+            "rows": 384
+          },
+          "test_predict_wall_seconds": 0.004611354997905437,
+          "validation_mae": 0.02148366065796004
+        },
+        "prefix__ridge": {
+          "calibration": {
+            "alpha": 0.1,
+            "assumption": "exchangeable independent groups; no arbitrary-shift guarantee",
+            "finite_sample_rank": 94,
+            "groups": 103,
+            "method": "split_conformal_max_absolute_residual_per_validation_group",
+            "radius": 0.11028537845616748,
+            "status": "available"
+          },
+          "fit_wall_seconds": 0.01338614099950064,
+          "model_path": "/workspace/td-model/runs/ncpl-baselines/63043551e50d14b1/prefix__ridge.joblib",
+          "model_sha256": "046d82556fe23aefa24d5af585f9cf2d376c2c13655e24b6707093b1c5be38a4",
+          "predictions_path": "/workspace/td-model/runs/ncpl-baselines/63043551e50d14b1/prefix__ridge.predictions.jsonl",
+          "test": {
+            "bootstrap_95pct": {
+              "mae": [
+                0.03855372163390085,
+                0.050449940246100396
+              ],
+              "replicates": 200,
+              "rmse": [
+                0.0519833825520238,
+                0.06693058128508189
+              ],
+              "unit": "group_id"
+            },
+            "group_balanced_mae": 0.047751255293033625,
+            "groups": 206,
+            "interval_group_coverage": 0.883495145631068,
+            "interval_row_coverage": 0.9192708333333334,
+            "interval_width": 0.22057075691233496,
+            "mae": 0.04412090415567404,
+            "ranking": {
+              "caveat": "best observed endpoint is a noisy empirical reference, not a causal action oracle",
+              "comparable_horizon_buckets": 12,
+              "definition": "endpoint: same task/horizon across groups; benefit: sibling actions at same parent/checkpoint/horizon",
+              "harmful_intervention_fraction": null,
+              "mean_empirical_selection_regret": 0.01466498772303256,
+              "pairs": 11395,
+              "pairwise_accuracy_ties_half": 0.8118034225537516,
+              "prediction_ties": 1
+            },
+            "rmse": 0.05911113038991509,
+            "rows": 384
+          },
+          "test_predict_wall_seconds": 0.0029443720013659913,
+          "validation_mae": 0.045408852973193026
+        }
+      },
+      "completion_status_counts": {
+        "unknown": 2507
+      },
+      "counts": {
+        "test": 384,
+        "train": 1746,
+        "validation": 377
+      },
+      "description": {
+        "budget": {
+          "axis": "steps",
+          "planned": null
+        },
+        "dataset": {
+          "name": "marin-pretraining-corpus-unspecified",
+          "tokenizer": "unknown",
+          "version": "unknown"
+        },
+        "experiment_type": "pretraining",
+        "metric": {
+          "direction": "min",
+          "name": "c4_en_loss",
+          "split": "validation",
+          "unit": "nats_per_token"
+        },
+        "model": {
+          "family": "ncpl-marin-transformer",
+          "heads": 24,
+          "hidden_dimension": 1536,
+          "layers": 32,
+          "parameter_count": 1208845824
+        },
+        "source": {
+          "artifact_sha256": "00e6d88bb366505f5ce2ef4e6c0f6330f7c480c789c59ed0c623971597a6a08f",
+          "license": "unspecified",
+          "name": "ncpl-marin",
+          "revision": "b8d713873073cd3f6c5efb5a44b51e77b49bb19b",
+          "url": "https://huggingface.co/datasets/zhqwqwq/NCPL-Pretraining-Logs/resolve/b8d713873073cd3f6c5efb5a44b51e77b49bb19b/marin/train.jsonl"
+        }
+      },
+      "groups": {
+        "test": 206,
+        "train": 960,
+        "validation": 206
+      },
+      "selected_by_validation_mae": "combined__hist",
+      "status": "evaluated",
+      "validation_partition": {
+        "calibration_groups": 103,
+        "calibration_rows": 173,
+        "method": "deterministic disjoint group halves; calibration labels never select a model",
+        "selection_groups": 103,
+        "selection_rows": 204
+      }
+    },
+    "ef2025e214ce46e30f285da2": {
+      "candidates": {
+        "combined__dummy": {
+          "calibration": {
+            "alpha": 0.1,
+            "assumption": "exchangeable independent groups; no arbitrary-shift guarantee",
+            "finite_sample_rank": 76,
+            "groups": 83,
+            "method": "split_conformal_max_absolute_residual_per_validation_group",
+            "radius": 0.3016767577994459,
+            "status": "available"
+          },
+          "fit_wall_seconds": 0.02450719999978901,
+          "model_path": "/workspace/td-model/runs/ncpl-baselines/5564fa22780f3faa/combined__dummy.joblib",
+          "model_sha256": "21b8b11f47452cf6f451d108e584da681e07d4973afdfe3b55548032b8490e44",
+          "predictions_path": "/workspace/td-model/runs/ncpl-baselines/5564fa22780f3faa/combined__dummy.predictions.jsonl",
+          "test": {
+            "bootstrap_95pct": {
+              "mae": [
+                0.127988132303385,
+                0.15171125743529934
+              ],
+              "replicates": 200,
+              "rmse": [
+                0.15565892192600536,
+                0.18328044383699715
+              ],
+              "unit": "group_id"
+            },
+            "group_balanced_mae": 0.1328859582641363,
+            "groups": 167,
+            "interval_group_coverage": 0.8862275449101796,
+            "interval_row_coverage": 0.9327485380116959,
+            "interval_width": 0.6033535155988918,
+            "mae": 0.13929530689770733,
+            "ranking": {
+              "caveat": "best observed endpoint is a noisy empirical reference, not a causal action oracle",
+              "comparable_horizon_buckets": 57,
+              "definition": "endpoint: same task/horizon across groups; benefit: sibling actions at same parent/checkpoint/horizon",
+              "harmful_intervention_fraction": null,
+              "mean_empirical_selection_regret": 0.07023199673530073,
+              "pairs": 1619,
+              "pairwise_accuracy_ties_half": 0.5,
+              "prediction_ties": 1619
+            },
+            "rmse": 0.16910457475145907,
+            "rows": 342
+          },
+          "test_predict_wall_seconds": 0.0051009979979426134,
+          "validation_mae": 0.13807255103617636
+        },
+        "combined__hist": {
+          "calibration": {
+            "alpha": 0.1,
+            "assumption": "exchangeable independent groups; no arbitrary-shift guarantee",
+            "finite_sample_rank": 76,
+            "groups": 83,
+            "method": "split_conformal_max_absolute_residual_per_validation_group",
+            "radius": 0.03032775065767801,
+            "status": "available"
+          },
+          "fit_wall_seconds": 0.18149180299951695,
+          "model_path": "/workspace/td-model/runs/ncpl-baselines/5564fa22780f3faa/combined__hist.joblib",
+          "model_sha256": "c69902b3afad0e27f00a21f5bba711c9a1c62e7369fe5e4d5a12bcfe89271465",
+          "predictions_path": "/workspace/td-model/runs/ncpl-baselines/5564fa22780f3faa/combined__hist.predictions.jsonl",
+          "test": {
+            "bootstrap_95pct": {
+              "mae": [
+                0.007811588399405825,
+                0.00994868089925618
+              ],
+              "replicates": 200,
+              "rmse": [
+                0.01082650491617638,
+                0.015863550645851703
+              ],
+              "unit": "group_id"
+            },
+            "group_balanced_mae": 0.009321748879651674,
+            "groups": 167,
+            "interval_group_coverage": 0.9401197604790419,
+            "interval_row_coverage": 0.9707602339181286,
+            "interval_width": 0.06065550131535602,
+            "mae": 0.008937075702523238,
+            "ranking": {
+              "caveat": "best observed endpoint is a noisy empirical reference, not a causal action oracle",
+              "comparable_horizon_buckets": 57,
+              "definition": "endpoint: same task/horizon across groups; benefit: sibling actions at same parent/checkpoint/horizon",
+              "harmful_intervention_fraction": null,
+              "mean_empirical_selection_regret": 0.0007841081449030181,
+              "pairs": 1619,
+              "pairwise_accuracy_ties_half": 0.9672637430512662,
+              "prediction_ties": 0
+            },
+            "rmse": 0.013421992752876161,
+            "rows": 342
+          },
+          "test_predict_wall_seconds": 0.008597177999035921,
+          "validation_mae": 0.00814955872325047
+        },
+        "combined__mlp": {
+          "calibration": {
+            "alpha": 0.1,
+            "assumption": "exchangeable independent groups; no arbitrary-shift guarantee",
+            "finite_sample_rank": 76,
+            "groups": 83,
+            "method": "split_conformal_max_absolute_residual_per_validation_group",
+            "radius": 0.02566626423033247,
+            "status": "available"
+          },
+          "fit_wall_seconds": 0.5548862890027522,
+          "model_path": "/workspace/td-model/runs/ncpl-baselines/5564fa22780f3faa/combined__mlp.joblib",
+          "model_sha256": "80f03c60b0191c83680679e18188865307e900138a2a89ac8e1bb0c607e15e47",
+          "predictions_path": "/workspace/td-model/runs/ncpl-baselines/5564fa22780f3faa/combined__mlp.predictions.jsonl",
+          "test": {
+            "bootstrap_95pct": {
+              "mae": [
+                0.005868965906309109,
+                0.008151246499037534
+              ],
+              "replicates": 200,
+              "rmse": [
+                0.008686443323577337,
+                0.018502134353280644
+              ],
+              "unit": "group_id"
+            },
+            "group_balanced_mae": 0.007318659996593562,
+            "groups": 167,
+            "interval_group_coverage": 0.9461077844311377,
+            "interval_row_coverage": 0.9707602339181286,
+            "interval_width": 0.05133252846066494,
+            "mae": 0.006738194680555634,
+            "ranking": {
+              "caveat": "best observed endpoint is a noisy empirical reference, not a causal action oracle",
+              "comparable_horizon_buckets": 57,
+              "definition": "endpoint: same task/horizon across groups; benefit: sibling actions at same parent/checkpoint/horizon",
+              "harmful_intervention_fraction": null,
+              "mean_empirical_selection_regret": 0.00015708739772695584,
+              "pairs": 1619,
+              "pairwise_accuracy_ties_half": 0.9851760345892526,
+              "prediction_ties": 0
+            },
+            "rmse": 0.012967892116712244,
+            "rows": 342
+          },
+          "test_predict_wall_seconds": 0.00576497500151163,
+          "validation_mae": 0.007238213375345239
+        },
+        "combined__nearest": {
+          "calibration": {
+            "alpha": 0.1,
+            "assumption": "exchangeable independent groups; no arbitrary-shift guarantee",
+            "finite_sample_rank": 76,
+            "groups": 83,
+            "method": "split_conformal_max_absolute_residual_per_validation_group",
+            "radius": 0.07086736881501565,
+            "status": "available"
+          },
+          "fit_wall_seconds": 0.02360659899932216,
+          "model_path": "/workspace/td-model/runs/ncpl-baselines/5564fa22780f3faa/combined__nearest.joblib",
+          "model_sha256": "2607c93f1406c0f778166b19f1d670c0c9b2bbcb7b41a99f18ca0c6532fd5e78",
+          "predictions_path": "/workspace/td-model/runs/ncpl-baselines/5564fa22780f3faa/combined__nearest.predictions.jsonl",
+          "test": {
+            "bootstrap_95pct": {
+              "mae": [
+                0.014064436465696575,
+                0.019014927670334265
+              ],
+              "replicates": 200,
+              "rmse": [
+                0.02173632301652702,
+                0.033801286008756454
+              ],
+              "unit": "group_id"
+            },
+            "group_balanced_mae": 0.016702525261234412,
+            "groups": 167,
+            "interval_group_coverage": 0.9640718562874252,
+            "interval_row_coverage": 0.9824561403508771,
+            "interval_width": 0.1417347376300313,
+            "mae": 0.015945055296539327,
+            "ranking": {
+              "caveat": "best observed endpoint is a noisy empirical reference, not a causal action oracle",
+              "comparable_horizon_buckets": 57,
+              "definition": "endpoint: same task/horizon across groups; benefit: sibling actions at same parent/checkpoint/horizon",
+              "harmful_intervention_fraction": null,
+              "mean_empirical_selection_regret": 0.007116748863410325,
+              "pairs": 1619,
+              "pairwise_accuracy_ties_half": 0.9407041383570105,
+              "prediction_ties": 0
+            },
+            "rmse": 0.026903878529382544,
+            "rows": 342
+          },
+          "test_predict_wall_seconds": 0.007434912000462646,
+          "validation_mae": 0.017428243853172754
+        },
+        "combined__ridge": {
+          "calibration": {
+            "alpha": 0.1,
+            "assumption": "exchangeable independent groups; no arbitrary-shift guarantee",
+            "finite_sample_rank": 76,
+            "groups": 83,
+            "method": "split_conformal_max_absolute_residual_per_validation_group",
+            "radius": 0.060749072004808724,
+            "status": "available"
+          },
+          "fit_wall_seconds": 0.02379643399763154,
+          "model_path": "/workspace/td-model/runs/ncpl-baselines/5564fa22780f3faa/combined__ridge.joblib",
+          "model_sha256": "8efe8d5e4c386a48fb30c52429b7bd3266f5f87f5168849398ebe41badd369fa",
+          "predictions_path": "/workspace/td-model/runs/ncpl-baselines/5564fa22780f3faa/combined__ridge.predictions.jsonl",
+          "test": {
+            "bootstrap_95pct": {
+              "mae": [
+                0.013657540774869715,
+                0.01762848350302811
+              ],
+              "replicates": 200,
+              "rmse": [
+                0.019145251541900003,
+                0.02737034323560269
+              ],
+              "unit": "group_id"
+            },
+            "group_balanced_mae": 0.016800193126438275,
+            "groups": 167,
+            "interval_group_coverage": 0.9700598802395209,
+            "interval_row_coverage": 0.9853801169590644,
+            "interval_width": 0.12149814400961745,
+            "mae": 0.015544740966195831,
+            "ranking": {
+              "caveat": "best observed endpoint is a noisy empirical reference, not a causal action oracle",
+              "comparable_horizon_buckets": 57,
+              "definition": "endpoint: same task/horizon across groups; benefit: sibling actions at same parent/checkpoint/horizon",
+              "harmful_intervention_fraction": null,
+              "mean_empirical_selection_regret": 0.0004579773052018183,
+              "pairs": 1619,
+              "pairwise_accuracy_ties_half": 0.9536751080914144,
+              "prediction_ties": 0
+            },
+            "rmse": 0.022903446691551733,
+            "rows": 342
+          },
+          "test_predict_wall_seconds": 0.005223801999818534,
+          "validation_mae": 0.01748982495631586
+        },
+        "config__dummy": {
+          "calibration": {
+            "alpha": 0.1,
+            "assumption": "exchangeable independent groups; no arbitrary-shift guarantee",
+            "finite_sample_rank": 76,
+            "groups": 83,
+            "method": "split_conformal_max_absolute_residual_per_validation_group",
+            "radius": 0.3016767577994459,
+            "status": "available"
+          },
+          "fit_wall_seconds": 0.016089411001303233,
+          "model_path": "/workspace/td-model/runs/ncpl-baselines/5564fa22780f3faa/config__dummy.joblib",
+          "model_sha256": "28e1a6de382d09fa75a154bf720b3a08442365e30f324b82f06b19aae460a6d2",
+          "predictions_path": "/workspace/td-model/runs/ncpl-baselines/5564fa22780f3faa/config__dummy.predictions.jsonl",
+          "test": {
+            "bootstrap_95pct": {
+              "mae": [
+                0.127988132303385,
+                0.15171125743529934
+              ],
+              "replicates": 200,
+              "rmse": [
+                0.15565892192600536,
+                0.18328044383699715
+              ],
+              "unit": "group_id"
+            },
+            "group_balanced_mae": 0.1328859582641363,
+            "groups": 167,
+            "interval_group_coverage": 0.8862275449101796,
+            "interval_row_coverage": 0.9327485380116959,
+            "interval_width": 0.6033535155988918,
+            "mae": 0.13929530689770733,
+            "ranking": {
+              "caveat": "best observed endpoint is a noisy empirical reference, not a causal action oracle",
+              "comparable_horizon_buckets": 57,
+              "definition": "endpoint: same task/horizon across groups; benefit: sibling actions at same parent/checkpoint/horizon",
+              "harmful_intervention_fraction": null,
+              "mean_empirical_selection_regret": 0.07023199673530073,
+              "pairs": 1619,
+              "pairwise_accuracy_ties_half": 0.5,
+              "prediction_ties": 1619
+            },
+            "rmse": 0.16910457475145907,
+            "rows": 342
+          },
+          "test_predict_wall_seconds": 0.00506117999975686,
+          "validation_mae": 0.13807255103617636
+        },
+        "config__hist": {
+          "calibration": {
+            "alpha": 0.1,
+            "assumption": "exchangeable independent groups; no arbitrary-shift guarantee",
+            "finite_sample_rank": 76,
+            "groups": 83,
+            "method": "split_conformal_max_absolute_residual_per_validation_group",
+            "radius": 0.025881486678103638,
+            "status": "available"
+          },
+          "fit_wall_seconds": 0.11301854400153388,
+          "model_path": "/workspace/td-model/runs/ncpl-baselines/5564fa22780f3faa/config__hist.joblib",
+          "model_sha256": "1ece0aa4900e611096e90e94b69b071c934816d3c8105873d3ab6ba85128ef8c",
+          "predictions_path": "/workspace/td-model/runs/ncpl-baselines/5564fa22780f3faa/config__hist.predictions.jsonl",
+          "test": {
+            "bootstrap_95pct": {
+              "mae": [
+                0.008758898876642073,
+                0.011469113745091547
+              ],
+              "replicates": 200,
+              "rmse": [
+                0.013269007826613598,
+                0.018584819651356378
+              ],
+              "unit": "group_id"
+            },
+            "group_balanced_mae": 0.010893408549297105,
+            "groups": 167,
+            "interval_group_coverage": 0.8323353293413174,
+            "interval_row_coverage": 0.9005847953216374,
+            "interval_width": 0.051762973356207276,
+            "mae": 0.010028129664673197,
+            "ranking": {
+              "caveat": "best observed endpoint is a noisy empirical reference, not a causal action oracle",
+              "comparable_horizon_buckets": 57,
+              "definition": "endpoint: same task/horizon across groups; benefit: sibling actions at same parent/checkpoint/horizon",
+              "harmful_intervention_fraction": null,
+              "mean_empirical_selection_regret": 0.0002705658065437464,
+              "pairs": 1619,
+              "pairwise_accuracy_ties_half": 0.9703520691785052,
+              "prediction_ties": 0
+            },
+            "rmse": 0.015808523771843264,
+            "rows": 342
+          },
+          "test_predict_wall_seconds": 0.007112569997843821,
+          "validation_mae": 0.010230230407834714
+        },
+        "config__mlp": {
+          "calibration": {
+            "alpha": 0.1,
+            "assumption": "exchangeable independent groups; no arbitrary-shift guarantee",
+            "finite_sample_rank": 76,
+            "groups": 83,
+            "method": "split_conformal_max_absolute_residual_per_validation_group",
+            "radius": 0.03875916444718808,
+            "status": "available"
+          },
+          "fit_wall_seconds": 1.2384885829997074,
+          "model_path": "/workspace/td-model/runs/ncpl-baselines/5564fa22780f3faa/config__mlp.joblib",
+          "model_sha256": "56b830625ae7c134996fca426d06c9643bad0029d9f75e78a7dcd60682967c6a",
+          "predictions_path": "/workspace/td-model/runs/ncpl-baselines/5564fa22780f3faa/config__mlp.predictions.jsonl",
+          "test": {
+            "bootstrap_95pct": {
+              "mae": [
+                0.007565647231799971,
+                0.010106885361176116
+              ],
+              "replicates": 200,
+              "rmse": [
+                0.012232955477793616,
+                0.01679882832773027
+              ],
+              "unit": "group_id"
+            },
+            "group_balanced_mae": 0.008585715689819164,
+            "groups": 167,
+            "interval_group_coverage": 0.9401197604790419,
+            "interval_row_coverage": 0.9678362573099415,
+            "interval_width": 0.07751832889437615,
+            "mae": 0.008728622851538305,
+            "ranking": {
+              "caveat": "best observed endpoint is a noisy empirical reference, not a causal action oracle",
+              "comparable_horizon_buckets": 57,
+              "definition": "endpoint: same task/horizon across groups; benefit: sibling actions at same parent/checkpoint/horizon",
+              "harmful_intervention_fraction": null,
+              "mean_empirical_selection_regret": 0.00017409851670880023,
+              "pairs": 1619,
+              "pairwise_accuracy_ties_half": 0.9666460778258185,
+              "prediction_ties": 0
+            },
+            "rmse": 0.014515994390893945,
+            "rows": 342
+          },
+          "test_predict_wall_seconds": 0.004252224000083515,
+          "validation_mae": 0.009222510628705343
+        },
+        "config__nearest": {
+          "calibration": {
+            "alpha": 0.1,
+            "assumption": "exchangeable independent groups; no arbitrary-shift guarantee",
+            "finite_sample_rank": 76,
+            "groups": 83,
+            "method": "split_conformal_max_absolute_residual_per_validation_group",
+            "radius": 0.11734390970063835,
+            "status": "available"
+          },
+          "fit_wall_seconds": 0.015992845001164824,
+          "model_path": "/workspace/td-model/runs/ncpl-baselines/5564fa22780f3faa/config__nearest.joblib",
+          "model_sha256": "e7aa561bb6cabaf3e0df3c6337eb4ca2eafe85e71489f398c7b7f4c9d469bc9a",
+          "predictions_path": "/workspace/td-model/runs/ncpl-baselines/5564fa22780f3faa/config__nearest.predictions.jsonl",
+          "test": {
+            "bootstrap_95pct": {
+              "mae": [
+                0.030640873717073008,
+                0.03947820517403083
+              ],
+              "replicates": 200,
+              "rmse": [
+                0.048135075964462724,
+                0.06296976170011737
+              ],
+              "unit": "group_id"
+            },
+            "group_balanced_mae": 0.03242418657619493,
+            "groups": 167,
+            "interval_group_coverage": 0.8982035928143712,
+            "interval_row_coverage": 0.9473684210526315,
+            "interval_width": 0.2346878194012767,
+            "mae": 0.034481023451929035,
+            "ranking": {
+              "caveat": "best observed endpoint is a noisy empirical reference, not a causal action oracle",
+              "comparable_horizon_buckets": 57,
+              "definition": "endpoint: same task/horizon across groups; benefit: sibling actions at same parent/checkpoint/horizon",
+              "harmful_intervention_fraction": null,
+              "mean_empirical_selection_regret": 0.014836467333318231,
+              "pairs": 1619,
+              "pairwise_accuracy_ties_half": 0.8505250154416306,
+              "prediction_ties": 0
+            },
+            "rmse": 0.05538226093980565,
+            "rows": 342
+          },
+          "test_predict_wall_seconds": 0.005673078001564136,
+          "validation_mae": 0.03347387141689932
+        },
+        "config__ridge": {
+          "calibration": {
+            "alpha": 0.1,
+            "assumption": "exchangeable independent groups; no arbitrary-shift guarantee",
+            "finite_sample_rank": 76,
+            "groups": 83,
+            "method": "split_conformal_max_absolute_residual_per_validation_group",
+            "radius": 0.1830343880260421,
+            "status": "available"
+          },
+          "fit_wall_seconds": 0.016629101999569684,
+          "model_path": "/workspace/td-model/runs/ncpl-baselines/5564fa22780f3faa/config__ridge.joblib",
+          "model_sha256": "bbb7106e962a06b013368ad058b7d37058b4d3529898067f583e137de618c23e",
+          "predictions_path": "/workspace/td-model/runs/ncpl-baselines/5564fa22780f3faa/config__ridge.predictions.jsonl",
+          "test": {
+            "bootstrap_95pct": {
+              "mae": [
+                0.06600987286462388,
+                0.07415848335759714
+              ],
+              "replicates": 200,
+              "rmse": [
+                0.07991189554955225,
+                0.08993836351139155
+              ],
+              "unit": "group_id"
+            },
+            "group_balanced_mae": 0.0729332577311376,
+            "groups": 167,
+            "interval_group_coverage": 0.9281437125748503,
+            "interval_row_coverage": 0.9649122807017544,
+            "interval_width": 0.3660687760520842,
+            "mae": 0.07007287643992315,
+            "ranking": {
+              "caveat": "best observed endpoint is a noisy empirical reference, not a causal action oracle",
+              "comparable_horizon_buckets": 57,
+              "definition": "endpoint: same task/horizon across groups; benefit: sibling actions at same parent/checkpoint/horizon",
+              "harmful_intervention_fraction": null,
+              "mean_empirical_selection_regret": 0.013903499834656883,
+              "pairs": 1619,
+              "pairwise_accuracy_ties_half": 0.8147004323656578,
+              "prediction_ties": 0
+            },
+            "rmse": 0.08477099188273185,
+            "rows": 342
+          },
+          "test_predict_wall_seconds": 0.003669770998385502,
+          "validation_mae": 0.0741896973230446
+        },
+        "prefix__dummy": {
+          "calibration": {
+            "alpha": 0.1,
+            "assumption": "exchangeable independent groups; no arbitrary-shift guarantee",
+            "finite_sample_rank": 76,
+            "groups": 83,
+            "method": "split_conformal_max_absolute_residual_per_validation_group",
+            "radius": 0.3016767577994459,
+            "status": "available"
+          },
+          "fit_wall_seconds": 0.012022397997498047,
+          "model_path": "/workspace/td-model/runs/ncpl-baselines/5564fa22780f3faa/prefix__dummy.joblib",
+          "model_sha256": "7e45f1ed1e4f8f93b6ebb38e2975a674185b8b5fd68420d4539d8a682961a1d4",
+          "predictions_path": "/workspace/td-model/runs/ncpl-baselines/5564fa22780f3faa/prefix__dummy.predictions.jsonl",
+          "test": {
+            "bootstrap_95pct": {
+              "mae": [
+                0.127988132303385,
+                0.15171125743529934
+              ],
+              "replicates": 200,
+              "rmse": [
+                0.15565892192600536,
+                0.18328044383699715
+              ],
+              "unit": "group_id"
+            },
+            "group_balanced_mae": 0.1328859582641363,
+            "groups": 167,
+            "interval_group_coverage": 0.8862275449101796,
+            "interval_row_coverage": 0.9327485380116959,
+            "interval_width": 0.6033535155988918,
+            "mae": 0.13929530689770733,
+            "ranking": {
+              "caveat": "best observed endpoint is a noisy empirical reference, not a causal action oracle",
+              "comparable_horizon_buckets": 57,
+              "definition": "endpoint: same task/horizon across groups; benefit: sibling actions at same parent/checkpoint/horizon",
+              "harmful_intervention_fraction": null,
+              "mean_empirical_selection_regret": 0.07023199673530073,
+              "pairs": 1619,
+              "pairwise_accuracy_ties_half": 0.5,
+              "prediction_ties": 1619
+            },
+            "rmse": 0.16910457475145907,
+            "rows": 342
+          },
+          "test_predict_wall_seconds": 0.002841665002051741,
+          "validation_mae": 0.13807255103617636
+        },
+        "prefix__hist": {
+          "calibration": {
+            "alpha": 0.1,
+            "assumption": "exchangeable independent groups; no arbitrary-shift guarantee",
+            "finite_sample_rank": 76,
+            "groups": 83,
+            "method": "split_conformal_max_absolute_residual_per_validation_group",
+            "radius": 0.09502127078123923,
+            "status": "available"
+          },
+          "fit_wall_seconds": 0.11061861800044426,
+          "model_path": "/workspace/td-model/runs/ncpl-baselines/5564fa22780f3faa/prefix__hist.joblib",
+          "model_sha256": "41a4a8745c6d3f3acd4e0c6b135fc99183de6572b7d92ae144ddf8bc4ab0f66c",
+          "predictions_path": "/workspace/td-model/runs/ncpl-baselines/5564fa22780f3faa/prefix__hist.predictions.jsonl",
+          "test": {
+            "bootstrap_95pct": {
+              "mae": [
+                0.0286920262234233,
+                0.035792713102789205
+              ],
+              "replicates": 200,
+              "rmse": [
+                0.03801017168741933,
+                0.04724901983622622
+              ],
+              "unit": "group_id"
+            },
+            "group_balanced_mae": 0.0340702734257471,
+            "groups": 167,
+            "interval_group_coverage": 0.9281437125748503,
+            "interval_row_coverage": 0.9649122807017544,
+            "interval_width": 0.19004254156247846,
+            "mae": 0.031916667713248636,
+            "ranking": {
+              "caveat": "best observed endpoint is a noisy empirical reference, not a causal action oracle",
+              "comparable_horizon_buckets": 57,
+              "definition": "endpoint: same task/horizon across groups; benefit: sibling actions at same parent/checkpoint/horizon",
+              "harmful_intervention_fraction": null,
+              "mean_empirical_selection_regret": 0.005339972768722442,
+              "pairs": 1619,
+              "pairwise_accuracy_ties_half": 0.887584928968499,
+              "prediction_ties": 14
+            },
+            "rmse": 0.04236282060144355,
+            "rows": 342
+          },
+          "test_predict_wall_seconds": 0.005784424000012223,
+          "validation_mae": 0.03418019578885229
+        },
+        "prefix__mlp": {
+          "calibration": {
+            "alpha": 0.1,
+            "assumption": "exchangeable independent groups; no arbitrary-shift guarantee",
+            "finite_sample_rank": 76,
+            "groups": 83,
+            "method": "split_conformal_max_absolute_residual_per_validation_group",
+            "radius": 0.09642582418295476,
+            "status": "available"
+          },
+          "fit_wall_seconds": 1.4323254839982837,
+          "model_path": "/workspace/td-model/runs/ncpl-baselines/5564fa22780f3faa/prefix__mlp.joblib",
+          "model_sha256": "a91ef0dea9c99d5ecbf26f25c29fe337e19b00415f10cff33dc7390628b5203e",
+          "predictions_path": "/workspace/td-model/runs/ncpl-baselines/5564fa22780f3faa/prefix__mlp.predictions.jsonl",
+          "test": {
+            "bootstrap_95pct": {
+              "mae": [
+                0.02733170663579758,
+                0.03310238192479042
+              ],
+              "replicates": 200,
+              "rmse": [
+                0.03719711415782187,
+                0.04517444854081098
+              ],
+              "unit": "group_id"
+            },
+            "group_balanced_mae": 0.03190948527796223,
+            "groups": 167,
+            "interval_group_coverage": 0.9341317365269461,
+            "interval_row_coverage": 0.9678362573099415,
+            "interval_width": 0.1928516483659095,
+            "mae": 0.030056537488656707,
+            "ranking": {
+              "caveat": "best observed endpoint is a noisy empirical reference, not a causal action oracle",
+              "comparable_horizon_buckets": 57,
+              "definition": "endpoint: same task/horizon across groups; benefit: sibling actions at same parent/checkpoint/horizon",
+              "harmful_intervention_fraction": null,
+              "mean_empirical_selection_regret": 0.0069456043301869795,
+              "pairs": 1619,
+              "pairwise_accuracy_ties_half": 0.8925262507720816,
+              "prediction_ties": 0
+            },
+            "rmse": 0.0410313772694133,
+            "rows": 342
+          },
+          "test_predict_wall_seconds": 0.003552833997673588,
+          "validation_mae": 0.03164368398177127
+        },
+        "prefix__nearest": {
+          "calibration": {
+            "alpha": 0.1,
+            "assumption": "exchangeable independent groups; no arbitrary-shift guarantee",
+            "finite_sample_rank": 76,
+            "groups": 83,
+            "method": "split_conformal_max_absolute_residual_per_validation_group",
+            "radius": 0.11800393382728114,
+            "status": "available"
+          },
+          "fit_wall_seconds": 0.012884011997812195,
+          "model_path": "/workspace/td-model/runs/ncpl-baselines/5564fa22780f3faa/prefix__nearest.joblib",
+          "model_sha256": "301b10c24e433ade041cf1788e8f9ae45059aba8eea9e77e09df106a0ba51677",
+          "predictions_path": "/workspace/td-model/runs/ncpl-baselines/5564fa22780f3faa/prefix__nearest.predictions.jsonl",
+          "test": {
+            "bootstrap_95pct": {
+              "mae": [
+                0.03253990475073395,
+                0.04087570922675857
+              ],
+              "replicates": 200,
+              "rmse": [
+                0.04541036350637882,
+                0.06107916208541062
+              ],
+              "unit": "group_id"
+            },
+            "group_balanced_mae": 0.03745829538559736,
+            "groups": 167,
+            "interval_group_coverage": 0.9461077844311377,
+            "interval_row_coverage": 0.9736842105263158,
+            "interval_width": 0.23600786765456228,
+            "mae": 0.036044089711920996,
+            "ranking": {
+              "caveat": "best observed endpoint is a noisy empirical reference, not a causal action oracle",
+              "comparable_horizon_buckets": 57,
+              "definition": "endpoint: same task/horizon across groups; benefit: sibling actions at same parent/checkpoint/horizon",
+              "harmful_intervention_fraction": null,
+              "mean_empirical_selection_regret": 0.006760562427002516,
+              "pairs": 1619,
+              "pairwise_accuracy_ties_half": 0.8585546633724521,
+              "prediction_ties": 0
+            },
+            "rmse": 0.05234667016409939,
+            "rows": 342
+          },
+          "test_predict_wall_seconds": 0.0053110519984329585,
+          "validation_mae": 0.034566770108472346
+        },
+        "prefix__ridge": {
+          "calibration": {
+            "alpha": 0.1,
+            "assumption": "exchangeable independent groups; no arbitrary-shift guarantee",
+            "finite_sample_rank": 76,
+            "groups": 83,
+            "method": "split_conformal_max_absolute_residual_per_validation_group",
+            "radius": 0.11409466621026576,
+            "status": "available"
+          },
+          "fit_wall_seconds": 0.012117971000407124,
+          "model_path": "/workspace/td-model/runs/ncpl-baselines/5564fa22780f3faa/prefix__ridge.joblib",
+          "model_sha256": "9256e8ee5a80f450119b31d5fff719043e13e8c4fcdce5b7233e9268d54e1d0f",
+          "predictions_path": "/workspace/td-model/runs/ncpl-baselines/5564fa22780f3faa/prefix__ridge.predictions.jsonl",
+          "test": {
+            "bootstrap_95pct": {
+              "mae": [
+                0.03946486798117836,
+                0.05135730427784633
+              ],
+              "replicates": 200,
+              "rmse": [
+                0.05156452342687,
+                0.06556366726677908
+              ],
+              "unit": "group_id"
+            },
+            "group_balanced_mae": 0.048720757442927205,
+            "groups": 167,
+            "interval_group_coverage": 0.9221556886227545,
+            "interval_row_coverage": 0.9415204678362573,
+            "interval_width": 0.22818933242053152,
+            "mae": 0.04477501452361028,
+            "ranking": {
+              "caveat": "best observed endpoint is a noisy empirical reference, not a causal action oracle",
+              "comparable_horizon_buckets": 57,
+              "definition": "endpoint: same task/horizon across groups; benefit: sibling actions at same parent/checkpoint/horizon",
+              "harmful_intervention_fraction": null,
+              "mean_empirical_selection_regret": 0.011811731489957756,
+              "pairs": 1619,
+              "pairwise_accuracy_ties_half": 0.8449660284126004,
+              "prediction_ties": 0
+            },
+            "rmse": 0.058286456350309865,
+            "rows": 342
+          },
+          "test_predict_wall_seconds": 0.0027264529999229126,
+          "validation_mae": 0.04962427889716111
+        }
+      },
+      "completion_status_counts": {
+        "unknown": 2379
+      },
+      "counts": {
+        "test": 342,
+        "train": 1693,
+        "validation": 344
+      },
+      "description": {
+        "budget": {
+          "axis": "steps",
+          "planned": null
+        },
+        "dataset": {
+          "name": "steplaw-pretraining-corpus-unspecified",
+          "tokenizer": "unknown",
+          "version": "unknown"
+        },
+        "experiment_type": "pretraining",
+        "metric": {
+          "direction": "min",
+          "name": "smoothed_training_loss",
+          "split": "train",
+          "unit": "nats_per_token"
+        },
+        "model": {
+          "family": "ncpl-steplaw-transformer",
+          "heads": 10,
+          "hidden_dimension": 9472,
+          "layers": 10,
+          "parameter_count": 429260800
+        },
+        "source": {
+          "artifact_sha256": "7e6436f116b789b484a6ef4e12f18728b2874b709bcb86ccad127030676af840",
+          "license": "unspecified",
+          "name": "ncpl-steplaw",
+          "revision": "b8d713873073cd3f6c5efb5a44b51e77b49bb19b",
+          "url": "https://huggingface.co/datasets/zhqwqwq/NCPL-Pretraining-Logs/resolve/b8d713873073cd3f6c5efb5a44b51e77b49bb19b/steplaw/train.jsonl"
+        }
+      },
+      "groups": {
+        "test": 167,
+        "train": 774,
+        "validation": 166
+      },
+      "selected_by_validation_mae": "combined__mlp",
+      "status": "evaluated",
+      "validation_partition": {
+        "calibration_groups": 83,
+        "calibration_rows": 177,
+        "method": "deterministic disjoint group halves; calibration labels never select a model",
+        "selection_groups": 83,
+        "selection_rows": 167
+      }
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "protocol_id": "td-interventions-v1",
+  "status": "design_template",
+  "design_date": "2026-11-10",
+  "pilot": {
+    "stage": "E2",
+    "parent_count": 8,
+    "independent_family_count": null,
+    "checkpoint_fractions": [0.5],
+    "lr_multipliers": [0.5, 1.0, 2.0],
+    "weight_decay_multipliers": [0.5, 1.0, 2.0],
+    "control": [1.0, 1.0],
+    "reuse_verified_control": true,
+    "expected_branch_outcomes": 72,
+    "normalized_parent_work": 40.0
+  },
+  "bindings": {
+    "code_revision": null,
+    "model_manifest_sha256": null,
+    "tokenizer_manifest_sha256": null,
+    "dataset_manifest_sha256": null,
+    "runtime_manifest_sha256": null,
+    "baseline_recipe_sha256": null,
+    "parent_lineage_manifest_sha256": null,
+    "split_manifest_sha256": null,
+    "failure_rules_sha256": null,
+    "total_optimizer_updates": null,
+    "tokens_per_update": null
+  },
+  "integrity": {
+    "cpu_exact_restore_pass": null,
+    "sibling_isolation_pass": null,
+    "branch_order_invariance_pass": null,
+    "scheduler_semantics_pass": null,
+    "gpu_restore_tolerance_report_sha256": null
+  },
+  "budget": {
+    "profile_report_sha256": null,
+    "gpu_hour_cap": null,
+    "usd_cap": null,
+    "estimated_gpu_hours": null,
+    "estimated_usd": null,
+    "reserve_fraction": null
+  },
+  "confirmation": {
+    "stage": "E3",
+    "independent_unit": "family",
+    "primary_estimand": "family_weighted_paired_win_score",
+    "primary_comparator": null,
+    "total_parent_count": null,
+    "total_independent_groups": null,
+    "split_group_counts": {
+      "train": null,
+      "development": null,
+      "calibration": null,
+      "test": null
+    },
+    "practical_loss_tie_epsilon": null,
+    "minimum_practical_effect": null,
+    "failure_noninferiority_margin": null,
+    "alpha": 0.05,
+    "power_target": null,
+    "power_analysis_ref": null,
+    "inference_plan_sha256": null,
+    "disposition": null
+  }
+}

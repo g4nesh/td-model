@@ -1,0 +1,275 @@
+#!/usr/bin/env python3
+"""Preserve data/ and runs/ in checksummed private GitHub release snapshots."""
+from __future__ import annotations
+
+import argparse
+import concurrent.futures
+import datetime
+import hashlib
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import subprocess
+import tarfile
+import tempfile
+
+REPO = "g4nesh/td-model"
+CHUNK = 16 * 1024 * 1024
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def sha(path):
+    h = hashlib.sha256()
+    with Path(path).open("rb") as stream:
+        for block in iter(lambda: stream.read(4 * 1024 * 1024), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def write_json(path, value):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n")
+
+
+def valid_tag(tag):
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,100}", tag):
+        raise ValueError("Use a plain release tag without slashes or whitespace")
+    return tag
+
+
+def destination(root, name):
+    root = root.resolve()
+    p = PurePosixPath(name)
+    if p.is_absolute() or ".." in p.parts or not p.parts or p.parts[0] not in ("data", "runs"):
+        raise ValueError(f"Unsafe artifact path: {name}")
+    result = root.joinpath(*p.parts)
+    current = root
+    for part in p.parts:
+        current = current / part
+        if current.is_symlink():
+            raise ValueError(f"Symlink in artifact destination: {name}")
+    if not result.resolve().is_relative_to(root.resolve()):
+        raise ValueError(f"Artifact escapes destination: {name}")
+    return result
+
+
+def inventory(root):
+    rows = []
+    for folder in ("data", "runs"):
+        for p in sorted((root / folder).rglob("*")):
+            relative = str(p.relative_to(root))
+            destination(root, relative)
+            if p.is_file():
+                if any(part.startswith(".env") or part == ".ssh" for part in p.parts) or p.name.startswith("id_ed25519"):
+                    raise ValueError(f"Credential-like path inside artifact roots: {relative}")
+                rows.append({"path": relative, "bytes": p.stat().st_size, "sha256": sha(p)})
+    return {"schema_version": 1, "created_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            "file_count": len(rows), "total_bytes": sum(x["bytes"] for x in rows), "files": rows}
+
+
+def finalize(root, output, manifest, tag):
+    """Finalize an existing stable archive; also used for the initial cloud export."""
+    valid_tag(tag)
+    archive = output / "experiments.tar.zst"
+    index = root / "catalog" / "artifact_snapshots"
+    files_name = f"{tag}.files.json"
+    if (index / f"{tag}.json").exists():
+        raise FileExistsError("Snapshot tags are immutable; choose a new tag")
+    write_json(output / files_name, manifest)
+    parts = []
+    with archive.open("rb") as stream:
+        for number, block in enumerate(iter(lambda: stream.read(CHUNK), b"")):
+            name = f"experiments.tar.zst.part-{number:04d}"
+            (output / name).write_bytes(block)
+            parts.append({"name": name, "bytes": len(block), "sha256": hashlib.sha256(block).hexdigest()})
+    snapshot = {"schema_version": 1, "tag": tag, "repository": REPO,
+                "release_url": f"https://github.com/{REPO}/releases/tag/{tag}",
+                "file_count": manifest["file_count"], "uncompressed_bytes": manifest["total_bytes"],
+                "archive_bytes": archive.stat().st_size, "archive_sha256": sha(archive),
+                "files_manifest": files_name, "files_manifest_sha256": sha(output / files_name),
+                "parts": parts, "contents": ["data", "runs"],
+                "publication_status": "prepared; verify release before claiming it is uploaded"}
+    write_json(output / f"{tag}.json", snapshot)
+    write_json(index / files_name, manifest)
+    write_json(index / f"{tag}.json", snapshot)
+    return snapshot
+
+
+def pack(root, output, tag):
+    import zstandard
+    if output.exists() and any(output.iterdir()):
+        raise FileExistsError(output)
+    output.mkdir(parents=True, exist_ok=True)
+    manifest = inventory(root)
+    with (output / "experiments.tar.zst").open("wb") as raw:
+        with zstandard.ZstdCompressor(level=6, threads=4).stream_writer(raw) as compressed:
+            with tarfile.open(fileobj=compressed, mode="w|") as archive:
+                for row in manifest["files"]:
+                    archive.add(root / row["path"], arcname=row["path"], recursive=False)
+    # Include additions and removals, not just modifications to the original files.
+    if inventory(root)["files"] != manifest["files"]:
+        raise RuntimeError("Artifacts changed during packing; use a fresh output and retry")
+    return finalize(root, output, manifest, tag)
+
+
+def gh(*args):
+    proc = subprocess.run(["gh", *args], capture_output=True, text=True)
+    if proc.returncode:
+        raise RuntimeError(proc.stderr.strip() or "GitHub CLI command failed")
+    return proc.stdout
+
+
+def publish(output, tag):
+    snapshot = json.loads((output / f"{tag}.json").read_text())
+    repo = snapshot["repository"]
+    check = subprocess.run(["gh", "release", "view", tag, "--repo", repo, "--json", "isDraft"], capture_output=True, text=True)
+    if check.returncode:
+        notes = output / "release-notes.md"
+        notes.write_text(f"Complete cloud experiment snapshot: {snapshot['file_count']} files, "
+                         f"{snapshot['uncompressed_bytes']:,} uncompressed bytes.\n\n"
+                         "Includes all data and runs, including superseded outputs, fitted models, and checkpoints. "
+                         "Credentials and virtual environments are excluded.\n\n"
+                         "Restore with scripts/local_handoff.py; every part and restored file is SHA256 checked. "
+                         "This archive does not imply that GPU training has run.\n")
+        target = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+        gh("release", "create", tag, "--repo", repo, "--target", target, "--draft", "--title", tag, "--notes-file", str(notes))
+    release = json.loads(gh("api", f"repos/{repo}/releases/tags/{tag}"))
+    expected = {p["name"]: (p["bytes"], p["sha256"]) for p in snapshot["parts"]}
+    for name in (f"{tag}.json", snapshot["files_manifest"]):
+        expected[name] = ((output / name).stat().st_size, sha(output / name))
+    existing = {a["name"]: a for a in release["assets"]}
+    pending = []
+    for name, (size, digest) in expected.items():
+        if name in existing:
+            remote = existing[name]
+            if remote["size"] != size or remote.get("digest") != "sha256:" + digest:
+                raise ValueError(f"Existing release asset is not the exact snapshot file: {name}")
+        else:
+            pending.append(name)
+    if pending and not release["draft"]:
+        raise ValueError("Refusing to change a published snapshot")
+    def upload(name):
+        if sha(output / name) != expected[name][1]:
+            raise ValueError(f"Local upload file changed: {name}")
+        gh("release", "upload", tag, str(output / name), "--repo", repo)
+        print(f"Uploaded {name}", flush=True)
+    # Unique assets are independent. A failed upload leaves a resumable draft.
+    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as executor:
+        list(executor.map(upload, pending))
+    verified = json.loads(gh("api", f"repos/{repo}/releases/{release['id']}"))
+    actual = {a["name"]: a for a in verified["assets"]}
+    for name, (size, digest) in expected.items():
+        if name not in actual or actual[name]["size"] != size or actual[name].get("digest") != "sha256:" + digest:
+            raise ValueError(f"Remote SHA256/size verification failed: {name}")
+    if verified["draft"]:
+        gh("release", "edit", tag, "--repo", repo, "--draft=false", "--latest=false")
+    verified = json.loads(gh("api", f"repos/{repo}/releases/{release['id']}"))
+    receipt = {"tag": tag, "release_id": release["id"], "url": verified["html_url"],
+               "published": not verified["draft"], "verified_assets": len(expected),
+               "verification": "GitHub server SHA256 and byte count matched every uploaded asset"}
+    write_json(ROOT / "catalog" / "artifact_snapshots" / f"{tag}.published.json", receipt)
+    return receipt
+
+
+def restore(root, cache, snapshot, manifest):
+    import zstandard
+    rows = {row["path"]: row for row in manifest["files"]}
+    if len(rows) != len(manifest["files"]) or len(rows) != snapshot["file_count"]:
+        raise ValueError("Duplicate paths or inconsistent manifest count")
+    for name, row in rows.items():
+        dest = destination(root, name)
+        if dest.exists() and (not dest.is_file() or sha(dest) != row["sha256"]):
+            raise FileExistsError(f"Local artifact differs; preserved without overwrite: {dest}")
+    archive_path = cache / "experiments.tar.zst"
+    combined_hash = hashlib.sha256()
+    with tempfile.NamedTemporaryFile(dir=cache, delete=False) as temp:
+        temp_name = Path(temp.name)
+        try:
+            for part in snapshot["parts"]:
+                if Path(part["name"]).name != part["name"]:
+                    raise ValueError("Unsafe archive part filename")
+                path = cache / part["name"]
+                if path.stat().st_size != part["bytes"] or sha(path) != part["sha256"]:
+                    raise ValueError(f"Corrupt archive part: {path.name}")
+                with path.open("rb") as stream:
+                    for block in iter(lambda: stream.read(4 * 1024 * 1024), b""):
+                        temp.write(block)
+                        combined_hash.update(block)
+            if combined_hash.hexdigest() != snapshot["archive_sha256"]:
+                raise ValueError("Combined archive hash mismatch")
+        except BaseException:
+            temp_name.unlink(missing_ok=True)
+            raise
+    temp_name.replace(archive_path)
+    seen, created = set(), 0
+    with archive_path.open("rb") as raw, zstandard.ZstdDecompressor().stream_reader(raw) as reader:
+        with tarfile.open(fileobj=reader, mode="r|") as archive:
+            for member in archive:
+                dest = destination(root, member.name)
+                if member.isdir():
+                    continue
+                if not member.isfile() or member.name not in rows or member.name in seen:
+                    raise ValueError(f"Unexpected, linked, or duplicate archive member: {member.name}")
+                row = rows[member.name]
+                if member.size != row["bytes"]:
+                    raise ValueError(f"Archive size mismatch: {member.name}")
+                seen.add(member.name)
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                source = archive.extractfile(member)
+                with tempfile.NamedTemporaryFile(dir=dest.parent, prefix=".td-restore-", delete=False) as staged:
+                    staged_path, digest = Path(staged.name), hashlib.sha256()
+                    try:
+                        for block in iter(lambda: source.read(1024 * 1024), b""):
+                            staged.write(block)
+                            digest.update(block)
+                        if digest.hexdigest() != row["sha256"]:
+                            raise ValueError(f"Restored file hash mismatch: {member.name}")
+                        staged.flush()
+                        if not dest.exists():
+                            os.link(staged_path, dest)  # Atomic creation; never overwrites.
+                            created += 1
+                        elif sha(dest) != row["sha256"]:
+                            raise FileExistsError(f"Destination changed during restore: {dest}")
+                    finally:
+                        staged_path.unlink(missing_ok=True)
+    if seen != set(rows):
+        raise ValueError("Archive is missing manifest files")
+    result = {"status": "restored_and_verified", "destination": str(root), "files_verified": len(seen),
+              "files_created": created, "bytes": sum(row["bytes"] for row in rows.values())}
+    write_json(cache / "restore-receipt.json", result)
+    return result
+
+
+def download_restore(root, tag, cache):
+    valid_tag(tag)
+    index = ROOT / "catalog" / "artifact_snapshots"
+    snapshot = json.loads((index / f"{tag}.json").read_text())
+    manifest_path = index / snapshot["files_manifest"]
+    if sha(manifest_path) != snapshot["files_manifest_sha256"]:
+        raise ValueError("Committed file-manifest hash mismatch")
+    cache.mkdir(parents=True, exist_ok=True)
+    for part in snapshot["parts"]:
+        if Path(part["name"]).name != part["name"]:
+            raise ValueError("Unsafe archive part filename")
+        path = cache / part["name"]
+        if not path.exists() or sha(path) != part["sha256"]:
+            print(f"Downloading {part['name']}", flush=True)
+            gh("release", "download", tag, "--repo", snapshot["repository"], "--pattern", part["name"], "--dir", str(cache), "--clobber")
+    return restore(root, cache, snapshot, json.loads(manifest_path.read_text()))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("command", choices=("pack", "publish", "restore"))
+    parser.add_argument("--tag", required=True, type=valid_tag)
+    parser.add_argument("--directory", type=Path, help="Archive/cache directory; defaults to .artifacts/TAG")
+    args = parser.parse_args()
+    output = (args.directory or ROOT / ".artifacts" / args.tag).resolve()
+    result = pack(ROOT, output, args.tag) if args.command == "pack" else publish(output, args.tag) if args.command == "publish" else download_restore(ROOT, args.tag, output)
+    print(json.dumps(result if args.command != "pack" else {"tag": args.tag, "files": result["file_count"], "parts": len(result["parts"])}, indent=2))
+
+
+if __name__ == "__main__":
+    main()

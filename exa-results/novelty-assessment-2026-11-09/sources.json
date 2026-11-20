@@ -1,0 +1,642 @@
+{
+  "title": "TD Model novelty assessment evidence ledger",
+  "as_of": "2026-11-09",
+  "repository_base_commit": "90777bf",
+  "status": "Source-grounded research assessment; proposed experiments not executed; paper results not reproduced",
+  "search_accounting": {
+    "workstreams": [
+      {
+        "name": "synthesis_and_numerical_models",
+        "calls": 5,
+        "requested_result_slots": 44
+      },
+      {
+        "name": "closest_prior_art",
+        "calls": 7,
+        "requested_result_slots": 40
+      },
+      {
+        "name": "datasets_and_benchmarks",
+        "calls": 7,
+        "requested_result_slots": 47
+      },
+      {
+        "name": "novelty_challenge",
+        "calls": 8,
+        "requested_result_slots": 55
+      }
+    ],
+    "search_calls": 27,
+    "requested_result_slots_including_duplicates": 186,
+    "recoverable_result_url_occurrences": 183,
+    "distinct_recoverable_result_urls": 166,
+    "distinct_canonical_recoverable_source_urls": 151,
+    "returned_url_inventory_complete": false,
+    "note": "One novelty-workstream response was truncated and not fully retained. Counts describe search-result slots and recoverable URL references, not papers read. Canonicalization merges arXiv abs/html/pdf/version variants; paper and code pages remain distinct sources.",
+    "canonical_recoverable_source_urls": [
+      "https://aclanthology.org/2025.emnlp-demos.65.pdf",
+      "https://aclanthology.org/2026.findings-emnlp.1866",
+      "https://agl-kit.de/assets/pdf/paper/TMLR-MetaPB2-2025.pdf",
+      "https://aiconfpaper.com/author/Mengyang%20Li",
+      "https://alphaxiv.org/abs/2602.10300",
+      "https://alphaxiv.org/abs/2603.01712",
+      "https://ar5iv.labs.arxiv.org/html/1802.09419v1",
+      "https://ar5iv.labs.arxiv.org/html/2006.03318",
+      "https://ar5iv.labs.arxiv.org/html/2109.02429",
+      "https://ar5iv.labs.arxiv.org/html/2109.14311",
+      "https://ar5iv.labs.arxiv.org/html/2110.15288",
+      "https://ar5iv.labs.arxiv.org/html/2202.01889",
+      "https://arxiv.org/abs/1705.10823",
+      "https://arxiv.org/abs/1909.04013",
+      "https://arxiv.org/abs/1910.04522",
+      "https://arxiv.org/abs/2002.11887",
+      "https://arxiv.org/abs/2010.07922",
+      "https://arxiv.org/abs/2207.12141",
+      "https://arxiv.org/abs/2212.00893",
+      "https://arxiv.org/abs/2304.01373",
+      "https://arxiv.org/abs/2306.07179",
+      "https://arxiv.org/abs/2403.02579",
+      "https://arxiv.org/abs/2406.18630",
+      "https://arxiv.org/abs/2410.07064",
+      "https://arxiv.org/abs/2410.20357",
+      "https://arxiv.org/abs/2411.14003",
+      "https://arxiv.org/abs/2501.01874",
+      "https://arxiv.org/abs/2505.07796",
+      "https://arxiv.org/abs/2505.15657",
+      "https://arxiv.org/abs/2505.20076",
+      "https://arxiv.org/abs/2505.20221",
+      "https://arxiv.org/abs/2506.00175",
+      "https://arxiv.org/abs/2506.16029",
+      "https://arxiv.org/abs/2507.02119",
+      "https://arxiv.org/abs/2508.19733",
+      "https://arxiv.org/abs/2509.01440",
+      "https://arxiv.org/abs/2509.09737",
+      "https://arxiv.org/abs/2509.23052",
+      "https://arxiv.org/abs/2509.25380",
+      "https://arxiv.org/abs/2510.04376",
+      "https://arxiv.org/abs/2601.17678",
+      "https://arxiv.org/abs/2602.10300",
+      "https://arxiv.org/abs/2602.15473",
+      "https://arxiv.org/abs/2602.19131",
+      "https://arxiv.org/abs/2603.08640",
+      "https://arxiv.org/abs/2603.12305",
+      "https://arxiv.org/abs/2604.04231",
+      "https://arxiv.org/abs/2604.07712",
+      "https://arxiv.org/abs/2604.12513",
+      "https://arxiv.org/abs/2606.07865",
+      "https://arxiv.org/abs/2606.17660",
+      "https://arxiv.org/abs/2606.29501",
+      "https://arxiv.org/abs/2606.29858",
+      "https://arxiv.org/abs/2606.29871",
+      "https://arxiv.org/abs/2607.18314",
+      "https://arxiv.org/abs/2608.03709",
+      "https://arxiv.org/abs/2608.11349",
+      "https://arxiv.org/abs/2608.20965",
+      "https://arxiv.org/abs/2609.08618",
+      "https://arxiv.org/abs/2609.08855",
+      "https://arxiv.org/abs/2609.09163",
+      "https://arxiv.org/abs/2609.10954",
+      "https://arxiv.org/abs/2609.19674",
+      "https://arxiv.org/abs/2609.37378",
+      "https://arxiv.org/abs/2609.37745",
+      "https://arxiv.org/abs/2609.39523",
+      "https://arxiv.org/abs/2610.02252",
+      "https://arxiv.org/abs/2610.13991",
+      "https://arxiv.org/abs/2610.25764",
+      "https://arxiv.org/abs/2610.40564",
+      "https://arxiv.org/abs/2611.01345",
+      "https://arxiv.science/abs/2609.08618",
+      "https://arxivsignals.io/papers/2610.13991",
+      "https://automl.github.io/mf-prior-bench/latest",
+      "https://bittide.aicompass.dev/article/c1f947ea-8a09-4051-8468-37ef51c473da",
+      "https://deepstruct.github.io/ICML17/1stDeepStructWS_paper_3.pdf",
+      "https://discuss.huggingface.co/t/neural-networks-are-classical-stateful-dynamical-systems-i-arrived-at-this-experimentally/179742",
+      "https://doi.org/10.1109/cdc45484.2021.9683134",
+      "https://doi.org/10.21105/joss.09792",
+      "https://doi.org/10.48550/arxiv.1910.04522",
+      "https://doi.org/10.48550/arxiv.2501.11835",
+      "https://doi.org/10.48550/arxiv.2501.12670",
+      "https://doi.org/10.6094/unifr/264723",
+      "https://emergentmind.com/topics/zero-shot-hyperparameter-transfer",
+      "https://en.papernotes.org/ICML2026/llm_efficiency/tuneahead_predicting_fine-tuning_performance_before_full_training_begins",
+      "https://exa.ai/library/legal/patent/wbqqsqny0rm",
+      "https://github.com/SampsonML/DynamicLearningRateLODE",
+      "https://github.com/automl/HPOBench",
+      "https://github.com/automl/LCBench",
+      "https://github.com/automl/MetaPB2",
+      "https://github.com/automl/mf-prior-exp",
+      "https://github.com/djpasseyjr/interfere",
+      "https://github.com/google-research/google-research/blob/master/task_set/README.md",
+      "https://github.com/google-research/hyperbo",
+      "https://github.com/mlcommons/algorithmic-efficiency/blob/main/docs/DOCUMENTATION.md",
+      "https://github.com/mlcommons/algorithmic-efficiency/blob/main/docs/GETTING_STARTED.md",
+      "https://github.com/mlcommons/algorithmic-efficiency/releases",
+      "https://github.com/scorebo/scorebo",
+      "https://github.com/slds-lmu/yahpo_data",
+      "https://github.com/slds-lmu/yahpo_gym",
+      "https://github.com/step-law/steplaw",
+      "https://github.com/zhqwqwq/Configuration-to-Performance-Scaling-Law",
+      "https://goodpapers.org/paper/nips26-4qFz5DLdjS",
+      "https://groundy.com/articles/can-you-predict-a-fine-tunes-payoff-before-training-finishes",
+      "https://huggingface.co/OptimizerStudy/NCPL-final",
+      "https://huggingface.co/OptimizerStudy/NCPL-final/blob/main/README.md",
+      "https://huggingface.co/OptimizerStudy/NCPL-intermediate",
+      "https://huggingface.co/OptimizerStudy/NCPL-intermediate/blob/e1a7faeb82fd42daf38858a775021e23dbd9607b/README.md",
+      "https://huggingface.co/datasets/shansoround/TaskSet_Runs",
+      "https://huggingface.co/datasets/shansoround/taskset_data",
+      "https://huggingface.co/datasets/zhqwqwq/NCPL-Pretraining-Logs",
+      "https://huggingface.co/datasets/zhqwqwq/NCPL-Pretraining-Logs/tree/main",
+      "https://huggingface.co/papers/2602.10300",
+      "https://huggingface.co/papers/2608.20965",
+      "https://icml.cc/virtual/2026/poster/64847",
+      "https://ismll.uni-hildesheim.de/pub/pdfs/Shayan_ECML_21.pdf",
+      "https://jeongho0715.github.io/posts/2509050001",
+      "https://lacuna.tiptreesystems.com/work/meta-learning-population-based-methods-for-reinforcement",
+      "https://lsds.doc.ic.ac.uk/sites/default/files/osr2019.pdf",
+      "https://m0rtzz.github.io/paper-notes/ICML2026/llm_efficiency/tuneahead_predicting_fine-tuning_performance_before_full_training_begins",
+      "https://mattwiemann.com/blog/2025/lode-scheduler",
+      "https://ml.informatik.uni-freiburg.de/profile/mueller",
+      "https://mlanthology.org/tmlr/2025/hog2025tmlr-metalearning",
+      "https://mlcommons.org/2023/11/mlc-algoperf-training-algorithms-competition",
+      "https://mlcommons.org/benchmarks/algorithms",
+      "https://neurips.cc/media/neurips-2024/Slides/98319.pdf",
+      "https://neurips.cc/virtual/2026/poster/155538",
+      "https://openaccess.thecvf.com/content/CVPR2026/papers/Li_DABO_Difficulty-Aware_Bayesian_Optimization_with_Diffusion-Learned_Priors_CVPR_2026_paper.pdf",
+      "https://openml.github.io/lcdb",
+      "https://openreview.net/forum?id=paQ0uu0m0D&referrer=%5Bthe+profile+of+Kaiyue+Wen%5D%28%2Fprofile%3Fid%3D%7EKaiyue_Wen1%29",
+      "https://openreview.net/pdf?id=ByxHJeBYDB",
+      "https://openreview.net/pdf?id=CulHdELJ1S",
+      "https://opt-ml.org/papers/2024/paper95.pdf",
+      "https://polaris02310.github.io/papers/counterfactual-world-models/paper.pdf",
+      "https://proceedings.iclr.cc/paper_files/paper/2026/file/12271b64c483ad8f6192eb6aaa102044-Paper-Conference.pdf",
+      "https://proceedings.iclr.cc/paper_files/paper/2026/file/f778e9efdb4392e56332d25647b87c09-Paper-Conference.pdf",
+      "https://proceedings.mlr.press/v202/ahuja23a.html",
+      "https://proceedings.mlr.press/v239/rezk23a/rezk23a.pdf",
+      "https://proceedings.mlr.press/v267/bordelon25a.html",
+      "https://proceedings.mlr.press/v267/wang25cx.html",
+      "https://proceedings.neurips.cc/paper_files/paper/2018/file/14c879f3f5d8ed93a09f6090d77c2cc3-Paper.pdf",
+      "https://researchgate.net/publication/395033096_Tune_My_Adam_Please",
+      "https://scispace.com/pdf/forecasting-deep-learning-dynamics-with-applications-to-1xt19pennx.pdf",
+      "https://semanticscholar.org/paper/Target-Independent-Micro-Interventions-for-Training/abda95af70c465195c7f3d1a4f48bf62534e19b5",
+      "https://slds-lmu.github.io/yahpo_gym",
+      "https://slds-lmu.github.io/yahpo_gym/frequently_asked.html",
+      "https://slds-lmu.github.io/yahpo_gym/getting_started.html",
+      "https://slds-lmu.github.io/yahpo_gym/yahpo_gym.html",
+      "https://strathprints.strath.ac.uk/94831/1/Smith-Wong-ASC-2025-Optimising-neural-network-hyperparameters-by-predicting-unseen-architectures.pdf",
+      "https://techxplore.com/news/2026-10-ai-agents-errors-software.html",
+      "https://theodorju.github.io/machine%20learning/hpo/tune-my-adam"
+    ]
+  },
+  "selected_claim_records": [
+    {
+      "source": "https://arxiv.org/html/2602.10300",
+      "name": "NCPL",
+      "evidence_type": "primary paper, methods and Table 1 inspected",
+      "claims": [
+        "Qwen3-1.7B numeric regression with MLP numerical embeddings and residual loss target",
+        "Configuration interactions explicitly studied",
+        "3225 training, 796 ID, 1109 OOD runs"
+      ],
+      "limits": [
+        "No observed live-prefix input or matched intervention-advantage objective",
+        "Unstable, diverged and terminated runs filtered",
+        "Marin and StepLaw loss targets differ",
+        "Reported results not reproduced"
+      ]
+    },
+    {
+      "source": "https://openreview.net/pdf?id=ByxHJeBYDB",
+      "name": "2019 training forecaster",
+      "evidence_type": "primary manuscript inspected through accessible mirror",
+      "claims": [
+        "Transformer models observations and changing hyperparameter schedules",
+        "Control policies trained in simulated training environment",
+        "10240 initial curves per task/architecture"
+      ],
+      "limits": [
+        "Acceptance status and usable official code release not established",
+        "Task-specific data; simulator throughput is not total-cost saving"
+      ]
+    },
+    {
+      "source": "https://arxiv.org/html/2509.23052v1",
+      "name": "LODE",
+      "evidence_type": "primary paper including Appendix A.3 and official code documentation",
+      "claims": [
+        "Five separate dataset/model predictors",
+        "100 trajectories per combination",
+        "Adaptive LR choice from observed metric history"
+      ],
+      "limits": [
+        "No universal cross-task transfer result",
+        "No full optimizer-state input"
+      ]
+    },
+    {
+      "source": "https://agl-kit.de/assets/pdf/paper/TMLR-MetaPB2-2025.pdf",
+      "name": "MetaPB2",
+      "evidence_type": "author-affiliated primary paper and official code",
+      "claims": [
+        "Historical-run transfer in online population hyperparameter adaptation"
+      ],
+      "limits": [
+        "RL tasks and aligned continuous search spaces",
+        "Population and adaptation compute must count"
+      ]
+    },
+    {
+      "source": "https://arxiv.org/html/2508.19733",
+      "name": "Adam-PFN",
+      "evidence_type": "primary paper and author explanation",
+      "claims": [
+        "Purpose-trained Transformer on 878 TaskSet tasks",
+        "Augmented into two million training curves",
+        "Probabilistic freeze-thaw HPO"
+      ],
+      "limits": [
+        "Fixed hyperparameter space",
+        "OOD advantage varies with budget",
+        "Public Adam-PFN checkpoint not established"
+      ]
+    },
+    {
+      "source": "https://arxiv.org/html/2609.08618",
+      "name": "L-State micro-interventions",
+      "evidence_type": "primary paper including Appendix J",
+      "claims": [
+        "Cross-family response prediction and action regret",
+        "Rank-4 LoRA; eight AdamW steps and 32 examples per target action",
+        "Four probes cost 32 steps and 128 training examples"
+      ],
+      "limits": [
+        "Optimizer moments reset",
+        "Short local adaptation, not long-horizon continuing pretraining",
+        "Probe training cost equals four target actions before reuse; better prediction is not proven net compute saving"
+      ]
+    },
+    {
+      "source": "https://arxiv.org/html/2606.17660",
+      "name": "TuneAhead",
+      "evidence_type": "primary paper",
+      "claims": [
+        "LightGBM on static descriptors and 100-step probe features",
+        "1300+ Qwen2.5-7B-Instruct runs",
+        "370-run test: 1.47 percentage-point RMSE; 95.1 percent within +/-3 points"
+      ],
+      "limits": [
+        "Restricted LoRA setting",
+        "No universal family/scale transfer demonstrated",
+        "Author-reported metrics"
+      ]
+    },
+    {
+      "source": "https://arxiv.org/html/2505.20221v1",
+      "name": "Gradient Flow Matching",
+      "evidence_type": "primary paper methods and experimental sections",
+      "claims": [
+        "Optimizer-aware future-weight prediction and architecture-transfer experiments"
+      ],
+      "limits": [
+        "Small/synthetic and CIFAR-10 workloads",
+        "Weight MSE differs from useful task performance",
+        "Not intervention ranking"
+      ]
+    },
+    {
+      "source": "https://arxiv.org/html/2611.01345",
+      "name": "Receiving-state and update dynamics",
+      "evidence_type": "primary paper, version dated November 5, 2026",
+      "claims": [
+        "Optimizer memory and receiving-state dependence",
+        "Explicit local predictor using formed update"
+      ],
+      "limits": [
+        "Not a learned corpus-scale long-horizon intervention surrogate"
+      ]
+    },
+    {
+      "source": "https://openaccess.thecvf.com/content/CVPR2026/papers/Li_DABO_Difficulty-Aware_Bayesian_Optimization_with_Diffusion-Learned_Priors_CVPR_2026_paper.pdf",
+      "name": "DABO",
+      "evidence_type": "official proceedings paper, methods and Table 2 inspected",
+      "claims": [
+        "120000 real training curves",
+        "75 evaluation settings",
+        "1000-step budget, ten seeds",
+        "Reported final normalized regret below ifBO on LCBench, PD1, TaskSet"
+      ],
+      "limits": [
+        "Source/task disjointness claimed but manifests not audited",
+        "Adam-PFN absent from comparator list",
+        "Code release not established",
+        "HPO allocation, not online recipe mutation"
+      ]
+    },
+    {
+      "source": "https://github.com/mlcommons/algorithmic-efficiency/blob/main/docs/DOCUMENTATION.md",
+      "name": "AlgoPerf",
+      "evidence_type": "official current documentation and release notes",
+      "claims": [
+        "Inspected documentation describes nine workloads and 4x A100",
+        "Time-to-validation-target with adaptation on clock"
+      ],
+      "limits": [
+        "Protocol changed from original paper",
+        "Some stale eight-workload wording remains",
+        "Pin release and harness; no benchmark run performed"
+      ]
+    },
+    {
+      "source": "https://neurips.cc/virtual/2026/poster/155538",
+      "name": "CA-HPO",
+      "evidence_type": "official abstract only",
+      "claims": [
+        "Abstract proposes intervention-invariant task representations"
+      ],
+      "limits": [
+        "No dated full manuscript, code, or pre-cutoff availability established",
+        "Poster scheduled December 9, after cutoff",
+        "Speedup claim excluded from core conclusions"
+      ]
+    }
+  ],
+  "ncpl_reported_final_loss_ood_mae": {
+    "source": "https://arxiv.org/html/2602.10300",
+    "location": "Table 1",
+    "rows": [
+      {
+        "predictor": "NCPL fine-tuned 1.7B",
+        "Marin": 0.0168,
+        "StepLaw": 0.0223
+      },
+      {
+        "predictor": "NCPL scratch 1.7B",
+        "Marin": 0.0207,
+        "StepLaw": 0.0225
+      },
+      {
+        "predictor": "NCPL scratch 135M",
+        "Marin": 0.0266,
+        "StepLaw": 0.0199
+      },
+      {
+        "predictor": "XGBoost",
+        "Marin": 0.0325,
+        "StepLaw": 0.0246
+      }
+    ],
+    "note": "Author-reported. Loss semantics differ by source. Reproduce grouped splits and preprocessing before comparison."
+  },
+  "dabo_reported_final_normalized_regret": {
+    "source": "https://openaccess.thecvf.com/content/CVPR2026/papers/Li_DABO_Difficulty-Aware_Bayesian_Optimization_with_Diffusion-Learned_Priors_CVPR_2026_paper.pdf",
+    "location": "Table 2",
+    "rows": [
+      {
+        "suite": "LCBench",
+        "DABO": 0.014,
+        "ifBO": 0.016
+      },
+      {
+        "suite": "PD1",
+        "DABO": 0.028,
+        "ifBO": 0.034
+      },
+      {
+        "suite": "TaskSet",
+        "DABO": 0.039,
+        "ifBO": 0.044
+      }
+    ],
+    "note": "Author-reported under the paper protocol, not independently reproduced or a universal current leaderboard."
+  },
+  "derived_pilot_work_estimates": {
+    "source": "/workspace/td-model/docs/experiment-plan.md",
+    "reused_control_per_parent": 13,
+    "reused_control_32_parents": 416,
+    "independent_control_per_parent": 14.5,
+    "independent_control_32_parents": 464,
+    "unit": "normalized full-parent token-work equivalents",
+    "assumptions": [
+      "Equal terminal horizon within each parent",
+      "Constant per-token cost approximation within each parent",
+      "Original no-change continuation reusable only after equivalence verification",
+      "Exclude evaluation, checkpoint I/O, setup, and throughput differences"
+    ],
+    "status": "Derived estimate, not measured GPU hours"
+  },
+  "referenced_sources": [
+    {
+      "url": "https://openreview.net/pdf?id=ByxHJeBYDB",
+      "labels": [
+        "Forecasting Deep Learning Dynamics, 2019"
+      ]
+    },
+    {
+      "url": "https://scispace.com/pdf/forecasting-deep-learning-dynamics-with-applications-to-1xt19pennx.pdf",
+      "labels": [
+        "Readable manuscript"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2509.23052v1",
+      "labels": [
+        "LODE"
+      ]
+    },
+    {
+      "url": "https://github.com/SampsonML/DynamicLearningRateLODE",
+      "labels": [
+        "Code"
+      ]
+    },
+    {
+      "url": "https://agl-kit.de/assets/pdf/paper/TMLR-MetaPB2-2025.pdf",
+      "labels": [
+        "MetaPB2"
+      ]
+    },
+    {
+      "url": "https://github.com/automl/MetaPB2",
+      "labels": [
+        "Code"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2508.19733",
+      "labels": [
+        "Adam-PFN"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2602.10300",
+      "labels": [
+        "NCPL",
+        "NCPL Table 1"
+      ]
+    },
+    {
+      "url": "https://github.com/zhqwqwq/Configuration-to-Performance-Scaling-Law",
+      "labels": [
+        "code"
+      ]
+    },
+    {
+      "url": "https://huggingface.co/datasets/zhqwqwq/NCPL-Pretraining-Logs",
+      "labels": [
+        "data",
+        "NCPL logs"
+      ]
+    },
+    {
+      "url": "https://huggingface.co/OptimizerStudy/NCPL-final",
+      "labels": [
+        "weights"
+      ]
+    },
+    {
+      "url": "https://openaccess.thecvf.com/content/CVPR2026W/CVPR-NAS26/papers/Kochnev_NNGPT_Rethinking_AutoML_with_Large_Language_Models_CVPRW_2026_paper.pdf",
+      "labels": [
+        "NNGPT"
+      ]
+    },
+    {
+      "url": "https://github.com/ABrain-One/NN-GPT",
+      "labels": [
+        "Code"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2609.08618",
+      "labels": [
+        "L-State micro-interventions"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2606.17660",
+      "labels": [
+        "TuneAhead"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2505.20221v1",
+      "labels": [
+        "Gradient Flow Matching"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2611.01345",
+      "labels": [
+        "Receiving-state and update dynamics"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2610.13991v2",
+      "labels": [
+        "Predict Before You Modify"
+      ]
+    },
+    {
+      "url": "https://github.com/google-research/google-research/blob/master/task_set/README.md",
+      "labels": [
+        "TaskSet"
+      ]
+    },
+    {
+      "url": "https://github.com/automl/LCBench",
+      "labels": [
+        "Full LCBench"
+      ]
+    },
+    {
+      "url": "https://slds-lmu.github.io/yahpo_gym/frequently_asked.html",
+      "labels": [
+        "YAHPO's FAQ"
+      ]
+    },
+    {
+      "url": "https://github.com/google-research/hyperbo/",
+      "labels": [
+        "PD1 / HyperBO"
+      ]
+    },
+    {
+      "url": "https://github.com/slds-lmu/yahpo_gym",
+      "labels": [
+        "YAHPO Gym"
+      ]
+    },
+    {
+      "url": "https://github.com/automl/HPOBench/",
+      "labels": [
+        "HPOBench"
+      ]
+    },
+    {
+      "url": "https://github.com/EleutherAI/pythia",
+      "labels": [
+        "Pythia"
+      ]
+    },
+    {
+      "url": "https://github.com/epfml/llm-optimizer-benchmark",
+      "labels": [
+        "EPFL's LLM optimizer benchmark"
+      ]
+    },
+    {
+      "url": "https://github.com/mlcommons/algorithmic-efficiency/blob/main/docs/DOCUMENTATION.md",
+      "labels": [
+        "AlgoPerf"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2603.08640v1",
+      "labels": [
+        "PostTrainBench"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2603.01712",
+      "labels": [
+        "FT-Dojo"
+      ]
+    },
+    {
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Li_DABO_Difficulty-Aware_Bayesian_Optimization_with_Diffusion-Learned_Priors_CVPR_2026_paper.pdf",
+      "labels": [
+        "DABO's CVPR 2026 paper"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2509.01440",
+      "labels": [
+        "EPFL's study"
+      ]
+    },
+    {
+      "url": "https://github.com/mlcommons/algorithmic-efficiency/releases",
+      "labels": [
+        "release notes"
+      ]
+    },
+    {
+      "url": "https://proceedings.mlr.press/v239/rezk23a/rezk23a.pdf",
+      "labels": [
+        "Independent evaluation of VeLO"
+      ]
+    },
+    {
+      "url": "https://neurips.cc/virtual/2026/poster/155538",
+      "labels": [
+        "CA-HPO conference abstract"
+      ]
+    }
+  ],
+  "claim_boundaries": [
+    "No guarantee of exhaustive coverage or first invention",
+    "Proposed architectures and research gaps are hypotheses",
+    "Controlled branch labels are distinct from passive curve logs",
+    "Full checkpoint restoration does not imply sufficient predictor features",
+    "Same-input/data predictor comparisons separate representation gains from information access",
+    "Published forecasting, HPO, intervention, and agent benchmark scores are not interchangeable"
+  ]
+}

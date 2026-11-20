@@ -1,0 +1,85 @@
+{
+  "note": "Historical CPU experiments and engineering checks. No GPU scientific validation has run.",
+  "reports": [
+    {
+      "report": "reports/cloud-2026-11-19/baseline-intervention-validation/corpus/manifest.json",
+      "sha256": "4c85ba5ef37147287c13c7611ca83eb3730a4ccca13c377168df4312397d6fe4",
+      "source": "runs/baseline-intervention-validation/corpus/manifest.json"
+    },
+    {
+      "report": "reports/cloud-2026-11-19/baseline-intervention-validation/experiment/report.json",
+      "sha256": "48e00ef808a81b667a736c266034574dbbb431d9290b74a665fc9968baa0ddb9",
+      "source": "runs/baseline-intervention-validation/experiment/report.json"
+    },
+    {
+      "report": "reports/cloud-2026-11-19/branch-cuda-prep-cpu-check/manifest.json",
+      "sha256": "f6bbac9eebaf3d4131bc2dd27b2085725c4c8cb92d8271e7a05ff6cf86acac17",
+      "source": "runs/branch-cuda-prep-cpu-check/manifest.json"
+    },
+    {
+      "report": "reports/cloud-2026-11-19/branch-cuda-prep-cpu-check/verification.json",
+      "sha256": "70c52941ab4669054cd809da024abe94ba1857633a86005b38b511483915dc54",
+      "source": "runs/branch-cuda-prep-cpu-check/verification.json"
+    },
+    {
+      "report": "reports/cloud-2026-11-19/branch-grid-smoke/manifest.json",
+      "sha256": "b3615d5c1701dab513c419eaa15f18090ef774df7e66b0e59c6424744bd42ce4",
+      "source": "runs/branch-grid-smoke/manifest.json"
+    },
+    {
+      "report": "reports/cloud-2026-11-19/branch-grid-smoke/verification.json",
+      "sha256": "69bc13d500a84556541dde9f338ef794d09eda64caf1bcec69d22ab8e6adde81",
+      "source": "runs/branch-grid-smoke/verification.json"
+    },
+    {
+      "report": "reports/cloud-2026-11-19/branch-matrix-smoke/manifest.json",
+      "sha256": "779f681570f876184cadfbc93d1cc769a1f6fa3e90df372fd0a67d4caf4114bc",
+      "source": "runs/branch-matrix-smoke/manifest.json"
+    },
+    {
+      "report": "reports/cloud-2026-11-19/branch-matrix-smoke/verification.json",
+      "sha256": "69bc13d500a84556541dde9f338ef794d09eda64caf1bcec69d22ab8e6adde81",
+      "source": "runs/branch-matrix-smoke/verification.json"
+    },
+    {
+      "report": "reports/cloud-2026-11-19/branch-smoke/manifest.json",
+      "sha256": "b8b88b5ae104f40eb330d3577743b69c3a3d4143fee193e822549e69a074b2fd",
+      "source": "runs/branch-smoke/manifest.json"
+    },
+    {
+      "report": "reports/cloud-2026-11-19/branch-smoke/verification.json",
+      "sha256": "69bc13d500a84556541dde9f338ef794d09eda64caf1bcec69d22ab8e6adde81",
+      "source": "runs/branch-smoke/verification.json"
+    },
+    {
+      "report": "reports/cloud-2026-11-19/branch-smoke-accounted/manifest.json",
+      "sha256": "286c84f4a23f7516109bcfd7b949973f096fd0c4d3a53049aa7277d8caa33d18",
+      "source": "runs/branch-smoke-accounted/manifest.json"
+    },
+    {
+      "report": "reports/cloud-2026-11-19/branch-smoke-accounted/verification.json",
+      "sha256": "69bc13d500a84556541dde9f338ef794d09eda64caf1bcec69d22ab8e6adde81",
+      "source": "runs/branch-smoke-accounted/verification.json"
+    },
+    {
+      "report": "reports/cloud-2026-11-19/gpu-poc-realtext-smoke/manifest.json",
+      "sha256": "d643feda05cc4f29b6f1ac8b386ca9aa6af00f611f16b79cc0290693fc4b742d",
+      "source": "runs/gpu-poc-realtext-smoke/manifest.json"
+    },
+    {
+      "report": "reports/cloud-2026-11-19/gpu-poc-realtext-smoke/verification.json",
+      "sha256": "db873ca6830b32a4368ea42437ecf9e11a3e7657f743bd4d240615278bf3b529",
+      "source": "runs/gpu-poc-realtext-smoke/verification.json"
+    },
+    {
+      "report": "reports/cloud-2026-11-19/ncpl-baselines/report.json",
+      "sha256": "c84579cf218019fc124a1a328a5ee49be448643630fec9735e3fc129ed15902b",
+      "source": "runs/ncpl-baselines/report.json"
+    },
+    {
+      "report": "reports/cloud-2026-11-19/public-config-baselines/report.json",
+      "sha256": "8248d00bf3b05fdbcfe7143c854191e90e9096d0754335cad98a46cfa6e74fae",
+      "source": "runs/public-config-baselines/report.json"
+    }
+  ]
+}

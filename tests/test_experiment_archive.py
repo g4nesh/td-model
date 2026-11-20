@@ -1,0 +1,79 @@
+import importlib.util
+import json
+from pathlib import Path
+
+import pytest
+
+pytest.importorskip("zstandard")
+spec = importlib.util.spec_from_file_location("experiment_archive", Path(__file__).resolve().parents[1] / "scripts" / "experiment_archive.py")
+archive = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(archive)
+
+
+def fixture(tmp_path):
+    source, output = tmp_path / "source", tmp_path / "bundle"
+    (source / "data").mkdir(parents=True)
+    (source / "runs" / "test").mkdir(parents=True)
+    (source / "data" / "records.jsonl").write_text('{"value":1}\n')
+    (source / "runs" / "test" / "model.bin").write_bytes(bytes(range(256)))
+    snapshot = archive.pack(source, output, "test-snapshot")
+    manifest = json.loads((output / snapshot["files_manifest"]).read_text())
+    return source, output, snapshot, manifest
+
+
+def test_full_restore_and_idempotent_resume(tmp_path):
+    source, output, snapshot, manifest = fixture(tmp_path)
+    target = tmp_path / "target"
+    target.mkdir()
+    first = archive.restore(target, output, snapshot, manifest)
+    assert first["files_created"] == first["files_verified"] == 2
+    for row in manifest["files"]:
+        assert archive.sha(target / row["path"]) == archive.sha(source / row["path"])
+    assert archive.restore(target, output, snapshot, manifest)["files_created"] == 0
+
+
+def test_conflicting_local_artifact_is_preserved(tmp_path):
+    _, output, snapshot, manifest = fixture(tmp_path)
+    target = tmp_path / "target"
+    (target / "data").mkdir(parents=True)
+    existing = target / "data" / "records.jsonl"
+    existing.write_text("user work")
+    with pytest.raises(FileExistsError):
+        archive.restore(target, output, snapshot, manifest)
+    assert existing.read_text() == "user work"
+
+
+def test_corrupt_part_is_rejected(tmp_path):
+    _, output, snapshot, manifest = fixture(tmp_path)
+    (output / snapshot["parts"][0]["name"]).write_bytes(b"bad")
+    with pytest.raises(ValueError, match="Corrupt"):
+        archive.restore(tmp_path / "target", output, snapshot, manifest)
+
+
+@pytest.mark.parametrize("name", ["../outside", "/tmp/outside", "data/../../outside", "credentials/key"])
+def test_path_traversal_rejected(tmp_path, name):
+    with pytest.raises(ValueError, match="Unsafe"):
+        archive.destination(tmp_path, name)
+
+
+def test_destination_symlink_rejected(tmp_path):
+    (tmp_path / "data").symlink_to(tmp_path.parent, target_is_directory=True)
+    with pytest.raises(ValueError, match="Symlink"):
+        archive.destination(tmp_path, "data/stolen")
+
+
+def test_file_added_during_pack_cannot_be_silently_omitted(tmp_path, monkeypatch):
+    source = tmp_path / "source"
+    (source / "runs").mkdir(parents=True)
+    (source / "runs" / "first.json").write_text("{}")
+    real_add = archive.tarfile.TarFile.add
+
+    def add_and_create_run(self, *args, **kwargs):
+        result = real_add(self, *args, **kwargs)
+        (source / "runs" / "new-result.json").write_text('{"new":true}')
+        return result
+
+    monkeypatch.setattr(archive.tarfile.TarFile, "add", add_and_create_run)
+    with pytest.raises(RuntimeError, match="changed during packing"):
+        archive.pack(source, tmp_path / "bundle", "changed-source")
+    assert not (source / "catalog" / "artifact_snapshots" / "changed-source.json").exists()

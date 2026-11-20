@@ -1,0 +1,40 @@
+test_archive_fixture_end_to_end_and_no_overwrite (test_ingest_benchmarks.IngestBenchmarkTests.test_archive_fixture_end_to_end_and_no_overwrite) ... ok
+test_byte_cap_checked_before_network (test_ingest_benchmarks.IngestBenchmarkTests.test_byte_cap_checked_before_network) ... ok
+test_download_cap_never_leaves_artifact (test_ingest_benchmarks.IngestBenchmarkTests.test_download_cap_never_leaves_artifact) ... ok
+test_invalid_points_audited_failed_run_kept (test_ingest_benchmarks.IngestBenchmarkTests.test_invalid_points_audited_failed_run_kept) ... ok
+test_json_stream_crosses_chunk_boundaries (test_ingest_benchmarks.IngestBenchmarkTests.test_json_stream_crosses_chunk_boundaries) ... ok
+test_metric_units_and_epoch_labels_preserved (test_ingest_benchmarks.IngestBenchmarkTests.test_metric_units_and_epoch_labels_preserved) ... ok
+test_number_at_read_boundary (test_ingest_benchmarks.IngestBenchmarkTests.test_number_at_read_boundary) ... ok
+test_seed_and_metric_siblings_share_group (test_ingest_benchmarks.IngestBenchmarkTests.test_seed_and_metric_siblings_share_group) ... ok
+test_unaligned_array_not_silently_truncated (test_ingest_benchmarks.IngestBenchmarkTests.test_unaligned_array_not_silently_truncated) ... ok
+test_derived_data_are_not_measurements (test_ingest_delphi.DelphiTests.test_derived_data_are_not_measurements) ... ok
+test_failure_retained_as_failure (test_ingest_delphi.DelphiTests.test_failure_retained_as_failure) ... ok
+test_fixture_deduplicates_figures_and_tracks_exclusions (test_ingest_delphi.DelphiTests.test_fixture_deduplicates_figures_and_tracks_exclusions) ... ok
+test_hparam_preserves_unknown_size_and_authoritative_identifier (test_ingest_delphi.DelphiTests.test_hparam_preserves_unknown_size_and_authoritative_identifier) ... ok
+test_seeds_group_without_using_observed_compute (test_ingest_delphi.DelphiTests.test_seeds_group_without_using_observed_compute) ... ok
+test_corrupt_curves_rejected (test_ingest_ncpl.NCPLTests.test_corrupt_curves_rejected) ... ok
+test_download_caps_stream_and_leaves_no_partial_artifact (test_ingest_ncpl.NCPLTests.test_download_caps_stream_and_leaves_no_partial_artifact) ... ok
+test_full_fixture_ingestion_audits_rejects_and_refuses_overwrite (test_ingest_ncpl.NCPLTests.test_full_fixture_ingestion_audits_rejects_and_refuses_overwrite) ... ok
+test_seeds_group_together_and_metrics_remain_distinct (test_ingest_ncpl.NCPLTests.test_seeds_group_together_and_metrics_remain_distinct) ... ok
+test_audit_reports_shared_passages_and_rejects_identical_splits (test_textdata.TextDataTests.test_audit_reports_shared_passages_and_rejects_identical_splits) ... ok
+test_existing_directory_is_never_overwritten (test_textdata.TextDataTests.test_existing_directory_is_never_overwritten) ... ok
+test_invalid_or_empty_rows_fail (test_textdata.TextDataTests.test_invalid_or_empty_rows_fail) ... ok
+test_preserves_headings_unicode_and_empty_rows (test_textdata.TextDataTests.test_preserves_headings_unicode_and_empty_rows) ... ok
+test_booleans_cannot_be_numbers (test_validate_protocol.ProtocolValidationTests.test_booleans_cannot_be_numbers) ... ok
+test_cli_rejects_duplicate_keys_and_nonfinite_json (test_validate_protocol.ProtocolValidationTests.test_cli_rejects_duplicate_keys_and_nonfinite_json) ... ok
+test_complete_fixture_passes_structural_checks_only (test_validate_protocol.ProtocolValidationTests.test_complete_fixture_passes_structural_checks_only) ... ok
+test_counts_and_work_are_derived (test_validate_protocol.ProtocolValidationTests.test_counts_and_work_are_derived) ... ok
+test_date_requires_canonical_iso_format (test_validate_protocol.ProtocolValidationTests.test_date_requires_canonical_iso_format) ... ok
+test_exact_budget_arithmetic_and_large_json_integers (test_validate_protocol.ProtocolValidationTests.test_exact_budget_arithmetic_and_large_json_integers) ... ok
+test_frozen_requires_complete_successful_integrity (test_validate_protocol.ProtocolValidationTests.test_frozen_requires_complete_successful_integrity) ... ok
+test_group_allocations_do_not_disappear_or_exceed_total (test_validate_protocol.ProtocolValidationTests.test_group_allocations_do_not_disappear_or_exceed_total) ... ok
+test_invalid_numeric_values (test_validate_protocol.ProtocolValidationTests.test_invalid_numeric_values) ... ok
+test_malformed_objects_and_unknown_keys (test_validate_protocol.ProtocolValidationTests.test_malformed_objects_and_unknown_keys) ... ok
+test_no_change_and_grid_invariants (test_validate_protocol.ProtocolValidationTests.test_no_change_and_grid_invariants) ... ok
+test_template_is_valid_but_not_frozen (test_validate_protocol.ProtocolValidationTests.test_template_is_valid_but_not_frozen) ... ok
+test_update_boundaries_and_budget_reserve (test_validate_protocol.ProtocolValidationTests.test_update_boundaries_and_budget_reserve) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 0.133s
+
+OK

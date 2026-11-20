@@ -1,0 +1,63 @@
+Obtaining file:///workspace/td-model-20261120
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Requirement already satisfied: numpy<3,>=1.26 in /usr/local/lib/python3.12/dist-packages (from td-model==0.1.0) (2.5.4)
+Collecting scikit-learn<2,>=1.4 (from td-model==0.1.0)
+  Downloading scikit_learn-1.9.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.3 kB)
+Collecting joblib<2,>=1.3 (from td-model==0.1.0)
+  Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting pyarrow<25,>=15 (from td-model==0.1.0)
+  Downloading pyarrow-24.0.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (3.0 kB)
+Collecting pytest<10,>=8 (from td-model==0.1.0)
+  Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting zstandard<1,>=0.23 (from td-model==0.1.0)
+  Downloading zstandard-0.25.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.3 kB)
+Collecting cloudpickle>=3.0 (from joblib<2,>=1.3->td-model==0.1.0)
+  Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+Collecting iniconfig>=2 (from pytest<10,>=8->td-model==0.1.0)
+  Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Requirement already satisfied: packaging>=24 in /usr/local/lib/python3.12/dist-packages (from pytest<10,>=8->td-model==0.1.0) (26.3)
+Collecting pluggy<2,>=1.6 (from pytest<10,>=8->td-model==0.1.0)
+  Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Requirement already satisfied: pygments>=2.15 in /usr/local/lib/python3.12/dist-packages (from pytest<10,>=8->td-model==0.1.0) (2.21.0)
+Collecting scipy>=1.10.0 (from scikit-learn<2,>=1.4->td-model==0.1.0)
+  Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.4/62.4 kB 6.3 MB/s eta 0:00:00
+Collecting narwhals>=2.0.1 (from scikit-learn<2,>=1.4->td-model==0.1.0)
+  Downloading narwhals-2.29.0-py3-none-any.whl.metadata (15 kB)
+Collecting threadpoolctl>=3.5.0 (from scikit-learn<2,>=1.4->td-model==0.1.0)
+  Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 306.1/306.1 kB 27.6 MB/s eta 0:00:00
+Downloading pyarrow-24.0.0-cp312-cp312-manylinux_2_28_x86_64.whl (48.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 48.9/48.9 MB 88.8 MB/s eta 0:00:00
+Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 411.8/411.8 kB 78.0 MB/s eta 0:00:00
+Downloading scikit_learn-1.9.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (9.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.2/9.2 MB 126.2 MB/s eta 0:00:00
+Downloading zstandard-0.25.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (5.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.5/5.5 MB 121.6 MB/s eta 0:00:00
+Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Downloading narwhals-2.29.0-py3-none-any.whl (501 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 501.7/501.7 kB 93.1 MB/s eta 0:00:00
+Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 107.6 MB/s eta 0:00:00
+Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+Checking if build backend supports build_editable: started
+Checking if build backend supports build_editable: finished with status 'done'
+Building wheels for collected packages: td-model
+  Building editable for td-model (pyproject.toml): started
+  Building editable for td-model (pyproject.toml): finished with status 'done'
+  Created wheel for td-model: filename=td_model-0.1.0-0.editable-py3-none-any.whl size=3093 sha256=c422ab0fd74a9f4fd6fda938187ca85d1e40099ce9da26f208ebf84320e174a9
+  Stored in directory: /tmp/pip-ephem-wheel-cache-rsz_ctx7/wheels/27/c1/90/26bba8d2fbf932998feefcebd51e3a223f7b117889cef64dc1
+Successfully built td-model
+Installing collected packages: zstandard, threadpoolctl, scipy, pyarrow, pluggy, narwhals, iniconfig, cloudpickle, pytest, joblib, scikit-learn, td-model
+Successfully installed cloudpickle-3.1.3 iniconfig-2.3.1 joblib-1.6.0 narwhals-2.29.0 pluggy-1.7.0 pyarrow-24.0.0 pytest-9.2.0 scikit-learn-1.9.1 scipy-1.18.1 td-model-0.1.0 threadpoolctl-3.8.0 zstandard-0.25.0

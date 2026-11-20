@@ -63,6 +63,21 @@ apply to local and cloud tasks, including later sessions.
   validation or evidence of resource authorization. The authorized exploratory
   GPU study is documented separately in docs/gpu-poc-runbook.md.
 
+## Container workflow
+
+Use the existing GPU provider container when available. Create a project-local
+virtual environment with `python3 -m venv --system-site-packages .venv` to reuse
+its verified CUDA PyTorch installation, and install project extras there. Record
+the actual Python/PyTorch/CUDA versions and run CUDA restoration tests before
+profiling. Do not install system packages on the Mac or replace the pod runtime.
+
+For a fresh development container, use `docker build -t td-model .` and
+`docker run --rm td-model`. The default Python image is for CPU checks.
+`BASE_IMAGE` can select an already verified CUDA PyTorch image on a GPU host;
+run it with `--gpus device=0`. Mount data and outputs explicitly rather than
+embedding them in the image. The November 20 pod setup reuses the provider
+container; building this Dockerfile is a separate, currently unverified path.
+
 ## Checks
 
 For implementation changes run the meaningful suite, including checkpoint

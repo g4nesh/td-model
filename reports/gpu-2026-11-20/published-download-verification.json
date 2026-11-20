@@ -1,0 +1,11 @@
+{
+  "verified_at_utc": "2026-11-20T20:40:48.423459+00:00",
+  "status": "passed",
+  "release_url": "https://github.com/g4nesh/td-model/releases/tag/gpu-poc-2026-11-20",
+  "fresh_download_sha256": {
+    "gpu-poc-2026-11-20.json": "e6ec40c263994129b8a2bc216fc0789303a17afeb3babbdad0c4baed623ee174",
+    "gpu-poc-2026-11-20.files.json": "6aa68d13561ad810985a8b0c53431adc1bd2d2abf124fecbb243d6f4b9046cb0",
+    "experiments.tar.zst.part-0000": "a3aacf0a603916810a805d665397a418a7341b14af2d1fed9c83f30e2da4cf18"
+  },
+  "scope": "Fresh download of both manifests and first archive part. Separately, publication receipt verifies server SHA256 and size for all 236 assets; full local snapshot restore verifies all 1291 files."
+}

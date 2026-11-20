@@ -26,11 +26,13 @@
   "local_restoration": "reports/gpu-2026-11-20/gpu-restore-receipt.json",
   "local_inference_verification": "reports/gpu-2026-11-20/local-inference-verification.json",
   "artifact_snapshot": "gpu-poc-2026-11-20",
-  "publication_status": "pending",
+  "publication_status": "published_and_server_hash_verified",
   "limitations": [
     "Only two recipe groups in the fully unseen-recipe cohorts at each scale.",
     "One text domain and one architecture family; no broad transfer claim.",
     "No calibrated intervals, online control, agent experiment, or training-compute savings measured.",
     "Local fixed-protocol data-flow separation is not external preregistration."
-  ]
+  ],
+  "publication_receipt": "catalog/artifact_snapshots/gpu-poc-2026-11-20.published.json",
+  "release_url": "https://github.com/g4nesh/td-model/releases/tag/gpu-poc-2026-11-20"
 }

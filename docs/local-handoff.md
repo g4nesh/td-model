@@ -22,23 +22,31 @@ git pull --ff-only origin main
 python3 scripts/local_handoff.py
 ```
 
-Use Python 3.11 or newer; `python3.12` can replace `python3` if needed. Git LFS
-must be installed (`brew install git-lfs` on a Mac using Homebrew), and Git must
-be able to read the private repository. The script checks that access first,
-creates a local `.venv`, installs the project dependencies, and downloads the
-snapshot named in `catalog/artifact_snapshots/latest.json`. It uses existing Git
-credentials; no tokens are embedded in code or archive URLs. The artifact branch
-is `artifacts/cloud-handoff-2026-11-19`, pinned by its exact commit in the
-publication receipt. Main contains metadata and reports; archive parts live in
-Git LFS on the separate artifact branch.
+Use Python 3.11 or newer; `python3.12` can replace `python3` if needed. The current
+snapshot uses an authenticated GitHub CLI (`gh`) with access to the private
+repository. The script checks access first, creates a local `.venv`, installs
+project dependencies, and restores the tag in `catalog/artifact_snapshots/latest.json`.
+Use `--skip-install` when the existing environment is already configured. No
+tokens are embedded in code or archive URLs.
 
-The snapshot contains **825 files and 8,252,093,868 bytes** from the complete
-cloud `data/` and `runs/` directories, including raw public source downloads,
-both old and current corpus builds, fitted predictors, predictions, checkpoints,
-profiles, smoke runs, and manifests. All are preserved. The active scientific
-corpus remains `data/consortium-v2`; older outputs are historical, not extra
-independent examples. Approximately 12 GB of free space is useful for restored
-files, download parts, extraction staging, and the Python environment.
+The default [gpu-poc-2026-11-20 release](https://github.com/g4nesh/td-model/releases/tag/gpu-poc-2026-11-20)
+contains **1,291 files and 10,795,738,203 raw bytes**: all 825 historical files
+plus 466 files from the completed GPU study. Its 234 compressed parts total
+3,912,980,136 bytes. All 236 release assets, including both metadata files,
+passed GitHub server SHA256 and byte-count verification. Main tracks the
+immutable manifests, publication receipt, and readable results; large parts
+are release assets.
+
+The snapshot includes raw public downloads, old/current corpus builds, fitted
+predictors, frozen predictions, every checkpoint, profiles, smoke runs, GPU
+outputs, and manifests. The active public corpus remains `data/consortium-v2`;
+older outputs are historical, not extra independent examples. Allow roughly
+18 GB free for a fresh restore, download parts, extraction staging, and the
+environment. Packing and restoration avoid duplicate assembled archives.
+
+The historical tag `cloud-handoff-2026-11-19` remains available through Git LFS
+on `artifacts/cloud-handoff-2026-11-19`, pinned by its publication receipt. Git
+LFS is required only when explicitly restoring that older transport.
 
 Every archive part, the combined compressed stream, and every restored file is
 SHA256 checked. All parts and the combined hash are verified before extraction;
@@ -69,8 +77,10 @@ authorized the open web terminal; its authenticated terminal and Jupyter
 service work. Do not assume SSH authorization has been fixed. Credentials and
 authenticated browser URLs are deliberately omitted from this repository.
 
-The local checkout, analysis environment, and all 825 historical artifact files
-are now restored and verified. The GPU checkout is isolated at
+The local checkout, analysis environment, all 825 historical artifact files,
+and all 466 new GPU files are restored and verified. The complete 1,291-file
+snapshot also passed an end-to-end restore check against the local files.
+The GPU checkout was isolated at
 `/workspace/td-model-20261120`, with `runs/gpu-poc-20261120` as its active study.
 CUDA checks, profiling, all 48 parents/288 branches, and fixed evaluation
 completed successfully. The selected predictor did not outperform the constant

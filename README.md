@@ -20,6 +20,7 @@ Positive values mean the intervention helps. Inputs would include configuration,
 
 - [Local handoff and GitHub synchronization](docs/local-handoff.md)
 - [November 20 GPU execution and local restoration receipts](reports/gpu-2026-11-20/README.md)
+- [Complete private artifact snapshot: all historical and GPU files](https://github.com/g4nesh/td-model/releases/tag/gpu-poc-2026-11-20)
 - [Experiment runbook and commands](docs/experiment-runbook.md)
 - [Checkpoint branching contract](docs/branching-protocol.md)
 - [Confirmatory statistical analysis](docs/statistical-analysis.md)

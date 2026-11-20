@@ -151,9 +151,20 @@ The complete historical-plus-GPU snapshot `gpu-poc-2026-11-20` is prepared and
 locally verified: 1,291 files, 10,795,738,203 raw bytes, and 234 compressed parts
 totaling 3,912,980,136 bytes. Its stream SHA256 is
 `c48d4fdacfde409cd41f447791af52d16991adea46ca0850f669b66eaa3af9c0`.
-GitHub publication remains pending at this checkpoint. GPU
-training and local preservation are finished; the pod is no longer needed for
-this study and has not been stopped by the assistant.
+The [private GitHub release](https://github.com/g4nesh/td-model/releases/tag/gpu-poc-2026-11-20)
+is published. All 236 assets (234 parts and two metadata files) matched GitHub
+server SHA256 values and byte counts; see the [publication receipt](../../catalog/artifact_snapshots/gpu-poc-2026-11-20.published.json)
+and `publication.log`. The default restore pointer now selects this snapshot.
+The full compressed snapshot also passed an end-to-end local restore check:
+all 1,291 files matched and no existing file needed replacement. See
+`full-snapshot-restore-verification.json`.
+Both published manifests and the first archive part were independently
+downloaded and SHA256-checked through the private release route; see
+`published-download-verification.json`. The remaining parts have the complete
+server-side hash verification recorded above.
+
+GPU training and local preservation are finished; the pod is no longer needed
+for this study and has not been stopped by the assistant.
 
 The first full pack ran out of local disk while duplicating its compressed
 archive into upload parts. No raw experiment files were lost or changed.

@@ -1,0 +1,90 @@
+{
+  "base_config": {
+    "actions": {
+      "lr_multipliers": [
+        0.5,
+        1.0,
+        2.0
+      ],
+      "wd_multipliers": [
+        1.0
+      ]
+    },
+    "checkpoints": [
+      0.3,
+      0.6
+    ],
+    "data": {
+      "kind": "text",
+      "license": "CC-BY-SA-3.0; see dataset source card",
+      "name": "wikitext-2-raw-v1",
+      "test_path": "/workspace/td-model-20261120/data/gpu-poc-text/test.txt",
+      "train_path": "/workspace/td-model-20261120/data/gpu-poc-text/train.txt",
+      "validation_path": "/workspace/td-model-20261120/data/gpu-poc-text/validation.txt"
+    },
+    "device": "cuda:0",
+    "model": {
+      "context_length": 256,
+      "dropout": 0.1,
+      "heads": 4,
+      "layers": 4,
+      "width": 128
+    },
+    "optimizer": {
+      "betas": [
+        0.9,
+        0.95
+      ],
+      "clip_norm": 1.0,
+      "learning_rate": 0.0006,
+      "weight_decay": 0.1
+    },
+    "precision": "float32",
+    "seed": 0,
+    "threads": 2,
+    "training": {
+      "batch_size": 8,
+      "eval_batches": 16,
+      "eval_every": 50,
+      "final_lr_ratio": 0.1,
+      "steps": 1000,
+      "warmup_steps": 50
+    },
+    "verification_atol": 0.0
+  },
+  "budget_seconds": 14400,
+  "data_sha256": {
+    "test": "7952b062817620ac99b47296dc945942b55068d0e85baf1f95f300c7ad1480ef",
+    "train": "57f3eb280cfe78d8cebe3aa76d7416607845416e22464dd9709ccb487f8d7b92",
+    "validation": "fbf387067edf87fc0f11e8cc1708be8ff6c944f6eeb98c1e34140c8a95629a00"
+  },
+  "implementation_sha256": {
+    "__init__.py": "456e95bbd301ac39fbc3145cb456d81627e55a52cfcb707934d3c1ea58fb5991",
+    "__main__.py": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4",
+    "baselines.py": "c0ce7cfa02b9445cb290c118d3f26f1e2cf8abd92ab8172cdedaea0774215a42",
+    "branching.py": "3bf08c51de2bdde82a041fb2777d1974f56a841902c05fff5d05d806a2d0e360",
+    "cli.py": "9f6eed522b633e1127647f6ec2359bc41369a22cc7eea42b3039fbbb500a1eb9",
+    "corpus.py": "eb5373f9476215ce76ce50a25fe9256c33918297276cb5521088c38d5b0f0e6c",
+    "gpu_poc.py": "9f5a9985ab981a684f4547b586bd87fb0e16f9f760015a602bc271f77cb21d16",
+    "ingest_benchmarks.py": "3709cc661d19ddf96707f18171e1b39211f0d81abb96092aaefc39fef490ac47",
+    "ingest_delphi.py": "a279dd08a47936af4942a1923d8d19e5b4af5cfa6b9e59e0a79b48a52a51cc10",
+    "ingest_ncpl.py": "addb0d400891c2502972b8bb6f9f121c674011d2fdd755a79d5b6ff177d6a138",
+    "poc_evaluation.py": "6f0c85c76174cb4fbdafbc4354ce592652b81f5951b36af95412e89611f2d570",
+    "schema.py": "a95878abaf7ab664ec5ca6c8ef5c8d5bd5433f95349f62da1f384d5a90ced308",
+    "splits.py": "b6ef3a86753bd072d4d604a1b59c9cd4baa6e5dce0d2c576c06dca966b9d6b2e",
+    "textdata.py": "4744f2ef1c4f786f7dbdc8600d15d59489dcd00ecaf2aa4d2ab350b871bcf680"
+  },
+  "protocol": "tdmodel-wikitext2-lr-poc-v1",
+  "split": {
+    "all_large_models": "test_only",
+    "all_replicates_and_branches_stay_together": true,
+    "test_recipe_indices": [
+      1,
+      10
+    ],
+    "validation_recipe_indices": [
+      3,
+      8
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "reviewed_at_utc": "2026-11-20T18:14:40.103108+00:00",
+  "decision": "proceed_with_prespecified_collection",
+  "basis": "All original-RNG restoration checks passed. At one development checkpoint both non-control actions retained their sign across all three new paired continuation seeds; mean effects exceed their observed paired standard deviations. This is a descriptive feasibility gate, not a significance test.",
+  "half_lr": {
+    "mean_paired_benefit": -0.006660838921864827,
+    "sample_std": 0.0002045744170149808
+  },
+  "double_lr": {
+    "mean_paired_benefit": 0.009627272685368856,
+    "sample_std": 0.0013484696370008066
+  },
+  "continuation_seeds_per_action": 3,
+  "full_collection": {
+    "parents": 48,
+    "branch_outcomes": 288,
+    "checkpoints": [
+      0.3,
+      0.6
+    ],
+    "estimated_seconds": 7600.355354017151,
+    "guarded_seconds": 9560.444192521438,
+    "remaining_budget_seconds": 13965.264494412986
+  },
+  "larger_model_outcomes_used_for_tuning": false,
+  "design_changes": null,
+  "limitations": [
+    "Single development checkpoint; cannot establish broad uncertainty or context-dependent value.",
+    "Collection will compare predictors against a training-selected constant action.",
+    "No online compute-savings claim."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "status": "profiled",
+  "decision": {
+    "status": "fits",
+    "checkpoints": [
+      0.3,
+      0.6
+    ],
+    "estimated_collection_seconds": 7600.355354017151,
+    "guarded_estimate_seconds": 9560.444192521438,
+    "remaining_seconds_at_decision": 13965.264494412986,
+    "considered": [
+      {
+        "checkpoints": [
+          0.3,
+          0.6
+        ],
+        "estimated_collection_seconds": 7600.355354017151,
+        "guarded_estimate_seconds": 9560.444192521438,
+        "remaining_seconds_at_decision": 13965.264494412986
+      }
+    ]
+  },
+  "output": "/workspace/td-model-20261120/runs/gpu-poc-20261120"
+}

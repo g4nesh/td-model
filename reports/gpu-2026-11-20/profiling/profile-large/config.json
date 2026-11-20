@@ -1,0 +1,57 @@
+{
+  "actions": {
+    "lr_multipliers": [
+      0.5,
+      1.0,
+      2.0
+    ],
+    "wd_multipliers": [
+      1.0
+    ]
+  },
+  "checkpoints": [
+    0.5
+  ],
+  "data": {
+    "kind": "text",
+    "license": "CC-BY-SA-3.0; see dataset source card",
+    "name": "wikitext-2-raw-v1",
+    "test_path": "/workspace/td-model-20261120/data/gpu-poc-text/test.txt",
+    "train_path": "/workspace/td-model-20261120/data/gpu-poc-text/train.txt",
+    "validation_path": "/workspace/td-model-20261120/data/gpu-poc-text/validation.txt"
+  },
+  "device": "cuda:0",
+  "max_wall_seconds": 300,
+  "metadata": {
+    "poc_phase": "profile",
+    "poc_scale": "large"
+  },
+  "model": {
+    "context_length": 256,
+    "dropout": 0.1,
+    "heads": 4,
+    "layers": 4,
+    "width": 256
+  },
+  "optimizer": {
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "clip_norm": 1.0,
+    "learning_rate": 0.0006,
+    "weight_decay": 0.1
+  },
+  "precision": "float32",
+  "seed": 9001,
+  "threads": 2,
+  "training": {
+    "batch_size": 8,
+    "eval_batches": 16,
+    "eval_every": 50,
+    "final_lr_ratio": 0.1,
+    "steps": 1000,
+    "warmup_steps": 50
+  },
+  "verification_atol": 0.0
+}

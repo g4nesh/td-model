@@ -1,0 +1,26 @@
+[
+  {
+    "accelerator": {
+      "compute_capability": [
+        8,
+        9
+      ],
+      "name": "NVIDIA GeForce RTX 4090",
+      "total_memory_bytes": 25252724736
+    },
+    "allocated_gpu_seconds": 92.20539668301353,
+    "allocation_wall_seconds": 92.20539668301353,
+    "batch_size": 8,
+    "checkpoint_io_seconds": 0.039124072005506605,
+    "context_length": 256,
+    "device": "cuda:0",
+    "optimizer_steps": 1000,
+    "parameter_count": 891648,
+    "parent_id": "parent:6e809b53c07de0f3bbe490746daa6ccb9e3870451f61c8497ce49f7ef35599b6",
+    "peak_allocated_bytes": 245881344,
+    "setup_seconds": 0.009597867028787732,
+    "tokens_per_second_parent_training_eval": 56491.637384866655,
+    "training_eval_gpu_seconds": 36.253153472032864,
+    "wall_seconds": 36.253153472032864
+  }
+]

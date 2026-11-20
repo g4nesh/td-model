@@ -1,0 +1,40 @@
+{
+  "actions": {
+    "0.5": {
+      "continuation_replicates": 3,
+      "mean_paired_benefit": -0.006660838921864827,
+      "paired_benefits": [
+        -0.006837636232376099,
+        -0.006436765193939209,
+        -0.006708115339279175
+      ],
+      "sample_std_paired_benefit": 0.0002045744170149808
+    },
+    "1.0": {
+      "continuation_replicates": 3,
+      "mean_paired_benefit": 0.0,
+      "paired_benefits": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sample_std_paired_benefit": 0.0
+    },
+    "2.0": {
+      "continuation_replicates": 3,
+      "mean_paired_benefit": 0.009627272685368856,
+      "paired_benefits": [
+        0.009669169783592224,
+        0.008258342742919922,
+        0.010954305529594421
+      ],
+      "sample_std_paired_benefit": 0.0013484696370008066
+    }
+  },
+  "limitations": [
+    "Three continuation seeds at one development checkpoint do not characterize broad stochastic uncertainty.",
+    "These development outcomes are excluded from fitting and final evaluation."
+  ],
+  "source_records": 12,
+  "status": "descriptive_only"
+}

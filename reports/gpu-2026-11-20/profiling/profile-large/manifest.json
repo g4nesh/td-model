@@ -1,0 +1,220 @@
+{
+  "branch_wall_seconds": 54.91345239896327,
+  "compute_accounting": "gpu_seconds includes same-device verification and single-device allocation elapsed time per parent and all branches, including initialization, restoration and checkpoint I/O; it is not kernel time. Per-branch wall_seconds is training plus evaluation only.",
+  "config_hash": "0b597d4da1207b6935427ee35b361329884733af33daa4d3464edcae9a9bade3",
+  "determinism": {
+    "algorithms": true,
+    "cublas_workspace_config": ":4096:8",
+    "cuda_attention_backend": "math",
+    "cuda_tf32": false
+  },
+  "gpu_seconds": 90.11149873794056,
+  "implementation_sha256": "3bf08c51de2bdde82a041fb2777d1974f56a841902c05fff5d05d806a2d0e360",
+  "limitations": [
+    "Synthetic-token runs are engineering fixtures, not language-training evidence.",
+    "Test partition is reserved; branches are compared using validation only.",
+    "Single-process float32 only; distributed and AMP restoration are not implemented."
+  ],
+  "numpy_version": "2.5.4",
+  "parent_compute": [
+    {
+      "accelerator": {
+        "compute_capability": [
+          8,
+          9
+        ],
+        "name": "NVIDIA GeForce RTX 4090",
+        "total_memory_bytes": 25252724736
+      },
+      "allocated_gpu_seconds": 89.78913833596744,
+      "allocation_wall_seconds": 89.78913833596744,
+      "batch_size": 8,
+      "checkpoint_io_seconds": 0.11321520997444168,
+      "context_length": 256,
+      "device": "cuda:0",
+      "optimizer_steps": 1000,
+      "parameter_count": 3356160,
+      "parent_id": "parent:ed817f3144cc8ac8817c07c8d8c7e20036dd95b4039df68829370663775a20e0",
+      "peak_allocated_bytes": 364192768,
+      "setup_seconds": 0.013300857972353697,
+      "tokens_per_second_parent_training_eval": 59332.544416307406,
+      "training_eval_gpu_seconds": 34.5173128870083,
+      "wall_seconds": 34.5173128870083
+    }
+  ],
+  "parents": 1,
+  "preflight": {
+    "branch_outcomes": 3,
+    "limitations": [
+      "Counts include executed no-change branches, but exclude the small verification fixture.",
+      "Counts are optimizer steps, not measured GPU-hours or a dollar estimate."
+    ],
+    "no_change_reuse": false,
+    "optimizer_steps": 2500,
+    "parents": 1,
+    "rows": [
+      {
+        "branch_outcomes": 3,
+        "branch_steps": 1500,
+        "checkpoints": [
+          500
+        ],
+        "continuation_replicas": 1,
+        "parent_config_hash": "32d59b7575ee07ec6eea7a98ee390de93e40a0d3f086d479daf11cce06d43874",
+        "parent_steps": 1000
+      }
+    ]
+  },
+  "python": "3.12.3",
+  "records": 3,
+  "records_sha256": "b46541378c90965cf1716bfb845a98984db6100f42d87fb0b292007c770d27b2",
+  "schema_version": 1,
+  "status": "completed",
+  "stop_reason": null,
+  "test_partition_used": false,
+  "torch_cuda_version": "12.9",
+  "torch_version": "2.8.0+cu129",
+  "total_collection_wall_seconds": 90.14981239498593,
+  "verification": {
+    "absolute_tolerance": 0.0,
+    "checkpoint_unmodified": true,
+    "device": "cuda:0",
+    "dropout": 0.1,
+    "fixture_config": {
+      "actions": {
+        "lr_multipliers": [
+          0.5,
+          1.0,
+          2.0
+        ],
+        "wd_multipliers": [
+          0.5,
+          1.0,
+          2.0
+        ]
+      },
+      "checkpoints": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "continuation_seeds": [],
+      "data": {
+        "kind": "synthetic",
+        "length": 256,
+        "name": "synthetic-byte-fixture"
+      },
+      "device": "cuda:0",
+      "max_wall_seconds": null,
+      "metadata": {},
+      "model": {
+        "context_length": 8,
+        "dropout": 0.1,
+        "heads": 4,
+        "layers": 1,
+        "width": 16
+      },
+      "optimizer": {
+        "betas": [
+          0.9,
+          0.95
+        ],
+        "clip_norm": 1.0,
+        "learning_rate": 0.001,
+        "weight_decay": 0.1
+      },
+      "precision": "float32",
+      "seed": 0,
+      "threads": 1,
+      "training": {
+        "batch_size": 2,
+        "eval_batches": 1,
+        "eval_every": 2,
+        "final_lr_ratio": 0.1,
+        "steps": 8,
+        "warmup_steps": 2
+      },
+      "verification_atol": 0.0
+    },
+    "precision": "float32",
+    "scope": "single-process deterministic fixture",
+    "sibling_order_independent": true,
+    "unchanged_resume_equal": true,
+    "wall_seconds": 0.3223604019731283
+  },
+  "verification_gpu_seconds": 0.3223604019731283,
+  "verification_wall_seconds": 0.3223604019731283,
+  "verifications_by_device": [
+    {
+      "absolute_tolerance": 0.0,
+      "checkpoint_unmodified": true,
+      "device": "cuda:0",
+      "dropout": 0.1,
+      "fixture_config": {
+        "actions": {
+          "lr_multipliers": [
+            0.5,
+            1.0,
+            2.0
+          ],
+          "wd_multipliers": [
+            0.5,
+            1.0,
+            2.0
+          ]
+        },
+        "checkpoints": [
+          0.25,
+          0.5,
+          0.75
+        ],
+        "continuation_seeds": [],
+        "data": {
+          "kind": "synthetic",
+          "length": 256,
+          "name": "synthetic-byte-fixture"
+        },
+        "device": "cuda:0",
+        "max_wall_seconds": null,
+        "metadata": {},
+        "model": {
+          "context_length": 8,
+          "dropout": 0.1,
+          "heads": 4,
+          "layers": 1,
+          "width": 16
+        },
+        "optimizer": {
+          "betas": [
+            0.9,
+            0.95
+          ],
+          "clip_norm": 1.0,
+          "learning_rate": 0.001,
+          "weight_decay": 0.1
+        },
+        "precision": "float32",
+        "seed": 0,
+        "threads": 1,
+        "training": {
+          "batch_size": 2,
+          "eval_batches": 1,
+          "eval_every": 2,
+          "final_lr_ratio": 0.1,
+          "steps": 8,
+          "warmup_steps": 2
+        },
+        "verification_atol": 0.0
+      },
+      "precision": "float32",
+      "scope": "single-process deterministic fixture",
+      "sibling_order_independent": true,
+      "unchanged_resume_equal": true,
+      "wall_seconds": 0.3223604019731283
+    }
+  ],
+  "wall_time_budget": {
+    "enforcement": "cooperative checks between updates and validation batches; a kernel, file operation or cleanup can exceed the deadline",
+    "max_wall_seconds": 300
+  }
+}

@@ -5,7 +5,8 @@
     "git diff --check passed",
     "Full archive restored to separate cloud directory: 825 files and 8252093868 bytes, every SHA256 matched",
     "Previously recorded real-text CPU smoke remains in reports; not rerun for handoff",
-    "All 96 archive parts uploaded through Git LFS; remote artifact commit dbee895e19f5019acc30580754fb178325a48409 matched"
+    "All 96 archive parts uploaded through Git LFS; remote artifact commit dbee895e19f5019acc30580754fb178325a48409 matched",
+    "Fresh Git LFS clone downloaded all 96 archive parts; actual local_handoff.py command verified all 825 files and 8252093868 bytes in the cloud; Mac transfer remains pending"
   ],
   "checked_at_utc": "2026-11-20T06:53:04.313644+00:00",
   "environment_note": "Unittest discovery must use .venv/bin/python; bare host python3 lacks pytest and initially failed import collection. The documented command now uses the project environment and passes.",

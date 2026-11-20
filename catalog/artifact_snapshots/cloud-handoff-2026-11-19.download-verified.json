@@ -1,0 +1,18 @@
+{
+  "archive_bytes": 1600083836,
+  "archive_sha256": "dfeafde92a16019d71804ad4fb32940b39dd8397d0fd80755110f7a3da4b81a0",
+  "artifact_commit": "dbee895e19f5019acc30580754fb178325a48409",
+  "checked_at_utc": "2026-11-20T06:55:08.722749+00:00",
+  "code_commit": "ce03c7c17f2937b3441d3e7aec7136a40c520f0c",
+  "command": ".venv/bin/python scripts/local_handoff.py --skip-install",
+  "restore_receipt": {
+    "bytes": 8252093868,
+    "destination": "/workspace/td-model",
+    "files_created": 0,
+    "files_verified": 825,
+    "status": "restored_and_verified"
+  },
+  "scope": "Cloud download/restore verified. This does not establish that files are on the Mac.",
+  "source": "Fresh Git LFS clone and download from the private GitHub artifact branch",
+  "verified_archive_parts": 96
+}

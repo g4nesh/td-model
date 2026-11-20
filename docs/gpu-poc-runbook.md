@@ -1,14 +1,15 @@
 # Real GPU feasibility experiment
 
 This is the bounded, executable follow-up to the broader experiment proposal.
-Its current status is **prepared, not GPU-validated**. The user reports adding
-the temporary public key, whose matching private key is present in the cloud
-workspace. The cloud environment has no raw TCP grants or VPN route for SSH;
-direct SSH fails before authentication, including outside the command sandbox.
-This does not establish that the GPU is offline. A provider HTTPS web terminal
-or Jupyter connection, or a configured SSH-capable environment, is needed. No
-GPU job has been launched. CPU integration checks do not establish a scientific
-result or CUDA correctness.
+On **2026-11-20**, CUDA integrity tests, both runtime profiles, and the small-model
+development signal gate passed on the user's existing RTX 4090 pod. The
+48-parent, 288-branch collection is running, followed by the fixed held-out
+evaluation. [Execution receipts](../reports/gpu-2026-11-20/README.md) distinguish
+completed checks from pending results. The original cloud SSH route failed;
+the current Mac key was rejected by the new pod, so the user's authenticated
+web terminal and Jupyter service supplied access. No access settings were
+changed. Passing engineering checks does not establish predictor effectiveness
+or compute savings.
 
 ## Question and fixed design
 

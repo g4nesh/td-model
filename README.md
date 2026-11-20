@@ -19,6 +19,7 @@ Positive values mean the intervention helps. Inputs would include configuration,
 ## Start here
 
 - [Local handoff and GitHub synchronization](docs/local-handoff.md)
+- [November 20 GPU execution and local restoration receipts](reports/gpu-2026-11-20/README.md)
 - [Experiment runbook and commands](docs/experiment-runbook.md)
 - [Checkpoint branching contract](docs/branching-protocol.md)
 - [Confirmatory statistical analysis](docs/statistical-analysis.md)
@@ -45,7 +46,7 @@ The active local corpus is `data/consortium-v2/records.jsonl`: 247,153 deduplica
 
 `branch-smoke` and `collect` save complete local float32 training state and fork persistent learning-rate/weight-decay interventions. Exact unchanged-resume checks and sibling-isolation tests precede collection. `target_kind=benefit` trains a numerical critic from pre-action observations and matched control outcomes. Synthetic demonstration data are tagged and excluded by default.
 
-The original 32-parent proposal is retained as a historical design; its 864 branches are not a completed scientific dataset. The staged protocol now proposes a 72-slot engineering pilot and separately gated confirmation. The authorized bounded GPU proof of concept is a separate exploratory study: 48 parents on version-pinned WikiText-2, two model sizes, and 144 or 288 LR intervention outcomes depending on measured runtime. Data preparation is complete; GPU execution awaits SSH access. The implementation executes control continuations. Distributed training, AMP and universal cross-task predictors are outside the implemented scope.
+The original 32-parent proposal is retained as a historical design; its 864 branches are not a completed scientific dataset. The staged protocol now proposes a 72-slot engineering pilot and separately gated confirmation. The authorized bounded GPU proof of concept is a separate exploratory study: 48 parents on version-pinned WikiText-2, two model sizes, and 144 or 288 LR intervention outcomes depending on measured runtime. On November 20, CUDA integrity checks, both runtime profiles, and the development signal gate passed on an RTX 4090. The complete 288-branch design is now collecting under its four-hour orchestration budget; see the execution receipts above. The implementation executes control continuations. Distributed training, AMP and universal cross-task predictors are outside the implemented scope.
 
 ## Prior art and claim boundaries
 
@@ -65,4 +66,4 @@ python3 -m json.tool exa-results/training-dynamics-2026-11-09/source-map.json > 
 git diff --check
 ```
 
-Install the optional training dependency for branch tests and collection. No paid GPU jobs are configured or launched. Read [IMPLEMENTATION_CONTRACT.md](IMPLEMENTATION_CONTRACT.md) for the normalized record contract.
+Install the optional training dependency for branch tests and collection. The November 20 study uses the user's existing GPU pod; no additional instance was rented. Read [IMPLEMENTATION_CONTRACT.md](IMPLEMENTATION_CONTRACT.md) for the normalized record contract.

@@ -37,7 +37,7 @@ both old and current corpus builds, fitted predictors, predictions, checkpoints,
 profiles, smoke runs, and manifests. All are preserved. The active scientific
 corpus remains `data/consortium-v2`; older outputs are historical, not extra
 independent examples. Approximately 12 GB of free space is useful for restored
-files, download parts, and the assembled archive, plus the Python environment.
+files, download parts, extraction staging, and the Python environment.
 
 Every archive part, the combined compressed stream, and every restored file is
 SHA256 checked. All parts and the combined hash are verified before extraction;
@@ -55,13 +55,25 @@ the compact historical results readable on GitHub without downloading models.
 
 ## Continue the GPU proof of concept
 
-The supplied pod is `0wh5hq5bejq1jj`, named `ganesh_gscion_exps`. No GPU training
-has run. Cloud SSH connectivity was blocked before authentication; the browser
-authentication route was not completed. Use the existing local SSH key:
+The current supplied pod is `134g7erlbb0m8r`, named `ganesh_gscion_exp`, with one
+RTX 4090. It supersedes the earlier `0wh5hq5bejq1jj` connection for this task.
+The connection command supplied on November 20 is:
 
 ```sh
-ssh root@149.36.1.240 -p 13765 -i ~/.ssh/id_ed25519
+ssh root@47.47.180.21 -p 19528 -i ~/.ssh/id_ed25519
 ```
+
+That endpoint was reachable but rejected the Mac's existing key. The user then
+authorized the open web terminal; its authenticated terminal and Jupyter
+service work. Do not assume SSH authorization has been fixed. Credentials and
+authenticated browser URLs are deliberately omitted from this repository.
+
+The local checkout, analysis environment, and all 825 historical artifact files
+are now restored and verified. The GPU checkout is isolated at
+`/workspace/td-model-20261120`, with `runs/gpu-poc-20261120` as its active study.
+CUDA checks and profiling passed; collection and automatic evaluation are in
+progress. Follow [the execution report](../reports/gpu-2026-11-20/README.md) for
+receipts and updated status instead of relaunching this active study.
 
 The user authorized using that existing GPU for the bounded experiment. First
 inspect hardware, running jobs, disk space, Python and CUDA. Do not interrupt

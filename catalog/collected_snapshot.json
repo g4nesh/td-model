@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "client_date": "2026-11-19",
+  "created_at_utc": "2026-11-20T01:17:10.142070+00:00",
+  "active_corpus": "data/consortium-v2/records.jsonl",
+  "manifest_path": "data/consortium-v2/manifest.json",
+  "split_path": "data/consortium-v2/split.json",
+  "corpus_sha256": "12597445b439c27de1df7e661dbadf0a56e325825b913bee926b2f5e5b4cff4e",
+  "manifest_sha256": "c19dc25b003269c57a58c3488d2f6f7d9ca7be9a39606bb0f541ffa7150ccfef",
+  "counts": {
+    "input_records": 247623,
+    "records": 247153,
+    "groups": 123386,
+    "curve_points": 17784969,
+    "duplicates_removed": 470,
+    "curves_shorter_than_two": 17862
+  },
+  "sources": [
+    {
+      "id": "ncpl",
+      "manifest_path": "data/ncpl/manifest.json",
+      "manifest_sha256": "16b6ecce1cda95de3d1efe7782824ba4727581f932c9a3444256aca8324af8d6",
+      "records_sha256": "21b75371d5faf134321a79901147efabaf727502f283ef34847e57fa3f79a4ac",
+      "counts": {
+        "marin:raw_rows": 2549,
+        "marin:normalized_records": 2549,
+        "steplaw:raw_rows": 2581,
+        "steplaw:normalized_records": 2581
+      },
+      "revision": "b8d713873073cd3f6c5efb5a44b51e77b49bb19b",
+      "licenses": "unspecified",
+      "limitations": [
+        "Observational logs; no controlled intervention labels or checkpoint state.",
+        "Source removed unstable, diverged and prematurely terminated runs.",
+        "Marin C4-en evaluation loss and StepLaw smoothed training loss are different targets.",
+        "Seed/parent linkage and exact dataset/tokenizer identity are not provided in this export.",
+        "Source code licensing is distinct from dataset licensing; dataset license unspecified unless declared.",
+        "Only the primary loss metric is normalized; downstream evaluations remain in pinned raw files.",
+        "Unknown outcome status means observed endpoint, not certified completion."
+      ]
+    },
+    {
+      "id": "delphi",
+      "manifest_path": "data/delphi/manifest.json",
+      "manifest_sha256": "fd84671f077a0820846e952dca6d8ae51112cecda1f43f94be525a968c6b8b51",
+      "records_sha256": "0fd41af172b1fabc82b24c938a4d5ae67373be727f0c188b1ca95051ce033ec9",
+      "counts": {
+        "first-ladder:raw_rows": 98,
+        "first-ladder:normalized_records": 84,
+        "delphi-ladder:raw_rows": 102,
+        "delphi-ladder:normalized_records": 88,
+        "lucky-seeds:raw_rows": 14,
+        "overtraining-forecast:raw_rows": 88,
+        "hparam-scaling:raw_rows": 3737,
+        "hparam-scaling:normalized_records": 3737,
+        "mmlu-emergence:raw_rows": 78
+      },
+      "revision": "78f8e0c57d76326876e93d925354aad156188f08",
+      "licenses": "unspecified",
+      "limitations": [
+        "Endpoint summaries, not learning curves or full telemetry; no prefix features can be formed.",
+        "Fitted optima/curves are excluded and explicitly counted as derived.",
+        "Benchmark-only summaries lack reliable training config/model links and are retained only in raw files.",
+        "Hyperparameter sweep omits parameter count, exact architecture and optimizer identity.",
+        "Repeated figure rows are deduplicated by stable run identifier and checked for conflicts.",
+        "Full training configuration and precise evaluation recipe are not embedded in all rows.",
+        "Dataset license unspecified unless declared; repository code license is separate.",
+        "Observed failures are retained but completeness of source failure population is unknown."
+      ]
+    },
+    {
+      "id": "benchmarks",
+      "manifest_path": "data/sources/benchmarks-v2/manifest.json",
+      "manifest_sha256": "c8cff6f7a471a7640b98b35e610a7520605592fcff1da9106171f7bf70c86957",
+      "records_sha256": "1a8822efa5fa20023cb20fbb9c7763d10044223c08532a688b52b68c34591617",
+      "counts": {
+        "raw_runs": 119292,
+        "metric_records": 238584,
+        "curve_points": 17465735,
+        "empty_curves": 13899,
+        "status_failed": 14920,
+        "status_completed": 83664,
+        "status_unknown": 140000
+      },
+      "revision": null,
+      "licenses": {
+        "pd1": "CC-BY-4.0",
+        "lcbench": "CC-BY-4.0"
+      },
+      "limitations": [
+        "Passive measured training curves, not counterfactual intervention labels.",
+        "No model or optimizer checkpoints are provided by this adapter.",
+        "Only requested metrics are emitted; raw source logs are retained.",
+        "Outcome unknown means the observed endpoint is not certified completed.",
+        "Invalid points are rejected and individually recorded in audit.jsonl; failures are not imputed."
+      ]
+    }
+  ],
+  "source_records_after_dedup": {
+    "delphi-hparam": 3713,
+    "delphi-ladder": 172,
+    "lcbench": 140000,
+    "ncpl-marin": 2507,
+    "ncpl-steplaw": 2581,
+    "pd1": 98180
+  },
+  "experiment_types": {
+    "pretraining": 8973,
+    "supervised_benchmark": 238180
+  },
+  "recipe_families": {
+    "adamh": 88,
+    "adamw": 2802,
+    "cautious": 181,
+    "cautious_adamc": 84,
+    "delphi-hparam": 3713,
+    "kron": 230,
+    "lion": 187,
+    "mars": 230,
+    "mini": 140,
+    "muon": 306,
+    "nadamw": 128,
+    "nesterov": 98180,
+    "scion": 322,
+    "sgd": 140000,
+    "soap": 323,
+    "sophia": 239
+  },
+  "status_counts": {
+    "completed": 87531,
+    "failed": 14534,
+    "unknown": 145088
+  },
+  "prediction_tasks": 96,
+  "count_note": "One record is one metric trajectory; groups and records are not guaranteed independent experiments. Use source manifests for raw run counts.",
+  "excluded_from_public_corpus": [
+    "synthetic branch demonstrations",
+    "derived Delphi fit/forecast rows",
+    "catalog-only TaskSet/Pythia/OLMo/ICICLE resources"
+  ],
+  "active_source_paths": [
+    "data/ncpl",
+    "data/delphi",
+    "data/sources/benchmarks-v2"
+  ],
+  "superseded_local_outputs": [
+    "data/sources/benchmarks",
+    "data/consortium"
+  ],
+  "split_sha256": "4f2be7080bd6c5187b6e347e0fa96548ca8d33bdc34ec0739d82c92e1711229c",
+  "split_counts": {
+    "test": 37072,
+    "train": 173041,
+    "validation": 37040
+  },
+  "split_group_counts": {
+    "test": 18509,
+    "train": 86368,
+    "validation": 18509
+  }
+}

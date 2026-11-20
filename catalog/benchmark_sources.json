@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "pd1": {
+      "url": "https://storage.googleapis.com/gresearch/pint/pd1.tar.gz?generation=1652152900545646",
+      "filename": "pd1.tar.gz",
+      "revision": "gcs-generation-1652152900545646",
+      "size_bytes": 240084713,
+      "md5": "e04c789cff8d5ddc9f2301e2ac02d0e3",
+      "sha256": "5e0237de9c29732a1a01b70d6cb719e5acede2e68e9c60f1b328a09206e450af",
+      "license": "CC-BY-4.0",
+      "license_source": "https://github.com/google-research/hyperbo#pd1-benchmark",
+      "description": "Original measured training logs, all four matched/unmatched phase archives; no fitted surrogate."
+    },
+    "lcbench": {
+      "url": "https://ndownloader.figshare.com/files/21188598",
+      "filename": "data_2k_lw.zip",
+      "revision": "figshare-article-11662422-file-21188598",
+      "size_bytes": 339058687,
+      "md5": "26c8493006358a15ce12041c0bfc12a2",
+      "sha256": "e1e286b8908e079b18951f06536cae11757517b2ff294d73d0f5427b2911ffa7",
+      "license": "CC-BY-4.0",
+      "license_source": "https://api.figshare.com/v2/articles/11662422",
+      "description": "Measured lightweight release, 2000 MLP configurations on 35 OpenML datasets; raw logged epoch labels retained."
+    }
+  },
+  "discovered_not_downloaded": [
+    {"name": "LCBench three-seed release", "url": "https://api.figshare.com/v2/articles/12408707", "size_bytes": 1813896086, "reason": "Exceeds bounded download budget; distinct release, not silently substituted."},
+    {"name": "TaskSet", "url": "https://github.com/google-research/google-research/tree/master/task_set", "reason": "Not included in this adapter; full corpus intentionally not downloaded."}
+  ]
+}

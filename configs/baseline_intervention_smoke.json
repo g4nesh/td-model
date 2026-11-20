@@ -1,0 +1,12 @@
+{
+  "models": ["dummy", "nearest", "ridge", "hist"],
+  "feature_sets": ["config", "prefix", "combined"],
+  "target_kind": "benefit",
+  "prefix_fraction": 0.25,
+  "seed": 17,
+  "alpha": 0.1,
+  "bootstrap_samples": 100,
+  "allow_unknown": false,
+  "allow_synthetic": true,
+  "max_rows": null
+}

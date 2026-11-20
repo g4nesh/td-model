@@ -1,0 +1,41 @@
+{
+  "additional_checks": [
+    "source-map JSON parsed",
+    "git diff --check passed",
+    "real-text CPU collection: 6 records, unchanged-resume and sibling isolation passed"
+  ],
+  "checked_at_utc": "2026-11-20T05:30:45.390349+00:00",
+  "pytest_exit_code": 0,
+  "python_source_hashes": {
+    "tdmodel/__init__.py": "456e95bbd301ac39fbc3145cb456d81627e55a52cfcb707934d3c1ea58fb5991",
+    "tdmodel/__main__.py": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4",
+    "tdmodel/baselines.py": "c0ce7cfa02b9445cb290c118d3f26f1e2cf8abd92ab8172cdedaea0774215a42",
+    "tdmodel/branching.py": "3bf08c51de2bdde82a041fb2777d1974f56a841902c05fff5d05d806a2d0e360",
+    "tdmodel/cli.py": "9f6eed522b633e1127647f6ec2359bc41369a22cc7eea42b3039fbbb500a1eb9",
+    "tdmodel/corpus.py": "eb5373f9476215ce76ce50a25fe9256c33918297276cb5521088c38d5b0f0e6c",
+    "tdmodel/gpu_poc.py": "9f5a9985ab981a684f4547b586bd87fb0e16f9f760015a602bc271f77cb21d16",
+    "tdmodel/ingest_benchmarks.py": "3709cc661d19ddf96707f18171e1b39211f0d81abb96092aaefc39fef490ac47",
+    "tdmodel/ingest_delphi.py": "a279dd08a47936af4942a1923d8d19e5b4af5cfa6b9e59e0a79b48a52a51cc10",
+    "tdmodel/ingest_ncpl.py": "addb0d400891c2502972b8bb6f9f121c674011d2fdd755a79d5b6ff177d6a138",
+    "tdmodel/poc_evaluation.py": "6f0c85c76174cb4fbdafbc4354ce592652b81f5951b36af95412e89611f2d570",
+    "tdmodel/schema.py": "a95878abaf7ab664ec5ca6c8ef5c8d5bd5433f95349f62da1f384d5a90ced308",
+    "tdmodel/splits.py": "b6ef3a86753bd072d4d604a1b59c9cd4baa6e5dce0d2c576c06dca966b9d6b2e",
+    "tdmodel/textdata.py": "4744f2ef1c4f786f7dbdc8600d15d59489dcd00ecaf2aa4d2ab350b871bcf680"
+  },
+  "scope": "CPU tests and real-text integration smoke; does not verify CUDA execution, learned intervention transfer, or compute savings",
+  "skip_reason": "CUDA restoration test requires a CUDA-equipped execution host; local PyTorch is CPU-only",
+  "test_source_hashes": {
+    "tests/test_baselines.py": "fdf9f2dbf9fd6c1865a5a6b3fc58dd318b772a951e6cc06944b733ddc156ca8f",
+    "tests/test_branching.py": "48cc5c761d5b1d00811c39e223b9531477fc4def3812e8b46f59b252fd35bddd",
+    "tests/test_gpu_poc.py": "ac3dfde19d7b3e558b2a4c871c3a0a13d370ee6ecb86d2e68e8fbfd5b83bc592",
+    "tests/test_ingest_benchmarks.py": "b091c6b97e1c17a50c98cc07b93d3dfc9abdd516bc983a52e5a0145d3b442b50",
+    "tests/test_ingest_delphi.py": "011b35a2d684b290bc19dd39a861602083952d9705c65c46d0629970c5a090e5",
+    "tests/test_ingest_ncpl.py": "505bb9059a418d516d2c925ddd9ea22ac4d4ef85158d0516987a20377677a03b",
+    "tests/test_integrity.py": "9feb5aed9dfe22a0d82ee3b4bc1045c42b0ed906ec2de1b3b25e526ca7213e7a",
+    "tests/test_poc_evaluation.py": "e22cb33fd491085bc6ebb7f05e835411c5379e0a4794b42e685b57f41e45be54",
+    "tests/test_schema_corpus.py": "5773d0da735c76a650da49498fb094c97428972677f14a080da55582f1add6ca",
+    "tests/test_textdata.py": "d1c8775c67b289a1715fcbf2af207f9236ee8e459e6b45799533d093b5d18ed1"
+  },
+  "tests_passed": 107,
+  "tests_skipped": 1
+}

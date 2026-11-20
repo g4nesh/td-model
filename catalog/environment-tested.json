@@ -1,0 +1,16 @@
+{
+  "python": "3.12.14",
+  "packages": {
+    "td-model": "0.1.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "scikit-learn": "1.8.0",
+    "joblib": "1.5.3",
+    "threadpoolctl": "3.6.0",
+    "pyarrow": "24.0.0",
+    "torch": "2.15.0+cpu",
+    "pytest": "9.2.0"
+  },
+  "device": "CPU",
+  "note": "Observed execution environment; not a complete cross-platform dependency lock. Source revisions/hashes are in collection manifests."
+}

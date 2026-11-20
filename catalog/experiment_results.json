@@ -1,0 +1,2526 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-11-20T01:22:12.352010+00:00",
+  "experiments": {
+    "public_config": {
+      "report_path": "runs/public-config-baselines/report.json",
+      "report_sha256": "8248d00bf3b05fdbcfe7143c854191e90e9096d0754335cad98a46cfa6e74fae",
+      "corpus_sha256": "12597445b439c27de1df7e661dbadf0a56e325825b913bee926b2f5e5b4cff4e",
+      "settings": {
+        "allow_synthetic": false,
+        "allow_unknown": true,
+        "alpha": 0.1,
+        "bootstrap_samples": 100,
+        "feature_sets": [
+          "config"
+        ],
+        "max_rows": null,
+        "models": [
+          "dummy",
+          "ridge",
+          "hist"
+        ],
+        "prefix_fraction": 0.25,
+        "seed": 17,
+        "target_kind": "endpoint",
+        "task": null
+      },
+      "evaluated_tasks": 96,
+      "skipped_tasks": 0,
+      "saved_models": 288,
+      "excluded": {
+        "status_failed": 14534
+      },
+      "status_counts": {
+        "evaluated": 96
+      },
+      "models_selected_by_validation": {
+        "config__hist": 94,
+        "config__dummy": 2
+      },
+      "limitations": [
+        "Offline replay; not measured training compute savings.",
+        "Unknown completion records target their observed endpoint only.",
+        "No failure probability is estimated; failed and censored targets are excluded and counted.",
+        "Benefit ranking is conditional on successful observed branches; it does not measure avoidance of failed actions.",
+        "Model selection uses validation only; test is for the frozen comparison.",
+        "Uncertainty requires exchangeable groups and is not guaranteed under distribution shift."
+      ],
+      "task_results": {
+        "02683cdf73c4af3def9b05fb": {
+          "source": "lcbench",
+          "dataset": "dionis",
+          "metric": {
+            "direction": "max",
+            "name": "balanced_accuracy",
+            "split": "validation",
+            "unit": "fraction"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.03987126112601218,
+          "test_mae": 0.028998956833470767,
+          "test_rmse": 0.05847860125332967
+        },
+        "031ad6466153b8a0e0b8110b": {
+          "source": "pd1",
+          "dataset": "cifar100",
+          "metric": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "source_native_cross_entropy"
+          },
+          "counts": {
+            "test": 571,
+            "train": 2672,
+            "validation": 566
+          },
+          "groups": {
+            "test": 537,
+            "train": 2533,
+            "validation": 541
+          },
+          "selected_candidate": "config__dummy",
+          "validation_mae": 4146.044711564456,
+          "test_mae": 273038.42988645716,
+          "test_rmse": 6409591.953062594
+        },
+        "0eee6062b08a661de36b08b1": {
+          "source": "lcbench",
+          "dataset": "fabert",
+          "metric": {
+            "direction": "max",
+            "name": "balanced_accuracy",
+            "split": "validation",
+            "unit": "fraction"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.029109474956394172,
+          "test_mae": 0.023371395937411846,
+          "test_rmse": 0.03891853325364588
+        },
+        "119f5fb3eac61332d80762de": {
+          "source": "lcbench",
+          "dataset": "adult",
+          "metric": {
+            "direction": "max",
+            "name": "balanced_accuracy",
+            "split": "validation",
+            "unit": "fraction"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.01788545038723371,
+          "test_mae": 0.01730855084559554,
+          "test_rmse": 0.03642080308363936
+        },
+        "13505702b6a4854bc7d167a8": {
+          "source": "pd1",
+          "dataset": "uniref50",
+          "metric": {
+            "direction": "min",
+            "name": "error_rate",
+            "split": "validation",
+            "unit": "fraction"
+          },
+          "counts": {
+            "test": 295,
+            "train": 1402,
+            "validation": 315
+          },
+          "groups": {
+            "test": 286,
+            "train": 1351,
+            "validation": 303
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.0016787255075751738,
+          "test_mae": 0.002352406288153164,
+          "test_rmse": 0.00733708397484818
+        },
+        "1424cc296ce870711ca699ae": {
+          "source": "lcbench",
+          "dataset": "covertype",
+          "metric": {
+            "direction": "max",
+            "name": "balanced_accuracy",
+            "split": "validation",
+            "unit": "fraction"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.017171573215471327,
+          "test_mae": 0.017939739781402987,
+          "test_rmse": 0.03229760653699136
+        },
+        "17dccc0061c5ff919368db56": {
+          "source": "lcbench",
+          "dataset": "MiniBooNE",
+          "metric": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "source_native_cross_entropy"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.01663796921869703,
+          "test_mae": 0.020754337932008676,
+          "test_rmse": 0.03454396403076781
+        },
+        "1bea6b58b27dfbd6e653944b": {
+          "source": "lcbench",
+          "dataset": "jasmine",
+          "metric": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "source_native_cross_entropy"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.022093454054953224,
+          "test_mae": 0.02389415628385205,
+          "test_rmse": 0.03586730590195233
+        },
+        "201fdb9af99d31fda6eff123": {
+          "source": "pd1",
+          "dataset": "fashion_mnist",
+          "metric": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "source_native_cross_entropy"
+          },
+          "counts": {
+            "test": 500,
+            "train": 2398,
+            "validation": 514
+          },
+          "groups": {
+            "test": 482,
+            "train": 2278,
+            "validation": 482
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.13359009370228514,
+          "test_mae": 0.11741535488552578,
+          "test_rmse": 0.27773488298068816
+        },
+        "203d2d575583c8a64061eb3c": {
+          "source": "lcbench",
+          "dataset": "Fashion-MNIST",
+          "metric": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "source_native_cross_entropy"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.03983652908592431,
+          "test_mae": 0.05267488746645174,
+          "test_rmse": 0.10933138984563118
+        },
+        "225ddaf3e052605bd5a883b8": {
+          "source": "lcbench",
+          "dataset": "connect-4",
+          "metric": {
+            "direction": "max",
+            "name": "balanced_accuracy",
+            "split": "validation",
+            "unit": "fraction"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.011538760988921733,
+          "test_mae": 0.010263406375121104,
+          "test_rmse": 0.016712102616499476
+        },
+        "2656d788919de4da9a8060f1": {
+          "source": "lcbench",
+          "dataset": "bank-marketing",
+          "metric": {
+            "direction": "max",
+            "name": "balanced_accuracy",
+            "split": "validation",
+            "unit": "fraction"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.01774510614507018,
+          "test_mae": 0.015096330689651601,
+          "test_rmse": 0.028697469863972706
+        },
+        "2a219f808b06a26593c2a458": {
+          "source": "lcbench",
+          "dataset": "airlines",
+          "metric": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "source_native_cross_entropy"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.0016007002463807277,
+          "test_mae": 0.001459720596218997,
+          "test_rmse": 0.0027871256046353133
+        },
+        "2a7d051c615f0e8bb733e27a": {
+          "source": "lcbench",
+          "dataset": "higgs",
+          "metric": {
+            "direction": "max",
+            "name": "balanced_accuracy",
+            "split": "validation",
+            "unit": "fraction"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.010481649512260912,
+          "test_mae": 0.011314298091345404,
+          "test_rmse": 0.01706502407712629
+        },
+        "329a7c00685221c202e65370": {
+          "source": "lcbench",
+          "dataset": "KDDCup09_appetency",
+          "metric": {
+            "direction": "max",
+            "name": "balanced_accuracy",
+            "split": "validation",
+            "unit": "fraction"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.021416648500624393,
+          "test_mae": 0.0192866632225136,
+          "test_rmse": 0.03454514273904138
+        },
+        "34de73a2c30cff72c6d47b56": {
+          "source": "pd1",
+          "dataset": "imagenet",
+          "metric": {
+            "direction": "min",
+            "name": "error_rate",
+            "split": "validation",
+            "unit": "fraction"
+          },
+          "counts": {
+            "test": 637,
+            "train": 3024,
+            "validation": 652
+          },
+          "groups": {
+            "test": 611,
+            "train": 2889,
+            "validation": 624
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.03633553998810056,
+          "test_mae": 0.03495158265217792,
+          "test_rmse": 0.052709416545888725
+        },
+        "35af4a79ddb2dcd642fc3e01": {
+          "source": "lcbench",
+          "dataset": "phoneme",
+          "metric": {
+            "direction": "max",
+            "name": "balanced_accuracy",
+            "split": "validation",
+            "unit": "fraction"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.028014356511941316,
+          "test_mae": 0.02497426835878996,
+          "test_rmse": 0.0456910144644677
+        },
+        "363dbe31272ab62736c3a3aa": {
+          "source": "lcbench",
+          "dataset": "phoneme",
+          "metric": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "source_native_cross_entropy"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.016058447419822257,
+          "test_mae": 0.013820031383877596,
+          "test_rmse": 0.02032706917981424
+        },
+        "370f15f67c9f0e62a9eefdaf": {
+          "source": "delphi-ladder",
+          "dataset": "delphi-training-mixture",
+          "metric": {
+            "direction": "min",
+            "name": "delphi_reported_loss",
+            "split": "validation",
+            "unit": "reported_loss"
+          },
+          "counts": {
+            "test": 25,
+            "train": 121,
+            "validation": 25
+          },
+          "groups": {
+            "test": 25,
+            "train": 117,
+            "validation": 25
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.06671448022136318,
+          "test_mae": 0.04456809395083782,
+          "test_rmse": 0.06025133806600213
+        },
+        "37dbe0b72096f6f046d48eac": {
+          "source": "lcbench",
+          "dataset": "car",
+          "metric": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "source_native_cross_entropy"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.07383890133209575,
+          "test_mae": 0.06692709736450989,
+          "test_rmse": 0.09116950206261062
+        },
+        "3d3e24ebdb3758e8efc7687d": {
+          "source": "lcbench",
+          "dataset": "vehicle",
+          "metric": {
+            "direction": "max",
+            "name": "balanced_accuracy",
+            "split": "validation",
+            "unit": "fraction"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.03849049017618288,
+          "test_mae": 0.03832178769197571,
+          "test_rmse": 0.05301363561674608
+        },
+        "3f6ac547bf65a6bd5c3767a8": {
+          "source": "lcbench",
+          "dataset": "sylvine",
+          "metric": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "source_native_cross_entropy"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.04126969076609948,
+          "test_mae": 0.03340833701473865,
+          "test_rmse": 0.05188806837611001
+        },
+        "4519a5e6b629254c24c2d932": {
+          "source": "lcbench",
+          "dataset": "cnae-9",
+          "metric": {
+            "direction": "max",
+            "name": "balanced_accuracy",
+            "split": "validation",
+            "unit": "fraction"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.03832056496346134,
+          "test_mae": 0.04325510399664499,
+          "test_rmse": 0.06283556859253016
+        },
+        "4b7a986e246dae6d9e5c96b5": {
+          "source": "lcbench",
+          "dataset": "shuttle",
+          "metric": {
+            "direction": "max",
+            "name": "balanced_accuracy",
+            "split": "validation",
+            "unit": "fraction"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.048558277430884526,
+          "test_mae": 0.05624399763633046,
+          "test_rmse": 0.094124724728238
+        },
+        "4d1804bf4c9c059c3a1e01f6": {
+          "source": "lcbench",
+          "dataset": "numerai28.6",
+          "metric": {
+            "direction": "max",
+            "name": "balanced_accuracy",
+            "split": "validation",
+            "unit": "fraction"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.0024333943847165604,
+          "test_mae": 0.0021543771761753754,
+          "test_rmse": 0.0030669691761809684
+        },
+        "50d85aecb01d395b4b48a95e": {
+          "source": "lcbench",
+          "dataset": "albert",
+          "metric": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "source_native_cross_entropy"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.002905955085684868,
+          "test_mae": 0.003262196151463963,
+          "test_rmse": 0.00606401750502512
+        },
+        "52da9bbcd7fea31df33f679d": {
+          "source": "lcbench",
+          "dataset": "numerai28.6",
+          "metric": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "source_native_cross_entropy"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.0004185988765225579,
+          "test_mae": 0.0004897390429998216,
+          "test_rmse": 0.0018387474060106105
+        },
+        "54384bd9e0db43c19c350809": {
+          "source": "pd1",
+          "dataset": "translate_wmt",
+          "metric": {
+            "direction": "min",
+            "name": "error_rate",
+            "split": "validation",
+            "unit": "fraction"
+          },
+          "counts": {
+            "test": 265,
+            "train": 1313,
+            "validation": 263
+          },
+          "groups": {
+            "test": 252,
+            "train": 1267,
+            "validation": 254
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.019595168106830138,
+          "test_mae": 0.01946803291777618,
+          "test_rmse": 0.03230873898567136
+        },
+        "557d979705a253de77fd32d7": {
+          "source": "lcbench",
+          "dataset": "jannis",
+          "metric": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "source_native_cross_entropy"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.03272258032215593,
+          "test_mae": 0.022060895314940165,
+          "test_rmse": 0.03477448184517108
+        },
+        "62e3d18b221b4ebe4b43af55": {
+          "source": "pd1",
+          "dataset": "fashion_mnist",
+          "metric": {
+            "direction": "min",
+            "name": "error_rate",
+            "split": "validation",
+            "unit": "fraction"
+          },
+          "counts": {
+            "test": 1023,
+            "train": 4724,
+            "validation": 1034
+          },
+          "groups": {
+            "test": 973,
+            "train": 4486,
+            "validation": 975
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.04110864740036804,
+          "test_mae": 0.04004900446112763,
+          "test_rmse": 0.09495494724585998
+        },
+        "68a7ab85a2f087783801799a": {
+          "source": "lcbench",
+          "dataset": "Amazon_employee_access",
+          "metric": {
+            "direction": "max",
+            "name": "balanced_accuracy",
+            "split": "validation",
+            "unit": "fraction"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.008195881758915998,
+          "test_mae": 0.009190029216268073,
+          "test_rmse": 0.01315330911083131
+        },
+        "68ddb9a513b5f166eff89082": {
+          "source": "lcbench",
+          "dataset": "credit-g",
+          "metric": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "source_native_cross_entropy"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.012085606575651392,
+          "test_mae": 0.014618099756356877,
+          "test_rmse": 0.02129536582566621
+        },
+        "69735b652f6a1c26d0ecc063": {
+          "source": "pd1",
+          "dataset": "svhn_no_extra",
+          "metric": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "source_native_cross_entropy"
+          },
+          "counts": {
+            "test": 560,
+            "train": 2549,
+            "validation": 548
+          },
+          "groups": {
+            "test": 523,
+            "train": 2417,
+            "validation": 522
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 129.23009731225523,
+          "test_mae": 2462127617.38144,
+          "test_rmse": 58264568745.74383
+        },
+        "69fe0926a6681324edc50ff8": {
+          "source": "pd1",
+          "dataset": "lm1b",
+          "metric": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "source_native_cross_entropy"
+          },
+          "counts": {
+            "test": 272,
+            "train": 1268,
+            "validation": 273
+          },
+          "groups": {
+            "test": 267,
+            "train": 1224,
+            "validation": 263
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.14628033979618654,
+          "test_mae": 0.14291863829712764,
+          "test_rmse": 0.30672769782000936
+        },
+        "6e471d9c7de1d349c69c4b57": {
+          "source": "lcbench",
+          "dataset": "airlines",
+          "metric": {
+            "direction": "max",
+            "name": "balanced_accuracy",
+            "split": "validation",
+            "unit": "fraction"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.007826139836831454,
+          "test_mae": 0.00761393727579169,
+          "test_rmse": 0.014952036222114846
+        },
+        "70002af87415512a7a38df8c": {
+          "source": "lcbench",
+          "dataset": "kr-vs-kp",
+          "metric": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "source_native_cross_entropy"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.03947325594889695,
+          "test_mae": 0.040405742662621015,
+          "test_rmse": 0.06482737311474017
+        },
+        "704eb3ad3bc728109db2da58": {
+          "source": "lcbench",
+          "dataset": "volkert",
+          "metric": {
+            "direction": "max",
+            "name": "balanced_accuracy",
+            "split": "validation",
+            "unit": "fraction"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.016708543465703645,
+          "test_mae": 0.017458923808390713,
+          "test_rmse": 0.02717850162952804
+        },
+        "7131a728a71f8ed41eff28d6": {
+          "source": "lcbench",
+          "dataset": "jungle_chess_2pcs_raw_endgame_complete",
+          "metric": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "source_native_cross_entropy"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.02140013592014308,
+          "test_mae": 0.024417235139242894,
+          "test_rmse": 0.03771045618492734
+        },
+        "7195dccb46f0521a6d842513": {
+          "source": "lcbench",
+          "dataset": "Australian",
+          "metric": {
+            "direction": "max",
+            "name": "balanced_accuracy",
+            "split": "validation",
+            "unit": "fraction"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.04168667146826574,
+          "test_mae": 0.04481622048265147,
+          "test_rmse": 0.06739660063680422
+        },
+        "71d901ee2d16b766b6e822f2": {
+          "source": "lcbench",
+          "dataset": "fabert",
+          "metric": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "source_native_cross_entropy"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.05954234391574445,
+          "test_mae": 0.05934032223418958,
+          "test_rmse": 0.09064773152705745
+        },
+        "72e6d8ab0a9bcf38abef8bb7": {
+          "source": "lcbench",
+          "dataset": "volkert",
+          "metric": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "source_native_cross_entropy"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.04015415163907863,
+          "test_mae": 0.039770287179643496,
+          "test_rmse": 0.06378660668052376
+        },
+        "7340b3b4e2acabe7bab62fc8": {
+          "source": "lcbench",
+          "dataset": "kr-vs-kp",
+          "metric": {
+            "direction": "max",
+            "name": "balanced_accuracy",
+            "split": "validation",
+            "unit": "fraction"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.03291881181666086,
+          "test_mae": 0.033873560989459914,
+          "test_rmse": 0.052283134398008836
+        },
+        "7d6cb3940020fa83e5768139": {
+          "source": "pd1",
+          "dataset": "uniref50",
+          "metric": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "source_native_cross_entropy"
+          },
+          "counts": {
+            "test": 295,
+            "train": 1402,
+            "validation": 315
+          },
+          "groups": {
+            "test": 286,
+            "train": 1351,
+            "validation": 303
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.00905840762202393,
+          "test_mae": 0.023101257144357998,
+          "test_rmse": 0.1421084678644115
+        },
+        "89d1cb71650a604dfe4cd645": {
+          "source": "pd1",
+          "dataset": "svhn_no_extra",
+          "metric": {
+            "direction": "min",
+            "name": "error_rate",
+            "split": "validation",
+            "unit": "fraction"
+          },
+          "counts": {
+            "test": 560,
+            "train": 2549,
+            "validation": 548
+          },
+          "groups": {
+            "test": 523,
+            "train": 2417,
+            "validation": 522
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.06825114441543889,
+          "test_mae": 0.07631811038908802,
+          "test_rmse": 0.1420707083138747
+        },
+        "8da8cf0d9601f4cc1c7c70a4": {
+          "source": "lcbench",
+          "dataset": "segment",
+          "metric": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "source_native_cross_entropy"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.0655467392018411,
+          "test_mae": 0.07748013599196911,
+          "test_rmse": 0.10355061214616026
+        },
+        "92e44558ba352c09f019ed3f": {
+          "source": "pd1",
+          "dataset": "fashion_mnist",
+          "metric": {
+            "direction": "min",
+            "name": "error_rate",
+            "split": "validation",
+            "unit": "fraction"
+          },
+          "counts": {
+            "test": 500,
+            "train": 2396,
+            "validation": 514
+          },
+          "groups": {
+            "test": 482,
+            "train": 2278,
+            "validation": 482
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.04715399427425318,
+          "test_mae": 0.040644050104152576,
+          "test_rmse": 0.11554421377419945
+        },
+        "931b7227354e0d903229be93": {
+          "source": "lcbench",
+          "dataset": "helena",
+          "metric": {
+            "direction": "max",
+            "name": "balanced_accuracy",
+            "split": "validation",
+            "unit": "fraction"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.008949701176657892,
+          "test_mae": 0.008366901245890655,
+          "test_rmse": 0.013964102867742705
+        },
+        "94f4d2fc24209596cc3e16ad": {
+          "source": "pd1",
+          "dataset": "mnist",
+          "metric": {
+            "direction": "min",
+            "name": "error_rate",
+            "split": "validation",
+            "unit": "fraction"
+          },
+          "counts": {
+            "test": 1037,
+            "train": 4713,
+            "validation": 1022
+          },
+          "groups": {
+            "test": 981,
+            "train": 4467,
+            "validation": 977
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.05255884651663568,
+          "test_mae": 0.04950038660746851,
+          "test_rmse": 0.11921528946283007
+        },
+        "97e6594fc1212ad4087d19c7": {
+          "source": "lcbench",
+          "dataset": "car",
+          "metric": {
+            "direction": "max",
+            "name": "balanced_accuracy",
+            "split": "validation",
+            "unit": "fraction"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.048867235445766585,
+          "test_mae": 0.054032622919981156,
+          "test_rmse": 0.07248260342619942
+        },
+        "99f0009689925df57091db41": {
+          "source": "lcbench",
+          "dataset": "segment",
+          "metric": {
+            "direction": "max",
+            "name": "balanced_accuracy",
+            "split": "validation",
+            "unit": "fraction"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.046639756747703986,
+          "test_mae": 0.048293513557557066,
+          "test_rmse": 0.0640416739940758
+        },
+        "9a48f74e7af2cda442a74b9a": {
+          "source": "lcbench",
+          "dataset": "kc1",
+          "metric": {
+            "direction": "max",
+            "name": "balanced_accuracy",
+            "split": "validation",
+            "unit": "fraction"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.021243195535076597,
+          "test_mae": 0.02329225919952819,
+          "test_rmse": 0.043480091580776335
+        },
+        "9d8dcdd7ee74072848fc7782": {
+          "source": "delphi-hparam",
+          "dataset": "delphi-hparam-corpus-unspecified",
+          "metric": {
+            "direction": "min",
+            "name": "paloma_macro_loss",
+            "split": "validation",
+            "unit": "reported_loss"
+          },
+          "counts": {
+            "test": 557,
+            "train": 2599,
+            "validation": 557
+          },
+          "groups": {
+            "test": 557,
+            "train": 2599,
+            "validation": 557
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.44701304654980056,
+          "test_mae": 1.8450217302041043,
+          "test_rmse": 32.511806492906565
+        },
+        "a0b6b34e4b826245deeb5a9b": {
+          "source": "lcbench",
+          "dataset": "bank-marketing",
+          "metric": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "source_native_cross_entropy"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.01837807340867321,
+          "test_mae": 0.016086293940245244,
+          "test_rmse": 0.024737594309930153
+        },
+        "a9dee24b25d1f5765da52ee0": {
+          "source": "pd1",
+          "dataset": "cifar10",
+          "metric": {
+            "direction": "min",
+            "name": "error_rate",
+            "split": "validation",
+            "unit": "fraction"
+          },
+          "counts": {
+            "test": 601,
+            "train": 2794,
+            "validation": 596
+          },
+          "groups": {
+            "test": 572,
+            "train": 2650,
+            "validation": 574
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.050885460867312125,
+          "test_mae": 0.041442359509733746,
+          "test_rmse": 0.08619449614587803
+        },
+        "aa48a901f4529e5e2c1567d3": {
+          "source": "lcbench",
+          "dataset": "jannis",
+          "metric": {
+            "direction": "max",
+            "name": "balanced_accuracy",
+            "split": "validation",
+            "unit": "fraction"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.020676416147317137,
+          "test_mae": 0.016902556450446207,
+          "test_rmse": 0.026971866417441603
+        },
+        "ae8733c03b1881076d20db44": {
+          "source": "lcbench",
+          "dataset": "nomao",
+          "metric": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "source_native_cross_entropy"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.018770916935300825,
+          "test_mae": 0.02187534597578597,
+          "test_rmse": 0.04416333227599203
+        },
+        "b6f993150e16a423e611c41f": {
+          "source": "lcbench",
+          "dataset": "covertype",
+          "metric": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "source_native_cross_entropy"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.03321130180382834,
+          "test_mae": 0.03416503659832821,
+          "test_rmse": 0.05545846485995283
+        },
+        "b9b98df111612053a65f9975": {
+          "source": "pd1",
+          "dataset": "lm1b",
+          "metric": {
+            "direction": "min",
+            "name": "error_rate",
+            "split": "validation",
+            "unit": "fraction"
+          },
+          "counts": {
+            "test": 272,
+            "train": 1268,
+            "validation": 273
+          },
+          "groups": {
+            "test": 267,
+            "train": 1224,
+            "validation": 263
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.010818696083602062,
+          "test_mae": 0.010769737846694962,
+          "test_rmse": 0.02339565813866741
+        },
+        "bbbc5ca9781c4e7737058b17": {
+          "source": "pd1",
+          "dataset": "translate_wmt",
+          "metric": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "source_native_cross_entropy"
+          },
+          "counts": {
+            "test": 265,
+            "train": 1313,
+            "validation": 263
+          },
+          "groups": {
+            "test": 252,
+            "train": 1267,
+            "validation": 254
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.15553699991249548,
+          "test_mae": 0.16181440469642716,
+          "test_rmse": 0.25349970916452774
+        },
+        "bcebb515c684fe20503481c7": {
+          "source": "lcbench",
+          "dataset": "shuttle",
+          "metric": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "source_native_cross_entropy"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.21684192587993154,
+          "test_mae": 0.2784406667762209,
+          "test_rmse": 1.0955198309790009
+        },
+        "bec1cb8a6061935ee7dcc25e": {
+          "source": "lcbench",
+          "dataset": "adult",
+          "metric": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "source_native_cross_entropy"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.019408620699893284,
+          "test_mae": 0.01791726953271434,
+          "test_rmse": 0.028720192956996717
+        },
+        "bed537878a05cef6b744f699": {
+          "source": "lcbench",
+          "dataset": "christine",
+          "metric": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "source_native_cross_entropy"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.10625980281118039,
+          "test_mae": 0.06048638502817224,
+          "test_rmse": 0.2325507653044493
+        },
+        "c1c7a3d8b163c0a5d09cc2da": {
+          "source": "ncpl-marin",
+          "dataset": "marin-pretraining-corpus-unspecified",
+          "metric": {
+            "direction": "min",
+            "name": "c4_en_loss",
+            "split": "validation",
+            "unit": "nats_per_token"
+          },
+          "counts": {
+            "test": 384,
+            "train": 1746,
+            "validation": 377
+          },
+          "groups": {
+            "test": 206,
+            "train": 960,
+            "validation": 206
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.012339424972316725,
+          "test_mae": 0.013439349373882553,
+          "test_rmse": 0.030022485185409672
+        },
+        "c3629f7527605b3cd09cd3dc": {
+          "source": "lcbench",
+          "dataset": "mfeat-factors",
+          "metric": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "source_native_cross_entropy"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.12260568724420258,
+          "test_mae": 0.12510680730616686,
+          "test_rmse": 0.19541271957990708
+        },
+        "c3a6b6382e779484a3829556": {
+          "source": "lcbench",
+          "dataset": "helena",
+          "metric": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "source_native_cross_entropy"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.0593096516367847,
+          "test_mae": 0.050646201889572674,
+          "test_rmse": 0.0890866100715564
+        },
+        "c4be3ef908920b210c099c8f": {
+          "source": "lcbench",
+          "dataset": "Australian",
+          "metric": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "source_native_cross_entropy"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.028471251134909146,
+          "test_mae": 0.03104602862433501,
+          "test_rmse": 0.04707701097091648
+        },
+        "c66cb707c0c231ffd1b765ec": {
+          "source": "lcbench",
+          "dataset": "higgs",
+          "metric": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "source_native_cross_entropy"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.003962811988290093,
+          "test_mae": 0.005136007993706643,
+          "test_rmse": 0.008693339899743116
+        },
+        "c88c7a0c26a95b566725f45f": {
+          "source": "lcbench",
+          "dataset": "connect-4",
+          "metric": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "source_native_cross_entropy"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.009459006824446769,
+          "test_mae": 0.009491605332361236,
+          "test_rmse": 0.021470096659312023
+        },
+        "c9a670b06bb9280a734feff2": {
+          "source": "lcbench",
+          "dataset": "jungle_chess_2pcs_raw_endgame_complete",
+          "metric": {
+            "direction": "max",
+            "name": "balanced_accuracy",
+            "split": "validation",
+            "unit": "fraction"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.02696169849852377,
+          "test_mae": 0.02505466818133836,
+          "test_rmse": 0.042547985925222284
+        },
+        "cd85022ebfb9f4e9bc845e96": {
+          "source": "lcbench",
+          "dataset": "MiniBooNE",
+          "metric": {
+            "direction": "max",
+            "name": "balanced_accuracy",
+            "split": "validation",
+            "unit": "fraction"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.0161023688897912,
+          "test_mae": 0.018322271696395654,
+          "test_rmse": 0.04401260312466567
+        },
+        "cf1ab5411b035c351f3c4e91": {
+          "source": "lcbench",
+          "dataset": "mfeat-factors",
+          "metric": {
+            "direction": "max",
+            "name": "balanced_accuracy",
+            "split": "validation",
+            "unit": "fraction"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.047918199051026095,
+          "test_mae": 0.04830609465739154,
+          "test_rmse": 0.07727142134637342
+        },
+        "cf69d8b0b4228a441b4545dc": {
+          "source": "lcbench",
+          "dataset": "albert",
+          "metric": {
+            "direction": "max",
+            "name": "balanced_accuracy",
+            "split": "validation",
+            "unit": "fraction"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.00946603652039617,
+          "test_mae": 0.010864515398424092,
+          "test_rmse": 0.018828765608576555
+        },
+        "d1d06f0fc0cefac9af6f0a53": {
+          "source": "pd1",
+          "dataset": "mnist",
+          "metric": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "source_native_cross_entropy"
+          },
+          "counts": {
+            "test": 517,
+            "train": 2402,
+            "validation": 508
+          },
+          "groups": {
+            "test": 489,
+            "train": 2281,
+            "validation": 484
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.0761463511635464,
+          "test_mae": 0.15583945154171008,
+          "test_rmse": 0.37155833945718586
+        },
+        "d1d0f42b62a93d8aa46cb3b7": {
+          "source": "lcbench",
+          "dataset": "kc1",
+          "metric": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "source_native_cross_entropy"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.015577059469771705,
+          "test_mae": 0.01910583788912186,
+          "test_rmse": 0.027552066563323527
+        },
+        "d1fc2d2eeea5efe9697f4072": {
+          "source": "pd1",
+          "dataset": "imagenet",
+          "metric": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "source_native_cross_entropy"
+          },
+          "counts": {
+            "test": 637,
+            "train": 3024,
+            "validation": 652
+          },
+          "groups": {
+            "test": 611,
+            "train": 2889,
+            "validation": 624
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.21139431017716173,
+          "test_mae": 0.21429363507811489,
+          "test_rmse": 0.35547732215131345
+        },
+        "d2149dc4ae56a0f151167ced": {
+          "source": "lcbench",
+          "dataset": "nomao",
+          "metric": {
+            "direction": "max",
+            "name": "balanced_accuracy",
+            "split": "validation",
+            "unit": "fraction"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.009601518886025374,
+          "test_mae": 0.010521836313835818,
+          "test_rmse": 0.024619700759312947
+        },
+        "d2a12c928eae6679f78020fb": {
+          "source": "lcbench",
+          "dataset": "vehicle",
+          "metric": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "source_native_cross_entropy"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.045245642601330995,
+          "test_mae": 0.03556489433608259,
+          "test_rmse": 0.056887075987352625
+        },
+        "d2a75d76ab7003410b8cc9b3": {
+          "source": "lcbench",
+          "dataset": "jasmine",
+          "metric": {
+            "direction": "max",
+            "name": "balanced_accuracy",
+            "split": "validation",
+            "unit": "fraction"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.023757574673231408,
+          "test_mae": 0.024114439786849767,
+          "test_rmse": 0.04011313582818815
+        },
+        "d66ad61f2ae1575d68e48acc": {
+          "source": "lcbench",
+          "dataset": "christine",
+          "metric": {
+            "direction": "max",
+            "name": "balanced_accuracy",
+            "split": "validation",
+            "unit": "fraction"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.007938333792211639,
+          "test_mae": 0.00727368948230399,
+          "test_rmse": 0.009806438725337322
+        },
+        "d730e6eb067be2ec16d6d3d6": {
+          "source": "pd1",
+          "dataset": "cifar100",
+          "metric": {
+            "direction": "min",
+            "name": "error_rate",
+            "split": "validation",
+            "unit": "fraction"
+          },
+          "counts": {
+            "test": 571,
+            "train": 2672,
+            "validation": 566
+          },
+          "groups": {
+            "test": 537,
+            "train": 2533,
+            "validation": 541
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.04084841266710663,
+          "test_mae": 0.052500708227561234,
+          "test_rmse": 0.09590412723697021
+        },
+        "dcd01c8f3dee81df23da5fcb": {
+          "source": "pd1",
+          "dataset": "mnist",
+          "metric": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "source_native_cross_entropy"
+          },
+          "counts": {
+            "test": 1038,
+            "train": 4715,
+            "validation": 1022
+          },
+          "groups": {
+            "test": 981,
+            "train": 4467,
+            "validation": 977
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.3372204494869369,
+          "test_mae": 0.4255128643386584,
+          "test_rmse": 3.826987410002944
+        },
+        "dce0fa701b28a20a253e5271": {
+          "source": "pd1",
+          "dataset": "cifar10",
+          "metric": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "source_native_cross_entropy"
+          },
+          "counts": {
+            "test": 601,
+            "train": 2794,
+            "validation": 596
+          },
+          "groups": {
+            "test": 572,
+            "train": 2650,
+            "validation": 574
+          },
+          "selected_candidate": "config__dummy",
+          "validation_mae": 10076315191.244722,
+          "test_mae": 10076318146.888588,
+          "test_rmse": 10076318146.888802
+        },
+        "e42fa639e30ec696b433bba7": {
+          "source": "pd1",
+          "dataset": "mnist",
+          "metric": {
+            "direction": "min",
+            "name": "error_rate",
+            "split": "validation",
+            "unit": "fraction"
+          },
+          "counts": {
+            "test": 516,
+            "train": 2392,
+            "validation": 508
+          },
+          "groups": {
+            "test": 489,
+            "train": 2281,
+            "validation": 484
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.027439298595305812,
+          "test_mae": 0.05678468544211076,
+          "test_rmse": 0.14258749730873968
+        },
+        "e6431dc5152e978e1bbc68be": {
+          "source": "lcbench",
+          "dataset": "dionis",
+          "metric": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "source_native_cross_entropy"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.18063147177471942,
+          "test_mae": 0.1185799630855399,
+          "test_rmse": 0.27559657352546907
+        },
+        "ece7674861ce8d164edd8d39": {
+          "source": "lcbench",
+          "dataset": "APSFailure",
+          "metric": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "source_native_cross_entropy"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.015330849785024971,
+          "test_mae": 0.01826379086765034,
+          "test_rmse": 0.0349338048974524
+        },
+        "ee1dd614b8e61435939d945f": {
+          "source": "lcbench",
+          "dataset": "blood-transfusion-service-center",
+          "metric": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "source_native_cross_entropy"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.014380624632094456,
+          "test_mae": 0.01136812194809226,
+          "test_rmse": 0.01883183606738623
+        },
+        "ef2025e214ce46e30f285da2": {
+          "source": "ncpl-steplaw",
+          "dataset": "steplaw-pretraining-corpus-unspecified",
+          "metric": {
+            "direction": "min",
+            "name": "smoothed_training_loss",
+            "split": "train",
+            "unit": "nats_per_token"
+          },
+          "counts": {
+            "test": 366,
+            "train": 1848,
+            "validation": 367
+          },
+          "groups": {
+            "test": 168,
+            "train": 782,
+            "validation": 168
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.009828921786581794,
+          "test_mae": 0.01081127642510849,
+          "test_rmse": 0.01646711077301389
+        },
+        "f0c340b2c2fae949e5db93ef": {
+          "source": "lcbench",
+          "dataset": "sylvine",
+          "metric": {
+            "direction": "max",
+            "name": "balanced_accuracy",
+            "split": "validation",
+            "unit": "fraction"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.03598180548476507,
+          "test_mae": 0.03340324879573149,
+          "test_rmse": 0.052865085943033976
+        },
+        "f534f0e14095816084cb316b": {
+          "source": "lcbench",
+          "dataset": "KDDCup09_appetency",
+          "metric": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "source_native_cross_entropy"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.06918074147330797,
+          "test_mae": 0.11784383261521308,
+          "test_rmse": 0.4734307132117218
+        },
+        "f92d8f666fff30b5c089e3e8": {
+          "source": "lcbench",
+          "dataset": "Amazon_employee_access",
+          "metric": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "source_native_cross_entropy"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.007132330745176458,
+          "test_mae": 0.007456123860826238,
+          "test_rmse": 0.01204418909255464
+        },
+        "f9cacd497e810c8d6a408de6": {
+          "source": "lcbench",
+          "dataset": "cnae-9",
+          "metric": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "source_native_cross_entropy"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.10114004014787711,
+          "test_mae": 0.08335088043717238,
+          "test_rmse": 0.14009711438959147
+        },
+        "fa405ce1e3cc3b00d73728d7": {
+          "source": "lcbench",
+          "dataset": "Fashion-MNIST",
+          "metric": {
+            "direction": "max",
+            "name": "balanced_accuracy",
+            "split": "validation",
+            "unit": "fraction"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.009552776047370403,
+          "test_mae": 0.012208002486839222,
+          "test_rmse": 0.022476365206349366
+        },
+        "fb070a44e10a92acc0fc1f4d": {
+          "source": "lcbench",
+          "dataset": "blood-transfusion-service-center",
+          "metric": {
+            "direction": "max",
+            "name": "balanced_accuracy",
+            "split": "validation",
+            "unit": "fraction"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.02451250971079852,
+          "test_mae": 0.02262695496615639,
+          "test_rmse": 0.03652749096878828
+        },
+        "fb181ac4c118d04c00be507f": {
+          "source": "pd1",
+          "dataset": "fashion_mnist",
+          "metric": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "source_native_cross_entropy"
+          },
+          "counts": {
+            "test": 1023,
+            "train": 4725,
+            "validation": 1034
+          },
+          "groups": {
+            "test": 973,
+            "train": 4486,
+            "validation": 975
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.8272550851949305,
+          "test_mae": 0.8738654487853804,
+          "test_rmse": 6.050995760240303
+        },
+        "fc5784942286ef129e4945b6": {
+          "source": "lcbench",
+          "dataset": "APSFailure",
+          "metric": {
+            "direction": "max",
+            "name": "balanced_accuracy",
+            "split": "validation",
+            "unit": "fraction"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.008643719475699651,
+          "test_mae": 0.009566846806335164,
+          "test_rmse": 0.04007974596475328
+        },
+        "fff7f3a16f9d98a620352132": {
+          "source": "lcbench",
+          "dataset": "credit-g",
+          "metric": {
+            "direction": "max",
+            "name": "balanced_accuracy",
+            "split": "validation",
+            "unit": "fraction"
+          },
+          "counts": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "groups": {
+            "test": 300,
+            "train": 1400,
+            "validation": 300
+          },
+          "selected_candidate": "config__hist",
+          "validation_mae": 0.026535605279738275,
+          "test_mae": 0.024672120149221093,
+          "test_rmse": 0.03673623767408568
+        }
+      }
+    },
+    "ncpl_ablation": {
+      "report_path": "runs/ncpl-baselines/report.json",
+      "report_sha256": "c84579cf218019fc124a1a328a5ee49be448643630fec9735e3fc129ed15902b",
+      "corpus_sha256": "665898a3846a9b62ffa372620a76dbf1f20c3796fa90a137fe51446869e2601d",
+      "settings": {
+        "allow_synthetic": false,
+        "allow_unknown": true,
+        "alpha": 0.1,
+        "bootstrap_samples": 200,
+        "feature_sets": [
+          "config",
+          "prefix",
+          "combined"
+        ],
+        "max_rows": null,
+        "models": [
+          "dummy",
+          "nearest",
+          "ridge",
+          "hist",
+          "mlp"
+        ],
+        "prefix_fraction": 0.25,
+        "seed": 17,
+        "target_kind": "endpoint",
+        "task": null
+      },
+      "evaluated_tasks": 2,
+      "skipped_tasks": 0,
+      "saved_models": 30,
+      "excluded": {
+        "unavailable_prefix": 202
+      },
+      "status_counts": {
+        "evaluated": 2
+      },
+      "models_selected_by_validation": {
+        "combined__hist": 1,
+        "combined__mlp": 1
+      },
+      "limitations": [
+        "Offline replay; not measured training compute savings.",
+        "Unknown completion records target their observed endpoint only.",
+        "No failure probability is estimated; failed and censored targets are excluded and counted.",
+        "Model selection uses validation only; test is for the frozen comparison.",
+        "Uncertainty requires exchangeable groups and is not guaranteed under distribution shift."
+      ],
+      "task_results": {
+        "c1c7a3d8b163c0a5d09cc2da": {
+          "source": "ncpl-marin",
+          "dataset": "marin-pretraining-corpus-unspecified",
+          "metric": {
+            "direction": "min",
+            "name": "c4_en_loss",
+            "split": "validation",
+            "unit": "nats_per_token"
+          },
+          "counts": {
+            "test": 384,
+            "train": 1746,
+            "validation": 377
+          },
+          "groups": {
+            "test": 206,
+            "train": 960,
+            "validation": 206
+          },
+          "selected_candidate": "combined__hist",
+          "validation_mae": 0.011257015397797894,
+          "test_mae": 0.009604275956962336,
+          "test_rmse": 0.017762736041277514
+        },
+        "ef2025e214ce46e30f285da2": {
+          "source": "ncpl-steplaw",
+          "dataset": "steplaw-pretraining-corpus-unspecified",
+          "metric": {
+            "direction": "min",
+            "name": "smoothed_training_loss",
+            "split": "train",
+            "unit": "nats_per_token"
+          },
+          "counts": {
+            "test": 342,
+            "train": 1693,
+            "validation": 344
+          },
+          "groups": {
+            "test": 167,
+            "train": 774,
+            "validation": 166
+          },
+          "selected_candidate": "combined__mlp",
+          "validation_mae": 0.007238213375345239,
+          "test_mae": 0.006738194680555634,
+          "test_rmse": 0.012967892116712244
+        }
+      }
+    },
+    "synthetic_benefit_smoke": {
+      "report_path": "runs/baseline-intervention-validation/experiment/report.json",
+      "report_sha256": "48e00ef808a81b667a736c266034574dbbb431d9290b74a665fc9968baa0ddb9",
+      "corpus_sha256": "b105315cb463fb2032131afea533efb43be993aba0f43c441d267864b66f559a",
+      "settings": {
+        "allow_synthetic": true,
+        "allow_unknown": false,
+        "alpha": 0.1,
+        "bootstrap_samples": 30,
+        "feature_sets": [
+          "config",
+          "prefix",
+          "combined"
+        ],
+        "max_rows": null,
+        "models": [
+          "dummy",
+          "nearest",
+          "ridge",
+          "hist"
+        ],
+        "prefix_fraction": 0.25,
+        "seed": 17,
+        "target_kind": "benefit",
+        "task": null
+      },
+      "evaluated_tasks": 1,
+      "skipped_tasks": 0,
+      "saved_models": 12,
+      "excluded": {},
+      "status_counts": {
+        "evaluated": 1
+      },
+      "models_selected_by_validation": {
+        "config__nearest": 1
+      },
+      "limitations": [
+        "Offline replay; not measured training compute savings.",
+        "Unknown completion records target their observed endpoint only.",
+        "No failure probability is estimated; failed and censored targets are excluded and counted.",
+        "Benefit ranking is conditional on successful observed branches; it does not measure avoidance of failed actions.",
+        "Model selection uses validation only; test is for the frozen comparison.",
+        "Uncertainty requires exchangeable groups and is not guaranteed under distribution shift."
+      ],
+      "task_results": {
+        "799e3d822820643c22a7ab62": {
+          "source": "tdmodel-branches",
+          "dataset": "synthetic-byte-fixture",
+          "metric": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "nats_per_byte"
+          },
+          "counts": {
+            "test": 6,
+            "train": 24,
+            "validation": 6
+          },
+          "groups": {
+            "test": 2,
+            "train": 8,
+            "validation": 2
+          },
+          "selected_candidate": "config__nearest",
+          "validation_mae": 0.0012245316219285645,
+          "test_mae": 0.0028930737471508177,
+          "test_rmse": 0.003337356216499186
+        }
+      }
+    }
+  }
+}

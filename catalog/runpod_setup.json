@@ -1,0 +1,52 @@
+{
+  "gpu_training_started": false,
+  "guide": {
+    "official_mirror": "https://raw.githubusercontent.com/runpod/docs/main/agent-setup.mdx",
+    "requested_url": "https://agents.runpod.io/",
+    "requested_url_result": "HTTP 403, error code 1010",
+    "sha256": "fbb54f4cf4b1690fb76c9d5e3a1ba86d7e165d9b44e3b4d05b8bd3eb7b328a9f"
+  },
+  "mcp": {
+    "authenticated_account_verified": false,
+    "enabled": true,
+    "oauth_prompt_outcome": "declined",
+    "pod_list_verified": false,
+    "registered": true,
+    "reported_auth_status": "unknown",
+    "url": "https://mcp.runpod.io/"
+  },
+  "plugin": {
+    "id": "runpod@runpod",
+    "installed_path": "/home/agent/.codex/plugins/cache/runpod/runpod/2.2.0",
+    "nonempty_skill_count": 18,
+    "skills": [
+      "runpod",
+      "runpod-build-template",
+      "runpod-cloud-migrate",
+      "runpod-companion-clis",
+      "runpod-cost-audit",
+      "runpod-discovery",
+      "runpod-endpoint-ops",
+      "runpod-flash",
+      "runpod-lifecycle-crud",
+      "runpod-mcp",
+      "runpod-migrate",
+      "runpod-pod-deploy",
+      "runpod-pod-doctor",
+      "runpod-serverless-deploy",
+      "runpod-templates",
+      "runpod-usage",
+      "runpod-vllm",
+      "runpodctl"
+    ],
+    "version": "2.2.0"
+  },
+  "remaining": "Complete Runpod OAuth using the account owning the pod, verify live pod access, and establish supported command/file access to the existing pod",
+  "scope": "Installed in this managed cloud workspace Codex CLI; not a verified connection in the active chat tool host",
+  "target_pod": {
+    "account_note": "User says pod belongs to a different Google account",
+    "id": "0wh5hq5bejq1jj",
+    "name_from_user": "ganesh_gscion_exps"
+  },
+  "verified_at_utc": "2026-11-20T06:18:26.713803+00:00"
+}

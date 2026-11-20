@@ -1,6 +1,6 @@
 # First experiment: predicting the value of training interventions
 
-**Design status: 2026-11-09.** Research proposal only. Training, data collection, predictor fitting, and evaluation are not implemented, and no experimental results are available.
+**Design status: 2026-11-09 proposal, retained for research context.** Collection, baseline fitting, and evaluation are now implemented. Public-log and CPU integration experiments have run; the proposed scientific GPU experiment has not. The narrower [GPU proof-of-concept protocol](gpu-poc-runbook.md) governs the initial real-text study and supersedes this page's workload for that run.
 
 ## Question and scope
 

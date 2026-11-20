@@ -1,0 +1,137 @@
+{
+  "access_update": {
+    "checked_at_utc": "2026-11-20T05:38:15.308027+00:00",
+    "direct_ssh_result": "Connection refused before authentication, including approved outer-executor attempt",
+    "http_proxy_https_check": "HTTP 200",
+    "next_supported_route": "GPU provider HTTPS web terminal or Jupyter connection, or a configured SSH-capable environment",
+    "private_key_present_locally": true,
+    "raw_tcp_grants": {
+      "domains": 0,
+      "ip_ranges": 0
+    },
+    "user_reports_public_key_added": true,
+    "vpn_configured": false
+  },
+  "blockers": [
+    "Cloud workspace has no configured raw TCP grants or VPN route for SSH; direct SSH fails before key authentication. GPU availability cannot be established from that failure."
+  ],
+  "cpu_integration": {
+    "manifest_path": "runs/gpu-poc-realtext-smoke/manifest.json",
+    "manifest_sha256": "d643feda05cc4f29b6f1ac8b386ca9aa6af00f611f16b79cc0290693fc4b742d",
+    "records": 6,
+    "scientific_claim": "none; wiring/restoration only",
+    "status": "completed",
+    "wall_seconds": 2.614023570997233
+  },
+  "dataset": {
+    "config": "wikitext-2-raw-v1",
+    "license": "CC-BY-SA-3.0 (publisher link); HF card also lists GFDL and inconsistent 4.0 prose",
+    "license_evidence": {
+      "hf_metadata": [
+        "cc-by-sa-3.0",
+        "gfdl"
+      ],
+      "hf_prose": "CC BY-SA 4.0",
+      "publisher_link": "https://en.wikipedia.org/wiki/Wikipedia:Text_of_Creative_Commons_Attribution-ShareAlike_3.0_Unported_License"
+    },
+    "name": "WikiText-2 raw v1",
+    "overlap_audit": {
+      "limitations": "Exact matching does not establish absence of paraphrase, partial passage overlap, or benchmark contamination. Heading parsing is a documented heuristic, not authoritative document IDs.",
+      "method": "Publisher splits retained; top-level '=' headings mark approximate article boundaries; exact document hashes and stripped lines >=80 UTF-8 bytes compared.",
+      "pairs": {
+        "train__test": {
+          "distinct_long_lines": {
+            "test": 1860,
+            "train": 15567
+          },
+          "identical_detected_documents": 0,
+          "shared_distinct_line_bytes": 0,
+          "shared_distinct_lines_at_least_80_bytes": 0,
+          "shared_document_titles_casefolded": []
+        },
+        "train__validation": {
+          "distinct_long_lines": {
+            "train": 15567,
+            "validation": 1671
+          },
+          "identical_detected_documents": 0,
+          "shared_distinct_line_bytes": 0,
+          "shared_distinct_lines_at_least_80_bytes": 0,
+          "shared_document_titles_casefolded": []
+        },
+        "validation__test": {
+          "distinct_long_lines": {
+            "test": 1860,
+            "validation": 1671
+          },
+          "identical_detected_documents": 0,
+          "shared_distinct_line_bytes": 0,
+          "shared_distinct_lines_at_least_80_bytes": 0,
+          "shared_document_titles_casefolded": []
+        }
+      },
+      "split_content_hashes_distinct": true
+    },
+    "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "source_repo": "Salesforce/wikitext",
+    "splits": {
+      "test": {
+        "added_row_separator_bytes": 1467,
+        "bytes": 1289123,
+        "characters": 1287089,
+        "detected_documents": 62,
+        "empty_source_rows": 1467,
+        "path": "data/gpu-poc-text/test.txt",
+        "preamble_bytes": 1,
+        "rows": 4358,
+        "sha256": "7952b062817620ac99b47296dc945942b55068d0e85baf1f95f300c7ad1480ef",
+        "source_characters": 1285622,
+        "source_utf8_bytes": 1287656
+      },
+      "train": {
+        "added_row_separator_bytes": 12951,
+        "bytes": 10927796,
+        "characters": 10905941,
+        "detected_documents": 629,
+        "empty_source_rows": 12951,
+        "path": "data/gpu-poc-text/train.txt",
+        "preamble_bytes": 1,
+        "rows": 36718,
+        "sha256": "57f3eb280cfe78d8cebe3aa76d7416607845416e22464dd9709ccb487f8d7b92",
+        "source_characters": 10892990,
+        "source_utf8_bytes": 10914845
+      },
+      "validation": {
+        "added_row_separator_bytes": 1299,
+        "bytes": 1145547,
+        "characters": 1143449,
+        "detected_documents": 60,
+        "empty_source_rows": 1299,
+        "path": "data/gpu-poc-text/validation.txt",
+        "preamble_bytes": 1,
+        "rows": 3760,
+        "sha256": "fbf387067edf87fc0f11e8cc1708be8ff6c944f6eeb98c1e34140c8a95629a00",
+        "source_characters": 1142150,
+        "source_utf8_bytes": 1144248
+      }
+    }
+  },
+  "gpu_jobs_launched": 0,
+  "hardware": null,
+  "orchestrator": "tdmodel/gpu_poc.py",
+  "planned_main_collection": {
+    "budget_seconds": 14400,
+    "large_parameters": 3356160,
+    "maximum_branch_outcomes": 288,
+    "one_checkpoint_branch_outcomes": 144,
+    "parents": 48,
+    "small_parameters": 891648
+  },
+  "protocol": "docs/gpu-poc-runbook.md",
+  "status": "prepared_gpu_execution_blocked",
+  "tests": {
+    "passed": 107,
+    "skipped": 1,
+    "validation_manifest": "catalog/validation.json"
+  }
+}

@@ -2,7 +2,7 @@
 
 Research toward a reusable model that predicts how a training intervention will change a running model's eventual performance. The proposed model acts as a numerical critic for a coding agent or training controller: it scores candidate changes before spending compute on them.
 
-**Status:** research and experiment design. No training pipeline, trained predictor, or experimental results have been implemented yet.
+**Status:** an executable experiment pipeline now ingests public logs, audits and groups runs, creates leakage-resistant splits, trains numerical and MLP baselines, saves predictors, and collects controlled checkpoint branches. Public-data regression and deterministic CPU branch smoke experiments have run. This does not establish transferable intervention prediction or training-compute savings.
 
 ## Research question
 
@@ -18,18 +18,29 @@ Positive values mean the intervention helps. Inputs would include configuration,
 
 ## Start here
 
+- [Experiment runbook and commands](docs/experiment-runbook.md)
+- [Bounded real-GPU proof-of-concept protocol and launch](docs/gpu-poc-runbook.md)
+- [Collected corpus snapshot](catalog/collected_snapshot.json)
+- [Executed experiment results](catalog/experiment_results.json)
+- [Integrity test record](catalog/validation.json)
+- [Public source catalog](catalog/sources.json)
+- [November 19 feasibility review and model build plan](docs/research-update-2026-11-19.md)
 - [First experiment and evaluation protocol](docs/experiment-plan.md)
 - [Annotated research map — 41 works and datasets](docs/literature.md)
 - [Original research map as JSON](exa-results/training-dynamics-2026-11-09/source-map.json)
 - [Original research map as HTML](exa-results/training-dynamics-2026-11-09/source-map.html)
 
-The literature search cutoff is November 9, 2026. The source map records 303 search-result slots, including duplicates; this is not a count of unique papers read in full. Reported paper results have not been independently reproduced.
+The original literature map's cutoff is November 9, 2026. The November 19 review adds newer evidence, including ICICLE, Meta Models and the revised Neural Neural Scaling Laws paper. The original source map records 303 search-result slots, including duplicates; this is not a count of unique papers read in full. Reported paper results have not been independently reproduced.
 
-## First milestone
+The active local corpus is `data/consortium-v2/records.jsonl`: 247,153 deduplicated metric trajectories and 17,784,969 curve points across 96 prediction tasks and 16 recipe families. The full-corpus configuration experiment evaluated all 96 tasks and saved 288 models. A separate NCPL ablation saved 30 models, including MLP ensembles; a synthetic intervention smoke saved 12. Counts include multiple metrics per source run. See the snapshots for exclusions, source counts and exact splits.
 
-Build a checkpoint-forking evaluator. Save complete training state, fork controlled learning-rate and weight-decay interventions, continue to a common endpoint, and measure action regret on held-out training conditions. Start with inexpensive predictive baselines before a larger sequence model.
+## Implemented experiment paths
 
-The proposed pilot has 32 independent parent runs, three checkpoint stages, and nine actions: 864 branch outcomes. These are design numbers, not a completed dataset or an approved GPU allocation. Hardware, datasets, model configurations, and runtime budgets still need to be specified and profiled.
+`tdmodel ingest`, `assemble`, `audit`, and `split` produce provenance-preserving JSONL and experimental partitions. `train` fits per-task dummy, nearest-neighbor, ridge, boosted-tree and optional MLP ensemble predictors; `predict` loads their saved artifacts. Model selection and interval calibration use disjoint validation groups, with whole parent/configuration groups kept out of the final test partition.
+
+`branch-smoke` and `collect` save complete local float32 training state and fork persistent learning-rate/weight-decay interventions. Exact unchanged-resume checks and sibling-isolation tests precede collection. `target_kind=benefit` trains a numerical critic from pre-action observations and matched control outcomes. Synthetic demonstration data are tagged and excluded by default.
+
+The original 32-parent proposal remains a broader scientific pilot. Its 864 branches are not a completed scientific dataset. The initial bounded GPU study instead specifies 48 parents on version-pinned WikiText-2, two model sizes, and 144 or 288 LR intervention outcomes depending on measured runtime. Data preparation is complete; GPU execution awaits SSH access. The implementation executes control continuations. Distributed training, AMP and universal cross-task predictors are outside the implemented scope.
 
 ## Prior art and claim boundaries
 
@@ -39,11 +50,14 @@ A contribution here would require demonstrated transfer, better intervention dec
 
 ## Development environment
 
-The current repository contains documentation and research data. It has no third-party runtime dependencies. Python 3 can validate the machine-readable source map:
+Use Python 3.11+, a virtual environment, and the declared package extras. The runbook contains source-pinned collection, baseline and branch commands. The current cloud workspace has a CPU PyTorch installation. Raw corpora, trained models and checkpoints remain in ignored `data/` and `runs/`; Git tracks code, configurations and compact manifests.
 
 ```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -e '.[ingest,test]'
+.venv/bin/python -m pytest
 python3 -m json.tool exa-results/training-dynamics-2026-11-09/source-map.json > /dev/null
 git diff --check
 ```
 
-Use the connected Codex Cloud environment for repository work. GPU training infrastructure will be configured separately when the experiment runner and measured resource requirements exist.
+Install the optional training dependency for branch tests and collection. No paid GPU jobs are configured or launched. Read [IMPLEMENTATION_CONTRACT.md](IMPLEMENTATION_CONTRACT.md) for the normalized record contract.

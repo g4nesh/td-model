@@ -1,0 +1,11 @@
+{
+  "models": ["dummy", "nearest", "ridge", "hist", "mlp"],
+  "feature_sets": ["config", "prefix", "combined"],
+  "prefix_fraction": 0.25,
+  "seed": 17,
+  "alpha": 0.1,
+  "bootstrap_samples": 200,
+  "allow_unknown": true,
+  "allow_synthetic": false,
+  "max_rows": null
+}

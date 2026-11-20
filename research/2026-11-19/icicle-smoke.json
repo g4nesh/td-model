@@ -1,0 +1,58 @@
+{
+  "date": "2026-11-19",
+  "purpose": "CPU inference smoke check on upstream README toy input, not a training benchmark or accuracy reproduction",
+  "repository": "https://github.com/lauritsf/icicle",
+  "commit": "de92f65990716a826db9ea5637eb219636398326",
+  "model_sha256": "3a1bc4cd3f3cff741fe95d46a0dcc8bcd6b22220a3dac00c0645e2b643c02c27",
+  "python": "3.12.14",
+  "packages": {
+    "icicle": "0.0.1",
+    "numpy": "2.3.5",
+    "onnxruntime": "1.32.0"
+  },
+  "inputs": {
+    "ctx_hps": [
+      [
+        0.2,
+        0.7
+      ],
+      [
+        0.2,
+        0.7
+      ]
+    ],
+    "ctx_fid": [
+      0.1,
+      0.2
+    ],
+    "ctx_y": [
+      0.45,
+      0.55
+    ],
+    "qry_hps": [
+      [
+        0.2,
+        0.7
+      ]
+    ],
+    "qry_fid": [
+      1.0
+    ]
+  },
+  "output_shape": [
+    1,
+    1000
+  ],
+  "probability_sum": 1.0,
+  "predicted_normalized_score": 0.6028380453569678,
+  "checks": {
+    "finite": true,
+    "nonnegative": true,
+    "normalized": true
+  },
+  "limitations": [
+    "Toy normalized score has no ground truth.",
+    "No real neural training job or agent integration tested.",
+    "No inference latency benchmark."
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "sources": [
+    {"adapter": "ncpl", "revision": "b8d713873073cd3f6c5efb5a44b51e77b49bb19b", "output": "data/ncpl"},
+    {"adapter": "delphi", "revision": "78f8e0c57d76326876e93d925354aad156188f08", "output": "data/delphi"},
+    {"adapter": "benchmarks", "revision_catalog": "catalog/benchmark_sources.json", "output": "data/sources/benchmarks"}
+  ],
+  "policy": "Measured public logs; no paid downloads. Raw artifacts stay ignored. Synthetic and derived data require explicit opt-in for training. Preserve sources and unresolved data licenses."
+}

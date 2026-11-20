@@ -1,0 +1,8 @@
+{
+  "model": {"width": 16, "layers": 1, "heads": 4, "context_length": 8, "dropout": 0.1},
+  "data": {"kind": "synthetic", "name": "synthetic-byte-fixture", "length": 256},
+  "training": {"steps": 8, "batch_size": 2, "eval_every": 2, "eval_batches": 1},
+  "checkpoints": [0.5],
+  "actions": {"lr_multipliers": [0.5, 1.0, 2.0], "wd_multipliers": [1.0]},
+  "device": "cpu"
+}

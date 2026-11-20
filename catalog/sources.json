@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-11-19",
+  "counts_policy": "Count only downloaded, parsed and audited records in corpus manifests. Catalog entries are not ingested records.",
+  "sources": [
+    {"id":"ncpl", "adapter":"tdmodel.ingest_ncpl", "url":"https://huggingface.co/datasets/zhqwqwq/NCPL-Pretraining-Logs", "experiment_types":["pretraining"], "provenance_kind":"measured", "access":"public", "license":"unspecified dataset card; repository code MIT is distinct", "limitations":["Different metrics in Marin and StepLaw", "Unstable and unfinished runs filtered", "No controlled intervention outcomes or optimizer state"]},
+    {"id":"delphi", "adapter":"tdmodel.ingest_delphi", "url":"https://huggingface.co/datasets/marin-community/delphi-blog-data", "experiment_types":["pretraining"], "provenance_kind":"mixed measured and derived; adapter filters", "access":"public", "limitations":["Plot data rather than all underlying logs", "Derived/forecast rows must not become measured labels", "Potential overlap with other Marin releases requires audit"]},
+    {"id":"pd1", "adapter":"tdmodel.ingest_benchmarks", "url":"https://github.com/google-research/hyperbo", "experiment_types":["supervised_benchmark"], "provenance_kind":"measured", "access":"public", "license":"CC-BY-4.0", "limitations":["Benchmark environments are not modern LLM intervention data"]},
+    {"id":"lcbench", "adapter":"tdmodel.ingest_benchmarks", "url":"https://figshare.com/articles/dataset/LCBench/11662422", "experiment_types":["supervised_benchmark"], "provenance_kind":"measured", "access":"public", "license":"CC-BY-4.0", "limitations":["Multiple configurations within35 tasks do not equal70,000 independent tasks"]},
+    {"id":"taskset", "url":"https://github.com/google-research/google-research/tree/master/task_set", "experiment_types":["supervised_benchmark"], "provenance_kind":"measured", "access":"public GCS; large optional collection", "collection_status":"cataloged; no count claimed until adapter manifest exists", "limitations":["Older task environments and framework", "29M reported curves not downloaded by default"]},
+    {"id":"pythia", "url":"https://github.com/EleutherAI/pythia", "experiment_types":["pretraining"], "provenance_kind":"measured", "collection_status":"cataloged checkpoint source; not curve corpus ingestion", "limitations":["Intermediate optimizer states not routinely served", "Weights-only restart cannot be labeled unchanged full-state continuation"]},
+    {"id":"olmo", "url":"https://github.com/allenai/OLMo/blob/main/docs/Checkpoints.md", "experiment_types":["pretraining"], "provenance_kind":"measured", "collection_status":"cataloged full-state checkpoint source", "limitations":["Verify checkpoint version and dataset order before branch collection"]},
+    {"id":"icicle_synthetic", "url":"https://github.com/lauritsf/icicle", "experiment_types":["synthetic_benchmark"], "provenance_kind":"synthetic", "license":"MIT code/model; datasets separate", "collection_status":"cataloged optional synthetic prior", "limitations":["Never mix generated curves with measured experiments without explicit labeling"]}
+  ]
+}

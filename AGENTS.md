@@ -1,6 +1,6 @@
 # Project context
 
-TD Model is currently a research and experiment-design repository. Read README.md and docs/experiment-plan.md before implementing the proposed pipeline.
+TD Model contains research, public-log ingestion, baseline training and a local checkpoint intervention runner. Read README.md, docs/experiment-runbook.md and docs/experiment-plan.md before changing the pipeline. Preserve the distinction between synthetic engineering tests and measured scientific results.
 
 ## Research integrity
 
@@ -12,10 +12,11 @@ TD Model is currently a research and experiment-design repository. Read README.m
 
 ## Current checks
 
-There is no model implementation or training test suite yet. For documentation/data changes:
+Run the meaningful test suite for code changes; install the optional training extra to exercise checkpoint restoration. For documentation/data changes validate manifests and whitespace:
 
 ```sh
 python3 -m json.tool exa-results/training-dynamics-2026-11-09/source-map.json > /dev/null
+.venv/bin/python -m pytest
 git diff --check
 ```
 

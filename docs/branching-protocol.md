@@ -1,6 +1,6 @@
 # Complete-state branching protocol
 
-**Status: proposed execution contract; no runner, collected outcomes, or passing integrity tests exist yet.** This document specifies how to obtain training-intervention labels. The [experiment plan](experiment-plan.md) owns the hypothesis, workload matrix, statistical analysis, and decision gates. The [research assessment](../exa-results/novelty-assessment-2026-11-09/assessment.md) explains why passive training curves, weight-only checkpoints, and short adaptation probes do not establish the intended claim.
+**Status: proposed full execution contract.** A bounded collector and integrity tests are implemented; actual CPU/GPU execution is recorded in the [runbook](experiment-runbook.md) and [November 20 GPU report](../reports/gpu-2026-11-20/README.md). Those engineering studies do not establish implementation of every requirement below. This document specifies how to obtain training-intervention labels for the staged protocol. The [experiment plan](experiment-plan.md) owns the hypothesis, workload matrix, statistical analysis, and decision gates. The [research assessment](../exa-results/novelty-assessment-2026-11-09/assessment.md) explains why passive training curves, weight-only checkpoints, and short adaptation probes do not establish the intended claim.
 
 The unit is a parent training trajectory and its matched continuations. Nine outcomes from one parent are correlated observations. They are not nine independent experiments, and overlapping telemetry windows do not increase the independent-parent count.
 
@@ -206,7 +206,7 @@ Publish both deployment cost and total cost including offline corpus generation,
 
 ## 12. Minimum record contract and release gate
 
-The runner/schema is future work. Every planned branch record must carry the following fields even when no successful outcome exists:
+The full contract below extends the implemented bounded collector/schema. Every planned branch record under this protocol must carry the following fields even when no successful outcome exists:
 
 | Field group | Required contents |
 | --- | --- |

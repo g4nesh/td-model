@@ -6,7 +6,7 @@
     "Full archive restored to separate cloud directory: 825 files and 8252093868 bytes, every SHA256 matched",
     "Previously recorded real-text CPU smoke remains in reports; not rerun for handoff"
   ],
-  "checked_at_utc": "2026-11-20T06:45:25.938315+00:00",
+  "checked_at_utc": "2026-11-20T06:46:44.680893+00:00",
   "environment_note": "Unittest discovery must use .venv/bin/python; bare host python3 lacks pytest and initially failed import collection. The documented command now uses the project environment and passes.",
   "pytest_exit_code": 0,
   "pytest_subtests_passed": 4,
@@ -28,7 +28,7 @@
   },
   "scope": "CPU pipeline, protocol and artifact safety tests, plus full cloud archive restore; does not verify CUDA or Mac execution, intervention transfer, or compute savings",
   "script_source_hashes": {
-    "scripts/experiment_archive.py": "36a961989553f89e63b56b413724bb21e4f44cc58296b3845b93b616506f079e",
+    "scripts/experiment_archive.py": "c0c4b818d703300e3b898f11570b4abea86de5ef61e791b98e6379fb7c09bfdb",
     "scripts/local_handoff.py": "55038b2f08cd6e7603f3296635b13028160084f2f1c6bc7eb3dca0a7a61b544a",
     "scripts/validate_protocol.py": "9b53cf12573934d10e1680deba76033675afd9796359f2539214dbfbe78491e7"
   },
@@ -36,7 +36,7 @@
   "test_source_hashes": {
     "tests/test_baselines.py": "fdf9f2dbf9fd6c1865a5a6b3fc58dd318b772a951e6cc06944b733ddc156ca8f",
     "tests/test_branching.py": "48cc5c761d5b1d00811c39e223b9531477fc4def3812e8b46f59b252fd35bddd",
-    "tests/test_experiment_archive.py": "0cc14c25e28f6d378579e7e5495431de50ad2edf3ef76fb79e2d478e41c6ee74",
+    "tests/test_experiment_archive.py": "189978ee0c0981085d88ec2a04d9dfd85dadd608866b8ba784c36ca5fcb7f621",
     "tests/test_gpu_poc.py": "ac3dfde19d7b3e558b2a4c871c3a0a13d370ee6ecb86d2e68e8fbfd5b83bc592",
     "tests/test_ingest_benchmarks.py": "b091c6b97e1c17a50c98cc07b93d3dfc9abdd516bc983a52e5a0145d3b442b50",
     "tests/test_ingest_delphi.py": "011b35a2d684b290bc19dd39a861602083952d9705c65c46d0629970c5a090e5",
@@ -47,7 +47,7 @@
     "tests/test_textdata.py": "d1c8775c67b289a1715fcbf2af207f9236ee8e459e6b45799533d093b5d18ed1",
     "tests/test_validate_protocol.py": "9b42c1ff2900a77b6822332dc91f722caaaeee7cb5e1e1fbe0d9d91a68acd98b"
   },
-  "tests_passed": 129,
+  "tests_passed": 131,
   "tests_skipped": 1,
   "unittest_tests_passed": 35,
   "warning": "Environment-provided anyio pytest plugin uses a deprecated pytest alias; suite passes."

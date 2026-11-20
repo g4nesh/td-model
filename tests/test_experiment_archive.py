@@ -1,6 +1,7 @@
 import importlib.util
 import json
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -77,3 +78,36 @@ def test_file_added_during_pack_cannot_be_silently_omitted(tmp_path, monkeypatch
     with pytest.raises(RuntimeError, match="changed during packing"):
         archive.pack(source, tmp_path / "bundle", "changed-source")
     assert not (source / "catalog" / "artifact_snapshots" / "changed-source.json").exists()
+
+
+@pytest.mark.parametrize("corrupt_remote", [False, True])
+def test_draft_publication_requires_remote_checksums(tmp_path, monkeypatch, corrupt_remote):
+    source, output, snapshot, _ = fixture(tmp_path)
+    api_url = "https://api.github.com/repos/g4nesh/td-model/releases/123"
+    release = {"id": 123, "draft": True, "assets": [], "html_url": "https://github.com/g4nesh/td-model/releases/tag/test-snapshot"}
+    monkeypatch.setattr(archive, "ROOT", source)
+    monkeypatch.setattr(archive.subprocess, "run", lambda *args, **kwargs: SimpleNamespace(returncode=0, stdout=json.dumps({"apiUrl": api_url, "isDraft": True})))
+
+    def fake_gh(*args):
+        if args[0] == "api":
+            assert "/tags/" not in args[1], "Drafts must be fetched by release ID"
+            return json.dumps(release)
+        if args[:2] == ("release", "upload"):
+            path = Path(args[3])
+            digest = "0" * 64 if corrupt_remote else archive.sha(path)
+            release["assets"].append({"name": path.name, "size": path.stat().st_size, "digest": "sha256:" + digest})
+            return ""
+        if args[:2] == ("release", "edit"):
+            release["draft"] = False
+            return ""
+        raise AssertionError(args)
+
+    monkeypatch.setattr(archive, "gh", fake_gh)
+    if corrupt_remote:
+        with pytest.raises(ValueError, match="Remote SHA256"):
+            archive.publish(output, "test-snapshot")
+        assert release["draft"], "Corrupt or incomplete uploads must remain unpublished"
+    else:
+        receipt = archive.publish(output, "test-snapshot")
+        assert receipt["published"]
+        assert receipt["verified_assets"] == len(snapshot["parts"]) + 2

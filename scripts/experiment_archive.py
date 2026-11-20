@@ -124,7 +124,7 @@ def gh(*args):
 def publish(output, tag):
     snapshot = json.loads((output / f"{tag}.json").read_text())
     repo = snapshot["repository"]
-    check = subprocess.run(["gh", "release", "view", tag, "--repo", repo, "--json", "isDraft"], capture_output=True, text=True)
+    check = subprocess.run(["gh", "release", "view", tag, "--repo", repo, "--json", "apiUrl,isDraft"], capture_output=True, text=True)
     if check.returncode:
         notes = output / "release-notes.md"
         notes.write_text(f"Complete cloud experiment snapshot: {snapshot['file_count']} files, "
@@ -135,7 +135,11 @@ def publish(output, tag):
                          "This archive does not imply that GPU training has run.\n")
         target = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
         gh("release", "create", tag, "--repo", repo, "--target", target, "--draft", "--title", tag, "--notes-file", str(notes))
-    release = json.loads(gh("api", f"repos/{repo}/releases/tags/{tag}"))
+        view = json.loads(gh("release", "view", tag, "--repo", repo, "--json", "apiUrl,isDraft"))
+    else:
+        view = json.loads(check.stdout)
+    # GitHub's by-tag endpoint does not find unpublished draft releases.
+    release = json.loads(gh("api", view["apiUrl"]))
     expected = {p["name"]: (p["bytes"], p["sha256"]) for p in snapshot["parts"]}
     for name in (f"{tag}.json", snapshot["files_manifest"]):
         expected[name] = ((output / name).stat().st_size, sha(output / name))

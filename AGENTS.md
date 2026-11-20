@@ -29,7 +29,8 @@ apply to local and cloud tasks, including later sessions.
   preserve concurrent remote changes. Respect repository branch protections.
 - Preserve **all** data, model files, checkpoints, predictions, telemetry and
   failed/censored attempts. Large/binary artifacts go in immutable private GitHub
-  release snapshots using `scripts/experiment_archive.py`, with SHA256 manifests
+  snapshots on dedicated Git LFS artifact branches (or releases when upload
+  credentials support them) using `scripts/experiment_archive.py`, with SHA256 manifests
   and snapshot pointers committed to `catalog/artifact_snapshots/`. Publish a new
   snapshot after a meaningful artifact-producing batch; do not upload the same
   unchanged corpus again for documentation-only edits.

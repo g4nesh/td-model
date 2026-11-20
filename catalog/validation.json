@@ -4,9 +4,10 @@
     "Draft staged protocol structural validation passed",
     "git diff --check passed",
     "Full archive restored to separate cloud directory: 825 files and 8252093868 bytes, every SHA256 matched",
-    "Previously recorded real-text CPU smoke remains in reports; not rerun for handoff"
+    "Previously recorded real-text CPU smoke remains in reports; not rerun for handoff",
+    "All 96 archive parts uploaded through Git LFS; remote artifact commit dbee895e19f5019acc30580754fb178325a48409 matched"
   ],
-  "checked_at_utc": "2026-11-20T06:46:44.680893+00:00",
+  "checked_at_utc": "2026-11-20T06:53:04.313644+00:00",
   "environment_note": "Unittest discovery must use .venv/bin/python; bare host python3 lacks pytest and initially failed import collection. The documented command now uses the project environment and passes.",
   "pytest_exit_code": 0,
   "pytest_subtests_passed": 4,
@@ -28,8 +29,8 @@
   },
   "scope": "CPU pipeline, protocol and artifact safety tests, plus full cloud archive restore; does not verify CUDA or Mac execution, intervention transfer, or compute savings",
   "script_source_hashes": {
-    "scripts/experiment_archive.py": "c0c4b818d703300e3b898f11570b4abea86de5ef61e791b98e6379fb7c09bfdb",
-    "scripts/local_handoff.py": "55038b2f08cd6e7603f3296635b13028160084f2f1c6bc7eb3dca0a7a61b544a",
+    "scripts/experiment_archive.py": "8b8f6c9b36902cc5b379bd3be85755f5abdc655dd546914a7b5d237175c5f8ec",
+    "scripts/local_handoff.py": "729550af2f9b1ef95a3d60a197b4302d7e73eb9d10b376f235890c5fe1507943",
     "scripts/validate_protocol.py": "9b53cf12573934d10e1680deba76033675afd9796359f2539214dbfbe78491e7"
   },
   "skip_reason": "CUDA restoration test requires a CUDA-equipped execution host; local PyTorch is CPU-only",

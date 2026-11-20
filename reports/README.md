@@ -3,7 +3,7 @@
 `cloud-2026-11-19/` contains inspectable copies of the original run reports,
 manifests, and restoration checks. Its `index.json` records source paths and
 SHA256 values. Full source data, saved predictors, predictions, and checkpoints
-are preserved in the GitHub release snapshot indexed by
+are preserved in the private GitHub LFS snapshot indexed by
 `catalog/artifact_snapshots/latest.json`.
 
 Completed work includes the 96-task public-log configuration comparison, two

@@ -21,11 +21,15 @@ git pull --ff-only origin main
 python3 scripts/local_handoff.py
 ```
 
-Use Python 3.11 or newer; `python3.12` can replace `python3` if needed. GitHub CLI
-(`gh`) must be able to read the private repository. The script checks that access
-first, creates a local `.venv`, installs the project dependencies, and downloads
-the snapshot named in `catalog/artifact_snapshots/latest.json`. Existing local
-credentials are used by `gh`; no tokens are embedded in code or archive URLs.
+Use Python 3.11 or newer; `python3.12` can replace `python3` if needed. Git LFS
+must be installed (`brew install git-lfs` on a Mac using Homebrew), and Git must
+be able to read the private repository. The script checks that access first,
+creates a local `.venv`, installs the project dependencies, and downloads the
+snapshot named in `catalog/artifact_snapshots/latest.json`. It uses existing Git
+credentials; no tokens are embedded in code or archive URLs. The artifact branch
+is `artifacts/cloud-handoff-2026-11-19`, pinned by its exact commit in the
+publication receipt. Main contains metadata and reports; archive parts live in
+Git LFS on the separate artifact branch.
 
 The snapshot contains **825 files and 8,252,093,868 bytes** from the complete
 cloud `data/` and `runs/` directories, including raw public source downloads,
@@ -87,22 +91,26 @@ After a completed artifact-producing batch, create a new immutable snapshot:
 git add catalog/artifact_snapshots reports
 git commit -m 'Record experiment snapshot and results'
 git push
-.venv/bin/python scripts/experiment_archive.py publish --tag experiment-YYYYMMDD-NAME
+.venv/bin/python scripts/experiment_archive.py publish-lfs --tag experiment-YYYYMMDD-NAME
 git add catalog/artifact_snapshots
 git commit -m 'Record verified artifact publication'
 git push
 ```
 
 The pack command preserves all current `data/` and `runs/` files. Commit any
-code/configuration/report changes before publishing as well. Publication creates
-a draft release, uploads uniquely named parts, verifies GitHub's server SHA256
-and byte count for every asset, then publishes. Rerunning publication resumes a
-matching draft; it never replaces a different published snapshot. Update
+code/configuration/report changes before publishing as well. Git LFS publication
+uploads the checksummed parts and creates an isolated `artifacts/<tag>` branch.
+Its exact commit is recorded in the publication receipt; a different existing
+artifact branch is never overwritten. Verify a cold download after publication.
+The alternate `publish` command uses GitHub Releases when its separate upload
+endpoint accepts the configured credentials. It verifies server SHA256 values
+before publishing a draft. The initial cloud upload used Git LFS because release
+uploads rejected the cloud credential while normal Git/LFS access worked. Update
 `catalog/artifact_snapshots/latest.json` to the newly verified tag and commit/push
 that pointer when the snapshot should become the default restore source.
 
 Do not publish a new copy of unchanged data for documentation-only edits. Keep
 keys, tokens, cookies, `.env` secrets, virtual environments and caches out of
-Git and release snapshots. Report a failed check, upload or push explicitly.
+Git and artifact snapshots. Report a failed check, upload or push explicitly.
 Do not claim that experiments ran or that a Mac restore completed until the
 corresponding verified output exists.

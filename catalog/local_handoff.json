@@ -1,0 +1,35 @@
+{
+  "artifact_files": 825,
+  "artifact_snapshot": {
+    "archive_parts": 96,
+    "branch": "artifacts/cloud-handoff-2026-11-19",
+    "commit": "dbee895e19f5019acc30580754fb178325a48409",
+    "published": true,
+    "repository": "g4nesh/td-model",
+    "repository_url": "https://github.com/g4nesh/td-model.git",
+    "tag": "cloud-handoff-2026-11-19",
+    "transport": "git-lfs",
+    "url": "https://github.com/g4nesh/td-model/tree/artifacts/cloud-handoff-2026-11-19",
+    "verification": "Git LFS upload completed and remote branch commit matched; cold download verification is recorded separately"
+  },
+  "artifact_uncompressed_bytes": 8252093868,
+  "code_branch": "main",
+  "gpu_status": "Not executed; resume from docs/gpu-poc-runbook.md using the existing local SSH key",
+  "local_project": "/Users/ganstlr/Documents/ChatGPT/td-model",
+  "mac_restore_verified": false,
+  "mac_status": "Requires running scripts/local_handoff.py from the local project; cloud tools cannot write to the Mac",
+  "next_local_commands": [
+    "cd /Users/ganstlr/Documents/ChatGPT/td-model",
+    "git pull --ff-only origin main",
+    "python3 scripts/local_handoff.py"
+  ],
+  "prerequisites": [
+    "Python >=3.11",
+    "Git LFS (brew install git-lfs when using Homebrew)",
+    "Git access to the private repository"
+  ],
+  "release_upload_attempt": "Cloud credential rejected by uploads.github.com; complete artifacts published through supported Git LFS instead",
+  "repository": "https://github.com/g4nesh/td-model",
+  "schema_version": 1,
+  "standing_instructions": "AGENTS.md"
+}

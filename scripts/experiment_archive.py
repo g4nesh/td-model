@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Preserve data/ and runs/ in checksummed private GitHub release snapshots."""
+"""Preserve data/ and runs/ in checksummed private GitHub artifact snapshots."""
 from __future__ import annotations
 
 import argparse
@@ -10,6 +10,7 @@ import json
 import os
 from pathlib import Path, PurePosixPath
 import re
+import shutil
 import subprocess
 import tarfile
 import tempfile
@@ -177,6 +178,100 @@ def publish(output, tag):
     return receipt
 
 
+def git(args, cwd, *, capture=False):
+    proc = subprocess.run(["git", *args], cwd=cwd, check=True, text=True,
+                          stdout=subprocess.PIPE if capture else None)
+    return proc.stdout.strip() if capture else None
+
+
+def publish_lfs(root, output, tag):
+    """Publish the same immutable archive using the repository's Git LFS route."""
+    valid_tag(tag)
+    snapshot = json.loads((output / f"{tag}.json").read_text())
+    branch = f"artifacts/{tag}"
+    repository = snapshot["repository"]
+    repo_url = f"https://github.com/{repository}.git"
+    staging = output / "git-lfs-publish"
+    if not staging.exists():
+        staging.mkdir()
+        git(["init", "-b", branch], staging)
+        git(["remote", "add", "origin", repo_url], staging)
+    if git(["remote", "get-url", "origin"], staging, capture=True) != repo_url:
+        raise ValueError("Artifact staging repository points at another destination")
+    for key in ("user.name", "user.email"):
+        git(["config", key, git(["config", "--get", key], root, capture=True)], staging)
+    git(["lfs", "install", "--local"], staging)
+    git(["lfs", "track", "experiments.tar.zst.part-*"], staging)
+    names = [part["name"] for part in snapshot["parts"]] + [f"{tag}.json", snapshot["files_manifest"]]
+    for name in names:
+        if Path(name).name != name:
+            raise ValueError("Unsafe snapshot filename")
+        source, target = output / name, staging / name
+        if target.exists():
+            if sha(target) != sha(source):
+                raise ValueError(f"Different artifact in publication staging: {name}")
+        else:
+            os.link(source, target)
+    for part in snapshot["parts"]:
+        if sha(staging / part["name"]) != part["sha256"]:
+            raise ValueError(f"Archive part changed: {part['name']}")
+    git(["add", ".gitattributes", *names], staging)
+    has_head = subprocess.run(["git", "rev-parse", "--verify", "HEAD"], cwd=staging, capture_output=True).returncode == 0
+    if not has_head or git(["status", "--porcelain"], staging, capture=True):
+        git(["commit", "-m", f"Preserve complete experiment snapshot {tag}"], staging)
+    commit = git(["rev-parse", "HEAD"], staging, capture=True)
+    remote = git(["ls-remote", "--heads", "origin", branch], staging, capture=True)
+    if remote and remote.split()[0] != commit:
+        raise ValueError("Artifact branch already has different contents; snapshots are immutable")
+    git(["lfs", "fsck"], staging)
+    git(["push", "origin", f"HEAD:refs/heads/{branch}"], staging)
+    remote = git(["ls-remote", "--heads", "origin", branch], staging, capture=True)
+    if not remote or remote.split()[0] != commit:
+        raise ValueError("Published artifact branch does not match the local commit")
+    receipt = {"tag": tag, "transport": "git-lfs", "repository": repository,
+               "repository_url": repo_url, "branch": branch, "commit": commit,
+               "url": f"https://github.com/{repository}/tree/{branch}", "published": True,
+               "archive_parts": len(snapshot["parts"]),
+               "verification": "Git LFS upload completed and remote branch commit matched; cold download verification is recorded separately"}
+    write_json(root / "catalog" / "artifact_snapshots" / f"{tag}.published.json", receipt)
+    return receipt
+
+
+def download_lfs(cache, snapshot, receipt):
+    """Fetch immutable LFS objects without materializing a second large worktree."""
+    checkout = cache / "git-lfs-source"
+    git(["lfs", "version"], ROOT)
+    if not checkout.exists():
+        git(["clone", "--no-checkout", "--depth", "1", "--single-branch", "--branch", receipt["branch"],
+             receipt["repository_url"], str(checkout)], ROOT)
+    if git(["rev-parse", "HEAD"], checkout, capture=True) != receipt["commit"]:
+        raise ValueError("Artifact branch changed or local cache belongs to another snapshot")
+    git(["lfs", "fetch", "origin", receipt["commit"]], checkout)
+    env = git(["lfs", "env"], checkout, capture=True)
+    media = next((line.split("=", 1)[1] for line in env.splitlines() if line.startswith("LocalMediaDir=")), None)
+    if not media:
+        raise ValueError("Git LFS did not report its object storage directory")
+    for part in snapshot["parts"]:
+        if Path(part["name"]).name != part["name"]:
+            raise ValueError("Unsafe archive part filename")
+        digest = part["sha256"]
+        if not re.fullmatch(r"[0-9a-f]{64}", digest):
+            raise ValueError("Invalid LFS object digest")
+        source = Path(media) / digest[:2] / digest[2:4] / digest
+        if source.stat().st_size != part["bytes"] or sha(source) != digest:
+            raise ValueError(f"Downloaded LFS object failed SHA256/size verification: {part['name']}")
+        target = cache / part["name"]
+        if target.exists() and sha(target) == digest:
+            continue
+        # Only the generated download cache is replaced; restored user files are not.
+        target.unlink(missing_ok=True)
+        try:
+            os.link(source, target)
+        except OSError:
+            shutil.copyfile(source, target)
+    print(f"Verified {len(snapshot['parts'])} downloaded Git LFS archive parts", flush=True)
+
+
 def restore(root, cache, snapshot, manifest):
     import zstandard
     rows = {row["path"]: row for row in manifest["files"]}
@@ -254,6 +349,11 @@ def download_restore(root, tag, cache):
     if sha(manifest_path) != snapshot["files_manifest_sha256"]:
         raise ValueError("Committed file-manifest hash mismatch")
     cache.mkdir(parents=True, exist_ok=True)
+    publication = index / f"{tag}.published.json"
+    receipt = json.loads(publication.read_text()) if publication.exists() else {}
+    if receipt.get("transport") == "git-lfs":
+        download_lfs(cache, snapshot, receipt)
+        return restore(root, cache, snapshot, json.loads(manifest_path.read_text()))
     for part in snapshot["parts"]:
         if Path(part["name"]).name != part["name"]:
             raise ValueError("Unsafe archive part filename")
@@ -266,12 +366,19 @@ def download_restore(root, tag, cache):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("pack", "publish", "restore"))
+    parser.add_argument("command", choices=("pack", "publish", "publish-lfs", "restore"))
     parser.add_argument("--tag", required=True, type=valid_tag)
     parser.add_argument("--directory", type=Path, help="Archive/cache directory; defaults to .artifacts/TAG")
     args = parser.parse_args()
     output = (args.directory or ROOT / ".artifacts" / args.tag).resolve()
-    result = pack(ROOT, output, args.tag) if args.command == "pack" else publish(output, args.tag) if args.command == "publish" else download_restore(ROOT, args.tag, output)
+    if args.command == "pack":
+        result = pack(ROOT, output, args.tag)
+    elif args.command == "publish":
+        result = publish(output, args.tag)
+    elif args.command == "publish-lfs":
+        result = publish_lfs(ROOT, output, args.tag)
+    else:
+        result = download_restore(ROOT, args.tag, output)
     print(json.dumps(result if args.command != "pack" else {"tag": args.tag, "files": result["file_count"], "parts": len(result["parts"])}, indent=2))
 
 

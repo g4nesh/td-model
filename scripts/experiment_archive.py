@@ -6,6 +6,7 @@ import argparse
 import concurrent.futures
 import datetime
 import hashlib
+import io
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -272,6 +273,64 @@ def download_lfs(cache, snapshot, receipt):
     print(f"Verified {len(snapshot['parts'])} downloaded Git LFS archive parts", flush=True)
 
 
+class _PartStream(io.RawIOBase):
+    """Read verified archive parts as one stream without another disk copy."""
+
+    def __init__(self, paths):
+        super().__init__()
+        self.paths = iter(paths)
+        self.current = None
+
+    def readable(self):
+        return True
+
+    def readinto(self, buffer):
+        if self.closed:
+            raise ValueError("Read from closed archive stream")
+        if not buffer:
+            return 0
+        while True:
+            if self.current is None:
+                path = next(self.paths, None)
+                if path is None:
+                    return 0
+                self.current = path.open("rb")
+            count = self.current.readinto(buffer)
+            if count:
+                return count
+            self.current.close()
+            self.current = None
+
+    def close(self):
+        try:
+            if self.current is not None:
+                self.current.close()
+        finally:
+            super().close()
+
+
+def _verified_parts(cache, snapshot):
+    """Validate the entire input before creating any restored output files."""
+    paths, combined_hash = [], hashlib.sha256()
+    for part in snapshot["parts"]:
+        if Path(part["name"]).name != part["name"]:
+            raise ValueError("Unsafe archive part filename")
+        path = cache / part["name"]
+        if path.stat().st_size != part["bytes"]:
+            raise ValueError(f"Corrupt archive part: {path.name}")
+        digest = hashlib.sha256()
+        with path.open("rb") as stream:
+            for block in iter(lambda: stream.read(4 * 1024 * 1024), b""):
+                digest.update(block)
+                combined_hash.update(block)
+        if digest.hexdigest() != part["sha256"]:
+            raise ValueError(f"Corrupt archive part: {path.name}")
+        paths.append(path)
+    if combined_hash.hexdigest() != snapshot["archive_sha256"]:
+        raise ValueError("Combined archive hash mismatch")
+    return paths
+
+
 def restore(root, cache, snapshot, manifest):
     import zstandard
     rows = {row["path"]: row for row in manifest["files"]}
@@ -281,29 +340,9 @@ def restore(root, cache, snapshot, manifest):
         dest = destination(root, name)
         if dest.exists() and (not dest.is_file() or sha(dest) != row["sha256"]):
             raise FileExistsError(f"Local artifact differs; preserved without overwrite: {dest}")
-    archive_path = cache / "experiments.tar.zst"
-    combined_hash = hashlib.sha256()
-    with tempfile.NamedTemporaryFile(dir=cache, delete=False) as temp:
-        temp_name = Path(temp.name)
-        try:
-            for part in snapshot["parts"]:
-                if Path(part["name"]).name != part["name"]:
-                    raise ValueError("Unsafe archive part filename")
-                path = cache / part["name"]
-                if path.stat().st_size != part["bytes"] or sha(path) != part["sha256"]:
-                    raise ValueError(f"Corrupt archive part: {path.name}")
-                with path.open("rb") as stream:
-                    for block in iter(lambda: stream.read(4 * 1024 * 1024), b""):
-                        temp.write(block)
-                        combined_hash.update(block)
-            if combined_hash.hexdigest() != snapshot["archive_sha256"]:
-                raise ValueError("Combined archive hash mismatch")
-        except BaseException:
-            temp_name.unlink(missing_ok=True)
-            raise
-    temp_name.replace(archive_path)
+    paths = _verified_parts(cache, snapshot)
     seen, created = set(), 0
-    with archive_path.open("rb") as raw, zstandard.ZstdDecompressor().stream_reader(raw) as reader:
+    with io.BufferedReader(_PartStream(paths)) as raw, zstandard.ZstdDecompressor().stream_reader(raw) as reader:
         with tarfile.open(fileobj=reader, mode="r|") as archive:
             for member in archive:
                 dest = destination(root, member.name)

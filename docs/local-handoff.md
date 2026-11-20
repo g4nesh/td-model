@@ -39,8 +39,10 @@ corpus remains `data/consortium-v2`; older outputs are historical, not extra
 independent examples. Approximately 12 GB of free space is useful for restored
 files, download parts, and the assembled archive, plus the Python environment.
 
-Every archive part, the assembled archive, and every restored file is SHA256
-checked. Matching existing files are retained; conflicting files stop restoration
+Every archive part, the combined compressed stream, and every restored file is
+SHA256 checked. All parts and the combined hash are verified before extraction;
+restoration then streams the parts without creating a second full compressed
+archive on disk. Matching existing files are retained; conflicting files stop restoration
 without overwriting them. A completed run writes
 `.artifacts/<tag>/restore-receipt.json`, listing the actual destination and verified
 file count. A partial download can be resumed with the same command. If files

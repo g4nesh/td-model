@@ -4,6 +4,7 @@
 [DECISIONS]
 - 2026-11-20T18:06:04Z [TOOL] Local SSH key was rejected by root@47.47.180.21:19528. User supplied the open RunPod console and instructed use of it. Authenticated web terminal and Jupyter transport work; no SSH/security configuration was changed. Access secrets stay outside Git in a mode-0600 temporary file.
 - 2026-11-20T18:06:04Z [TOOL] Use isolated /workspace/td-model-20261120 inside the existing RunPod container, reusing CUDA PyTorch via a project venv. No host system packages installed. Local .venv uses existing bundled Python 3.12 plus zstandard for restoration.
+- 2026-11-20T18:17:31Z [CODE] Restore now verifies all compressed parts and combined hash, then streams directly into decompression without a duplicate assembled archive. This addresses limited Mac free disk for upcoming GPU checkpoints. No running experiment/package code changed.
 
 [PROGRESS]
 - 2026-11-20T18:06:04Z [TOOL] Previously empty Mac checkout now contains main at 7309f3b from g4nesh/td-model; origin configured. Uploaded exact Git archive to GPU and prepared verified pinned WikiText-2 data. Fresh 48-parent/maximum-288-outcome plan at runs/gpu-poc-20261120. Profiling/collection not yet completed.
@@ -16,3 +17,4 @@
 [OUTCOMES]
 - 2026-11-20T18:06:04Z [TOOL] GPU-container full suite: 132 passed and 4 subtests; unittest: 35 passed. Protocol validator and package wheel build succeeded. Actual GPU study results remain pending; passing engineering tests are not scientific evidence.
 - 2026-11-20T18:10:27Z [TOOL] All 825 archived files (8,252,093,868 bytes) restored and SHA256-verified on the Mac. Receipt copied to reports/gpu-2026-11-20/local-restore-receipt.json. Removed only the reassemblable compressed download after verification; retained restored files, receipt and LFS parts. Mac analysis environment installed; local tests: 122 passed, 10 torch-dependent skips, 4 subtests, one sandbox CPU-count fallback warning. New Dockerfile build unavailable because Docker is absent; GPU provider container and wheel build succeeded.
+- 2026-11-20T18:17:31Z [TOOL] Streaming restore: 14 archive tests pass, including cross-part reads and rejecting final-part/combined-hash corruption before extraction. Full Mac suite now 125 passed, 10 torch-dependent skips, 4 subtests; LOKY_MAX_CPU_COUNT=2 avoids sandbox core-detection warning. Isolated wheel build and diff whitespace checks passed. Initial no-build-isolation Mac build lacked setuptools; declared isolated build succeeded.

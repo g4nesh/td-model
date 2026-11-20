@@ -51,6 +51,37 @@ def test_corrupt_part_is_rejected(tmp_path):
         archive.restore(tmp_path / "target", output, snapshot, manifest)
 
 
+def test_multipart_restore_does_not_reassemble_archive(tmp_path, monkeypatch):
+    monkeypatch.setattr(archive, "CHUNK", 17)
+    source, output, snapshot, manifest = fixture(tmp_path)
+    assert len(snapshot["parts"]) > 1
+    assembled = output / "experiments.tar.zst"
+    assembled.unlink()  # A cold download contains only archive parts.
+    target = tmp_path / "target"
+    result = archive.restore(target, output, snapshot, manifest)
+    assert result["files_verified"] == 2
+    assert not assembled.exists()
+    for row in manifest["files"]:
+        assert archive.sha(target / row["path"]) == archive.sha(source / row["path"])
+
+
+@pytest.mark.parametrize("corruption", ["last_part", "combined_hash"])
+def test_entire_archive_verified_before_restoring_files(tmp_path, monkeypatch, corruption):
+    monkeypatch.setattr(archive, "CHUNK", 17)
+    _, output, snapshot, manifest = fixture(tmp_path)
+    if corruption == "last_part":
+        p = output / snapshot["parts"][-1]["name"]
+        data = p.read_bytes()
+        p.write_bytes(bytes([data[0] ^ 1]) + data[1:])
+    else:
+        snapshot["archive_sha256"] = "0" * 64
+    target = tmp_path / "target"
+    with pytest.raises(ValueError, match="Corrupt|Combined"):
+        archive.restore(target, output, snapshot, manifest)
+    assert not target.exists()
+    assert not (output / "restore-receipt.json").exists()
+
+
 @pytest.mark.parametrize("name", ["../outside", "/tmp/outside", "data/../../outside", "credentials/key"])
 def test_path_traversal_rejected(tmp_path, name):
     with pytest.raises(ValueError, match="Unsafe"):

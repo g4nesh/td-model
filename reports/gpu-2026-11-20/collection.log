@@ -1,1 +1,77 @@
 Collecting small-recipe-00-replicate-0; 13964s remain
+Collecting small-recipe-00-replicate-1; 13798s remain
+Collecting small-recipe-01-replicate-0; 13634s remain
+Collecting small-recipe-01-replicate-1; 13475s remain
+Collecting small-recipe-02-replicate-0; 13325s remain
+Collecting small-recipe-02-replicate-1; 13163s remain
+Collecting small-recipe-03-replicate-0; 12999s remain
+Collecting small-recipe-03-replicate-1; 12841s remain
+Collecting small-recipe-04-replicate-0; 12676s remain
+Collecting small-recipe-04-replicate-1; 12513s remain
+Collecting small-recipe-05-replicate-0; 12346s remain
+Collecting small-recipe-05-replicate-1; 12182s remain
+Collecting small-recipe-06-replicate-0; 12019s remain
+Collecting small-recipe-06-replicate-1; 11859s remain
+Collecting small-recipe-07-replicate-0; 11694s remain
+Collecting small-recipe-07-replicate-1; 11534s remain
+Collecting small-recipe-08-replicate-0; 11369s remain
+Collecting small-recipe-08-replicate-1; 11205s remain
+Collecting small-recipe-09-replicate-0; 11045s remain
+Collecting small-recipe-09-replicate-1; 10888s remain
+Collecting small-recipe-10-replicate-0; 10728s remain
+Collecting small-recipe-10-replicate-1; 10581s remain
+Collecting small-recipe-11-replicate-0; 10432s remain
+Collecting small-recipe-11-replicate-1; 10288s remain
+Collecting large-recipe-00-replicate-0; 10136s remain
+Collecting large-recipe-00-replicate-1; 9986s remain
+Collecting large-recipe-01-replicate-0; 9833s remain
+Collecting large-recipe-01-replicate-1; 9679s remain
+Collecting large-recipe-02-replicate-0; 9524s remain
+Collecting large-recipe-02-replicate-1; 9373s remain
+Collecting large-recipe-03-replicate-0; 9219s remain
+Collecting large-recipe-03-replicate-1; 9064s remain
+Collecting large-recipe-04-replicate-0; 8909s remain
+Collecting large-recipe-04-replicate-1; 8756s remain
+Collecting large-recipe-05-replicate-0; 8603s remain
+Collecting large-recipe-05-replicate-1; 8451s remain
+Collecting large-recipe-06-replicate-0; 8303s remain
+Collecting large-recipe-06-replicate-1; 8154s remain
+Collecting large-recipe-07-replicate-0; 8008s remain
+Collecting large-recipe-07-replicate-1; 7871s remain
+Collecting large-recipe-08-replicate-0; 7730s remain
+Collecting large-recipe-08-replicate-1; 7591s remain
+Collecting large-recipe-09-replicate-0; 7455s remain
+Collecting large-recipe-09-replicate-1; 7314s remain
+Collecting large-recipe-10-replicate-0; 7174s remain
+Collecting large-recipe-10-replicate-1; 7035s remain
+Collecting large-recipe-11-replicate-0; 6894s remain
+Collecting large-recipe-11-replicate-1; 6751s remain
+{
+  "status": "collection_completed",
+  "parent_shards": 48,
+  "records_sha256": "42266126d231ef4e0ccdd759ef8c4df7ae3b607d42e209ddfd9d4d06edbf39ab",
+  "records": 288,
+  "test_text_used": false,
+  "evaluation_command": "python -m tdmodel.poc_evaluation --help",
+  "decision": {
+    "checkpoints": [
+      0.3,
+      0.6
+    ],
+    "considered": [
+      {
+        "checkpoints": [
+          0.3,
+          0.6
+        ],
+        "estimated_collection_seconds": 7600.355354017151,
+        "guarded_estimate_seconds": 9560.444192521438,
+        "remaining_seconds_at_decision": 13965.264494412986
+      }
+    ],
+    "estimated_collection_seconds": 7600.355354017151,
+    "guarded_estimate_seconds": 9560.444192521438,
+    "remaining_seconds_at_decision": 13965.264494412986,
+    "status": "fits"
+  }
+}

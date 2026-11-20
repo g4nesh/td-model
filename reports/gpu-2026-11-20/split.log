@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "corpus_sha256": "42266126d231ef4e0ccdd759ef8c4df7ae3b607d42e209ddfd9d4d06edbf39ab",
+  "strategy": "fixed_poc_recipe_and_scale_holdout",
+  "seed": 17,
+  "protocol_sha256": "a737d38f1b69015984025f59d6414984d9fb54dabd0a81c4912fde370399c601",
+  "collection_decision_sha256": "f92cc1ebdfafdaba76e42bee8e691eb7fa4620ced6c3cc54e589183a4cba6c64",
+  "require_complete": true,
+  "missing_branches": 0,
+  "counts": {
+    "train": 96,
+    "test": 168,
+    "validation": 24
+  },
+  "recipe_groups": 24,
+  "parent_trajectories": 48,
+  "preregistration_note": "Fixed code protocol; use write_protocol before collection for a local frozen specification, not an external preregistration claim."
+}

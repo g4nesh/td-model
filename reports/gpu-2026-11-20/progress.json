@@ -1,8 +1,128 @@
 {
-  "observed_at_utc": "2026-11-20T19:20:02Z",
-  "completed_parents": 24,
+  "observed_at_utc": "2026-11-20T20:18:03Z",
+  "completed_parents": 48,
   "planned_parents": 48,
   "parent_statuses": [
+    {
+      "parent": "large-recipe-00-replicate-0",
+      "status": "completed",
+      "seconds": 150.60206934000598
+    },
+    {
+      "parent": "large-recipe-00-replicate-1",
+      "status": "completed",
+      "seconds": 153.04871435195673
+    },
+    {
+      "parent": "large-recipe-01-replicate-0",
+      "status": "completed",
+      "seconds": 153.60599089600146
+    },
+    {
+      "parent": "large-recipe-01-replicate-1",
+      "status": "completed",
+      "seconds": 155.17330744402716
+    },
+    {
+      "parent": "large-recipe-02-replicate-0",
+      "status": "completed",
+      "seconds": 151.0707929119817
+    },
+    {
+      "parent": "large-recipe-02-replicate-1",
+      "status": "completed",
+      "seconds": 154.0513218739652
+    },
+    {
+      "parent": "large-recipe-03-replicate-0",
+      "status": "completed",
+      "seconds": 155.10029093397316
+    },
+    {
+      "parent": "large-recipe-03-replicate-1",
+      "status": "completed",
+      "seconds": 155.04497541004093
+    },
+    {
+      "parent": "large-recipe-04-replicate-0",
+      "status": "completed",
+      "seconds": 152.78233947203262
+    },
+    {
+      "parent": "large-recipe-04-replicate-1",
+      "status": "completed",
+      "seconds": 153.24445665301755
+    },
+    {
+      "parent": "large-recipe-05-replicate-0",
+      "status": "completed",
+      "seconds": 151.15120074700098
+    },
+    {
+      "parent": "large-recipe-05-replicate-1",
+      "status": "completed",
+      "seconds": 148.5424833779689
+    },
+    {
+      "parent": "large-recipe-06-replicate-0",
+      "status": "completed",
+      "seconds": 149.25523132603848
+    },
+    {
+      "parent": "large-recipe-06-replicate-1",
+      "status": "completed",
+      "seconds": 145.16655620996607
+    },
+    {
+      "parent": "large-recipe-07-replicate-0",
+      "status": "completed",
+      "seconds": 137.40499543701299
+    },
+    {
+      "parent": "large-recipe-07-replicate-1",
+      "status": "completed",
+      "seconds": 140.62762417900376
+    },
+    {
+      "parent": "large-recipe-08-replicate-0",
+      "status": "completed",
+      "seconds": 139.5727679739939
+    },
+    {
+      "parent": "large-recipe-08-replicate-1",
+      "status": "completed",
+      "seconds": 136.1582390969852
+    },
+    {
+      "parent": "large-recipe-09-replicate-0",
+      "status": "completed",
+      "seconds": 140.37799813301535
+    },
+    {
+      "parent": "large-recipe-09-replicate-1",
+      "status": "completed",
+      "seconds": 139.80180435598595
+    },
+    {
+      "parent": "large-recipe-10-replicate-0",
+      "status": "completed",
+      "seconds": 139.10834970098222
+    },
+    {
+      "parent": "large-recipe-10-replicate-1",
+      "status": "completed",
+      "seconds": 141.68530926801031
+    },
+    {
+      "parent": "large-recipe-11-replicate-0",
+      "status": "completed",
+      "seconds": 142.88309864798794
+    },
+    {
+      "parent": "large-recipe-11-replicate-1",
+      "status": "completed",
+      "seconds": 139.44870719697792
+    },
     {
       "parent": "small-recipe-00-replicate-0",
       "status": "completed",
@@ -125,13 +245,13 @@
     }
   ],
   "budget": {
-    "active": true,
+    "active": false,
     "active_pid": 1556,
     "active_started_at_utc": "2026-11-20T18:15:01.864383+00:00",
-    "charged_seconds": 434.73577573598595,
-    "closed_at_utc": "2026-11-20T18:13:49.457587+00:00"
+    "charged_seconds": 7788.65721822402,
+    "closed_at_utc": "2026-11-20T20:17:35.785821+00:00"
   },
-  "session_exit": null,
-  "collection_complete": false,
-  "evaluation_report_present": false
+  "session_exit": "0",
+  "collection_complete": true,
+  "evaluation_report_present": true
 }

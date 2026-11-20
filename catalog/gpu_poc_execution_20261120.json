@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "execution_id": "gpu-poc-20261120",
+  "training_source_commit": "7309f3bfca759b9e6bf7e6ed808abf6db887ec0e",
+  "status": "collection_and_fixed_evaluation_completed",
+  "hardware": "one NVIDIA GeForce RTX 4090",
+  "parent_trajectories": 48,
+  "branch_outcomes": 288,
+  "records_sha256": "42266126d231ef4e0ccdd759ef8c4df7ae3b607d42e209ddfd9d4d06edbf39ab",
+  "failed_branches": 0,
+  "censored_branches": 0,
+  "orchestrator_charged_seconds": 7788.65721822402,
+  "orchestrator_budget_seconds": 14400,
+  "time_measurement_scope": "profiles and collection wall time; excludes setup, CPU evaluation, transfer, packaging, and idle allocation; not device-active time or provider billing",
+  "collection_started_at_utc": "2026-11-20T18:15:01.864383+00:00",
+  "collection_closed_at_utc": "2026-11-20T20:17:35.785821+00:00",
+  "selected_model": "combined_tree",
+  "train_selected_constant_action": [
+    2.0,
+    1.0
+  ],
+  "result": "Selected predictor matched constant 2x LR with zero empirical action regret in all four test cohorts; no demonstrated advantage over constant action.",
+  "frozen_predictions_sha256": "62a2b1f4f8eaaa2ce838ae72f6b6eff4193804a20df1e8f462d30e611f1dbb2b",
+  "report": "reports/gpu-2026-11-20/README.md",
+  "metrics": "reports/gpu-2026-11-20/evaluation-report.json",
+  "local_restoration": "reports/gpu-2026-11-20/gpu-restore-receipt.json",
+  "local_inference_verification": "reports/gpu-2026-11-20/local-inference-verification.json",
+  "artifact_snapshot": "gpu-poc-2026-11-20",
+  "publication_status": "pending",
+  "limitations": [
+    "Only two recipe groups in the fully unseen-recipe cohorts at each scale.",
+    "One text domain and one architecture family; no broad transfer claim.",
+    "No calibrated intervals, online control, agent experiment, or training-compute savings measured.",
+    "Local fixed-protocol data-flow separation is not external preregistration."
+  ]
+}

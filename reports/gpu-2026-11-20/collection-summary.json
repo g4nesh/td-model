@@ -1,0 +1,29 @@
+{
+  "decision": {
+    "checkpoints": [
+      0.3,
+      0.6
+    ],
+    "considered": [
+      {
+        "checkpoints": [
+          0.3,
+          0.6
+        ],
+        "estimated_collection_seconds": 7600.355354017151,
+        "guarded_estimate_seconds": 9560.444192521438,
+        "remaining_seconds_at_decision": 13965.264494412986
+      }
+    ],
+    "estimated_collection_seconds": 7600.355354017151,
+    "guarded_estimate_seconds": 9560.444192521438,
+    "remaining_seconds_at_decision": 13965.264494412986,
+    "status": "fits"
+  },
+  "evaluation_command": "python -m tdmodel.poc_evaluation --help",
+  "parent_shards": 48,
+  "records": 288,
+  "records_sha256": "42266126d231ef4e0ccdd759ef8c4df7ae3b607d42e209ddfd9d4d06edbf39ab",
+  "status": "collection_completed",
+  "test_text_used": false
+}

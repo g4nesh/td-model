@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "protocol_sha256": "a737d38f1b69015984025f59d6414984d9fb54dabd0a81c4912fde370399c601",
+  "frozen_predictions_sha256": "62a2b1f4f8eaaa2ce838ae72f6b6eff4193804a20df1e8f462d30e611f1dbb2b",
+  "selected_model": "combined_tree",
+  "constant_action": [
+    2.0,
+    1.0
+  ],
+  "training_statuses": {
+    "completed": 96
+  },
+  "validation_statuses": {
+    "completed": 24
+  },
+  "matrix_complete": true,
+  "claims": [
+    "Fixed recipe-group split, with all larger models held out from fitting and selection.",
+    "Large development recipes were seen in model selection at the small scale, and are reported separately.",
+    "No test-driven model selection, calibrated prediction intervals, or online GPU savings claim."
+  ]
+}

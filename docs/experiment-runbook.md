@@ -106,6 +106,7 @@ The authoritative active corpus is `data/consortium-v2/records.jsonl`, built fro
 | NCPL config/prefix/combined comparison | Two tasks, 30 fitted models including MLP ensembles; 202 records lacked the requested prefix and were excluded | `runs/ncpl-baselines/report.json` |
 | Synthetic matched-benefit integration | 36 branch records, 12 fitted models; uncertainty unsupported with too few calibration groups | `runs/baseline-intervention-validation/experiment/report.json` |
 | Saved-model inference | CLI predictions matched held-out replay after future observations were removed | `runs/inference-smoke/prediction.json` |
+| WikiText-2 GPU POC, November 20 | 48 parents, 288 successful branches, fixed recipe/scale holdouts; selected tree matched constant 2x LR, with no incremental benefit | [GPU execution report](../reports/gpu-2026-11-20/README.md) |
 
 The combined corpus contains 247,153 metric trajectories and 17,784,969 points after removing 470 exact normalized duplicates. Group assignments yield 173,041 training, 37,040 validation and 37,072 test records. These include multiple metrics per source run, empty failed curves and endpoint-only observations; consult the eligibility counts for each experiment. No actual training-compute savings are inferred from these offline predictions.
 

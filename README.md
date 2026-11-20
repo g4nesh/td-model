@@ -2,7 +2,7 @@
 
 Research toward a reusable model that predicts how a training intervention will change a running model's eventual performance. The proposed model acts as a numerical critic for a coding agent or training controller: it scores candidate changes before spending compute on them.
 
-**Status:** an executable experiment pipeline now ingests public logs, audits and groups runs, creates leakage-resistant splits, trains numerical and MLP baselines, saves predictors, and collects controlled checkpoint branches. Public-data regression and deterministic CPU branch smoke experiments have run. This does not establish transferable intervention prediction or training-compute savings.
+**Status:** an executable experiment pipeline now ingests public logs, audits and groups runs, creates leakage-resistant splits, trains numerical and MLP baselines, saves predictors, and collects controlled checkpoint branches. Public-data regression, deterministic CPU checks, and a 48-parent/288-branch RTX 4090 study have completed. In the GPU study, the validation-selected predictor matched the training-selected constant 2x learning-rate action across all held-out cohorts; it showed no advantage over that simple baseline. No training-compute saving is established.
 
 ## Research question
 
@@ -46,7 +46,7 @@ The active local corpus is `data/consortium-v2/records.jsonl`: 247,153 deduplica
 
 `branch-smoke` and `collect` save complete local float32 training state and fork persistent learning-rate/weight-decay interventions. Exact unchanged-resume checks and sibling-isolation tests precede collection. `target_kind=benefit` trains a numerical critic from pre-action observations and matched control outcomes. Synthetic demonstration data are tagged and excluded by default.
 
-The original 32-parent proposal is retained as a historical design; its 864 branches are not a completed scientific dataset. The staged protocol now proposes a 72-slot engineering pilot and separately gated confirmation. The authorized bounded GPU proof of concept is a separate exploratory study: 48 parents on version-pinned WikiText-2, two model sizes, and 144 or 288 LR intervention outcomes depending on measured runtime. On November 20, CUDA integrity checks, both runtime profiles, and the development signal gate passed on an RTX 4090. The complete 288-branch design is now collecting under its four-hour orchestration budget; see the execution receipts above. The implementation executes control continuations. Distributed training, AMP and universal cross-task predictors are outside the implemented scope.
+The original 32-parent proposal is retained as a historical design; its 864 branches are not a completed scientific dataset. The staged protocol now proposes a 72-slot engineering pilot and separately gated confirmation. The bounded GPU proof of concept is a separate exploratory study: 48 parents on version-pinned WikiText-2, two model sizes, and 288 completed LR intervention outcomes. On November 20, CUDA integrity checks, runtime profiling, the development signal gate, collection, and fixed evaluation passed on an RTX 4090. Profiling and collection consumed 7,788.66 seconds of the 14,400-second orchestrator budget. Both the selected tree and constant 2x LR achieved zero empirical action regret on the held-out cohorts; this does not demonstrate value from contextual prediction. See the execution report above for metrics and limitations. The implementation executes control continuations. Distributed training, AMP and universal cross-task predictors are outside the implemented scope.
 
 ## Prior art and claim boundaries
 
@@ -56,7 +56,7 @@ A contribution here would require demonstrated transfer, better intervention dec
 
 ## Development environment
 
-Use Python 3.11+, a virtual environment, and the declared package extras. The runbook contains source-pinned collection, baseline and branch commands. The current cloud workspace has a CPU PyTorch installation. Raw corpora, trained models and checkpoints remain in ignored `data/` and `runs/`; Git tracks code, configurations and compact manifests.
+Use Python 3.11+, the container workflow in AGENTS.md, a project virtual environment, and the declared package extras. The runbook contains source-pinned collection, baseline and branch commands. The verified GPU environment is recorded in the November 20 report; the Mac analysis environment does not include PyTorch. Raw corpora, trained models and checkpoints remain in ignored `data/` and `runs/`; immutable private GitHub snapshots preserve them, while main tracks code, configurations and compact manifests.
 
 ```sh
 python3 -m venv .venv

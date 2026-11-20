@@ -71,25 +71,17 @@ def inventory(root):
             "file_count": len(rows), "total_bytes": sum(x["bytes"] for x in rows), "files": rows}
 
 
-def finalize(root, output, manifest, tag):
-    """Finalize an existing stable archive; also used for the initial cloud export."""
+def _write_snapshot(root, output, manifest, tag, parts, archive_bytes, archive_sha256):
     valid_tag(tag)
-    archive = output / "experiments.tar.zst"
     index = root / "catalog" / "artifact_snapshots"
     files_name = f"{tag}.files.json"
     if (index / f"{tag}.json").exists():
         raise FileExistsError("Snapshot tags are immutable; choose a new tag")
     write_json(output / files_name, manifest)
-    parts = []
-    with archive.open("rb") as stream:
-        for number, block in enumerate(iter(lambda: stream.read(CHUNK), b"")):
-            name = f"experiments.tar.zst.part-{number:04d}"
-            (output / name).write_bytes(block)
-            parts.append({"name": name, "bytes": len(block), "sha256": hashlib.sha256(block).hexdigest()})
     snapshot = {"schema_version": 1, "tag": tag, "repository": REPO,
                 "release_url": f"https://github.com/{REPO}/releases/tag/{tag}",
                 "file_count": manifest["file_count"], "uncompressed_bytes": manifest["total_bytes"],
-                "archive_bytes": archive.stat().st_size, "archive_sha256": sha(archive),
+                "archive_bytes": archive_bytes, "archive_sha256": archive_sha256,
                 "files_manifest": files_name, "files_manifest_sha256": sha(output / files_name),
                 "parts": parts, "contents": ["data", "runs"],
                 "publication_status": "prepared; verify release before claiming it is uploaded"}
@@ -99,21 +91,93 @@ def finalize(root, output, manifest, tag):
     return snapshot
 
 
+class _PartWriter(io.RawIOBase):
+    """Write one compressed stream as bounded parts without a duplicate archive."""
+
+    def __init__(self, output):
+        super().__init__()
+        self.output = output
+        self.buffer = bytearray()
+        self.parts = []
+        self.digest = hashlib.sha256()
+        self.total_bytes = 0
+        self.failed = False
+
+    def writable(self):
+        return True
+
+    def _emit(self):
+        if not self.buffer:
+            return
+        name = f"experiments.tar.zst.part-{len(self.parts):04d}"
+        try:
+            with (self.output / name).open("xb") as stream:
+                stream.write(self.buffer)
+        except BaseException:
+            self.failed = True
+            raise
+        self.parts.append({"name": name, "bytes": len(self.buffer),
+                           "sha256": hashlib.sha256(self.buffer).hexdigest()})
+        self.buffer.clear()
+
+    def write(self, data):
+        if self.closed:
+            raise ValueError("Write to a closed part stream")
+        if self.failed:
+            raise ValueError("Write to a failed part stream")
+        view = memoryview(data).cast("B")
+        self.digest.update(view)
+        self.total_bytes += len(view)
+        offset = 0
+        while offset < len(view):
+            size = min(CHUNK - len(self.buffer), len(view) - offset)
+            self.buffer.extend(view[offset:offset + size])
+            offset += size
+            if len(self.buffer) == CHUNK:
+                self._emit()
+        return len(view)
+
+    def close(self):
+        try:
+            if not self.closed and not self.failed:
+                self._emit()
+        finally:
+            super().close()
+
+
+def finalize(root, output, manifest, tag):
+    """Support legacy callers that already produced a stable assembled archive."""
+    valid_tag(tag)
+    if (root / "catalog" / "artifact_snapshots" / f"{tag}.json").exists():
+        raise FileExistsError("Snapshot tags are immutable; choose a new tag")
+    archive = output / "experiments.tar.zst"
+    with _PartWriter(output) as parts:
+        with archive.open("rb") as stream:
+            for block in iter(lambda: stream.read(CHUNK), b""):
+                parts.write(block)
+    return _write_snapshot(root, output, manifest, tag, parts.parts,
+                           parts.total_bytes, parts.digest.hexdigest())
+
+
 def pack(root, output, tag):
     import zstandard
+    valid_tag(tag)
+    if (root / "catalog" / "artifact_snapshots" / f"{tag}.json").exists():
+        raise FileExistsError("Snapshot tags are immutable; choose a new tag")
     if output.exists() and any(output.iterdir()):
         raise FileExistsError(output)
     output.mkdir(parents=True, exist_ok=True)
     manifest = inventory(root)
-    with (output / "experiments.tar.zst").open("wb") as raw:
-        with zstandard.ZstdCompressor(level=6, threads=4).stream_writer(raw) as compressed:
+    with _PartWriter(output) as parts:
+        with zstandard.ZstdCompressor(level=6, threads=4).stream_writer(parts, closefd=False) as compressed:
             with tarfile.open(fileobj=compressed, mode="w|") as archive:
                 for row in manifest["files"]:
                     archive.add(root / row["path"], arcname=row["path"], recursive=False)
     # Include additions and removals, not just modifications to the original files.
     if inventory(root)["files"] != manifest["files"]:
         raise RuntimeError("Artifacts changed during packing; use a fresh output and retry")
-    return finalize(root, output, manifest, tag)
+    return _write_snapshot(root, output, manifest, tag, parts.parts,
+                           parts.total_bytes, parts.digest.hexdigest())
 
 
 def gh(*args):

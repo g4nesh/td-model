@@ -4,10 +4,11 @@ The destination already exists in Codex Desktop:
 `/Users/ganstlr/Documents/ChatGPT/td-model` (local project `td-model`).
 The shared private repository is `g4nesh/td-model`.
 
-This cloud task can push GitHub changes and publish the complete artifacts. It
-cannot write directly into that Mac folder or launch a local task with the
-currently available tools. Completion of the Mac transfer is established by
-the restore command's receipt, not by publishing the archive.
+The November 19 cloud handoff was restored into this Mac checkout on November
+20: all 825 historical files passed SHA256 verification. The subsequent GPU
+study has also completed. Consult the [execution report](../reports/gpu-2026-11-20/README.md)
+for its local preservation and GitHub publication receipts. A published archive
+alone does not establish that another machine has restored it.
 
 ## Restore all existing experiments
 
@@ -71,9 +72,10 @@ authenticated browser URLs are deliberately omitted from this repository.
 The local checkout, analysis environment, and all 825 historical artifact files
 are now restored and verified. The GPU checkout is isolated at
 `/workspace/td-model-20261120`, with `runs/gpu-poc-20261120` as its active study.
-CUDA checks and profiling passed; collection and automatic evaluation are in
-progress. Follow [the execution report](../reports/gpu-2026-11-20/README.md) for
-receipts and updated status instead of relaunching this active study.
+CUDA checks, profiling, all 48 parents/288 branches, and fixed evaluation
+completed successfully. The selected predictor did not outperform the constant
+2x LR baseline. Follow [the execution report](../reports/gpu-2026-11-20/README.md)
+for receipts and preservation status; do not relaunch or overwrite this study.
 
 The user authorized using that existing GPU for the bounded experiment. First
 inspect hardware, running jobs, disk space, Python and CUDA. Do not interrupt
@@ -111,7 +113,13 @@ git commit -m 'Record verified artifact publication'
 git push
 ```
 
-The pack command preserves all current `data/` and `runs/` files. Commit any
+The pack command preserves all current `data/` and `runs/` files. It streams
+compressed bytes directly into 16 MiB upload parts, recording each part's hash
+and the combined stream hash without storing a duplicate assembled archive.
+Free space is needed for one compressed snapshot plus the existing raw files.
+A failed pack leaves source files intact and publishes no snapshot metadata;
+retain its failure receipt, then use a fresh empty output directory for retry.
+Commit any
 code/configuration/report changes before publishing as well. Git LFS publication
 uploads the checksummed parts and creates an isolated `artifacts/<tag>` branch.
 Its exact commit is recorded in the publication receipt; a different existing

@@ -3,9 +3,11 @@
 This is the bounded, executable follow-up to the broader experiment proposal.
 On **2026-11-20**, CUDA integrity tests, both runtime profiles, and the small-model
 development signal gate passed on the user's existing RTX 4090 pod. The
-48-parent, 288-branch collection is running, followed by the fixed held-out
-evaluation. [Execution receipts](../reports/gpu-2026-11-20/README.md) distinguish
-completed checks from pending results. The original cloud SSH route failed;
+48-parent, 288-branch collection and fixed held-out evaluation completed with
+no failed branches. The selected tree matched the training-selected constant
+2x LR action on every held-out cohort, showing no benefit over that baseline.
+[Execution receipts](../reports/gpu-2026-11-20/README.md) record the measurements,
+resource ledger, and preservation status. The original cloud SSH route failed;
 the current Mac key was rejected by the new pod, so the user's authenticated
 web terminal and Jupyter service supplied access. No access settings were
 changed. Passing engineering checks does not establish predictor effectiveness

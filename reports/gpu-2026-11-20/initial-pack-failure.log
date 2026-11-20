@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/Users/ganstlr/Documents/ChatGPT/td-model/scripts/experiment_archive.py", line 425, in <module>
+    main()
+  File "/Users/ganstlr/Documents/ChatGPT/td-model/scripts/experiment_archive.py", line 414, in main
+    result = pack(ROOT, output, args.tag)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ganstlr/Documents/ChatGPT/td-model/scripts/experiment_archive.py", line 116, in pack
+    return finalize(root, output, manifest, tag)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ganstlr/Documents/ChatGPT/td-model/scripts/experiment_archive.py", line 87, in finalize
+    (output / name).write_bytes(block)
+  File "/Users/ganstlr/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1037, in write_bytes
+    return f.write(view)
+           ^^^^^^^^^^^^^
+OSError: [Errno 28] No space left on device

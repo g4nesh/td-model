@@ -1,4 +1,5 @@
 import importlib.util
+import hashlib
 import json
 from pathlib import Path
 from types import SimpleNamespace
@@ -56,13 +57,62 @@ def test_multipart_restore_does_not_reassemble_archive(tmp_path, monkeypatch):
     source, output, snapshot, manifest = fixture(tmp_path)
     assert len(snapshot["parts"]) > 1
     assembled = output / "experiments.tar.zst"
-    assembled.unlink()  # A cold download contains only archive parts.
+    assert not assembled.exists()  # Packing and cold downloads need only parts.
     target = tmp_path / "target"
     result = archive.restore(target, output, snapshot, manifest)
     assert result["files_verified"] == 2
     assert not assembled.exists()
     for row in manifest["files"]:
         assert archive.sha(target / row["path"]) == archive.sha(source / row["path"])
+
+
+@pytest.mark.parametrize("payload", [b"", b"abc", bytes(range(42))])
+def test_part_writer_boundaries_and_stream_hash(tmp_path, monkeypatch, payload):
+    monkeypatch.setattr(archive, "CHUNK", 7)
+    with archive._PartWriter(tmp_path) as writer:
+        assert writer.write(payload[:3]) == len(payload[:3])
+        assert writer.write(payload[3:]) == len(payload[3:])
+    actual = b"".join((tmp_path / part["name"]).read_bytes() for part in writer.parts)
+    assert actual == payload
+    assert writer.total_bytes == len(payload)
+    assert writer.digest.hexdigest() == hashlib.sha256(payload).hexdigest()
+    assert all(0 < part["bytes"] <= 7 for part in writer.parts)
+    assert all(archive.sha(tmp_path / part["name"]) == part["sha256"] for part in writer.parts)
+    writer.close()  # Closing twice must not duplicate a tail part.
+    with pytest.raises(ValueError, match="closed"):
+        writer.write(b"late")
+
+
+def test_legacy_assembled_archive_can_still_be_finalized(tmp_path):
+    _, output, snapshot, manifest = fixture(tmp_path)
+    legacy = tmp_path / "legacy"
+    legacy.mkdir()
+    assembled = b"".join((output / p["name"]).read_bytes() for p in snapshot["parts"])
+    (legacy / "experiments.tar.zst").write_bytes(assembled)
+    result = archive.finalize(tmp_path / "legacy-source", legacy, manifest, "legacy-tag")
+    assert result["archive_sha256"] == snapshot["archive_sha256"]
+    assert archive.restore(tmp_path / "restored", legacy, result, manifest)["files_verified"] == 2
+
+
+def test_disk_write_failure_leaves_sources_and_no_publishable_snapshot(tmp_path, monkeypatch):
+    source, output = tmp_path / "source", tmp_path / "bundle"
+    (source / "runs").mkdir(parents=True)
+    original = source / "runs" / "result.json"
+    original.write_text('{"value":1}')
+    real_open = Path.open
+
+    def no_space(path, *args, **kwargs):
+        if path.name.startswith("experiments.tar.zst.part-"):
+            raise OSError(28, "No space left on device")
+        return real_open(path, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "open", no_space)
+    with pytest.raises(OSError, match="No space"):
+        archive.pack(source, output, "disk-full")
+    assert original.read_text() == '{"value":1}'
+    assert not (source / "catalog" / "artifact_snapshots" / "disk-full.json").exists()
+    assert not (output / "disk-full.json").exists()
+    assert not (output / "experiments.tar.zst").exists()
 
 
 @pytest.mark.parametrize("corruption", ["last_part", "combined_hash"])

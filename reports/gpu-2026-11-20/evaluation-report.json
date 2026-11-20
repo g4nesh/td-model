@@ -1,0 +1,716 @@
+{
+  "claims": [
+    "Fixed recipe-group split, with all larger models held out from fitting and selection.",
+    "Large development recipes were seen in model selection at the small scale, and are reported separately.",
+    "No test-driven model selection, calibrated prediction intervals, or online GPU savings claim."
+  ],
+  "constant_action": [
+    2.0,
+    1.0
+  ],
+  "frozen_predictions_sha256": "62a2b1f4f8eaaa2ce838ae72f6b6eff4193804a20df1e8f462d30e611f1dbb2b",
+  "matrix_complete": true,
+  "protocol_sha256": "a737d38f1b69015984025f59d6414984d9fb54dabd0a81c4912fde370399c601",
+  "schema_version": 1,
+  "segments": {
+    "large_development_recipes": {
+      "combined_tree": {
+        "decisions": 8,
+        "harmful_fraction_success_conditioned": 0.0,
+        "independent_recipe_groups": 2,
+        "intervals": null,
+        "invalid_control_decisions": 0,
+        "limitations": [
+          "Regret and harm condition on successful measured targets; failed selections remain separate, never assigned invented losses.",
+          "The empirical best action is noisy; decisions within a recipe group are correlated.",
+          "Two validation recipe groups cannot support a calibrated interval claim."
+        ],
+        "mae_successful_branches": 0.02512011083183624,
+        "mean_action_regret_success_conditioned": 0.0,
+        "mean_benefit_success_conditioned": 0.09825379494577646,
+        "missing_action_decisions": 0,
+        "observed_status_counts": {
+          "completed": 24
+        },
+        "pair_count": 24,
+        "pairwise_accuracy_successful_siblings": 1.0,
+        "rows": 24,
+        "selected_censored_fraction": 0.0,
+        "selected_failure_fraction": 0.0,
+        "selected_status_counts": {
+          "completed": 8
+        },
+        "selected_without_known_target": 0
+      },
+      "config_tree": {
+        "decisions": 8,
+        "harmful_fraction_success_conditioned": 0.0,
+        "independent_recipe_groups": 2,
+        "intervals": null,
+        "invalid_control_decisions": 0,
+        "limitations": [
+          "Regret and harm condition on successful measured targets; failed selections remain separate, never assigned invented losses.",
+          "The empirical best action is noisy; decisions within a recipe group are correlated.",
+          "Two validation recipe groups cannot support a calibrated interval claim."
+        ],
+        "mae_successful_branches": 0.037147212355724525,
+        "mean_action_regret_success_conditioned": 0.0,
+        "mean_benefit_success_conditioned": 0.09825379494577646,
+        "missing_action_decisions": 0,
+        "observed_status_counts": {
+          "completed": 24
+        },
+        "pair_count": 24,
+        "pairwise_accuracy_successful_siblings": 1.0,
+        "rows": 24,
+        "selected_censored_fraction": 0.0,
+        "selected_failure_fraction": 0.0,
+        "selected_status_counts": {
+          "completed": 8
+        },
+        "selected_without_known_target": 0
+      },
+      "nearest": {
+        "decisions": 8,
+        "harmful_fraction_success_conditioned": 0.0,
+        "independent_recipe_groups": 2,
+        "intervals": null,
+        "invalid_control_decisions": 0,
+        "limitations": [
+          "Regret and harm condition on successful measured targets; failed selections remain separate, never assigned invented losses.",
+          "The empirical best action is noisy; decisions within a recipe group are correlated.",
+          "Two validation recipe groups cannot support a calibrated interval claim."
+        ],
+        "mae_successful_branches": 0.04126067240545693,
+        "mean_action_regret_success_conditioned": 0.0,
+        "mean_benefit_success_conditioned": 0.09825379494577646,
+        "missing_action_decisions": 0,
+        "observed_status_counts": {
+          "completed": 24
+        },
+        "pair_count": 24,
+        "pairwise_accuracy_successful_siblings": 1.0,
+        "rows": 24,
+        "selected_censored_fraction": 0.0,
+        "selected_failure_fraction": 0.0,
+        "selected_status_counts": {
+          "completed": 8
+        },
+        "selected_without_known_target": 0
+      },
+      "train_selected_constant": {
+        "decisions": 8,
+        "harmful_fraction_success_conditioned": 0.0,
+        "independent_recipe_groups": 2,
+        "intervals": null,
+        "invalid_control_decisions": 0,
+        "limitations": [
+          "Regret and harm condition on successful measured targets; failed selections remain separate, never assigned invented losses.",
+          "The empirical best action is noisy; decisions within a recipe group are correlated.",
+          "Two validation recipe groups cannot support a calibrated interval claim."
+        ],
+        "mae_successful_branches": null,
+        "mean_action_regret_success_conditioned": 0.0,
+        "mean_benefit_success_conditioned": 0.09825379494577646,
+        "missing_action_decisions": 0,
+        "observed_status_counts": {
+          "completed": 24
+        },
+        "pair_count": 0,
+        "pairwise_accuracy_successful_siblings": null,
+        "rows": 24,
+        "selected_censored_fraction": 0.0,
+        "selected_failure_fraction": 0.0,
+        "selected_status_counts": {
+          "completed": 8
+        },
+        "selected_without_known_target": 0
+      },
+      "unchanged": {
+        "decisions": 8,
+        "harmful_fraction_success_conditioned": 0.0,
+        "independent_recipe_groups": 2,
+        "intervals": null,
+        "invalid_control_decisions": 0,
+        "limitations": [
+          "Regret and harm condition on successful measured targets; failed selections remain separate, never assigned invented losses.",
+          "The empirical best action is noisy; decisions within a recipe group are correlated.",
+          "Two validation recipe groups cannot support a calibrated interval claim."
+        ],
+        "mae_successful_branches": null,
+        "mean_action_regret_success_conditioned": 0.09825379494577646,
+        "mean_benefit_success_conditioned": 0.0,
+        "missing_action_decisions": 0,
+        "observed_status_counts": {
+          "completed": 24
+        },
+        "pair_count": 0,
+        "pairwise_accuracy_successful_siblings": null,
+        "rows": 24,
+        "selected_censored_fraction": 0.0,
+        "selected_failure_fraction": 0.0,
+        "selected_status_counts": {
+          "completed": 8
+        },
+        "selected_without_known_target": 0
+      },
+      "validation_selected_model": {
+        "metrics": {
+          "decisions": 8,
+          "harmful_fraction_success_conditioned": 0.0,
+          "independent_recipe_groups": 2,
+          "intervals": null,
+          "invalid_control_decisions": 0,
+          "limitations": [
+            "Regret and harm condition on successful measured targets; failed selections remain separate, never assigned invented losses.",
+            "The empirical best action is noisy; decisions within a recipe group are correlated.",
+            "Two validation recipe groups cannot support a calibrated interval claim."
+          ],
+          "mae_successful_branches": 0.02512011083183624,
+          "mean_action_regret_success_conditioned": 0.0,
+          "mean_benefit_success_conditioned": 0.09825379494577646,
+          "missing_action_decisions": 0,
+          "observed_status_counts": {
+            "completed": 24
+          },
+          "pair_count": 24,
+          "pairwise_accuracy_successful_siblings": 1.0,
+          "rows": 24,
+          "selected_censored_fraction": 0.0,
+          "selected_failure_fraction": 0.0,
+          "selected_status_counts": {
+            "completed": 8
+          },
+          "selected_without_known_target": 0
+        },
+        "name": "combined_tree"
+      }
+    },
+    "large_heldout_recipes": {
+      "combined_tree": {
+        "decisions": 8,
+        "harmful_fraction_success_conditioned": 0.0,
+        "independent_recipe_groups": 2,
+        "intervals": null,
+        "invalid_control_decisions": 0,
+        "limitations": [
+          "Regret and harm condition on successful measured targets; failed selections remain separate, never assigned invented losses.",
+          "The empirical best action is noisy; decisions within a recipe group are correlated.",
+          "Two validation recipe groups cannot support a calibrated interval claim."
+        ],
+        "mae_successful_branches": 0.018148468035876116,
+        "mean_action_regret_success_conditioned": 0.0,
+        "mean_benefit_success_conditioned": 0.027601090259850025,
+        "missing_action_decisions": 0,
+        "observed_status_counts": {
+          "completed": 24
+        },
+        "pair_count": 24,
+        "pairwise_accuracy_successful_siblings": 1.0,
+        "rows": 24,
+        "selected_censored_fraction": 0.0,
+        "selected_failure_fraction": 0.0,
+        "selected_status_counts": {
+          "completed": 8
+        },
+        "selected_without_known_target": 0
+      },
+      "config_tree": {
+        "decisions": 8,
+        "harmful_fraction_success_conditioned": 0.0,
+        "independent_recipe_groups": 2,
+        "intervals": null,
+        "invalid_control_decisions": 0,
+        "limitations": [
+          "Regret and harm condition on successful measured targets; failed selections remain separate, never assigned invented losses.",
+          "The empirical best action is noisy; decisions within a recipe group are correlated.",
+          "Two validation recipe groups cannot support a calibrated interval claim."
+        ],
+        "mae_successful_branches": 0.013301378177842172,
+        "mean_action_regret_success_conditioned": 0.0,
+        "mean_benefit_success_conditioned": 0.027601090259850025,
+        "missing_action_decisions": 0,
+        "observed_status_counts": {
+          "completed": 24
+        },
+        "pair_count": 24,
+        "pairwise_accuracy_successful_siblings": 1.0,
+        "rows": 24,
+        "selected_censored_fraction": 0.0,
+        "selected_failure_fraction": 0.0,
+        "selected_status_counts": {
+          "completed": 8
+        },
+        "selected_without_known_target": 0
+      },
+      "nearest": {
+        "decisions": 8,
+        "harmful_fraction_success_conditioned": 0.0,
+        "independent_recipe_groups": 2,
+        "intervals": null,
+        "invalid_control_decisions": 0,
+        "limitations": [
+          "Regret and harm condition on successful measured targets; failed selections remain separate, never assigned invented losses.",
+          "The empirical best action is noisy; decisions within a recipe group are correlated.",
+          "Two validation recipe groups cannot support a calibrated interval claim."
+        ],
+        "mae_successful_branches": 0.015988084395936183,
+        "mean_action_regret_success_conditioned": 0.0,
+        "mean_benefit_success_conditioned": 0.027601090259850025,
+        "missing_action_decisions": 0,
+        "observed_status_counts": {
+          "completed": 24
+        },
+        "pair_count": 24,
+        "pairwise_accuracy_successful_siblings": 1.0,
+        "rows": 24,
+        "selected_censored_fraction": 0.0,
+        "selected_failure_fraction": 0.0,
+        "selected_status_counts": {
+          "completed": 8
+        },
+        "selected_without_known_target": 0
+      },
+      "train_selected_constant": {
+        "decisions": 8,
+        "harmful_fraction_success_conditioned": 0.0,
+        "independent_recipe_groups": 2,
+        "intervals": null,
+        "invalid_control_decisions": 0,
+        "limitations": [
+          "Regret and harm condition on successful measured targets; failed selections remain separate, never assigned invented losses.",
+          "The empirical best action is noisy; decisions within a recipe group are correlated.",
+          "Two validation recipe groups cannot support a calibrated interval claim."
+        ],
+        "mae_successful_branches": null,
+        "mean_action_regret_success_conditioned": 0.0,
+        "mean_benefit_success_conditioned": 0.027601090259850025,
+        "missing_action_decisions": 0,
+        "observed_status_counts": {
+          "completed": 24
+        },
+        "pair_count": 0,
+        "pairwise_accuracy_successful_siblings": null,
+        "rows": 24,
+        "selected_censored_fraction": 0.0,
+        "selected_failure_fraction": 0.0,
+        "selected_status_counts": {
+          "completed": 8
+        },
+        "selected_without_known_target": 0
+      },
+      "unchanged": {
+        "decisions": 8,
+        "harmful_fraction_success_conditioned": 0.0,
+        "independent_recipe_groups": 2,
+        "intervals": null,
+        "invalid_control_decisions": 0,
+        "limitations": [
+          "Regret and harm condition on successful measured targets; failed selections remain separate, never assigned invented losses.",
+          "The empirical best action is noisy; decisions within a recipe group are correlated.",
+          "Two validation recipe groups cannot support a calibrated interval claim."
+        ],
+        "mae_successful_branches": null,
+        "mean_action_regret_success_conditioned": 0.027601090259850025,
+        "mean_benefit_success_conditioned": 0.0,
+        "missing_action_decisions": 0,
+        "observed_status_counts": {
+          "completed": 24
+        },
+        "pair_count": 0,
+        "pairwise_accuracy_successful_siblings": null,
+        "rows": 24,
+        "selected_censored_fraction": 0.0,
+        "selected_failure_fraction": 0.0,
+        "selected_status_counts": {
+          "completed": 8
+        },
+        "selected_without_known_target": 0
+      },
+      "validation_selected_model": {
+        "metrics": {
+          "decisions": 8,
+          "harmful_fraction_success_conditioned": 0.0,
+          "independent_recipe_groups": 2,
+          "intervals": null,
+          "invalid_control_decisions": 0,
+          "limitations": [
+            "Regret and harm condition on successful measured targets; failed selections remain separate, never assigned invented losses.",
+            "The empirical best action is noisy; decisions within a recipe group are correlated.",
+            "Two validation recipe groups cannot support a calibrated interval claim."
+          ],
+          "mae_successful_branches": 0.018148468035876116,
+          "mean_action_regret_success_conditioned": 0.0,
+          "mean_benefit_success_conditioned": 0.027601090259850025,
+          "missing_action_decisions": 0,
+          "observed_status_counts": {
+            "completed": 24
+          },
+          "pair_count": 24,
+          "pairwise_accuracy_successful_siblings": 1.0,
+          "rows": 24,
+          "selected_censored_fraction": 0.0,
+          "selected_failure_fraction": 0.0,
+          "selected_status_counts": {
+            "completed": 8
+          },
+          "selected_without_known_target": 0
+        },
+        "name": "combined_tree"
+      }
+    },
+    "large_train_recipes": {
+      "combined_tree": {
+        "decisions": 32,
+        "harmful_fraction_success_conditioned": 0.0,
+        "independent_recipe_groups": 8,
+        "intervals": null,
+        "invalid_control_decisions": 0,
+        "limitations": [
+          "Regret and harm condition on successful measured targets; failed selections remain separate, never assigned invented losses.",
+          "The empirical best action is noisy; decisions within a recipe group are correlated.",
+          "Two validation recipe groups cannot support a calibrated interval claim."
+        ],
+        "mae_successful_branches": 0.020881535672439264,
+        "mean_action_regret_success_conditioned": 0.0,
+        "mean_benefit_success_conditioned": 0.06154416920617223,
+        "missing_action_decisions": 0,
+        "observed_status_counts": {
+          "completed": 96
+        },
+        "pair_count": 96,
+        "pairwise_accuracy_successful_siblings": 1.0,
+        "rows": 96,
+        "selected_censored_fraction": 0.0,
+        "selected_failure_fraction": 0.0,
+        "selected_status_counts": {
+          "completed": 32
+        },
+        "selected_without_known_target": 0
+      },
+      "config_tree": {
+        "decisions": 32,
+        "harmful_fraction_success_conditioned": 0.0,
+        "independent_recipe_groups": 8,
+        "intervals": null,
+        "invalid_control_decisions": 0,
+        "limitations": [
+          "Regret and harm condition on successful measured targets; failed selections remain separate, never assigned invented losses.",
+          "The empirical best action is noisy; decisions within a recipe group are correlated.",
+          "Two validation recipe groups cannot support a calibrated interval claim."
+        ],
+        "mae_successful_branches": 0.02482513707272065,
+        "mean_action_regret_success_conditioned": 0.0,
+        "mean_benefit_success_conditioned": 0.06154416920617223,
+        "missing_action_decisions": 0,
+        "observed_status_counts": {
+          "completed": 96
+        },
+        "pair_count": 96,
+        "pairwise_accuracy_successful_siblings": 1.0,
+        "rows": 96,
+        "selected_censored_fraction": 0.0,
+        "selected_failure_fraction": 0.0,
+        "selected_status_counts": {
+          "completed": 32
+        },
+        "selected_without_known_target": 0
+      },
+      "nearest": {
+        "decisions": 32,
+        "harmful_fraction_success_conditioned": 0.0,
+        "independent_recipe_groups": 8,
+        "intervals": null,
+        "invalid_control_decisions": 0,
+        "limitations": [
+          "Regret and harm condition on successful measured targets; failed selections remain separate, never assigned invented losses.",
+          "The empirical best action is noisy; decisions within a recipe group are correlated.",
+          "Two validation recipe groups cannot support a calibrated interval claim."
+        ],
+        "mae_successful_branches": 0.027817544252355917,
+        "mean_action_regret_success_conditioned": 0.0,
+        "mean_benefit_success_conditioned": 0.06154416920617223,
+        "missing_action_decisions": 0,
+        "observed_status_counts": {
+          "completed": 96
+        },
+        "pair_count": 96,
+        "pairwise_accuracy_successful_siblings": 1.0,
+        "rows": 96,
+        "selected_censored_fraction": 0.0,
+        "selected_failure_fraction": 0.0,
+        "selected_status_counts": {
+          "completed": 32
+        },
+        "selected_without_known_target": 0
+      },
+      "train_selected_constant": {
+        "decisions": 32,
+        "harmful_fraction_success_conditioned": 0.0,
+        "independent_recipe_groups": 8,
+        "intervals": null,
+        "invalid_control_decisions": 0,
+        "limitations": [
+          "Regret and harm condition on successful measured targets; failed selections remain separate, never assigned invented losses.",
+          "The empirical best action is noisy; decisions within a recipe group are correlated.",
+          "Two validation recipe groups cannot support a calibrated interval claim."
+        ],
+        "mae_successful_branches": null,
+        "mean_action_regret_success_conditioned": 0.0,
+        "mean_benefit_success_conditioned": 0.06154416920617223,
+        "missing_action_decisions": 0,
+        "observed_status_counts": {
+          "completed": 96
+        },
+        "pair_count": 0,
+        "pairwise_accuracy_successful_siblings": null,
+        "rows": 96,
+        "selected_censored_fraction": 0.0,
+        "selected_failure_fraction": 0.0,
+        "selected_status_counts": {
+          "completed": 32
+        },
+        "selected_without_known_target": 0
+      },
+      "unchanged": {
+        "decisions": 32,
+        "harmful_fraction_success_conditioned": 0.0,
+        "independent_recipe_groups": 8,
+        "intervals": null,
+        "invalid_control_decisions": 0,
+        "limitations": [
+          "Regret and harm condition on successful measured targets; failed selections remain separate, never assigned invented losses.",
+          "The empirical best action is noisy; decisions within a recipe group are correlated.",
+          "Two validation recipe groups cannot support a calibrated interval claim."
+        ],
+        "mae_successful_branches": null,
+        "mean_action_regret_success_conditioned": 0.06154416920617223,
+        "mean_benefit_success_conditioned": 0.0,
+        "missing_action_decisions": 0,
+        "observed_status_counts": {
+          "completed": 96
+        },
+        "pair_count": 0,
+        "pairwise_accuracy_successful_siblings": null,
+        "rows": 96,
+        "selected_censored_fraction": 0.0,
+        "selected_failure_fraction": 0.0,
+        "selected_status_counts": {
+          "completed": 32
+        },
+        "selected_without_known_target": 0
+      },
+      "validation_selected_model": {
+        "metrics": {
+          "decisions": 32,
+          "harmful_fraction_success_conditioned": 0.0,
+          "independent_recipe_groups": 8,
+          "intervals": null,
+          "invalid_control_decisions": 0,
+          "limitations": [
+            "Regret and harm condition on successful measured targets; failed selections remain separate, never assigned invented losses.",
+            "The empirical best action is noisy; decisions within a recipe group are correlated.",
+            "Two validation recipe groups cannot support a calibrated interval claim."
+          ],
+          "mae_successful_branches": 0.020881535672439264,
+          "mean_action_regret_success_conditioned": 0.0,
+          "mean_benefit_success_conditioned": 0.06154416920617223,
+          "missing_action_decisions": 0,
+          "observed_status_counts": {
+            "completed": 96
+          },
+          "pair_count": 96,
+          "pairwise_accuracy_successful_siblings": 1.0,
+          "rows": 96,
+          "selected_censored_fraction": 0.0,
+          "selected_failure_fraction": 0.0,
+          "selected_status_counts": {
+            "completed": 32
+          },
+          "selected_without_known_target": 0
+        },
+        "name": "combined_tree"
+      }
+    },
+    "small_heldout_recipes": {
+      "combined_tree": {
+        "decisions": 8,
+        "harmful_fraction_success_conditioned": 0.0,
+        "independent_recipe_groups": 2,
+        "intervals": null,
+        "invalid_control_decisions": 0,
+        "limitations": [
+          "Regret and harm condition on successful measured targets; failed selections remain separate, never assigned invented losses.",
+          "The empirical best action is noisy; decisions within a recipe group are correlated.",
+          "Two validation recipe groups cannot support a calibrated interval claim."
+        ],
+        "mae_successful_branches": 0.007066797206930128,
+        "mean_action_regret_success_conditioned": 0.0,
+        "mean_benefit_success_conditioned": 0.035176729783415794,
+        "missing_action_decisions": 0,
+        "observed_status_counts": {
+          "completed": 24
+        },
+        "pair_count": 24,
+        "pairwise_accuracy_successful_siblings": 1.0,
+        "rows": 24,
+        "selected_censored_fraction": 0.0,
+        "selected_failure_fraction": 0.0,
+        "selected_status_counts": {
+          "completed": 8
+        },
+        "selected_without_known_target": 0
+      },
+      "config_tree": {
+        "decisions": 8,
+        "harmful_fraction_success_conditioned": 0.0,
+        "independent_recipe_groups": 2,
+        "intervals": null,
+        "invalid_control_decisions": 0,
+        "limitations": [
+          "Regret and harm condition on successful measured targets; failed selections remain separate, never assigned invented losses.",
+          "The empirical best action is noisy; decisions within a recipe group are correlated.",
+          "Two validation recipe groups cannot support a calibrated interval claim."
+        ],
+        "mae_successful_branches": 0.007453617360413858,
+        "mean_action_regret_success_conditioned": 0.0,
+        "mean_benefit_success_conditioned": 0.035176729783415794,
+        "missing_action_decisions": 0,
+        "observed_status_counts": {
+          "completed": 24
+        },
+        "pair_count": 24,
+        "pairwise_accuracy_successful_siblings": 1.0,
+        "rows": 24,
+        "selected_censored_fraction": 0.0,
+        "selected_failure_fraction": 0.0,
+        "selected_status_counts": {
+          "completed": 8
+        },
+        "selected_without_known_target": 0
+      },
+      "nearest": {
+        "decisions": 8,
+        "harmful_fraction_success_conditioned": 0.0,
+        "independent_recipe_groups": 2,
+        "intervals": null,
+        "invalid_control_decisions": 0,
+        "limitations": [
+          "Regret and harm condition on successful measured targets; failed selections remain separate, never assigned invented losses.",
+          "The empirical best action is noisy; decisions within a recipe group are correlated.",
+          "Two validation recipe groups cannot support a calibrated interval claim."
+        ],
+        "mae_successful_branches": 0.012060510697201916,
+        "mean_action_regret_success_conditioned": 0.0,
+        "mean_benefit_success_conditioned": 0.035176729783415794,
+        "missing_action_decisions": 0,
+        "observed_status_counts": {
+          "completed": 24
+        },
+        "pair_count": 24,
+        "pairwise_accuracy_successful_siblings": 1.0,
+        "rows": 24,
+        "selected_censored_fraction": 0.0,
+        "selected_failure_fraction": 0.0,
+        "selected_status_counts": {
+          "completed": 8
+        },
+        "selected_without_known_target": 0
+      },
+      "train_selected_constant": {
+        "decisions": 8,
+        "harmful_fraction_success_conditioned": 0.0,
+        "independent_recipe_groups": 2,
+        "intervals": null,
+        "invalid_control_decisions": 0,
+        "limitations": [
+          "Regret and harm condition on successful measured targets; failed selections remain separate, never assigned invented losses.",
+          "The empirical best action is noisy; decisions within a recipe group are correlated.",
+          "Two validation recipe groups cannot support a calibrated interval claim."
+        ],
+        "mae_successful_branches": null,
+        "mean_action_regret_success_conditioned": 0.0,
+        "mean_benefit_success_conditioned": 0.035176729783415794,
+        "missing_action_decisions": 0,
+        "observed_status_counts": {
+          "completed": 24
+        },
+        "pair_count": 0,
+        "pairwise_accuracy_successful_siblings": null,
+        "rows": 24,
+        "selected_censored_fraction": 0.0,
+        "selected_failure_fraction": 0.0,
+        "selected_status_counts": {
+          "completed": 8
+        },
+        "selected_without_known_target": 0
+      },
+      "unchanged": {
+        "decisions": 8,
+        "harmful_fraction_success_conditioned": 0.0,
+        "independent_recipe_groups": 2,
+        "intervals": null,
+        "invalid_control_decisions": 0,
+        "limitations": [
+          "Regret and harm condition on successful measured targets; failed selections remain separate, never assigned invented losses.",
+          "The empirical best action is noisy; decisions within a recipe group are correlated.",
+          "Two validation recipe groups cannot support a calibrated interval claim."
+        ],
+        "mae_successful_branches": null,
+        "mean_action_regret_success_conditioned": 0.035176729783415794,
+        "mean_benefit_success_conditioned": 0.0,
+        "missing_action_decisions": 0,
+        "observed_status_counts": {
+          "completed": 24
+        },
+        "pair_count": 0,
+        "pairwise_accuracy_successful_siblings": null,
+        "rows": 24,
+        "selected_censored_fraction": 0.0,
+        "selected_failure_fraction": 0.0,
+        "selected_status_counts": {
+          "completed": 8
+        },
+        "selected_without_known_target": 0
+      },
+      "validation_selected_model": {
+        "metrics": {
+          "decisions": 8,
+          "harmful_fraction_success_conditioned": 0.0,
+          "independent_recipe_groups": 2,
+          "intervals": null,
+          "invalid_control_decisions": 0,
+          "limitations": [
+            "Regret and harm condition on successful measured targets; failed selections remain separate, never assigned invented losses.",
+            "The empirical best action is noisy; decisions within a recipe group are correlated.",
+            "Two validation recipe groups cannot support a calibrated interval claim."
+          ],
+          "mae_successful_branches": 0.007066797206930128,
+          "mean_action_regret_success_conditioned": 0.0,
+          "mean_benefit_success_conditioned": 0.035176729783415794,
+          "missing_action_decisions": 0,
+          "observed_status_counts": {
+            "completed": 24
+          },
+          "pair_count": 24,
+          "pairwise_accuracy_successful_siblings": 1.0,
+          "rows": 24,
+          "selected_censored_fraction": 0.0,
+          "selected_failure_fraction": 0.0,
+          "selected_status_counts": {
+            "completed": 8
+          },
+          "selected_without_known_target": 0
+        },
+        "name": "combined_tree"
+      }
+    }
+  },
+  "selected_model": "combined_tree",
+  "training_statuses": {
+    "completed": 96
+  },
+  "validation_statuses": {
+    "completed": 24
+  }
+}

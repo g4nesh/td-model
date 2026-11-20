@@ -1,0 +1,9 @@
+{
+  "stage": "redundant archive splitting",
+  "error": "ENOSPC",
+  "raw_experiment_files": "preserved",
+  "removed_partial_transport_parts": 232,
+  "assembled_archive_retained": false,
+  "assembled_archive_bytes": 3912980136,
+  "recovery": "Removed redundant failed-pack archive after raw files were already verified; preserved initial inventory and failure receipts; repack directly to parts."
+}

@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "records_verified": 288,
+  "frozen_predictions_sha256": "62a2b1f4f8eaaa2ce838ae72f6b6eff4193804a20df1e8f462d30e611f1dbb2b",
+  "training_implementation_matches_local": true,
+  "models": {
+    "combined_tree": {
+      "test_predictions_checked": 168,
+      "max_absolute_difference": 0.0,
+      "sha256": "e238b5853f578b7cd07a71232e517d1c3a4f0c55b329f5b9e317177712833811"
+    },
+    "config_tree": {
+      "test_predictions_checked": 168,
+      "max_absolute_difference": 0.0,
+      "sha256": "772dd089d80260fd72dc9f5bc70187711b09f7c8d1ae53fda3bf4ec2b81bb540"
+    },
+    "nearest": {
+      "test_predictions_checked": 168,
+      "max_absolute_difference": 2.7755575615628914e-17,
+      "sha256": "dfeaf3abd881ea6410d9ab67d577dc25db8bb64ba0322c49e64b61ef612762ab"
+    }
+  }
+}

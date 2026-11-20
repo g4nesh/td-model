@@ -1,0 +1,11 @@
+{
+  "source": "/workspace/td-model-20261120",
+  "path_mapping": {
+    "data/gpu-poc-text": "data/gpu-poc-text-20261120",
+    "runs/gpu-poc-20261120": "runs/gpu-poc-20261120",
+    "reports/gpu-2026-11-20": "runs/gpu-poc-20261120/execution-reports"
+  },
+  "training_source_commit": "7309f3b",
+  "note": "Input files were placed under a distinct local directory to preserve the historical data manifest. Original recorded absolute paths, hashes, and timestamps are unchanged.",
+  "session_exit": "0"
+}

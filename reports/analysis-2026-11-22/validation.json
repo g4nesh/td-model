@@ -1,0 +1,33 @@
+{
+  "analysis_date": "2026-11-22",
+  "source_revision": "682c6e7",
+  "python": "3.12.13",
+  "packages": {
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2",
+    "pytest": "9.2.0"
+  },
+  "checks": {
+    "saved_public_ncpl_synthetic_prediction_files": 330,
+    "saved_model_hashes": 333,
+    "gpu_branch_records": 288,
+    "gpu_decision_points": 96,
+    "archived_cuda_fixture_receipts": 48,
+    "frozen_gpu_predictions_and_code_hashes": "matched",
+    "pytest": {
+      "passed": 130,
+      "skipped": 10,
+      "subtests_passed": 4
+    },
+    "unittest": {
+      "passed": 35
+    },
+    "protocol_structural_validation": "passed",
+    "source_map_json_validation": "passed",
+    "report_relative_links": "passed",
+    "plot_visual_inspection": "passed",
+    "whitespace_check": "passed"
+  },
+  "scope": "Retrospective read-only analysis of saved experimental artifacts. No models retrained, checkpoint execution replayed, or new GPU jobs launched. Local PyTorch is not installed; this does not revalidate CUDA."
+}

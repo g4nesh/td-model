@@ -1,9 +1,17 @@
 # Recorded experiments
 
+Start with the [November 22 results review](analysis-2026-11-22/README.md) for
+the public-data findings, the GPU study's zero decision headroom over constant
+2x LR, and proposed next experiments. Its script audits all saved prediction
+files and preserves exact per-task and per-decision summaries.
+
+The [November 20 GPU execution report](gpu-2026-11-20/README.md) records the
+completed 48-parent/288-branch study and its limitations.
+
 `cloud-2026-11-19/` contains inspectable copies of the original run reports,
 manifests, and restoration checks. Its `index.json` records source paths and
 SHA256 values. Full source data, saved predictors, predictions, and checkpoints
-are preserved in the private GitHub LFS snapshot indexed by
+are preserved in the private GitHub artifact snapshot indexed by
 `catalog/artifact_snapshots/latest.json`.
 
 Completed work includes the 96-task public-log configuration comparison, two

@@ -1,0 +1,260 @@
+{
+  "research_date": "2026-11-22",
+  "scope": "Generalized long-horizon training-trajectory and endpoint forecasting",
+  "retrieval": {
+    "exa": "Four attempted searches failed with HTTP 402 exhausted credits; zero Exa results reviewed.",
+    "fallback": "Direct web search and original papers; methods and limitations inspected where noted. Not an exhaustive systematic review."
+  },
+  "sources": [
+    {
+      "id": "kaplan",
+      "title": "Scaling Laws for Neural Language Models",
+      "year": 2020,
+      "url": "https://arxiv.org/abs/2001.08361",
+      "inspection": "abstract",
+      "boundary": "Power-law loss trends within tested model/data/compute regimes; not arbitrary recipe prediction.",
+      "performance_status": "author-reported; not reproduced in this research task"
+    },
+    {
+      "id": "chinchilla",
+      "title": "Training Compute-Optimal Large Language Models",
+      "year": 2022,
+      "url": "https://arxiv.org/abs/2203.15556",
+      "inspection": "abstract",
+      "boundary": "Compute-allocation and endpoint scaling baseline.",
+      "performance_status": "author-reported; not reproduced in this research task"
+    },
+    {
+      "id": "gpt4",
+      "title": "GPT-4 Technical Report",
+      "year": 2023,
+      "url": "https://cdn.openai.com/papers/gpt-4.pdf",
+      "inspection": "section 3.1",
+      "boundary": "Same-methodology smaller runs predicted held-out code loss without target partial results.",
+      "performance_status": "author-reported; not reproduced in this research task"
+    },
+    {
+      "id": "freeze_thaw",
+      "title": "Freeze-Thaw Bayesian Optimization",
+      "year": 2014,
+      "url": "https://arxiv.org/abs/1406.3896",
+      "inspection": "abstract",
+      "boundary": "Probabilistic partial-curve modeling precedes modern pretrained predictors.",
+      "performance_status": "author-reported; not reproduced in this research task"
+    },
+    {
+      "id": "lcnet",
+      "title": "Learning Curve Prediction with Bayesian Neural Networks",
+      "year": 2017,
+      "url": "https://ml.informatik.uni-freiburg.de/wp-content/uploads/papers/17-ICLR-LCNet.pdf",
+      "inspection": "indexed primary text",
+      "boundary": "Joint configuration/curve modeling with a specialized curve layer.",
+      "performance_status": "author-reported; not reproduced in this research task"
+    },
+    {
+      "id": "forecast2019",
+      "title": "Forecasting Deep Learning Dynamics with Applications to Hyperparameter Tuning",
+      "year": 2019,
+      "url": "https://openreview.net/attachment?id=ByxHJeBYDB&name=original_pdf",
+      "inspection": "indexed primary abstract; normal PDF blocked by browser challenge",
+      "boundary": "History and proposed schedule condition continuation forecasts; submission status not asserted.",
+      "performance_status": "author-reported; not reproduced in this research task"
+    },
+    {
+      "id": "lc_pfn",
+      "title": "Efficient Bayesian Learning Curve Extrapolation using Prior-Data Fitted Networks",
+      "year": 2023,
+      "url": "https://arxiv.org/abs/2310.20447",
+      "inspection": "indexed primary abstract",
+      "boundary": "Synthetic-prior probabilistic partial-curve extrapolation across benchmark tasks.",
+      "performance_status": "author-reported; not reproduced in this research task"
+    },
+    {
+      "id": "ft_pfn",
+      "title": "In-Context Freeze-Thaw Bayesian Optimization for Hyperparameter Optimization",
+      "year": 2024,
+      "url": "https://proceedings.mlr.press/v235/rakotoarison24a.html",
+      "inspection": "primary abstract",
+      "boundary": "Configuration-aware in-context extrapolation; HPO gains are a separate endpoint.",
+      "performance_status": "author-reported; not reproduced in this research task"
+    },
+    {
+      "id": "adam_pfn",
+      "title": "Tune My Adam, Please!",
+      "year": 2025,
+      "url": "https://arxiv.org/html/2508.19733v2",
+      "inspection": "methods and limitations",
+      "boundary": "Real TaskSet curve training; fixed Adam hyperparameter space.",
+      "performance_status": "author-reported; not reproduced in this research task"
+    },
+    {
+      "id": "nsl_pfn",
+      "title": "Bayesian Neural Scaling Law Extrapolation with Prior-Data Fitted Networks",
+      "year": 2025,
+      "url": "https://proceedings.mlr.press/v267/lee25q.html",
+      "inspection": "primary abstract",
+      "boundary": "Synthetic scaling-law prior and uncertainty-aware extrapolation.",
+      "performance_status": "author-reported; not reproduced in this research task"
+    },
+    {
+      "id": "annealing",
+      "title": "Scaling Law with Learning Rate Annealing",
+      "year": 2024,
+      "url": "https://arxiv.org/abs/2408.11029",
+      "inspection": "abstract",
+      "boundary": "Explicit schedule-conditioned trajectory law; empirical scope.",
+      "performance_status": "author-reported; not reproduced in this research task"
+    },
+    {
+      "id": "multi_power",
+      "title": "A Multi-Power Law for Loss Curve Prediction Across Learning Rate Schedules",
+      "year": 2025,
+      "url": "https://arxiv.org/html/2503.12811v1",
+      "inspection": "abstract and method/experiment structure",
+      "boundary": "Fitted schedule-conditioned trajectories and longer-horizon tests.",
+      "performance_status": "author-reported; not reproduced in this research task"
+    },
+    {
+      "id": "fsl",
+      "title": "Functional Scaling Laws in Kernel Regression: Loss Dynamics and Learning Rate Schedules",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2509.19189v4",
+      "inspection": "abstract",
+      "boundary": "Controlled kernel-regression theory with empirical LM surrogate tests; not a universal theorem.",
+      "performance_status": "author-reported; not reproduced in this research task"
+    },
+    {
+      "id": "elr",
+      "title": "Effective Learning Rate Governs Loss Dynamics in Language Model Pretraining",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2608.24814",
+      "inspection": "primary abstract and HTML",
+      "boundary": "LR/norm coordinates; normalization and timescale limit transfer.",
+      "performance_status": "author-reported; not reproduced in this research task"
+    },
+    {
+      "id": "ncpl",
+      "title": "Configuration-to-Performance Scaling Law with Neural Ansatz",
+      "year": 2026,
+      "url": "https://arxiv.org/html/2602.10300v1",
+      "inspection": "methods, results, preprocessing",
+      "boundary": "Configuration-only prediction; source-specific targets and filtered unstable runs.",
+      "performance_status": "author-reported; not reproduced in this research task"
+    },
+    {
+      "id": "meta_models",
+      "title": "Meta Models: Models that Model Learning",
+      "year": 2026,
+      "url": "https://arxiv.org/html/2610.37001v1",
+      "inspection": "results, limitations, prospective appendix",
+      "boundary": "Numeric prior reuse with task-specific context; completion forecast remains untested in the inspected manuscript.",
+      "performance_status": "author-reported; not reproduced in this research task"
+    },
+    {
+      "id": "neuneu",
+      "title": "Neural Neural Scaling Laws",
+      "year": 2026,
+      "url": "https://arxiv.org/html/2601.19831v3",
+      "inspection": "methods, results, calibration",
+      "boundary": "Use October 28 revision: downstream accuracy MAE 1.99 percentage points; requires observed trajectory context.",
+      "performance_status": "author-reported; not reproduced in this research task"
+    },
+    {
+      "id": "icicle",
+      "title": "ICICLE: In-Context Inference for Curve-Learning Extrapolation",
+      "year": 2026,
+      "url": "https://arxiv.org/html/2611.24469v1",
+      "inspection": "methods and results",
+      "boundary": "Variable hyperparameter encoder and synthetic noise/divergence priors; table-replay evaluation.",
+      "performance_status": "author-reported; not reproduced in this research task"
+    },
+    {
+      "id": "fms",
+      "title": "Improving Hyperparameter Optimization with Checkpointed Model Weights",
+      "year": 2024,
+      "url": "https://arxiv.org/html/2406.18630v1",
+      "inspection": "abstract and method overview",
+      "boundary": "Checkpoint-weight representations for predictive surrogates.",
+      "performance_status": "author-reported; not reproduced in this research task"
+    },
+    {
+      "id": "lode",
+      "title": "Dynamics of Learning: Generative Schedules from Latent ODEs",
+      "year": 2025,
+      "url": "https://arxiv.org/html/2509.23052v1",
+      "inspection": "abstract and method overview",
+      "boundary": "Latent trajectory model is adjacent; scheduler quality is not universal forecast validation.",
+      "performance_status": "author-reported; not reproduced in this research task"
+    },
+    {
+      "id": "telemetry",
+      "title": "Predicting Deep Neural Network Training Outcomes from Early Training Telemetry",
+      "year": 2026,
+      "url": "https://arxiv.org/html/2608.03709v1",
+      "inspection": "abstract and scope",
+      "boundary": "Early telemetry on short vision training; broad transfer remains unproven.",
+      "performance_status": "author-reported; not reproduced in this research task"
+    },
+    {
+      "id": "nowcasting",
+      "title": "Nowcasting Future Performance for Population Pruning in Survival-of-the-Fittest Training",
+      "year": 2026,
+      "url": "https://arxiv.org/html/2611.06512v1",
+      "inspection": "abstract and methods overview",
+      "boundary": "Checkpoint features for near-future and final accuracy; vision model zoos.",
+      "performance_status": "author-reported; not reproduced in this research task"
+    },
+    {
+      "id": "nino",
+      "title": "Accelerating Training with Neuron Interaction and Nowcasting Networks",
+      "year": 2024,
+      "url": "https://arxiv.org/abs/2409.04434v3",
+      "inspection": "abstract",
+      "boundary": "Forecasting future parameters accelerates optimization; differs from forecasting metrics.",
+      "performance_status": "author-reported; not reproduced in this research task"
+    },
+    {
+      "id": "grokking",
+      "title": "Grokking: Generalization Beyond Overfitting on Small Algorithmic Datasets",
+      "year": 2022,
+      "url": "https://arxiv.org/abs/2201.02177",
+      "inspection": "abstract",
+      "boundary": "Delayed generalization motivates stress tests; not an impossibility proof.",
+      "performance_status": "author-reported; not reproduced in this research task"
+    },
+    {
+      "id": "ill_behaved",
+      "title": "Transformers Also Struggle with Extrapolating Ill-Behaved Learning Curves",
+      "year": 2025,
+      "url": "https://bnaic2025.unamur.be/accepted-submissions/accepted_oral/067%20-%20Transformers%20Also%20Struggle%20with%20Extrapolating%20Ill-Behaved%20Learning%20Curves.pdf",
+      "inspection": "indexed primary abstract",
+      "boundary": "Sample-size curves, not epoch trajectories; keep this axis distinction explicit.",
+      "performance_status": "author-reported; not reproduced in this research task"
+    },
+    {
+      "id": "datadecide",
+      "title": "DataDecide: How to Predict Best Pretraining Data with Small Experiments",
+      "year": 2025,
+      "url": "https://openreview.net/pdf?id=p9YlQPF8fE",
+      "inspection": "indexed primary abstract and official repository",
+      "boundary": "Controlled data/scale suite; candidate new dataset, not already collected.",
+      "performance_status": "author-reported; not reproduced in this research task"
+    },
+    {
+      "id": "pythia",
+      "title": "Pythia: A Suite for Analyzing Large Language Models Across Training and Scaling",
+      "year": 2023,
+      "url": "https://proceedings.mlr.press/v202/biderman23a.html",
+      "inspection": "primary abstract and official repository",
+      "boundary": "Checkpoint-rich scale ladder; checkpoints are not independent runs.",
+      "performance_status": "author-reported; not reproduced in this research task"
+    }
+  ],
+  "resource_links": [
+    "https://github.com/lauritsf/icicle",
+    "https://github.com/zhqwqwq/Configuration-to-Performance-Scaling-Law",
+    "https://github.com/allenai/DataDecide",
+    "https://github.com/EleutherAI/pythia"
+  ],
+  "unverified_candidate": "Context-Aware Learning Curve Extrapolation with Prior-Data Fitted Networks was discovered through secondary indexing; excluded from substantive claims without a verified primary source."
+}

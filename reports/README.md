@@ -1,5 +1,10 @@
 # Recorded experiments
 
+The [November 22 forecasting research](forecasting-research-2026-11-22/README.md)
+records the clarified primary objective: generalized future-curve and endpoint
+prediction. It includes prior art and proposed forecasting experiments, not new
+measurements. It supersedes action selection as the main research direction.
+
 Start with the [November 22 results review](analysis-2026-11-22/README.md) for
 the public-data findings, the GPU study's zero decision headroom over constant
 2x LR, and proposed next experiments. Its script audits all saved prediction

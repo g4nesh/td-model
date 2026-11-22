@@ -1,23 +1,26 @@
 # TD Model
 
-Research toward a reusable model that predicts how a training intervention will change a running model's eventual performance. The proposed model acts as a numerical critic for a coding agent or training controller: it scores candidate changes before spending compute on them.
+Research toward a reusable model that forecasts future training trajectories and final metrics from a training recipe and optional early observations. The primary goal, clarified on November 22, is accurate long-horizon forecasting across training conditions, so selected exploratory measurements can be predicted without executing the full run. Intervention selection is a possible downstream application.
 
 **Status:** an executable experiment pipeline now ingests public logs, audits and groups runs, creates leakage-resistant splits, trains numerical and MLP baselines, saves predictors, and collects controlled checkpoint branches. Public-data regression, deterministic CPU checks, and a 48-parent/288-branch RTX 4090 study have completed. In the GPU study, the validation-selected predictor matched the training-selected constant 2x learning-rate action across all held-out cohorts; it showed no advantage over that simple baseline. No training-compute saving is established.
 
 ## Research question
 
-Can a model trained on previous training interventions rank proposed changes on unseen training conditions, allowing a controller to reach target quality with fewer real experiments than strong tuning and agent baselines?
+Can one predictor learn from historical runs to accurately forecast the remaining training curve and terminal metrics on unseen runs, scales and recipe families, with reliable uncertainty and a small or zero observation budget?
 
-The prediction target is improvement relative to continuing the existing recipe:
+The proposed forecasting interface is:
 
 ```text
-benefit(state, action) = final_loss(state, continue) - final_loss(state, action)
+forecast(recipe, planned_schedule, evaluation_definition, optional_prefix,
+         future_budgets) -> metric_trajectory, terminal_metric, uncertainty
 ```
 
-Positive values mean the intervention helps. Inputs would include configuration, recent training history, optimizer-state summaries, remaining budget, and a proposed action. Outputs would include predicted benefit, uncertainty, and failure risk.
+See the [November 22 forecasting research and experiment proposal](reports/forecasting-research-2026-11-22/README.md) for feasibility, primary sources, benchmark design and unresolved resource bindings. This shared forecaster is a research objective, not an already implemented universal model. The earlier intervention-benefit experiments and protocols are preserved as historical work; their action-selection endpoint is not the success criterion for this objective.
 
 ## Start here
 
+- [Current objective: generalized training forecasts, prior art and next experiments](reports/forecasting-research-2026-11-22/README.md)
+- [November 22 audit of all saved experiment results](reports/analysis-2026-11-22/README.md)
 - [Local handoff and GitHub synchronization](docs/local-handoff.md)
 - [November 20 GPU execution and local restoration receipts](reports/gpu-2026-11-20/README.md)
 - [Complete private artifact snapshot: all historical and GPU files](https://github.com/g4nesh/td-model/releases/tag/gpu-poc-2026-11-20)
@@ -53,7 +56,7 @@ The original 32-parent proposal is retained as a historical design; its 864 bran
 
 The broad idea is established. The [2019 training forecaster](https://openreview.net/pdf?id=ByxHJeBYDB) and [LODE](https://arxiv.org/html/2509.23052v1) model training dynamics for control; [MetaPB2](https://openreview.net/forum?id=d9htascfP8) transfers historical experiments into online adaptation; [NCPL](https://arxiv.org/html/2602.10300) predicts loss from training configurations; and [OPAL](https://arxiv.org/abs/2610.33826) modifies optimizer code during training.
 
-A contribution here would require demonstrated transfer, better intervention decisions, or lower total cost against relevant reproduced baselines. Combining these components is not itself evidence of novelty or superiority.
+A forecasting contribution would require better long-horizon accuracy, reliable uncertainty or demonstrated transfer against relevant reproduced baselines. Lower total measurement cost is a separate evaluation. Combining existing components is not itself evidence of novelty or superiority; the current research review also covers numerical meta-models and pretrained curve predictors.
 
 ## Development environment
 

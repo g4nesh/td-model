@@ -2,6 +2,8 @@
 
 Analysis date: November 22, 2026. Measured experiments: November 19–20. This is a retrospective review of exposed results, not a new held-out evaluation. Reproduce the numerical audit with `python3 scripts/review_results.py`; add `--plot` for the optional Matplotlib figure. [analysis.json](analysis.json) contains all 96 public-task summaries, all NCPL and synthetic candidates, all 96 GPU decision points, and source hashes.
 
+Subsequent clarification: the user's primary goal is generalized long-horizon forecasting, rather than checkpoint action selection. The measurements below remain valid; the intervention-focused next-experiment sequence is historical. Use the [forecasting research and proposal](../forecasting-research-2026-11-22/README.md) for the current direction.
+
 **Configuration and early training history predict observed endpoints in the public logs. The GPU study exercised controlled interventions successfully, but offered zero room for a contextual policy to beat a fixed rule: 2× learning rate won everywhere.** This supports further investigation, but does not establish a reusable intervention predictor, hyperparameter-interaction discovery, or compute savings.
 
 ![Measured intervention benefits and public-log forecasting ablations](overview.png)

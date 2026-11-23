@@ -1,0 +1,1960 @@
+{
+  "code_provenance": {
+    "tdmodel/forecasting.py": {
+      "current_matches_run": true,
+      "current_sha256": "2c88b49b762b1b3c8e73774762598d06ee599cec16b6c63e5a59e77bd4549247",
+      "git_head_matches_run": true,
+      "git_head_sha256": "2c88b49b762b1b3c8e73774762598d06ee599cec16b6c63e5a59e77bd4549247",
+      "recorded_sha256": "2c88b49b762b1b3c8e73774762598d06ee599cec16b6c63e5a59e77bd4549247"
+    },
+    "tdmodel/forecasting_data.py": {
+      "current_matches_run": true,
+      "current_sha256": "5994efc7720ea3a5194475275abe0939be4e2a1d08a2dbf5d95c969ed0f4d2c5",
+      "git_head_matches_run": true,
+      "git_head_sha256": "5994efc7720ea3a5194475275abe0939be4e2a1d08a2dbf5d95c969ed0f4d2c5",
+      "recorded_sha256": "5994efc7720ea3a5194475275abe0939be4e2a1d08a2dbf5d95c969ed0f4d2c5"
+    },
+    "tdmodel/forecasting_models.py": {
+      "current_matches_run": true,
+      "current_sha256": "522c515651187a8c0db777a530c1e310d4f4e17c6abac94f003ac696bd9adb61",
+      "git_head_matches_run": true,
+      "git_head_sha256": "522c515651187a8c0db777a530c1e310d4f4e17c6abac94f003ac696bd9adb61",
+      "recorded_sha256": "522c515651187a8c0db777a530c1e310d4f4e17c6abac94f003ac696bd9adb61"
+    },
+    "tdmodel/schema.py": {
+      "current_matches_run": true,
+      "current_sha256": "a95878abaf7ab664ec5ca6c8ef5c8d5bd5433f95349f62da1f384d5a90ced308",
+      "git_head_matches_run": true,
+      "git_head_sha256": "a95878abaf7ab664ec5ca6c8ef5c8d5bd5433f95349f62da1f384d5a90ced308",
+      "recorded_sha256": "a95878abaf7ab664ec5ca6c8ef5c8d5bd5433f95349f62da1f384d5a90ced308"
+    }
+  },
+  "created_at_utc": "2026-11-23T05:20:22.198712+00:00",
+  "full_curve_duplicate_audit": {
+    "ncpl-marin": {
+      "cross_partition_examples_first_10": [],
+      "cross_partition_signatures": 0,
+      "definition": "Exact full trajectory within source, metric, dataset identity and budget axis; outcomes not used to form splits",
+      "duplicate_records": 56,
+      "duplicate_signatures": 25,
+      "eligible_records": 1066,
+      "exact_curve_signatures": 1035
+    },
+    "ncpl-steplaw": {
+      "cross_partition_examples_first_10": [],
+      "cross_partition_signatures": 0,
+      "definition": "Exact full trajectory within source, metric, dataset identity and budget axis; outcomes not used to form splits",
+      "duplicate_records": 0,
+      "duplicate_signatures": 0,
+      "eligible_records": 1169,
+      "exact_curve_signatures": 1169
+    }
+  },
+  "inputs": {
+    "artifact_manifest_sha256": "810488f1dc365a0fd2a73266f7d7e37929376a4bdeef3338ccd62239bb8ecae8",
+    "corpus": "/Users/ganeshtalluri/Documents/ChatGPT/td-model/data/consortium-v2/records.jsonl",
+    "corpus_sha256": "12597445b439c27de1df7e661dbadf0a56e325825b913bee926b2f5e5b4cff4e",
+    "diagnostic_script_sha256": "6d1ace904333e132a90d0c1757e8cde733d05d4d104b3c67ec8da2a5ad0b283f",
+    "manifest_sha256": "57a7cf003517cab78c1560969c31d74f19f1024d702044d4e940bee8a31da66d",
+    "run": "/Users/ganeshtalluri/Documents/ChatGPT/td-model/runs/forecasting-config-mlp-20261122",
+    "summary_sha256": "6536bf44b0a4f86f228324553776421e7137037f7f668ab28c1b2501ff880091"
+  },
+  "limitations": [
+    "Retrospective integrity does not establish prospective prediction or external sealing.",
+    "Last observed horizon is not certified planned completion; StepLaw target is smoothed training loss, not validation loss.",
+    "Source reconstruction uses the same data adapter for configuration allowlisting and lineage grouping; independent unit tests cover those rules.",
+    "Related-run clusters may retain unknown shared ancestry; subgroup analyses are exploratory.",
+    "Model metadata and sample replay are consistency checks, not independent proof of training data provenance.",
+    "All evaluations reuse a single split and public outcomes; test exposure does not become confirmatory evidence."
+  ],
+  "methods": {
+    "code_verification": "Recorded run source hashes must match the current checkout or the recorded git commit; working-tree changes are reported separately from run artifact corruption",
+    "model_verification": "All model hashes/context checked; replay one lexicographically ID-selected test case per saved model with truth removed using current estimator code; no model fitting",
+    "prefix_verification": "Source timestamps independently filtered at decimal floor(prefix_fraction*observed_horizon); source adapter recomputes all truth and group assignments; every receipt carries one fixed context for all future queries",
+    "quartiles": "5% prefix only; thresholds from training run metadata; errors on development-selected model and configuration baseline test predictions, within-bin equal cluster weighting",
+    "score": "Independent implementation: mean queries within run, runs within related-run cluster, then equal clusters; terminal RMSE roots mean cluster mean squared endpoint error",
+    "seed_variability": "Predictor fitting seeds on a fixed split; descriptive sample SD, not training-run noise or calibrated uncertainty"
+  },
+  "panels": [
+    {
+      "cohort": "ncpl-marin",
+      "fixed_prefix": {
+        "development": {
+          "cutoff_fraction": {
+            "count": 280,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p90": 0.0
+          },
+          "first_observed_fraction": {
+            "count": 0
+          },
+          "last_observed_fraction": {
+            "count": 0
+          },
+          "new_visible_points_between_queries": 0,
+          "query_count": 1400,
+          "runs": 280,
+          "visible_points_at_first_query": {
+            "count": 280,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p90": 0.0
+          },
+          "visible_points_at_last_query": {
+            "count": 280,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p90": 0.0
+          }
+        },
+        "test": {
+          "cutoff_fraction": {
+            "count": 194,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p90": 0.0
+          },
+          "first_observed_fraction": {
+            "count": 0
+          },
+          "last_observed_fraction": {
+            "count": 0
+          },
+          "new_visible_points_between_queries": 0,
+          "query_count": 970,
+          "runs": 194,
+          "visible_points_at_first_query": {
+            "count": 194,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p90": 0.0
+          },
+          "visible_points_at_last_query": {
+            "count": 194,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p90": 0.0
+          }
+        },
+        "train": {
+          "cutoff_fraction": {
+            "count": 592,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p90": 0.0
+          },
+          "first_observed_fraction": {
+            "count": 0
+          },
+          "last_observed_fraction": {
+            "count": 0
+          },
+          "new_visible_points_between_queries": 0,
+          "query_count": 2960,
+          "runs": 592,
+          "visible_points_at_first_query": {
+            "count": 592,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p90": 0.0
+          },
+          "visible_points_at_last_query": {
+            "count": 592,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p90": 0.0
+          }
+        }
+      },
+      "prefix": 0.0,
+      "seed_variability": {
+        "mlp_config": {
+          "ensemble_test_terminal_mae": 0.021483798003124006,
+          "per_run_terminal_prediction_sample_std": {
+            "count": 194,
+            "max": 0.10822931815394854,
+            "median": 0.013288866460760117,
+            "min": 0.0003378469440782942,
+            "p90": 0.03022053917998115
+          },
+          "test_terminal_mae_by_predictor_seed": {
+            "17": 0.026288275351257582,
+            "29": 0.024815383339007156,
+            "43": 0.024170734485104158
+          },
+          "test_terminal_mae_sample_std": 0.001085430970046718
+        }
+      },
+      "selected_by_development": "mlp_config"
+    },
+    {
+      "cohort": "ncpl-marin",
+      "fixed_prefix": {
+        "development": {
+          "cutoff_fraction": {
+            "count": 280,
+            "max": 0.05,
+            "median": 0.0499536110161629,
+            "min": 0.0499536110161629,
+            "p90": 0.04997680607436705
+          },
+          "first_observed_fraction": {
+            "count": 280,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p90": 0.0
+          },
+          "last_observed_fraction": {
+            "count": 280,
+            "max": 0.05,
+            "median": 0.04883050930221202,
+            "min": 0.04340371969877819,
+            "p90": 0.04883050930221202
+          },
+          "new_visible_points_between_queries": 0,
+          "query_count": 1400,
+          "runs": 280,
+          "visible_points_at_first_query": {
+            "count": 280,
+            "max": 5.0,
+            "median": 2.0,
+            "min": 2.0,
+            "p90": 3.0
+          },
+          "visible_points_at_last_query": {
+            "count": 280,
+            "max": 5.0,
+            "median": 2.0,
+            "min": 2.0,
+            "p90": 3.0
+          }
+        },
+        "test": {
+          "cutoff_fraction": {
+            "count": 194,
+            "max": 0.05,
+            "median": 0.0499536110161629,
+            "min": 0.0499536110161629,
+            "p90": 0.04997861008551027
+          },
+          "first_observed_fraction": {
+            "count": 194,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p90": 0.0
+          },
+          "last_observed_fraction": {
+            "count": 194,
+            "max": 0.05,
+            "median": 0.04883050930221202,
+            "min": 0.03125,
+            "p90": 0.04883050930221202
+          },
+          "new_visible_points_between_queries": 0,
+          "query_count": 970,
+          "runs": 194,
+          "visible_points_at_first_query": {
+            "count": 194,
+            "max": 10.0,
+            "median": 2.0,
+            "min": 2.0,
+            "p90": 3.0
+          },
+          "visible_points_at_last_query": {
+            "count": 194,
+            "max": 10.0,
+            "median": 2.0,
+            "min": 2.0,
+            "p90": 3.0
+          }
+        },
+        "train": {
+          "cutoff_fraction": {
+            "count": 592,
+            "max": 0.05,
+            "median": 0.0499536110161629,
+            "min": 0.0499536110161629,
+            "p90": 0.04997938323314308
+          },
+          "first_observed_fraction": {
+            "count": 592,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p90": 0.0
+          },
+          "last_observed_fraction": {
+            "count": 592,
+            "max": 0.05,
+            "median": 0.04883050930221202,
+            "min": 0.027777777777777776,
+            "p90": 0.04883050930221202
+          },
+          "new_visible_points_between_queries": 0,
+          "query_count": 2960,
+          "runs": 592,
+          "visible_points_at_first_query": {
+            "count": 592,
+            "max": 10.0,
+            "median": 2.0,
+            "min": 2.0,
+            "p90": 3.0
+          },
+          "visible_points_at_last_query": {
+            "count": 592,
+            "max": 10.0,
+            "median": 2.0,
+            "min": 2.0,
+            "p90": 3.0
+          }
+        }
+      },
+      "prefix": 0.05,
+      "seed_variability": {
+        "mlp_config": {
+          "ensemble_test_terminal_mae": 0.02198612545079571,
+          "per_run_terminal_prediction_sample_std": {
+            "count": 194,
+            "max": 0.13305291682418224,
+            "median": 0.011543917913629211,
+            "min": 0.0006632961994514691,
+            "p90": 0.02772639053050378
+          },
+          "test_terminal_mae_by_predictor_seed": {
+            "17": 0.025545973425407768,
+            "29": 0.026908706510192736,
+            "43": 0.023826210920687457
+          },
+          "test_terminal_mae_sample_std": 0.001544690022427851
+        }
+      },
+      "selected_by_development": "mlp_config",
+      "test_errors_by_train_defined_quartile": {
+        "model.parameter_count": {
+          "bins": {
+            "Q1": {
+              "feature_values": {
+                "count": 132,
+                "max": 134513152.0,
+                "median": 134513152.0,
+                "min": 134513152.0,
+                "p90": 134513152.0
+              },
+              "scores": {
+                "mlp_config": {
+                  "groups": 80,
+                  "queries": 660,
+                  "run_terminal_median_ae": 0.012522412608130029,
+                  "run_terminal_p90_ae": 0.041797581707871664,
+                  "run_terminal_p95_ae": 0.07154859766494026,
+                  "runs": 132,
+                  "status": "ok",
+                  "suffix_mae": 0.027446655836660904,
+                  "terminal_mae": 0.0255925295355533,
+                  "terminal_rmse": 0.051255749436363934
+                }
+              }
+            },
+            "Q2": {
+              "feature_values": {
+                "count": 0
+              },
+              "scores": {
+                "mlp_config": {
+                  "status": "no_support"
+                }
+              }
+            },
+            "Q3": {
+              "feature_values": {
+                "count": 49,
+                "max": 537461760.0,
+                "median": 537461760.0,
+                "min": 302433024.0,
+                "p90": 537461760.0
+              },
+              "scores": {
+                "mlp_config": {
+                  "groups": 35,
+                  "queries": 245,
+                  "run_terminal_median_ae": 0.009121324122630892,
+                  "run_terminal_p90_ae": 0.03731000308582778,
+                  "run_terminal_p95_ae": 0.06644583049015548,
+                  "runs": 49,
+                  "status": "ok",
+                  "suffix_mae": 0.022488376453331144,
+                  "terminal_mae": 0.014364991089506453,
+                  "terminal_rmse": 0.022286870942502767
+                }
+              }
+            },
+            "Q4": {
+              "feature_values": {
+                "count": 13,
+                "max": 1208845824.0,
+                "median": 1208845824.0,
+                "min": 1208845824.0,
+                "p90": 1208845824.0
+              },
+              "scores": {
+                "mlp_config": {
+                  "groups": 6,
+                  "queries": 65,
+                  "run_terminal_median_ae": 0.023713000061232226,
+                  "run_terminal_p90_ae": 0.062640411960793,
+                  "run_terminal_p95_ae": 0.07730632066050967,
+                  "runs": 13,
+                  "status": "ok",
+                  "suffix_mae": 0.02760452656012502,
+                  "terminal_mae": 0.018357354761548515,
+                  "terminal_rmse": 0.028477306302699432
+                }
+              }
+            },
+            "missing": {
+              "feature_values": {
+                "count": 0
+              },
+              "scores": {
+                "mlp_config": {
+                  "status": "no_support"
+                }
+              }
+            }
+          },
+          "tie_rule": "Values equal to a boundary enter the lower bin; ties can leave bins empty",
+          "training_rows_missing": 0,
+          "training_rows_with_value": 592,
+          "training_run_weighted_quartile_boundaries": [
+            134513152.0,
+            134513152.0,
+            537461760.0
+          ]
+        },
+        "observed_horizon_steps": {
+          "bins": {
+            "Q1": {
+              "feature_values": {
+                "count": 99,
+                "max": 20479.0,
+                "median": 20479.0,
+                "min": 20000.0,
+                "p90": 20479.0
+              },
+              "scores": {
+                "mlp_config": {
+                  "groups": 85,
+                  "queries": 495,
+                  "run_terminal_median_ae": 0.013136846127889346,
+                  "run_terminal_p90_ae": 0.04284539888967661,
+                  "run_terminal_p95_ae": 0.09108847376576912,
+                  "runs": 99,
+                  "status": "ok",
+                  "suffix_mae": 0.025461045096985154,
+                  "terminal_mae": 0.02224246912374871,
+                  "terminal_rmse": 0.046171808636853585
+                }
+              }
+            },
+            "Q2": {
+              "feature_values": {
+                "count": 0
+              },
+              "scores": {
+                "mlp_config": {
+                  "status": "no_support"
+                }
+              }
+            },
+            "Q3": {
+              "feature_values": {
+                "count": 82,
+                "max": 40959.0,
+                "median": 40959.0,
+                "min": 23039.0,
+                "p90": 40959.0
+              },
+              "scores": {
+                "mlp_config": {
+                  "groups": 64,
+                  "queries": 410,
+                  "run_terminal_median_ae": 0.010067489243687833,
+                  "run_terminal_p90_ae": 0.03407228606168072,
+                  "run_terminal_p95_ae": 0.058664525022302905,
+                  "runs": 82,
+                  "status": "ok",
+                  "suffix_mae": 0.024267594942760214,
+                  "terminal_mae": 0.017981962690727445,
+                  "terminal_rmse": 0.030820560894776645
+                }
+              }
+            },
+            "Q4": {
+              "feature_values": {
+                "count": 13,
+                "max": 184319.0,
+                "median": 46079.0,
+                "min": 46079.0,
+                "p90": 165887.00000000006
+              },
+              "scores": {
+                "mlp_config": {
+                  "groups": 9,
+                  "queries": 65,
+                  "run_terminal_median_ae": 0.019558771595350688,
+                  "run_terminal_p90_ae": 0.046601582020306155,
+                  "run_terminal_p95_ae": 0.06601987082757568,
+                  "runs": 13,
+                  "status": "ok",
+                  "suffix_mae": 0.025623872814009997,
+                  "terminal_mae": 0.018166427199289115,
+                  "terminal_rmse": 0.027961682183487706
+                }
+              }
+            },
+            "missing": {
+              "feature_values": {
+                "count": 0
+              },
+              "scores": {
+                "mlp_config": {
+                  "status": "no_support"
+                }
+              }
+            }
+          },
+          "tie_rule": "Values equal to a boundary enter the lower bin; ties can leave bins empty",
+          "training_rows_missing": 0,
+          "training_rows_with_value": 592,
+          "training_run_weighted_quartile_boundaries": [
+            20479.0,
+            20479.0,
+            40959.0
+          ]
+        }
+      }
+    },
+    {
+      "cohort": "ncpl-marin",
+      "fixed_prefix": {
+        "development": {
+          "cutoff_fraction": {
+            "count": 280,
+            "max": 0.1,
+            "median": 0.09995605254162801,
+            "min": 0.09995605254162801,
+            "p90": 0.0999780268072951
+          },
+          "first_observed_fraction": {
+            "count": 280,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p90": 0.0
+          },
+          "last_observed_fraction": {
+            "count": 280,
+            "max": 0.1,
+            "median": 0.09766101860442404,
+            "min": 0.08680743939755638,
+            "p90": 0.09766101860442404
+          },
+          "new_visible_points_between_queries": 0,
+          "query_count": 1383,
+          "runs": 280,
+          "visible_points_at_first_query": {
+            "count": 280,
+            "max": 9.0,
+            "median": 3.0,
+            "min": 3.0,
+            "p90": 5.0
+          },
+          "visible_points_at_last_query": {
+            "count": 280,
+            "max": 9.0,
+            "median": 3.0,
+            "min": 3.0,
+            "p90": 5.0
+          }
+        },
+        "test": {
+          "cutoff_fraction": {
+            "count": 194,
+            "max": 0.1,
+            "median": 0.09995605254162801,
+            "min": 0.09995605254162801,
+            "p90": 0.09997973587048342
+          },
+          "first_observed_fraction": {
+            "count": 194,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p90": 0.0
+          },
+          "last_observed_fraction": {
+            "count": 194,
+            "max": 0.1,
+            "median": 0.09766101860442404,
+            "min": 0.08680743939755638,
+            "p90": 0.09766101860442404
+          },
+          "new_visible_points_between_queries": 0,
+          "query_count": 963,
+          "runs": 194,
+          "visible_points_at_first_query": {
+            "count": 194,
+            "max": 19.0,
+            "median": 3.0,
+            "min": 3.0,
+            "p90": 5.0
+          },
+          "visible_points_at_last_query": {
+            "count": 194,
+            "max": 19.0,
+            "median": 3.0,
+            "min": 3.0,
+            "p90": 5.0
+          }
+        },
+        "train": {
+          "cutoff_fraction": {
+            "count": 592,
+            "max": 0.1,
+            "median": 0.09995605254162801,
+            "min": 0.09995605254162801,
+            "p90": 0.09998046832613555
+          },
+          "first_observed_fraction": {
+            "count": 592,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p90": 0.0
+          },
+          "last_observed_fraction": {
+            "count": 592,
+            "max": 0.1,
+            "median": 0.09766101860442404,
+            "min": 0.08333333333333333,
+            "p90": 0.09766101860442404
+          },
+          "new_visible_points_between_queries": 0,
+          "query_count": 2934,
+          "runs": 592,
+          "visible_points_at_first_query": {
+            "count": 592,
+            "max": 19.0,
+            "median": 3.0,
+            "min": 3.0,
+            "p90": 5.0
+          },
+          "visible_points_at_last_query": {
+            "count": 592,
+            "max": 19.0,
+            "median": 3.0,
+            "min": 3.0,
+            "p90": 5.0
+          }
+        }
+      },
+      "prefix": 0.1,
+      "seed_variability": {
+        "mlp_config": {
+          "ensemble_test_terminal_mae": 0.022164776440090152,
+          "per_run_terminal_prediction_sample_std": {
+            "count": 194,
+            "max": 0.11984330905729536,
+            "median": 0.01363039614775096,
+            "min": 0.00024689744184082694,
+            "p90": 0.03309892334666552
+          },
+          "test_terminal_mae_by_predictor_seed": {
+            "17": 0.02643658257730399,
+            "29": 0.027267880244691685,
+            "43": 0.024698158923332995
+          },
+          "test_terminal_mae_sample_std": 0.001311274207398764
+        }
+      },
+      "selected_by_development": "mlp_config"
+    },
+    {
+      "cohort": "ncpl-marin",
+      "fixed_prefix": {
+        "development": {
+          "cutoff_fraction": {
+            "count": 280,
+            "max": 0.25,
+            "median": 0.24996337711802333,
+            "min": 0.24996337711802333,
+            "p90": 0.24998168900607926
+          },
+          "first_observed_fraction": {
+            "count": 280,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p90": 0.0
+          },
+          "last_observed_fraction": {
+            "count": 280,
+            "max": 0.25,
+            "median": 0.2441525465110601,
+            "min": 0.21702330830331176,
+            "p90": 0.2441525465110601
+          },
+          "new_visible_points_between_queries": 0,
+          "query_count": 1103,
+          "runs": 280,
+          "visible_points_at_first_query": {
+            "count": 280,
+            "max": 21.0,
+            "median": 6.0,
+            "min": 6.0,
+            "p90": 11.0
+          },
+          "visible_points_at_last_query": {
+            "count": 280,
+            "max": 21.0,
+            "median": 6.0,
+            "min": 6.0,
+            "p90": 11.0
+          }
+        },
+        "test": {
+          "cutoff_fraction": {
+            "count": 194,
+            "max": 0.25,
+            "median": 0.24996337711802333,
+            "min": 0.24996337711802333,
+            "p90": 0.24998311322540284
+          },
+          "first_observed_fraction": {
+            "count": 194,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p90": 0.0
+          },
+          "last_observed_fraction": {
+            "count": 194,
+            "max": 0.25,
+            "median": 0.2441525465110601,
+            "min": 0.21702330830331176,
+            "p90": 0.2441525465110601
+          },
+          "new_visible_points_between_queries": 0,
+          "query_count": 769,
+          "runs": 194,
+          "visible_points_at_first_query": {
+            "count": 194,
+            "max": 47.0,
+            "median": 6.0,
+            "min": 6.0,
+            "p90": 11.0
+          },
+          "visible_points_at_last_query": {
+            "count": 194,
+            "max": 47.0,
+            "median": 6.0,
+            "min": 6.0,
+            "p90": 11.0
+          }
+        },
+        "train": {
+          "cutoff_fraction": {
+            "count": 592,
+            "max": 0.25,
+            "median": 0.24996337711802333,
+            "min": 0.24996337711802333,
+            "p90": 0.24998372360511295
+          },
+          "first_observed_fraction": {
+            "count": 592,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p90": 0.0
+          },
+          "last_observed_fraction": {
+            "count": 592,
+            "max": 0.25,
+            "median": 0.2441525465110601,
+            "min": 0.21702330830331176,
+            "p90": 0.2441525465110601
+          },
+          "new_visible_points_between_queries": 0,
+          "query_count": 2342,
+          "runs": 592,
+          "visible_points_at_first_query": {
+            "count": 592,
+            "max": 47.0,
+            "median": 6.0,
+            "min": 6.0,
+            "p90": 11.0
+          },
+          "visible_points_at_last_query": {
+            "count": 592,
+            "max": 47.0,
+            "median": 6.0,
+            "min": 6.0,
+            "p90": 11.0
+          }
+        }
+      },
+      "prefix": 0.25,
+      "seed_variability": {
+        "mlp_config": {
+          "ensemble_test_terminal_mae": 0.023285320929002703,
+          "per_run_terminal_prediction_sample_std": {
+            "count": 194,
+            "max": 0.14099702346049903,
+            "median": 0.01396086649368552,
+            "min": 0.0003336593257251613,
+            "p90": 0.031023393353673885
+          },
+          "test_terminal_mae_by_predictor_seed": {
+            "17": 0.024384053095149315,
+            "29": 0.02559575235941156,
+            "43": 0.030650434034107363
+          },
+          "test_terminal_mae_sample_std": 0.0033237918108604014
+        }
+      },
+      "selected_by_development": "mlp_config"
+    },
+    {
+      "cohort": "ncpl-marin",
+      "fixed_prefix": {
+        "development": {
+          "cutoff_fraction": {
+            "count": 280,
+            "max": 0.5,
+            "median": 0.49997558474534887,
+            "min": 0.49997558474534887,
+            "p90": 0.4999877926707195
+          },
+          "first_observed_fraction": {
+            "count": 280,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p90": 0.0
+          },
+          "last_observed_fraction": {
+            "count": 280,
+            "max": 0.5,
+            "median": 0.4883050930221202,
+            "min": 0.4394745837199082,
+            "p90": 0.4883050930221202
+          },
+          "new_visible_points_between_queries": 0,
+          "query_count": 823,
+          "runs": 280,
+          "visible_points_at_first_query": {
+            "count": 280,
+            "max": 41.0,
+            "median": 11.0,
+            "min": 10.0,
+            "p90": 21.0
+          },
+          "visible_points_at_last_query": {
+            "count": 280,
+            "max": 41.0,
+            "median": 11.0,
+            "min": 10.0,
+            "p90": 21.0
+          }
+        },
+        "test": {
+          "cutoff_fraction": {
+            "count": 194,
+            "max": 0.5,
+            "median": 0.49997558474534887,
+            "min": 0.49997558474534887,
+            "p90": 0.49998874215026856
+          },
+          "first_observed_fraction": {
+            "count": 194,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p90": 0.0
+          },
+          "last_observed_fraction": {
+            "count": 194,
+            "max": 0.5,
+            "median": 0.4883050930221202,
+            "min": 0.4394745837199082,
+            "p90": 0.4883050930221202
+          },
+          "new_visible_points_between_queries": 0,
+          "query_count": 575,
+          "runs": 194,
+          "visible_points_at_first_query": {
+            "count": 194,
+            "max": 93.0,
+            "median": 11.0,
+            "min": 10.0,
+            "p90": 21.0
+          },
+          "visible_points_at_last_query": {
+            "count": 194,
+            "max": 93.0,
+            "median": 11.0,
+            "min": 10.0,
+            "p90": 21.0
+          }
+        },
+        "train": {
+          "cutoff_fraction": {
+            "count": 592,
+            "max": 0.5,
+            "median": 0.49997558474534887,
+            "min": 0.49997558474534887,
+            "p90": 0.4999891490700753
+          },
+          "first_observed_fraction": {
+            "count": 592,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p90": 0.0
+          },
+          "last_observed_fraction": {
+            "count": 592,
+            "max": 0.5,
+            "median": 0.4883050930221202,
+            "min": 0.4394745837199082,
+            "p90": 0.4991346524232445
+          },
+          "new_visible_points_between_queries": 0,
+          "query_count": 1750,
+          "runs": 592,
+          "visible_points_at_first_query": {
+            "count": 592,
+            "max": 93.0,
+            "median": 11.0,
+            "min": 10.0,
+            "p90": 21.0
+          },
+          "visible_points_at_last_query": {
+            "count": 592,
+            "max": 93.0,
+            "median": 11.0,
+            "min": 10.0,
+            "p90": 21.0
+          }
+        }
+      },
+      "prefix": 0.5,
+      "seed_variability": {
+        "mlp_config": {
+          "ensemble_test_terminal_mae": 0.018520807920638264,
+          "per_run_terminal_prediction_sample_std": {
+            "count": 194,
+            "max": 0.07419192236995345,
+            "median": 0.010034822863356864,
+            "min": 0.0005888330205574638,
+            "p90": 0.024444845825213158
+          },
+          "test_terminal_mae_by_predictor_seed": {
+            "17": 0.02028246079336311,
+            "29": 0.021488974355556658,
+            "43": 0.020832672399276983
+          },
+          "test_terminal_mae_sample_std": 0.0006040336697094261
+        }
+      },
+      "selected_by_development": "mlp_config"
+    },
+    {
+      "cohort": "ncpl-steplaw",
+      "fixed_prefix": {
+        "development": {
+          "cutoff_fraction": {
+            "count": 228,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p90": 0.0
+          },
+          "first_observed_fraction": {
+            "count": 0
+          },
+          "last_observed_fraction": {
+            "count": 0
+          },
+          "new_visible_points_between_queries": 0,
+          "query_count": 1140,
+          "runs": 228,
+          "visible_points_at_first_query": {
+            "count": 228,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p90": 0.0
+          },
+          "visible_points_at_last_query": {
+            "count": 228,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p90": 0.0
+          }
+        },
+        "test": {
+          "cutoff_fraction": {
+            "count": 251,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p90": 0.0
+          },
+          "first_observed_fraction": {
+            "count": 0
+          },
+          "last_observed_fraction": {
+            "count": 0
+          },
+          "new_visible_points_between_queries": 0,
+          "query_count": 1255,
+          "runs": 251,
+          "visible_points_at_first_query": {
+            "count": 251,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p90": 0.0
+          },
+          "visible_points_at_last_query": {
+            "count": 251,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p90": 0.0
+          }
+        },
+        "train": {
+          "cutoff_fraction": {
+            "count": 690,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p90": 0.0
+          },
+          "first_observed_fraction": {
+            "count": 0
+          },
+          "last_observed_fraction": {
+            "count": 0
+          },
+          "new_visible_points_between_queries": 0,
+          "query_count": 3450,
+          "runs": 690,
+          "visible_points_at_first_query": {
+            "count": 690,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p90": 0.0
+          },
+          "visible_points_at_last_query": {
+            "count": 690,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p90": 0.0
+          }
+        }
+      },
+      "prefix": 0.0,
+      "seed_variability": {
+        "mlp_config": {
+          "ensemble_test_terminal_mae": 0.03063283186794108,
+          "per_run_terminal_prediction_sample_std": {
+            "count": 251,
+            "max": 0.1657109730748342,
+            "median": 0.02135407506473748,
+            "min": 0.002300423611255059,
+            "p90": 0.04920443226793248
+          },
+          "test_terminal_mae_by_predictor_seed": {
+            "17": 0.03928047620893265,
+            "29": 0.030414692073586668,
+            "43": 0.03783146554740097
+          },
+          "test_terminal_mae_sample_std": 0.004755878625337637
+        }
+      },
+      "selected_by_development": "mlp_config"
+    },
+    {
+      "cohort": "ncpl-steplaw",
+      "fixed_prefix": {
+        "development": {
+          "cutoff_fraction": {
+            "count": 228,
+            "max": 0.0499999180799245,
+            "median": 0.04999685422477613,
+            "min": 0.049986630385202194,
+            "p90": 0.04999895141925404
+          },
+          "first_observed_fraction": {
+            "count": 228,
+            "max": 0.032768620768751845,
+            "median": 0.011517818064545852,
+            "min": 0.0013107216374583272,
+            "p90": 0.0230361667818475
+          },
+          "last_observed_fraction": {
+            "count": 228,
+            "max": 0.04997124605350036,
+            "median": 0.04718613356821542,
+            "min": 0.03456918157462622,
+            "p90": 0.049610699319243716
+          },
+          "new_visible_points_between_queries": 0,
+          "query_count": 1140,
+          "runs": 228,
+          "visible_points_at_first_query": {
+            "count": 228,
+            "max": 75.0,
+            "median": 5.0,
+            "min": 2.0,
+            "p90": 20.0
+          },
+          "visible_points_at_last_query": {
+            "count": 228,
+            "max": 75.0,
+            "median": 5.0,
+            "min": 2.0,
+            "p90": 20.0
+          }
+        },
+        "test": {
+          "cutoff_fraction": {
+            "count": 251,
+            "max": 0.05,
+            "median": 0.04999746696694622,
+            "min": 0.049986630385202194,
+            "p90": 0.04999895141925404
+          },
+          "first_observed_fraction": {
+            "count": 251,
+            "max": 0.032768620768751845,
+            "median": 0.010485917412914455,
+            "min": 0.0013107216374583272,
+            "p90": 0.020972274652908855
+          },
+          "last_observed_fraction": {
+            "count": 251,
+            "max": 0.04997124605350036,
+            "median": 0.04718638096186816,
+            "min": 0.03456918157462622,
+            "p90": 0.049807454865270835
+          },
+          "new_visible_points_between_queries": 0,
+          "query_count": 1255,
+          "runs": 251,
+          "visible_points_at_first_query": {
+            "count": 251,
+            "max": 75.0,
+            "median": 5.0,
+            "min": 2.0,
+            "p90": 20.0
+          },
+          "visible_points_at_last_query": {
+            "count": 251,
+            "max": 75.0,
+            "median": 5.0,
+            "min": 2.0,
+            "p90": 20.0
+          }
+        },
+        "train": {
+          "cutoff_fraction": {
+            "count": 690,
+            "max": 0.05,
+            "median": 0.04999685422477613,
+            "min": 0.049986630385202194,
+            "p90": 0.049998952616727266
+          },
+          "first_observed_fraction": {
+            "count": 690,
+            "max": 0.032768620768751845,
+            "median": 0.010485917412914455,
+            "min": 0.0013107216374583272,
+            "p90": 0.020972274652908855
+          },
+          "last_observed_fraction": {
+            "count": 690,
+            "max": 0.04997124605350036,
+            "median": 0.04718638096186816,
+            "min": 0.03456918157462622,
+            "p90": 0.049807454865270835
+          },
+          "new_visible_points_between_queries": 0,
+          "query_count": 3450,
+          "runs": 690,
+          "visible_points_at_first_query": {
+            "count": 690,
+            "max": 75.0,
+            "median": 5.0,
+            "min": 2.0,
+            "p90": 27.0
+          },
+          "visible_points_at_last_query": {
+            "count": 690,
+            "max": 75.0,
+            "median": 5.0,
+            "min": 2.0,
+            "p90": 27.0
+          }
+        }
+      },
+      "prefix": 0.05,
+      "seed_variability": {
+        "mlp_config": {
+          "ensemble_test_terminal_mae": 0.0313999449151138,
+          "per_run_terminal_prediction_sample_std": {
+            "count": 251,
+            "max": 0.1422501476406504,
+            "median": 0.01613760119380311,
+            "min": 0.0009626762607718056,
+            "p90": 0.044668695421512125
+          },
+          "test_terminal_mae_by_predictor_seed": {
+            "17": 0.04131800394250528,
+            "29": 0.026892408225130796,
+            "43": 0.03759964266490706
+          },
+          "test_terminal_mae_sample_std": 0.007489647207314529
+        }
+      },
+      "selected_by_development": "mlp_config",
+      "test_errors_by_train_defined_quartile": {
+        "model.parameter_count": {
+          "bins": {
+            "Q1": {
+              "feature_values": {
+                "count": 120,
+                "max": 268304384.0,
+                "median": 268304384.0,
+                "min": 59968512.0,
+                "p90": 268304384.0
+              },
+              "scores": {
+                "mlp_config": {
+                  "groups": 83,
+                  "queries": 600,
+                  "run_terminal_median_ae": 0.022264434034401148,
+                  "run_terminal_p90_ae": 0.04841234318475829,
+                  "run_terminal_p95_ae": 0.05799295063566063,
+                  "runs": 120,
+                  "status": "ok",
+                  "suffix_mae": 0.034671769690261985,
+                  "terminal_mae": 0.028384098165405224,
+                  "terminal_rmse": 0.04100885456415599
+                }
+              }
+            },
+            "Q2": {
+              "feature_values": {
+                "count": 79,
+                "max": 429260800.0,
+                "median": 429260800.0,
+                "min": 429260800.0,
+                "p90": 429260800.0
+              },
+              "scores": {
+                "mlp_config": {
+                  "groups": 40,
+                  "queries": 395,
+                  "run_terminal_median_ae": 0.01684325587891422,
+                  "run_terminal_p90_ae": 0.08768296663027678,
+                  "run_terminal_p95_ae": 0.13308387747705622,
+                  "runs": 79,
+                  "status": "ok",
+                  "suffix_mae": 0.06345562039383436,
+                  "terminal_mae": 0.04104093726429659,
+                  "terminal_rmse": 0.06505042883805177
+                }
+              }
+            },
+            "Q3": {
+              "feature_values": {
+                "count": 30,
+                "max": 536872960.0,
+                "median": 536872960.0,
+                "min": 536872960.0,
+                "p90": 536872960.0
+              },
+              "scores": {
+                "mlp_config": {
+                  "groups": 19,
+                  "queries": 150,
+                  "run_terminal_median_ae": 0.017927154341984552,
+                  "run_terminal_p90_ae": 0.04727542082477739,
+                  "run_terminal_p95_ae": 0.06165348798939466,
+                  "runs": 30,
+                  "status": "ok",
+                  "suffix_mae": 0.06985782653366944,
+                  "terminal_mae": 0.02823257711363132,
+                  "terminal_rmse": 0.04181237868935821
+                }
+              }
+            },
+            "Q4": {
+              "feature_values": {
+                "count": 22,
+                "max": 1073741824.0,
+                "median": 1073741824.0,
+                "min": 1073741824.0,
+                "p90": 1073741824.0
+              },
+              "scores": {
+                "mlp_config": {
+                  "groups": 10,
+                  "queries": 110,
+                  "run_terminal_median_ae": 0.018269077799434763,
+                  "run_terminal_p90_ae": 0.04565743855354533,
+                  "run_terminal_p95_ae": 0.04650482493448762,
+                  "runs": 22,
+                  "status": "ok",
+                  "suffix_mae": 0.026918470288914014,
+                  "terminal_mae": 0.023885502363780533,
+                  "terminal_rmse": 0.028779055023309193
+                }
+              }
+            },
+            "missing": {
+              "feature_values": {
+                "count": 0
+              },
+              "scores": {
+                "mlp_config": {
+                  "status": "no_support"
+                }
+              }
+            }
+          },
+          "tie_rule": "Values equal to a boundary enter the lower bin; ties can leave bins empty",
+          "training_rows_missing": 0,
+          "training_rows_with_value": 690,
+          "training_run_weighted_quartile_boundaries": [
+            268304384.0,
+            429260800.0,
+            536872960.0
+          ]
+        },
+        "observed_horizon_steps": {
+          "bins": {
+            "Q1": {
+              "feature_values": {
+                "count": 70,
+                "max": 69357.0,
+                "median": 56670.0,
+                "min": 43391.0,
+                "p90": 61288.3
+              },
+              "scores": {
+                "mlp_config": {
+                  "groups": 70,
+                  "queries": 350,
+                  "run_terminal_median_ae": 0.027664890523565244,
+                  "run_terminal_p90_ae": 0.05924092476925083,
+                  "run_terminal_p95_ae": 0.08700952957887095,
+                  "runs": 70,
+                  "status": "ok",
+                  "suffix_mae": 0.04543419766689611,
+                  "terminal_mae": 0.03457913888864278,
+                  "terminal_rmse": 0.048658622223278714
+                }
+              }
+            },
+            "Q2": {
+              "feature_values": {
+                "count": 70,
+                "max": 122069.0,
+                "median": 95366.0,
+                "min": 72351.0,
+                "p90": 122069.0
+              },
+              "scores": {
+                "mlp_config": {
+                  "groups": 65,
+                  "queries": 350,
+                  "run_terminal_median_ae": 0.024664882247750874,
+                  "run_terminal_p90_ae": 0.05882537578710011,
+                  "run_terminal_p95_ae": 0.12287358789200675,
+                  "runs": 70,
+                  "status": "ok",
+                  "suffix_mae": 0.03791454994157728,
+                  "terminal_mae": 0.035640863078808004,
+                  "terminal_rmse": 0.05038805743085914
+                }
+              }
+            },
+            "Q3": {
+              "feature_values": {
+                "count": 45,
+                "max": 203449.0,
+                "median": 152586.0,
+                "min": 127155.0,
+                "p90": 198362.6
+              },
+              "scores": {
+                "mlp_config": {
+                  "groups": 42,
+                  "queries": 225,
+                  "run_terminal_median_ae": 0.019993278045947527,
+                  "run_terminal_p90_ae": 0.05265880680869952,
+                  "run_terminal_p95_ae": 0.0812398316669801,
+                  "runs": 45,
+                  "status": "ok",
+                  "suffix_mae": 0.05459949738588688,
+                  "terminal_mae": 0.03054896365495023,
+                  "terminal_rmse": 0.047127858800622396
+                }
+              }
+            },
+            "Q4": {
+              "feature_values": {
+                "count": 66,
+                "max": 1525877.0,
+                "median": 381468.0,
+                "min": 217055.0,
+                "p90": 762938.0
+              },
+              "scores": {
+                "mlp_config": {
+                  "groups": 51,
+                  "queries": 330,
+                  "run_terminal_median_ae": 0.009962049313766874,
+                  "run_terminal_p90_ae": 0.02617387493587553,
+                  "run_terminal_p95_ae": 0.038454234352073846,
+                  "runs": 66,
+                  "status": "ok",
+                  "suffix_mae": 0.03290304545428065,
+                  "terminal_mae": 0.013260831238261871,
+                  "terminal_rmse": 0.01739894212162561
+                }
+              }
+            },
+            "missing": {
+              "feature_values": {
+                "count": 0
+              },
+              "scores": {
+                "mlp_config": {
+                  "status": "no_support"
+                }
+              }
+            }
+          },
+          "tie_rule": "Values equal to a boundary enter the lower bin; ties can leave bins empty",
+          "training_rows_missing": 0,
+          "training_rows_with_value": 690,
+          "training_run_weighted_quartile_boundaries": [
+            69357.0,
+            122069.0,
+            203449.0
+          ]
+        }
+      }
+    },
+    {
+      "cohort": "ncpl-steplaw",
+      "fixed_prefix": {
+        "development": {
+          "cutoff_fraction": {
+            "count": 228,
+            "max": 0.1,
+            "median": 0.09999606779127836,
+            "min": 0.09998898972899005,
+            "p90": 0.09999915911388281
+          },
+          "first_observed_fraction": {
+            "count": 228,
+            "max": 0.032768620768751845,
+            "median": 0.011517818064545852,
+            "min": 0.0013107216374583272,
+            "p90": 0.0230361667818475
+          },
+          "last_observed_fraction": {
+            "count": 228,
+            "max": 0.09994265585319899,
+            "median": 0.09830489591176328,
+            "min": 0.08388909861163542,
+            "p90": 0.09961517086623256
+          },
+          "new_visible_points_between_queries": 0,
+          "query_count": 1131,
+          "runs": 228,
+          "visible_points_at_first_query": {
+            "count": 228,
+            "max": 151.0,
+            "median": 10.5,
+            "min": 4.0,
+            "p90": 42.0
+          },
+          "visible_points_at_last_query": {
+            "count": 228,
+            "max": 151.0,
+            "median": 10.5,
+            "min": 4.0,
+            "p90": 42.0
+          }
+        },
+        "test": {
+          "cutoff_fraction": {
+            "count": 251,
+            "max": 0.1,
+            "median": 0.0999963954871499,
+            "min": 0.09998898972899005,
+            "p90": 0.09999895142200284
+          },
+          "first_observed_fraction": {
+            "count": 251,
+            "max": 0.032768620768751845,
+            "median": 0.010485917412914455,
+            "min": 0.0013107216374583272,
+            "p90": 0.020972274652908855
+          },
+          "last_observed_fraction": {
+            "count": 251,
+            "max": 0.09994265585319899,
+            "median": 0.09830505697597261,
+            "min": 0.08388909861163542,
+            "p90": 0.09961517086623256
+          },
+          "new_visible_points_between_queries": 0,
+          "query_count": 1245,
+          "runs": 251,
+          "visible_points_at_first_query": {
+            "count": 251,
+            "max": 151.0,
+            "median": 11.0,
+            "min": 4.0,
+            "p90": 42.0
+          },
+          "visible_points_at_last_query": {
+            "count": 251,
+            "max": 151.0,
+            "median": 11.0,
+            "min": 4.0,
+            "p90": 42.0
+          }
+        },
+        "train": {
+          "cutoff_fraction": {
+            "count": 690,
+            "max": 0.1,
+            "median": 0.09999606779127836,
+            "min": 0.09998898972899005,
+            "p90": 0.0999991357779295
+          },
+          "first_observed_fraction": {
+            "count": 690,
+            "max": 0.032768620768751845,
+            "median": 0.010485917412914455,
+            "min": 0.0013107216374583272,
+            "p90": 0.020972274652908855
+          },
+          "last_observed_fraction": {
+            "count": 690,
+            "max": 0.09994265585319899,
+            "median": 0.09830457378413626,
+            "min": 0.08388909861163542,
+            "p90": 0.09961517086623256
+          },
+          "new_visible_points_between_queries": 0,
+          "query_count": 3421,
+          "runs": 690,
+          "visible_points_at_first_query": {
+            "count": 690,
+            "max": 151.0,
+            "median": 11.0,
+            "min": 4.0,
+            "p90": 58.0
+          },
+          "visible_points_at_last_query": {
+            "count": 690,
+            "max": 151.0,
+            "median": 11.0,
+            "min": 4.0,
+            "p90": 58.0
+          }
+        }
+      },
+      "prefix": 0.1,
+      "seed_variability": {
+        "mlp_config": {
+          "ensemble_test_terminal_mae": 0.029828460587834085,
+          "per_run_terminal_prediction_sample_std": {
+            "count": 251,
+            "max": 0.16174428936989554,
+            "median": 0.015938044855201824,
+            "min": 0.0011955487767212132,
+            "p90": 0.03986740735232231
+          },
+          "test_terminal_mae_by_predictor_seed": {
+            "17": 0.03570100564987317,
+            "29": 0.026266624036516428,
+            "43": 0.038408723677961124
+          },
+          "test_terminal_mae_sample_std": 0.006374034267359614
+        }
+      },
+      "selected_by_development": "mlp_config"
+    },
+    {
+      "cohort": "ncpl-steplaw",
+      "fixed_prefix": {
+        "development": {
+          "cutoff_fraction": {
+            "count": 228,
+            "max": 0.25,
+            "median": 0.24999672315939864,
+            "min": 0.24998271530962643,
+            "p90": 0.25
+          },
+          "first_observed_fraction": {
+            "count": 228,
+            "max": 0.032768620768751845,
+            "median": 0.011517818064545852,
+            "min": 0.0013107216374583272,
+            "p90": 0.0230361667818475
+          },
+          "last_observed_fraction": {
+            "count": 228,
+            "max": 0.24993550051599586,
+            "median": 0.24576465576563883,
+            "min": 0.230361667818475,
+            "p90": 0.2490398857037998
+          },
+          "new_visible_points_between_queries": 0,
+          "query_count": 873,
+          "runs": 228,
+          "visible_points_at_first_query": {
+            "count": 228,
+            "max": 380.0,
+            "median": 27.0,
+            "min": 10.0,
+            "p90": 107.0
+          },
+          "visible_points_at_last_query": {
+            "count": 228,
+            "max": 380.0,
+            "median": 27.0,
+            "min": 10.0,
+            "p90": 107.0
+          }
+        },
+        "test": {
+          "cutoff_fraction": {
+            "count": 251,
+            "max": 0.25,
+            "median": 0.24999795197797967,
+            "min": 0.24998271530962643,
+            "p90": 0.25
+          },
+          "first_observed_fraction": {
+            "count": 251,
+            "max": 0.032768620768751845,
+            "median": 0.010485917412914455,
+            "min": 0.0013107216374583272,
+            "p90": 0.020972274652908855
+          },
+          "last_observed_fraction": {
+            "count": 251,
+            "max": 0.24993550051599586,
+            "median": 0.24576465576563883,
+            "min": 0.230361667818475,
+            "p90": 0.2490398857037998
+          },
+          "new_visible_points_between_queries": 0,
+          "query_count": 946,
+          "runs": 251,
+          "visible_points_at_first_query": {
+            "count": 251,
+            "max": 380.0,
+            "median": 28.0,
+            "min": 10.0,
+            "p90": 107.0
+          },
+          "visible_points_at_last_query": {
+            "count": 251,
+            "max": 380.0,
+            "median": 28.0,
+            "min": 10.0,
+            "p90": 107.0
+          }
+        },
+        "train": {
+          "cutoff_fraction": {
+            "count": 690,
+            "max": 0.25,
+            "median": 0.24999672315939864,
+            "min": 0.24998271530962643,
+            "p90": 0.25
+          },
+          "first_observed_fraction": {
+            "count": 690,
+            "max": 0.032768620768751845,
+            "median": 0.010485917412914455,
+            "min": 0.0013107216374583272,
+            "p90": 0.020972274652908855
+          },
+          "last_observed_fraction": {
+            "count": 690,
+            "max": 0.24993550051599586,
+            "median": 0.24576465576563883,
+            "min": 0.230361667818475,
+            "p90": 0.2490431500026215
+          },
+          "new_visible_points_between_queries": 0,
+          "query_count": 2626,
+          "runs": 690,
+          "visible_points_at_first_query": {
+            "count": 690,
+            "max": 380.0,
+            "median": 27.0,
+            "min": 10.0,
+            "p90": 149.0
+          },
+          "visible_points_at_last_query": {
+            "count": 690,
+            "max": 380.0,
+            "median": 27.0,
+            "min": 10.0,
+            "p90": 149.0
+          }
+        }
+      },
+      "prefix": 0.25,
+      "seed_variability": {
+        "mlp_config": {
+          "ensemble_test_terminal_mae": 0.024865900449132096,
+          "per_run_terminal_prediction_sample_std": {
+            "count": 251,
+            "max": 0.11241176789190153,
+            "median": 0.020039841362066577,
+            "min": 0.001362110250735368,
+            "p90": 0.039506579477889804
+          },
+          "test_terminal_mae_by_predictor_seed": {
+            "17": 0.030409709577609204,
+            "29": 0.02407194729634583,
+            "43": 0.033858578810944014
+          },
+          "test_terminal_mae_sample_std": 0.004963870904260345
+        }
+      },
+      "selected_by_development": "mlp_config"
+    },
+    {
+      "cohort": "ncpl-steplaw",
+      "fixed_prefix": {
+        "development": {
+          "cutoff_fraction": {
+            "count": 228,
+            "max": 0.5,
+            "median": 0.5,
+            "min": 0.4999884768730843,
+            "p90": 0.5
+          },
+          "first_observed_fraction": {
+            "count": 228,
+            "max": 0.032768620768751845,
+            "median": 0.011517818064545852,
+            "min": 0.0013107216374583272,
+            "p90": 0.0230361667818475
+          },
+          "last_observed_fraction": {
+            "count": 228,
+            "max": 0.49987215251398837,
+            "median": 0.49757317896543063,
+            "min": 0.48236231701690363,
+            "p90": 0.4997132792659949
+          },
+          "new_visible_points_between_queries": 0,
+          "query_count": 553,
+          "runs": 228,
+          "visible_points_at_first_query": {
+            "count": 228,
+            "max": 761.0,
+            "median": 57.5,
+            "min": 21.0,
+            "p90": 216.0
+          },
+          "visible_points_at_last_query": {
+            "count": 228,
+            "max": 761.0,
+            "median": 57.5,
+            "min": 21.0,
+            "p90": 216.0
+          }
+        },
+        "test": {
+          "cutoff_fraction": {
+            "count": 251,
+            "max": 0.5,
+            "median": 0.5,
+            "min": 0.4999884768730843,
+            "p90": 0.5
+          },
+          "first_observed_fraction": {
+            "count": 251,
+            "max": 0.032768620768751845,
+            "median": 0.010485917412914455,
+            "min": 0.0013107216374583272,
+            "p90": 0.020972274652908855
+          },
+          "last_observed_fraction": {
+            "count": 251,
+            "max": 0.49987215251398837,
+            "median": 0.49807585433116275,
+            "min": 0.48236231701690363,
+            "p90": 0.4997124605350036
+          },
+          "new_visible_points_between_queries": 0,
+          "query_count": 590,
+          "runs": 251,
+          "visible_points_at_first_query": {
+            "count": 251,
+            "max": 761.0,
+            "median": 58.0,
+            "min": 21.0,
+            "p90": 216.0
+          },
+          "visible_points_at_last_query": {
+            "count": 251,
+            "max": 761.0,
+            "median": 58.0,
+            "min": 21.0,
+            "p90": 216.0
+          }
+        },
+        "train": {
+          "cutoff_fraction": {
+            "count": 690,
+            "max": 0.5,
+            "median": 0.5,
+            "min": 0.4999884768730843,
+            "p90": 0.5
+          },
+          "first_observed_fraction": {
+            "count": 690,
+            "max": 0.032768620768751845,
+            "median": 0.010485917412914455,
+            "min": 0.0013107216374583272,
+            "p90": 0.020972274652908855
+          },
+          "last_observed_fraction": {
+            "count": 690,
+            "max": 0.49987215251398837,
+            "median": 0.49757317896543063,
+            "min": 0.48236231701690363,
+            "p90": 0.4997132792659949
+          },
+          "new_visible_points_between_queries": 0,
+          "query_count": 1679,
+          "runs": 690,
+          "visible_points_at_first_query": {
+            "count": 690,
+            "max": 761.0,
+            "median": 58.0,
+            "min": 21.0,
+            "p90": 302.0
+          },
+          "visible_points_at_last_query": {
+            "count": 690,
+            "max": 761.0,
+            "median": 58.0,
+            "min": 21.0,
+            "p90": 302.0
+          }
+        }
+      },
+      "prefix": 0.5,
+      "seed_variability": {
+        "mlp_config": {
+          "ensemble_test_terminal_mae": 0.015511592316888718,
+          "per_run_terminal_prediction_sample_std": {
+            "count": 251,
+            "max": 0.060322285825491935,
+            "median": 0.009765994451802807,
+            "min": 0.0012328686865231949,
+            "p90": 0.02430766277746953
+          },
+          "test_terminal_mae_by_predictor_seed": {
+            "17": 0.01627246788180773,
+            "29": 0.017113115884706348,
+            "43": 0.02025592814773522
+          },
+          "test_terminal_mae_sample_std": 0.0020996790895930263
+        }
+      },
+      "selected_by_development": "mlp_config"
+    }
+  ],
+  "schema_version": 1,
+  "status": "passed",
+  "verification": {
+    "artifact_bytes": 28855878,
+    "artifacts": 123,
+    "checks": {
+      "artifact_hash": 123,
+      "artifact_inventory": 1,
+      "artifact_size": 123,
+      "case_available": 11175,
+      "code_hash_binding": 4,
+      "config_binding": 36,
+      "corpus_hash": 1,
+      "development_selection": 10,
+      "ensemble_mean": 25249,
+      "full_curve_cross_partition": 2,
+      "manifest_binding": 1,
+      "model_context": 240,
+      "model_hash": 30,
+      "model_index_binding": 30,
+      "model_sample_replay": 159,
+      "model_seed_inventory": 10,
+      "prediction_values": 19060,
+      "receipt_context": 405956,
+      "receipt_hash": 19060,
+      "receipt_inventory": 80,
+      "receipt_label_separation": 19060,
+      "score_reproduction": 3225,
+      "source_cutoff": 11175,
+      "source_prefix": 752523,
+      "source_prefix_hash": 11175,
+      "source_truth": 151987,
+      "split_group": 11175,
+      "truth_inventory": 10,
+      "unique_artifact": 123
+    },
+    "failures_first_100": [],
+    "maximum_numeric_difference": 4.440892098500626e-16,
+    "model_contexts": 30,
+    "prediction_query_values": 81936,
+    "prediction_receipts": 19060,
+    "reproduced_partition_scores": 20
+  },
+  "wall_seconds": 10.273772415705025
+}

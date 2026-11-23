@@ -1,7 +1,15 @@
 # Recorded experiments
 
+Start with the [November 22 fixed-prefix forecasting results](forecasting-baselines-2026-11-22/README.md)
+and [interpretation and next experiments](forecasting-baselines-2026-11-22/interpretation.md).
+The original baseline screen and supplementary configuration-only MLP control
+contain 174 completed fits on the common 2,235-record logging-dense cohort;
+18 profiling fits are separate. This is retrospective observed-endpoint
+development evidence. The [forecasting runbook](../docs/forecasting-runbook.md)
+documents the implemented runner, explicit future inference and audit commands.
+
 The [formal forecasting study](../docs/forecasting-experiment-plan.md) defines
-three mechanism studies, matched controls and prospective evaluation. Its
+three proposed, unimplemented mechanism studies, matched controls and prospective evaluation. Its
 [corpus readiness audit](forecasting-design-2026-11-22/corpus-readiness.md)
 records newly computed availability and target-consistency checks; this is not
 a new predictor-performance experiment.
@@ -11,7 +19,7 @@ records the clarified primary objective: generalized future-curve and endpoint
 prediction. It includes prior art and proposed forecasting experiments, not new
 measurements. It supersedes action selection as the main research direction.
 
-Start with the [November 22 results review](analysis-2026-11-22/README.md) for
+The earlier [November 22 results review](analysis-2026-11-22/README.md) covers
 the public-data findings, the GPU study's zero decision headroom over constant
 2x LR, and proposed next experiments. Its script audits all saved prediction
 files and preserves exact per-task and per-decision summaries.

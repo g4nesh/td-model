@@ -62,7 +62,35 @@ The Linux `.venv` and credentials are intentionally not portable artifacts. The
 environment is recreated for the Mac. The Git-tracked `reports/` directory makes
 the compact historical results readable on GitHub without downloading models.
 
-## Continue the GPU proof of concept
+## Current forecasting environment — November 22
+
+The new user-supplied pod is `n29676z7e4eijh`, named `ganesh_geonexus_exp`:
+
+```sh
+ssh root@103.196.86.118 -p 44104 -i ~/.ssh/id_ed25519
+```
+
+The Mac key was initially absent. After explicit user approval, its existing
+public key was added through the authenticated Jupyter terminal, preserving all
+previous keys and a backup on the pod. A fresh SSH connection succeeded. No
+private key or Jupyter credential was copied into the project or snapshot.
+
+The isolated checkout is `/workspace/td-model-forecasting-20261122`, initialized
+from a committed local Git bundle, with `origin` set to `g4nesh/td-model`. Its
+project-local `.venv` reuses the provider's CUDA PyTorch. Verified runtime:
+Python 3.12.3, PyTorch 2.8.0+cu129, CUDA 12.9, driver 595.112.07, RTX 4090 with
+24,564 MiB. All 215 tests plus 46 subtests passed on that host, including actual
+CUDA restoration. The device was idle afterward. The console displayed
+$0.90/hour; this is an observed rate, not a reconciled bill or authorization
+for a new rental. The pod remains running.
+
+The 174 scored forecasting fits ran on the Mac CPU before this access repair.
+The GPU tests are synthetic engineering checks, not an additional forecasting
+experiment. Their logs, runtime inventory and generated test artifacts were
+copied back for preservation; consult the [forecasting report](../reports/forecasting-baselines-2026-11-22/README.md)
+and its validation receipt. The earlier November 20 pod below is historical.
+
+## Historical GPU proof of concept
 
 The current supplied pod is `134g7erlbb0m8r`, named `ganesh_gscion_exp`, with one
 RTX 4090. It supersedes the earlier `0wh5hq5bejq1jj` connection for this task.

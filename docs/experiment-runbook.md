@@ -1,10 +1,15 @@
 # Running the training dynamics experiments
 
-For the current generalized-forecasting objective, start with the separate
-[formal forecasting plan](forecasting-experiment-plan.md). Its registration
-linter and corpus-readiness audit are implemented; the shared multi-horizon
-forecasting runner is not. The commands below describe the existing public
-endpoint and intervention experiments.
+For the current generalized-forecasting objective, start with the
+[forecasting runbook](forecasting-runbook.md). The fixed-prefix, multi-horizon
+F1 baseline runner, prefix-only future inference, registration linter and
+corpus audits are implemented. The [November 22 results](../reports/forecasting-baselines-2026-11-22/README.md)
+and [interpretation](../reports/forecasting-baselines-2026-11-22/interpretation.md)
+cover 174 completed fits on 2,235 logging-dense retrospective trajectories,
+excluding 18 profiling fits. The [formal forecasting plan](forecasting-experiment-plan.md)
+still proposes three unimplemented mechanism studies and a separately gated
+F3 confirmation. The commands below retain the earlier public endpoint and
+intervention scope.
 
 The implementation separates public observed-outcome prediction from controlled intervention prediction. Public logs do not provide counterfactual action labels. Synthetic branch demonstrations exercise the code and are excluded from public-data training by default.
 

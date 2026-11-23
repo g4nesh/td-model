@@ -23,7 +23,7 @@ The initial scored suffix grid is 10%, 25%, 50%, 75%, 100% of H, retaining only 
 
 **Observed endpoint is a different target from planned completion.** Public development may declare the last measured curve timestamp as its query horizon. Its endpoint is the last measured curve value, not automatically `outcome.value`. This retrospective horizon is an explicit supplied query and may depend on source stopping; it does not establish forecasting an unknown stopping time or completing a planned run. Unfinished records remain labeled accordingly.
 
-The existing `baselines.feature_row` ties its prefix cutoff to each target step. Do not reuse that interface unchanged for whole-suffix evaluation. A future runner must materialize one immutable visible-prefix object, then attach multiple future queries. No production forecasting runner is claimed by this design.
+The historical `baselines.feature_row` ties its prefix cutoff to each target step. The separate [F1 runner](forecasting-runbook.md) now uses immutable `ForecastCase` contexts and explicit query positions, with tested prefix invariance. It supports retrospective baseline evaluation and prefix-only future inference; it does not implement prospective sealing or the proposed M1–M3 mechanisms.
 
 ## 2. Data feasibility and units
 
@@ -130,7 +130,7 @@ Keep optimizer-training examples, observed-prefix monitoring examples, outcome-e
 
 ## 8. Forecast receipt and acceptance tests
 
-The future replay/collection runner must produce a receipt for every method/run/prefix, with:
+The full prospective replay/collection service must produce a receipt for every method/run/prefix, with:
 
 ```text
 protocol/code/model/preprocessor/calibrator hashes
@@ -153,7 +153,7 @@ Store future truth separately. Freeze the whole confirmation method before its o
 6. Target horizon, metric and endpoint aggregation agree; discrepancies are rejected or explicitly separate tasks.
 7. All methods share the same permissible context and truth support; missing outputs remain visible.
 
-The new linter validates the design template's structural safeguards only. It does **not** implement these runtime tests or authenticate external artifacts. The corpus audit validates recorded counts and availability, not the existence of a shared forecaster.
+The linter validates the design template's structural safeguards only. It does **not** implement these runtime tests or authenticate external artifacts. The separate F1 runner and diagnostics now test fixed-prefix behavior, train-only fitting, group boundaries, prediction receipts and score reproduction. They forecast multiple horizons within one source cohort; they do not establish prospective access control or generalized transfer. The corpus audit validates recorded counts and availability.
 
 ## 9. Resource and registration workflow
 

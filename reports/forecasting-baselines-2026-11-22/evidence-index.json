@@ -1,0 +1,22 @@
+[
+  {
+    "source": "runs/forecasting-diagnostics-20261122/diagnostics.json",
+    "copy": "diagnostics.json",
+    "sha256": "3796ed5c007bf491bcd9276f7b7fc91e7499831b9e146aab20a6aa5ad9a16c29"
+  },
+  {
+    "source": "runs/forecasting-config-mlp-diagnostics-20261122/diagnostics.json",
+    "copy": "config-mlp-diagnostics.json",
+    "sha256": "70997fe6b816484692999bf47111a60d02a41873a56e1871ecf7771be210b2e3"
+  },
+  {
+    "source": "runs/forecasting-mechanism-audit-20261122/README.md",
+    "copy": "mechanism-audit.md",
+    "sha256": "0b9ac28b827435832facf7ba46d99d82ea279564200fcdaea3ef9a95ebc0e57f"
+  },
+  {
+    "source": "runs/forecasting-ladder-audit-20261122/README.md",
+    "copy": "ladder-audit.md",
+    "sha256": "2fdf0bf15c9dffc03547ec279af8656e2e03c59fa128b59692ea33de4dcff9aa"
+  }
+]

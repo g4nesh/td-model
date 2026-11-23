@@ -1,0 +1,64 @@
+{
+  "validated_at_utc": "2026-11-23T05:34:55.895922+00:00",
+  "mac": {
+    "pytest": {
+      "passed": 205,
+      "skipped": 10,
+      "subtests_passed": 46,
+      "wall_seconds": 3.71,
+      "skip_reason": "PyTorch training extra not installed on Mac"
+    },
+    "unittest": {
+      "passed": 63
+    },
+    "source_maps_json": "passed",
+    "intervention_protocol_linter": "passed",
+    "forecasting_protocol_linter": "passed",
+    "diff_check": "passed"
+  },
+  "gpu": {
+    "pod_id": "n29676z7e4eijh",
+    "pod_name": "ganesh_geonexus_exp",
+    "ssh": "verified after specifically approved existing public-key addition",
+    "project": "/workspace/td-model-forecasting-20261122",
+    "tested_commit": "8e2848b097cd8f7472dd82ff2cd19419bd0d116a",
+    "python": "3.12.3",
+    "torch": "2.8.0+cu129",
+    "cuda": "12.9",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "driver": "595.112.07",
+    "pytest": {
+      "passed": 215,
+      "skipped": 0,
+      "subtests_passed": 46,
+      "wall_seconds": 10.35
+    },
+    "cuda_restoration": {
+      "unchanged_resume_equal": true,
+      "sibling_order_independent": true,
+      "checkpoint_unmodified": true,
+      "absolute_tolerance": 0.0
+    },
+    "post_check_gpu_memory_mib": 1,
+    "post_check_gpu_utilization_percent": 0,
+    "observed_hourly_rate_usd": 0.9,
+    "bill_reconciled": false,
+    "pod_stopped": false,
+    "artifact_transfer": "8 remote files matched SHA256; 425 regular generated fixture files preserved; two partial packaging/transfer attempts also retained"
+  },
+  "forecasting_audit": {
+    "status": "passed",
+    "indexed_artifacts": 720,
+    "prediction_receipts": 123890,
+    "model_contexts": 174,
+    "partition_scores_reproduced": 172,
+    "largest_numeric_difference": 8.881784197001252e-16,
+    "full_curve_duplicates_across_partitions": 0
+  },
+  "future_inference_smoke": {
+    "prefix_only_real_records": 2,
+    "future_values_provided": 0,
+    "replay_max_difference": 0.0
+  },
+  "scope": "F1 retrospective forecasting plus separate CUDA engineering readiness; no M1/M2/M3 implementation or prospective confirmation"
+}

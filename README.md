@@ -2,7 +2,9 @@
 
 Research toward a reusable model that forecasts future training trajectories and final metrics from a training recipe and optional early observations. The primary goal, clarified on November 22, is accurate long-horizon forecasting across training conditions, so selected exploratory measurements can be predicted without executing the full run. Intervention selection is a possible downstream application.
 
-**Status:** an executable experiment pipeline now ingests public logs, audits and groups runs, creates leakage-resistant splits, trains numerical and MLP baselines, saves predictors, and collects controlled checkpoint branches. Public-data regression, deterministic CPU checks, and a 48-parent/288-branch RTX 4090 study have completed. In the GPU study, the validation-selected predictor matched the training-selected constant 2x learning-rate action across all held-out cohorts; it showed no advantage over that simple baseline. No training-compute saving is established.
+**Status:** fixed-prefix, multi-horizon forecasting is implemented and has completed a retrospective baseline screen on 2,235 eligible NCPL trajectories. The original screen and a supplementary configuration-only MLP control contain 174 completed fits, excluding 18 profiling fits. Saved predictors can also forecast explicitly supplied future steps from prefix-only records. These results concern observed endpoints on two source-specific targets; they do not establish a universal training simulator, calibrated uncertainty, novel forecasting methods or training-compute savings. See the [results](reports/forecasting-baselines-2026-11-22/README.md) and [interpretation](reports/forecasting-baselines-2026-11-22/interpretation.md).
+
+Earlier public-data regression, deterministic CPU checks, and a 48-parent/288-branch RTX 4090 intervention study are preserved. In that GPU study, the validation-selected predictor matched the training-selected constant 2x learning-rate action across all held-out cohorts; it showed no advantage over that baseline.
 
 ## Research question
 
@@ -19,6 +21,8 @@ See the [November 22 forecasting research and experiment proposal](reports/forec
 
 ## Start here
 
+- [Implemented forecasting commands and artifact contract](docs/forecasting-runbook.md)
+- [November 22 fixed-prefix baseline results](reports/forecasting-baselines-2026-11-22/README.md) and [what they imply for the next experiments](reports/forecasting-baselines-2026-11-22/interpretation.md)
 - [Formal forecasting study: hypotheses, controls, stages and registration](docs/forecasting-experiment-plan.md)
 - [Forecasting registration template](protocols/forecasting-study-template.json)
 - [Forecasting corpus readiness audit](reports/forecasting-design-2026-11-22/corpus-readiness.md)
@@ -49,7 +53,9 @@ The active local corpus is `data/consortium-v2/records.jsonl`: 247,153 deduplica
 
 ## Implemented experiment paths
 
-`scripts/validate_forecasting_protocol.py` checks the separate forecasting design; its `--require-frozen` mode rejects unresolved registration fields. `scripts/audit_forecasting_readiness.py` reproduces the source-availability audit without changing the corpus. These tools do not implement or launch the proposed shared forecaster. The existing training commands below retain their original scope.
+`tdmodel forecast` fits the F1 fixed-prefix baselines with grouped splits, a common eligible cohort, development-only model selection, saved models, and separate prediction/truth receipts. Every future query uses the same observation cutoff. The completed v1 screen plus its configuration-only MLP supplement compares ten baselines; `configs/forecasting_baselines_v2.json` includes all ten for a fresh run. `python -m tdmodel.forecasting_predict` supports prefix-only input and caller-declared future query steps. See the [forecasting runbook](docs/forecasting-runbook.md) for commands, target restrictions and audits.
+
+`scripts/validate_forecasting_protocol.py` checks the separate formal forecasting design. Its `--require-frozen` mode checks structural readiness for F3 confirmation and intentionally rejects the unresolved template. `scripts/audit_forecasting_readiness.py` reproduces source-availability checks without changing the corpus. The three proposed mechanism studies remain unimplemented; these F1 baselines are their comparison infrastructure.
 
 `tdmodel ingest`, `assemble`, `audit`, and `split` produce provenance-preserving JSONL and experimental partitions. `train` fits per-task dummy, nearest-neighbor, ridge, boosted-tree and optional MLP ensemble predictors; `predict` loads their saved artifacts. Model selection and interval calibration use disjoint validation groups, with whole parent/configuration groups kept out of the final test partition.
 

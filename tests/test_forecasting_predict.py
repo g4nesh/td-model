@@ -83,6 +83,14 @@ def test_unsupported_metrics_and_missing_positive_prefix_rejected():
         build_query_case(missing, .1, horizon=100, query_steps=[100])
 
 
+@pytest.mark.parametrize("budget", [{"axis": "tokens"}, {"axis": "epochs"}, {}, None])
+def test_future_budget_must_use_the_model_training_step_units(budget):
+    wrong = record()
+    wrong["budget"] = budget
+    with pytest.raises(ValueError, match="budget.axis='steps'"):
+        build_query_case(wrong, .1, horizon=100, query_steps=[100])
+
+
 def test_receipts_roundtrip_ensemble_and_immutable_output(tmp_path):
     first = model_path(tmp_path, "train_mean")
     second = model_path(tmp_path, "last_value")

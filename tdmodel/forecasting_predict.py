@@ -33,6 +33,8 @@ def build_query_case(record, prefix_fraction, *, horizon, query_steps) -> Foreca
         raise ValueError("prefix_fraction must be finite and in [0,1)")
     if type(horizon) not in (int, float) or not math.isfinite(horizon) or horizon <= 0:
         raise ValueError("An explicit finite positive horizon is required")
+    if not isinstance(record.get("budget"), dict) or record["budget"].get("axis") != "steps":
+        raise ValueError("Forecast artifacts require budget.axis='steps'; other units are unsupported")
     horizon = float(horizon)
     cutoff = math.floor(Decimal(str(prefix_fraction)) * Decimal(str(horizon)))
     queries = tuple(query_steps)

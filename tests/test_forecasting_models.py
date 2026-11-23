@@ -33,7 +33,8 @@ def test_every_baseline_predicts_finite_values_and_ignores_future_truth(name):
     assert np.isfinite(prediction).all()
     # Even an invalid/missing held-out label cannot enter model inputs.
     poisoned = replace(query, truth=(float("nan"),))
-    np.testing.assert_array_equal(prediction, model.predict([poisoned]))
+    # Parallel tree reductions can differ at machine precision between calls.
+    np.testing.assert_allclose(prediction, model.predict([poisoned]), rtol=1e-13, atol=1e-13)
 
 
 def test_training_mean_has_equal_run_weight_despite_query_count():
@@ -100,11 +101,12 @@ def test_preprocessing_does_not_fit_on_prediction_examples():
     np.testing.assert_array_equal(model.vectorizer_.get_feature_names_out(), old_names)
 
 
-def test_config_model_does_not_use_prefix_values():
-    model = ForecastBaseline("extratrees_config").fit([case(i) for i in range(8)])
+@pytest.mark.parametrize("name", ["extratrees_config", "mlp_config"])
+def test_config_model_does_not_use_prefix_values(name):
+    model = ForecastBaseline(name).fit([case(i) for i in range(8)])
     query = case(10, partition="test")
     changed = replace(query, prefix=tuple((step, value+100) for step, value in query.prefix))
-    np.testing.assert_array_equal(model.predict([query]), model.predict([changed]))
+    np.testing.assert_allclose(model.predict([query]), model.predict([changed]), rtol=1e-13, atol=1e-13)
     assert not any(name.startswith("prefix.") or name.startswith("curve.") for name in model.vectorizer_.get_feature_names_out())
 
 
@@ -123,7 +125,7 @@ def test_models_roundtrip_without_retaining_target_cases():
         path = Path(directory) / "model.joblib"
         joblib.dump(model, path)
         restored = joblib.load(path)
-    np.testing.assert_array_equal(model.predict([query]), restored.predict([query]))
+    np.testing.assert_allclose(model.predict([query]), restored.predict([query]), rtol=1e-13, atol=1e-13)
     assert not hasattr(model, "cases_")
 
 
@@ -132,3 +134,15 @@ def test_mlp_is_bounded_and_has_no_random_validation_split():
     assert model.estimator_.max_iter == 200
     assert model.estimator_.early_stopping is False
     assert np.isfinite(model.predict([case(20, partition="test")])).all()
+
+
+def test_config_mlp_matches_prefix_architecture_and_target_scaling():
+    training = [case(i) for i in range(12)]
+    config = ForecastBaseline("mlp_config", seed=29).fit(training)
+    prefix = ForecastBaseline("mlp_prefix", seed=29).fit(training)
+    assert config.estimator_.get_params() == prefix.estimator_.get_params()
+    assert config.target_mean_ == prefix.target_mean_
+    assert config.target_scale_ == prefix.target_scale_
+    assert config.sample_weight_policy_ == prefix.sample_weight_policy_
+    assert all(not key.startswith(("prefix.", "curve.")) and key != "prefix_available"
+               for key in config.vectorizer_.get_feature_names_out())

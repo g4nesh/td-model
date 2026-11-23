@@ -23,7 +23,7 @@ from .forecasting_data import feature_row
 
 BASELINE_NAMES = (
     "train_mean", "last_value", "log_curve", "power_curve", "nearest",
-    "extratrees_config", "extratrees_prefix", "residual_extratrees", "mlp_prefix",
+    "extratrees_config", "extratrees_prefix", "residual_extratrees", "mlp_config", "mlp_prefix",
 )
 POWER_EXPONENTS = (0.05, 0.1, 0.2, 0.3, 0.5, 0.75, 1.0, 1.5, 2.0)
 
@@ -129,10 +129,10 @@ assertion of scientific independence; the runner owns family-level inference.
     def _rows(self, cases):
         rows = []
         for case in cases:
-            base = None if self.name == "extratrees_config" else curve_forecast(case, self.target_mean_)
+            base = None if self.name in ("extratrees_config", "mlp_config") else curve_forecast(case, self.target_mean_)
             for index, query in enumerate(case.query_steps):
                 row = dict(feature_row(case, query))
-                if self.name == "extratrees_config":
+                if self.name in ("extratrees_config", "mlp_config"):
                     row = {k: v for k, v in row.items() if not k.startswith("prefix.") and k != "prefix_available"}
                 else:
                     # Direct and residual models receive exactly the same inputs.
@@ -178,7 +178,7 @@ assertion of scientific independence; the runner owns family-level inference.
         if self.name == "nearest":
             self.estimator_ = KNeighborsRegressor(n_neighbors=min(3, len(y)), weights="distance", n_jobs=2)
             self.sample_weight_policy_ = "query_neighbors_distance_weighted_no_fit_weights"
-        elif self.name == "mlp_prefix":
+        elif self.name in ("mlp_config", "mlp_prefix"):
             self.estimator_ = MLPRegressor(hidden_layer_sizes=(64, 32), alpha=.01,
                                            max_iter=200, early_stopping=False, random_state=self.seed)
         else:
@@ -186,14 +186,14 @@ assertion of scientific independence; the runner owns family-level inference.
                                                   n_jobs=2, random_state=self.seed)
         if self.name == "residual_extratrees":
             response = y - np.concatenate([curve_forecast(case, self.target_mean_) for case in cases])
-        elif self.name == "mlp_prefix":
+        elif self.name in ("mlp_config", "mlp_prefix"):
             response = (y-self.target_mean_) / self.target_scale_
         else:
             response = y
         fit_kwargs = {}
         if "sample_weight" in inspect.signature(self.estimator_.fit).parameters:
             fit_kwargs["sample_weight"] = weights
-        elif self.name == "mlp_prefix":
+        elif self.name in ("mlp_config", "mlp_prefix"):
             self.sample_weight_policy_ = "unweighted_mlp_compatibility_run_weighted_scaling"
         with threadpool_limits(limits=2):
             self.estimator_.fit(X, response, **fit_kwargs)
@@ -220,7 +220,7 @@ assertion of scientific independence; the runner owns family-level inference.
                 result = self.estimator_.predict(X)
             if self.name == "residual_extratrees":
                 result += np.concatenate([curve_forecast(case, self.target_mean_) for case in cases])
-            elif self.name == "mlp_prefix":
+            elif self.name in ("mlp_config", "mlp_prefix"):
                 result = result*self.target_scale_ + self.target_mean_
         result = np.asarray(result, dtype=float)
         if not np.isfinite(result).all():

@@ -30,8 +30,8 @@ from .schema import write_json
 
 
 ROOT = Path(__file__).resolve().parents[1]
-STOCHASTIC = {"extratrees_config", "extratrees_prefix", "residual_extratrees", "mlp_prefix"}
-ZERO_PREFIX = {"train_mean", "extratrees_config"}
+STOCHASTIC = {"extratrees_config", "extratrees_prefix", "residual_extratrees", "mlp_prefix", "mlp_config"}
+ZERO_PREFIX = {"train_mean", "extratrees_config", "mlp_config"}
 
 
 def digest(value):

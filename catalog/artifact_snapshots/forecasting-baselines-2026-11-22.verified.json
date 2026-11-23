@@ -1,0 +1,26 @@
+{
+  "tag": "forecasting-baselines-2026-11-22",
+  "publication_receipt": "forecasting-baselines-2026-11-22.published.json",
+  "server_verified_assets": 262,
+  "cold_downloads_verified": [
+    {
+      "name": "experiments.tar.zst.part-0000",
+      "bytes": 16777216,
+      "sha256": "8aa8d009618ca64c385dbd285c0ec1b0306fd67e085a3c37447fc02449dd7673"
+    },
+    {
+      "name": "experiments.tar.zst.part-0259",
+      "bytes": 7506585,
+      "sha256": "26fd0b4e461cc9537e047fa21405b9770167269aae5de398df1d552c7fc549fb"
+    }
+  ],
+  "local_archive_end_to_end_restore": {
+    "bytes": 11635963804,
+    "destination": "/Users/ganeshtalluri/Documents/ChatGPT/td-model",
+    "files_created": 0,
+    "files_verified": 2138,
+    "status": "restored_and_verified"
+  },
+  "historical_files_unchanged": 1291,
+  "scope": "All uploaded server asset hashes verified; complete local cached archive restored and checked; first and last parts additionally downloaded cold. Not a full cold remote restore."
+}

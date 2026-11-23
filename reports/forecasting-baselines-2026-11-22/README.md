@@ -50,3 +50,18 @@ Every panel uses the same records with at least two observations by 5%: Marin 1,
 - These scored forecasting experiments ran on the Mac CPU. The initially rejected SSH connection was subsequently repaired with explicit approval. GPU environment and restoration checks are separate readiness work, documented in validation.json; they are not forecasting measurements.
 
 Full predictions, fitted models, group assignments, per-seed attempts and hashes are preserved in the artifact snapshot. Compact metrics are in `results.json`; the interpretation and next experiments are in `interpretation.md`.
+
+## Preservation and runtime validation
+
+The [complete private snapshot](https://github.com/g4nesh/td-model/releases/tag/forecasting-baselines-2026-11-22)
+preserves all historical and new artifacts: 2,138 files, including every fitted
+model, forecast, diagnostic attempt and generated GPU test fixture. All 262
+uploaded assets passed server SHA256 checks, and the complete cached archive
+passed restoration against the Mac. The [publication receipt](../../catalog/artifact_snapshots/forecasting-baselines-2026-11-22.published.json)
+and [verification receipt](../../catalog/artifact_snapshots/forecasting-baselines-2026-11-22.verified.json)
+distinguish full local restoration from cold-download spot checks.
+
+[Validation](validation.json) records 205 Mac tests with 10 Torch-related skips,
+215 passing tests on the 4090 pod including exact CUDA restoration, 63 local
+unittests, prediction audits and real prefix-only inference replays. SSH was
+repaired with explicit approval and independently verified from the Mac.

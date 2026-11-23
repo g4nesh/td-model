@@ -1,7 +1,7 @@
 # Continue locally and keep GitHub synchronized
 
 The destination already exists in Codex Desktop:
-`/Users/ganstlr/Documents/ChatGPT/td-model` (local project `td-model`).
+`/Users/ganeshtalluri/Documents/ChatGPT/td-model` (local project `td-model`).
 The shared private repository is `g4nesh/td-model`.
 
 The November 19 cloud handoff was restored into this Mac checkout on November
@@ -17,7 +17,7 @@ AGENTS.md, preserve any local edits, fast-forward from `origin/main`, and run th
 handoff script. For an already clean checkout, the equivalent local commands are:
 
 ```sh
-cd /Users/ganstlr/Documents/ChatGPT/td-model
+cd /Users/ganeshtalluri/Documents/ChatGPT/td-model
 git pull --ff-only origin main
 python3 scripts/local_handoff.py
 ```
@@ -29,7 +29,19 @@ project dependencies, and restores the tag in `catalog/artifact_snapshots/latest
 Use `--skip-install` when the existing environment is already configured. No
 tokens are embedded in code or archive URLs.
 
-The default [gpu-poc-2026-11-20 release](https://github.com/g4nesh/td-model/releases/tag/gpu-poc-2026-11-20)
+The default [forecasting-baselines-2026-11-22 release](https://github.com/g4nesh/td-model/releases/tag/forecasting-baselines-2026-11-22)
+contains **2,138 files and 11,635,963,804 raw bytes**, including all 1,291 prior
+files unchanged and 847 new forecasting, diagnostic and GPU-readiness files.
+Its 260 compressed parts total 4,352,805,529 bytes. GitHub server SHA256 and
+byte counts matched all 262 assets. The complete cached archive restored and
+verified against all local files without changing any; cold-download spot
+checks and publication receipts are recorded in `catalog/artifact_snapshots/`.
+This is a full snapshot, so restoring the previous snapshot separately is not
+required. It preserves failed diagnostic and packaging attempts as well as
+successful outputs. Original fitting manifests retain the exact tested code
+and environment hashes; current checkout versions may be newer.
+
+The historical [gpu-poc-2026-11-20 release](https://github.com/g4nesh/td-model/releases/tag/gpu-poc-2026-11-20)
 contains **1,291 files and 10,795,738,203 raw bytes**: all 825 historical files
 plus 466 files from the completed GPU study. Its 234 compressed parts total
 3,912,980,136 bytes. All 236 release assets, including both metadata files,

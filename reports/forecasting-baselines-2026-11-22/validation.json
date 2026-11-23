@@ -14,7 +14,8 @@
     "source_maps_json": "passed",
     "intervention_protocol_linter": "passed",
     "forecasting_protocol_linter": "passed",
-    "diff_check": "passed"
+    "diff_check": "passed",
+    "forecasting_require_frozen": "expected rejection: checked-in F3 design has unresolved bindings"
   },
   "gpu": {
     "pod_id": "n29676z7e4eijh",

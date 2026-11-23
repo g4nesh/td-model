@@ -1,0 +1,26 @@
+{
+  "stage": "F1_retrospective_development",
+  "status": "profiled_before_full_screen",
+  "profile_path": "runs/forecasting-profile-20261122/summary.json",
+  "profile_sha256": "4d0a541c241183a9aa8c4f1d8dd63e65ea0cbe942f9e44dcc6edd44c891b48fc",
+  "profile_wall_seconds": 8.979719791095704,
+  "completed_profile_attempts": 18,
+  "full_screen_config": "configs/forecasting_baselines.json",
+  "full_screen_config_sha256": "0e35fc6ce4263321731c69d1883b2310947258ee174b4b877cdfb89d59bc3019",
+  "planned_fit_attempts": 144,
+  "cpu_wall_cap_seconds": 2400,
+  "development_estimate_seconds": 600,
+  "estimate_basis": "Conservative extrapolation from two 180-record profiles (18 completed fits in 8.98 wall seconds) to 2235 records, five prefix panels and 144 fits; approximate, not a billing estimate.",
+  "contingency_fraction": 0.1,
+  "confirmation_fraction": 0.2,
+  "admission_required_seconds": 1320,
+  "gpu_seconds_used": 0,
+  "remote_runtime_verified": false,
+  "ssh_status": "Endpoint reachable; supplied Mac key rejected. No remote work executed.",
+  "provider_billing": null,
+  "limitations": [
+    "Cooperative wall limit checked between fits; native fit may overrun.",
+    "No GPU or currency allocation created; existing provider billing cannot be verified.",
+    "F3 scientific bindings remain unresolved."
+  ]
+}

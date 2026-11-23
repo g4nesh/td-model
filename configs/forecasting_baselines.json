@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "stage": "F1_retrospective_development",
+  "cohorts": ["ncpl-marin", "ncpl-steplaw"],
+  "prefix_fractions": [0.0, 0.05, 0.1, 0.25, 0.5],
+  "query_fractions": [0.1, 0.25, 0.5, 0.75, 1.0],
+  "common_eligibility_prefix": 0.05,
+  "minimum_prefix_points": 2,
+  "split_seed": 20261122,
+  "train_fraction": 0.6,
+  "development_fraction": 0.2,
+  "minimum_partition_groups": 8,
+  "models": ["train_mean", "last_value", "log_curve", "power_curve", "nearest", "extratrees_config", "extratrees_prefix", "residual_extratrees", "mlp_prefix"],
+  "model_seeds": [17, 29, 43],
+  "wall_seconds_cap": 2400,
+  "bootstrap_draws": 2000,
+  "maximum_records_per_cohort": null,
+  "selection": "development_group_balanced_terminal_mae_then_inference_time_then_id",
+  "target": "last_observed_curve_value_at_supplied_observed_horizon",
+  "claims": "Exposed retrospective development; no prospective completion, uncertainty calibration, novel-method or savings claim"
+}

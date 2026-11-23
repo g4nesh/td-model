@@ -35,6 +35,10 @@ def main(argv=None):
     train.add_argument("--output", type=Path, required=True)
     train.add_argument("--config", type=Path)
     train.add_argument("--task")
+    forecast = commands.add_parser("forecast", help="Run fixed-prefix retrospective forecasting baselines")
+    forecast.add_argument("records", type=Path)
+    forecast.add_argument("--config", type=Path, required=True)
+    forecast.add_argument("--output", type=Path, required=True)
     predict = commands.add_parser("predict")
     predict.add_argument("model", type=Path)
     predict.add_argument("records", type=Path)
@@ -82,6 +86,9 @@ def main(argv=None):
             if args.task:
                 config["task"] = args.task
             result = run_experiment(args.records, args.split, args.output, **config)
+        elif args.command == "forecast":
+            from .forecasting import run_experiment
+            result = run_experiment(args.records, args.output, json.loads(args.config.read_text()))
         elif args.command == "predict":
             from .baselines import predict_records
             from .schema import read_jsonl, write_json

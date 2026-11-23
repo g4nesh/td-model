@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-22",
+  "source_revision_before_changes": "a0a5b9b477e777639bce99974a0a98bbfe1b0b9c",
+  "scope": "Formal forecasting protocol and corpus readiness audit; no fitting or GPU execution",
+  "checks": {
+    "pytest": {
+      "passed": 151,
+      "skipped": 10,
+      "subtests_passed": 46
+    },
+    "unittest": {
+      "passed": 56
+    },
+    "existing_intervention_protocol": "passes unchanged",
+    "forecasting_template": "passes structural design validation",
+    "require_frozen": "expected rejection; scientific and resource bindings unresolved",
+    "source_map_json": "valid",
+    "novelty_source_json": "valid",
+    "local_documentation_links": "verified",
+    "readiness_input_and_code_sha256": "verified against current files",
+    "diff_whitespace": "passed"
+  },
+  "not_run": [
+    "forecasting model training",
+    "new GPU collection",
+    "CUDA restoration",
+    "prospective confirmation",
+    "runtime fixed-cutoff invariance in a future forecasting runner"
+  ],
+  "implementation_boundary": "Linter checks declarations only; query runner, pretrained baseline adapters and candidate models remain to implement."
+}

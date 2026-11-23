@@ -1,0 +1,474 @@
+{
+  "audit_date": "2026-11-22",
+  "corpus_path": "data/consortium-v2/records.jsonl",
+  "corpus_sha256": "12597445b439c27de1df7e661dbadf0a56e325825b913bee926b2f5e5b4cff4e",
+  "group_count": 123386,
+  "input_sha256": {
+    "catalog/collected_snapshot.json": "7b0913fb8494c5a92b48d37a8bf8c3d24f67b9a4766f4a4a9bfe276439718b1d",
+    "scripts/audit_forecasting_readiness.py": "8308bb1701e1f53e795b439aabacf7f2cc56deb11c1c4ca80e7ce67d94627941",
+    "tdmodel/baselines.py": "c0ce7cfa02b9445cb290c118d3f26f1e2cf8abd92ab8172cdedaea0774215a42",
+    "tdmodel/schema.py": "a95878abaf7ab664ec5ca6c8ef5c8d5bd5433f95349f62da1f384d5a90ced308"
+  },
+  "kind": "read_only_corpus_capability_audit",
+  "matches_catalog_sha256": true,
+  "method": {
+    "axis_warning": "LCBench nominal budget=50 and source labels through 51 are not automatically equivalent terminal points.",
+    "final_difference": "outcome.value versus last curve value; math.isclose(rel_tol=abs_tol=1e-10). Disagreement requires an explicit target choice.",
+    "groups": "Existing group_id: conservative split key, not verified independent recipe family.",
+    "planned": "Finite positive numeric budget.planned; raw >= and math.isclose(rel_tol=abs_tol=1e-8) reported separately.",
+    "prefix": "Observed-endpoint query: cutoff=fraction*last step; count points <= cutoff and < endpoint. Initial step zero counts. Nonfailed excludes failed/censored, retains explicitly unknown completion.",
+    "reproduce": "python3 scripts/audit_forecasting_readiness.py --audit-date 2026-11-22 --output /tmp/fresh-forecast-audit.json",
+    "streaming": "Every nonempty JSONL row parsed; SHA256 includes original bytes. Source artifacts are unchanged.",
+    "strict_structural_terminal_candidate": "Completed AND >=2 curve points AND positive planned budget AND last point close to planned; necessary structural condition only.",
+    "target_warning": "StepLaw smoothed training loss differs from Marin validation loss; reported final values can differ from stored curve endpoints."
+  },
+  "per_source": {
+    "delphi-hparam": {
+      "budget_axes": {
+        "steps": 3713
+      },
+      "checkpoint_state": {
+        "none": 3713
+      },
+      "completed_planned_curve_ge_2_last_close_planned": 0,
+      "curve_points": 3713,
+      "curves_ge_2": 0,
+      "dataset_version_known": 0,
+      "groups": 3713,
+      "groups_with_curves_ge_2": 0,
+      "last_close_planned": 3713,
+      "last_ge_planned": 3713,
+      "metric_definitions": [
+        {
+          "definition": {
+            "direction": "min",
+            "name": "paloma_macro_loss",
+            "split": "validation",
+            "unit": "reported_loss"
+          },
+          "records": 3713
+        }
+      ],
+      "nonempty_observed_telemetry": 0,
+      "outcome_minus_last_curve_abs": {
+        "max": 0.0,
+        "median": 0.0
+      },
+      "parameter_count_known": 0,
+      "planned_and_curve_ge_2": 0,
+      "planned_positive": 3713,
+      "prefix_eligibility": {
+        "0.01": {
+          "one_or_more_points": 0,
+          "two_or_more_points": 0,
+          "two_or_more_points_nonfailed": 0
+        },
+        "0.05": {
+          "one_or_more_points": 0,
+          "two_or_more_points": 0,
+          "two_or_more_points_nonfailed": 0
+        },
+        "0.1": {
+          "one_or_more_points": 0,
+          "two_or_more_points": 0,
+          "two_or_more_points_nonfailed": 0
+        },
+        "0.25": {
+          "one_or_more_points": 0,
+          "two_or_more_points": 0,
+          "two_or_more_points_nonfailed": 0
+        },
+        "0.5": {
+          "one_or_more_points": 0,
+          "two_or_more_points": 0,
+          "two_or_more_points_nonfailed": 0
+        }
+      },
+      "records": 3713,
+      "source_final_differs_from_curve_endpoint": 0,
+      "source_revisions": [
+        "78f8e0c57d76326876e93d925354aad156188f08"
+      ],
+      "status": {
+        "completed": 3713
+      },
+      "tokenizer_known": 0
+    },
+    "delphi-ladder": {
+      "budget_axes": {
+        "flops": 172
+      },
+      "checkpoint_state": {
+        "none": 172
+      },
+      "completed_planned_curve_ge_2_last_close_planned": 0,
+      "curve_points": 172,
+      "curves_ge_2": 0,
+      "dataset_version_known": 0,
+      "groups": 168,
+      "groups_with_curves_ge_2": 0,
+      "last_close_planned": 2,
+      "last_ge_planned": 100,
+      "metric_definitions": [
+        {
+          "definition": {
+            "direction": "min",
+            "name": "delphi_reported_loss",
+            "split": "validation",
+            "unit": "reported_loss"
+          },
+          "records": 172
+        }
+      ],
+      "nonempty_observed_telemetry": 0,
+      "outcome_minus_last_curve_abs": {
+        "max": 0.0,
+        "median": 0.0
+      },
+      "parameter_count_known": 172,
+      "planned_and_curve_ge_2": 0,
+      "planned_positive": 172,
+      "prefix_eligibility": {
+        "0.01": {
+          "one_or_more_points": 0,
+          "two_or_more_points": 0,
+          "two_or_more_points_nonfailed": 0
+        },
+        "0.05": {
+          "one_or_more_points": 0,
+          "two_or_more_points": 0,
+          "two_or_more_points_nonfailed": 0
+        },
+        "0.1": {
+          "one_or_more_points": 0,
+          "two_or_more_points": 0,
+          "two_or_more_points_nonfailed": 0
+        },
+        "0.25": {
+          "one_or_more_points": 0,
+          "two_or_more_points": 0,
+          "two_or_more_points_nonfailed": 0
+        },
+        "0.5": {
+          "one_or_more_points": 0,
+          "two_or_more_points": 0,
+          "two_or_more_points_nonfailed": 0
+        }
+      },
+      "records": 172,
+      "source_final_differs_from_curve_endpoint": 0,
+      "source_revisions": [
+        "78f8e0c57d76326876e93d925354aad156188f08"
+      ],
+      "status": {
+        "completed": 171,
+        "failed": 1
+      },
+      "tokenizer_known": 172
+    },
+    "lcbench": {
+      "budget_axes": {
+        "logged_epoch": 140000
+      },
+      "checkpoint_state": {
+        "none": 140000
+      },
+      "completed_planned_curve_ge_2_last_close_planned": 0,
+      "curve_points": 7280000,
+      "curves_ge_2": 140000,
+      "dataset_version_known": 140000,
+      "groups": 70000,
+      "groups_with_curves_ge_2": 70000,
+      "last_close_planned": 0,
+      "last_ge_planned": 140000,
+      "metric_definitions": [
+        {
+          "definition": {
+            "direction": "max",
+            "name": "balanced_accuracy",
+            "split": "validation",
+            "unit": "fraction"
+          },
+          "records": 70000
+        },
+        {
+          "definition": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "source_native_cross_entropy"
+          },
+          "records": 70000
+        }
+      ],
+      "nonempty_observed_telemetry": 0,
+      "outcome_minus_last_curve_abs": {
+        "max": 0.0,
+        "median": 0.0
+      },
+      "parameter_count_known": 140000,
+      "planned_and_curve_ge_2": 140000,
+      "planned_positive": 140000,
+      "prefix_eligibility": {
+        "0.01": {
+          "one_or_more_points": 140000,
+          "two_or_more_points": 0,
+          "two_or_more_points_nonfailed": 0
+        },
+        "0.05": {
+          "one_or_more_points": 140000,
+          "two_or_more_points": 140000,
+          "two_or_more_points_nonfailed": 140000
+        },
+        "0.1": {
+          "one_or_more_points": 140000,
+          "two_or_more_points": 140000,
+          "two_or_more_points_nonfailed": 140000
+        },
+        "0.25": {
+          "one_or_more_points": 140000,
+          "two_or_more_points": 140000,
+          "two_or_more_points_nonfailed": 140000
+        },
+        "0.5": {
+          "one_or_more_points": 140000,
+          "two_or_more_points": 140000,
+          "two_or_more_points_nonfailed": 140000
+        }
+      },
+      "records": 140000,
+      "source_final_differs_from_curve_endpoint": 0,
+      "source_revisions": [
+        "figshare-article-11662422-file-21188598"
+      ],
+      "status": {
+        "unknown": 140000
+      },
+      "tokenizer_known": 140000
+    },
+    "ncpl-marin": {
+      "budget_axes": {
+        "steps": 2507
+      },
+      "checkpoint_state": {
+        "none": 2507
+      },
+      "completed_planned_curve_ge_2_last_close_planned": 0,
+      "curve_points": 45916,
+      "curves_ge_2": 2507,
+      "dataset_version_known": 0,
+      "groups": 1372,
+      "groups_with_curves_ge_2": 1372,
+      "last_close_planned": 0,
+      "last_ge_planned": 0,
+      "metric_definitions": [
+        {
+          "definition": {
+            "direction": "min",
+            "name": "c4_en_loss",
+            "split": "validation",
+            "unit": "nats_per_token"
+          },
+          "records": 2507
+        }
+      ],
+      "nonempty_observed_telemetry": 0,
+      "outcome_minus_last_curve_abs": {
+        "max": 0.5381231307983403,
+        "median": 0.0
+      },
+      "parameter_count_known": 2507,
+      "planned_and_curve_ge_2": 0,
+      "planned_positive": 0,
+      "prefix_eligibility": {
+        "0.01": {
+          "one_or_more_points": 2507,
+          "two_or_more_points": 4,
+          "two_or_more_points_nonfailed": 4
+        },
+        "0.05": {
+          "one_or_more_points": 2507,
+          "two_or_more_points": 1066,
+          "two_or_more_points_nonfailed": 1066
+        },
+        "0.1": {
+          "one_or_more_points": 2507,
+          "two_or_more_points": 1787,
+          "two_or_more_points_nonfailed": 1787
+        },
+        "0.25": {
+          "one_or_more_points": 2507,
+          "two_or_more_points": 2507,
+          "two_or_more_points_nonfailed": 2507
+        },
+        "0.5": {
+          "one_or_more_points": 2507,
+          "two_or_more_points": 2507,
+          "two_or_more_points_nonfailed": 2507
+        }
+      },
+      "records": 2507,
+      "source_final_differs_from_curve_endpoint": 20,
+      "source_revisions": [
+        "b8d713873073cd3f6c5efb5a44b51e77b49bb19b"
+      ],
+      "status": {
+        "unknown": 2507
+      },
+      "tokenizer_known": 0
+    },
+    "ncpl-steplaw": {
+      "budget_axes": {
+        "steps": 2581
+      },
+      "checkpoint_state": {
+        "none": 2581
+      },
+      "completed_planned_curve_ge_2_last_close_planned": 0,
+      "curve_points": 269543,
+      "curves_ge_2": 2581,
+      "dataset_version_known": 0,
+      "groups": 1118,
+      "groups_with_curves_ge_2": 1118,
+      "last_close_planned": 0,
+      "last_ge_planned": 0,
+      "metric_definitions": [
+        {
+          "definition": {
+            "direction": "min",
+            "name": "smoothed_training_loss",
+            "split": "train",
+            "unit": "nats_per_token"
+          },
+          "records": 2581
+        }
+      ],
+      "nonempty_observed_telemetry": 0,
+      "outcome_minus_last_curve_abs": {
+        "max": 0.017558057463462617,
+        "median": 0.00030616104150871237
+      },
+      "parameter_count_known": 2581,
+      "planned_and_curve_ge_2": 0,
+      "planned_positive": 0,
+      "prefix_eligibility": {
+        "0.01": {
+          "one_or_more_points": 566,
+          "two_or_more_points": 299,
+          "two_or_more_points_nonfailed": 299
+        },
+        "0.05": {
+          "one_or_more_points": 1536,
+          "two_or_more_points": 1169,
+          "two_or_more_points_nonfailed": 1169
+        },
+        "0.1": {
+          "one_or_more_points": 2032,
+          "two_or_more_points": 1622,
+          "two_or_more_points_nonfailed": 1622
+        },
+        "0.25": {
+          "one_or_more_points": 2379,
+          "two_or_more_points": 2088,
+          "two_or_more_points_nonfailed": 2088
+        },
+        "0.5": {
+          "one_or_more_points": 2537,
+          "two_or_more_points": 2379,
+          "two_or_more_points_nonfailed": 2379
+        }
+      },
+      "records": 2581,
+      "source_final_differs_from_curve_endpoint": 2581,
+      "source_revisions": [
+        "b8d713873073cd3f6c5efb5a44b51e77b49bb19b"
+      ],
+      "status": {
+        "unknown": 2581
+      },
+      "tokenizer_known": 0
+    },
+    "pd1": {
+      "budget_axes": {
+        "optimizer_steps": 98180
+      },
+      "checkpoint_state": {
+        "none": 98180
+      },
+      "completed_planned_curve_ge_2_last_close_planned": 0,
+      "curve_points": 10185625,
+      "curves_ge_2": 84203,
+      "dataset_version_known": 98180,
+      "groups": 47015,
+      "groups_with_curves_ge_2": 40078,
+      "last_close_planned": 0,
+      "last_ge_planned": 0,
+      "metric_definitions": [
+        {
+          "definition": {
+            "direction": "min",
+            "name": "cross_entropy",
+            "split": "validation",
+            "unit": "source_native_cross_entropy"
+          },
+          "records": 49099
+        },
+        {
+          "definition": {
+            "direction": "min",
+            "name": "error_rate",
+            "split": "validation",
+            "unit": "fraction"
+          },
+          "records": 49081
+        }
+      ],
+      "nonempty_observed_telemetry": 0,
+      "outcome_minus_last_curve_abs": {
+        "max": 0.0,
+        "median": 0.0
+      },
+      "parameter_count_known": 0,
+      "planned_and_curve_ge_2": 0,
+      "planned_positive": 0,
+      "prefix_eligibility": {
+        "0.01": {
+          "one_or_more_points": 12338,
+          "two_or_more_points": 12120,
+          "two_or_more_points_nonfailed": 12112
+        },
+        "0.05": {
+          "one_or_more_points": 51784,
+          "two_or_more_points": 26708,
+          "two_or_more_points_nonfailed": 26630
+        },
+        "0.1": {
+          "one_or_more_points": 55470,
+          "two_or_more_points": 51784,
+          "two_or_more_points_nonfailed": 51674
+        },
+        "0.25": {
+          "one_or_more_points": 83913,
+          "two_or_more_points": 55496,
+          "two_or_more_points_nonfailed": 55336
+        },
+        "0.5": {
+          "one_or_more_points": 84203,
+          "two_or_more_points": 83913,
+          "two_or_more_points_nonfailed": 83647
+        }
+      },
+      "records": 98180,
+      "source_final_differs_from_curve_endpoint": 0,
+      "source_revisions": [
+        "gcs-generation-1652152900545646"
+      ],
+      "status": {
+        "completed": 83647,
+        "failed": 14533
+      },
+      "tokenizer_known": 0
+    }
+  },
+  "record_count": 247153
+}

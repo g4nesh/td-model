@@ -1,5 +1,11 @@
 # Recorded experiments
 
+The [formal forecasting study](../docs/forecasting-experiment-plan.md) defines
+three mechanism studies, matched controls and prospective evaluation. Its
+[corpus readiness audit](forecasting-design-2026-11-22/corpus-readiness.md)
+records newly computed availability and target-consistency checks; this is not
+a new predictor-performance experiment.
+
 The [November 22 forecasting research](forecasting-research-2026-11-22/README.md)
 records the clarified primary objective: generalized future-curve and endpoint
 prediction. It includes prior art and proposed forecasting experiments, not new

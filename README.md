@@ -19,6 +19,9 @@ See the [November 22 forecasting research and experiment proposal](reports/forec
 
 ## Start here
 
+- [Formal forecasting study: hypotheses, controls, stages and registration](docs/forecasting-experiment-plan.md)
+- [Forecasting registration template](protocols/forecasting-study-template.json)
+- [Forecasting corpus readiness audit](reports/forecasting-design-2026-11-22/corpus-readiness.md)
 - [Current objective: generalized training forecasts, prior art and next experiments](reports/forecasting-research-2026-11-22/README.md)
 - [November 22 audit of all saved experiment results](reports/analysis-2026-11-22/README.md)
 - [Local handoff and GitHub synchronization](docs/local-handoff.md)
@@ -45,6 +48,8 @@ The original literature map's cutoff is November 9, 2026. The November 19 review
 The active local corpus is `data/consortium-v2/records.jsonl`: 247,153 deduplicated metric trajectories and 17,784,969 curve points across 96 prediction tasks and 16 recipe families. The full-corpus configuration experiment evaluated all 96 tasks and saved 288 models. A separate NCPL ablation saved 30 models, including MLP ensembles; a synthetic intervention smoke saved 12. Counts include multiple metrics per source run. See the snapshots for exclusions, source counts and exact splits.
 
 ## Implemented experiment paths
+
+`scripts/validate_forecasting_protocol.py` checks the separate forecasting design; its `--require-frozen` mode rejects unresolved registration fields. `scripts/audit_forecasting_readiness.py` reproduces the source-availability audit without changing the corpus. These tools do not implement or launch the proposed shared forecaster. The existing training commands below retain their original scope.
 
 `tdmodel ingest`, `assemble`, `audit`, and `split` produce provenance-preserving JSONL and experimental partitions. `train` fits per-task dummy, nearest-neighbor, ridge, boosted-tree and optional MLP ensemble predictors; `predict` loads their saved artifacts. Model selection and interval calibration use disjoint validation groups, with whole parent/configuration groups kept out of the final test partition.
 

@@ -1,5 +1,11 @@
 # Running the training dynamics experiments
 
+For the current generalized-forecasting objective, start with the separate
+[formal forecasting plan](forecasting-experiment-plan.md). Its registration
+linter and corpus-readiness audit are implemented; the shared multi-horizon
+forecasting runner is not. The commands below describe the existing public
+endpoint and intervention experiments.
+
 The implementation separates public observed-outcome prediction from controlled intervention prediction. Public logs do not provide counterfactual action labels. Synthetic branch demonstrations exercise the code and are excluded from public-data training by default.
 
 ## Installation

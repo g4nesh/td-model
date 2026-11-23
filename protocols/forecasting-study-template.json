@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "protocol_id": "td-forecasting-v1",
+  "status": "design_template",
+  "design_date": "2026-11-22",
+  "objective": "Predict future metric trajectories and endpoints; no intervention-selection endpoint.",
+  "scope": {
+    "development": "retrospective_observed_endpoint",
+    "confirmation": "prospective_planned_terminal",
+    "primary_metric": "validation_nll",
+    "metric_unit": null,
+    "evaluation_contract_sha256": null,
+    "target_population": null
+  },
+  "information": {
+    "tracks": [
+      "configuration_only",
+      "fixed_prefix"
+    ],
+    "prefix_fractions": [
+      0,
+      0.01,
+      0.05,
+      0.1,
+      0.25,
+      0.5
+    ],
+    "primary_track": "fixed_prefix",
+    "primary_prefix_fraction": 0.05,
+    "cutoff_rule": "floor(prefix_fraction * planned_horizon)",
+    "freeze_scope": "one_visible_history_per_run_and_prefix_for_all_queries",
+    "future_schedule": "planned_exogenous_only",
+    "query_fractions": [
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      1
+    ],
+    "query_rule": "score_only_strictly_after_cutoff",
+    "normalization": "training_groups_or_visible_prefix_only",
+    "retrospective_cutoff_rule": "floor(prefix_fraction * declared_observed_query_horizon)",
+    "retrospective_terminal_target": "last_measured_curve_value_at_declared_query_horizon",
+    "reporting_requires_actual_observation_fraction": true,
+    "target_feature_fields_forbidden": [
+      "future_metric",
+      "terminal_loss",
+      "full_curve_extrema",
+      "future_observed_lr",
+      "outcome_status",
+      "run_id",
+      "group_id"
+    ]
+  },
+  "grouping": {
+    "dependence_unit": "lineage_connected_component",
+    "scientific_unit": "prospectively_sampled_recipe_family",
+    "family_definition": null,
+    "partitions": [
+      "train",
+      "development",
+      "calibration",
+      "confirmation"
+    ],
+    "all_metrics_prefixes_seeds_siblings_together": true,
+    "legacy_recipe_family_is_scientific_unit": false
+  },
+  "evaluation": {
+    "primary_shift": "new_recipe_families_within_declared_regime",
+    "secondary_shifts": [
+      "larger_size",
+      "longer_absolute_horizon",
+      "unseen_schedule",
+      "unseen_data_recipe",
+      "unseen_architecture_optimizer",
+      "compound_shift"
+    ],
+    "primary_estimand": "family_mean_baseline_absolute_error_minus_candidate_absolute_error",
+    "primary_endpoint_fraction": 1,
+    "within_family_weighting": "equal_run_then_equal_family",
+    "successful_terminal_only": true,
+    "non_success_statuses_reported": true,
+    "missing_predictor_output": "invalidate_primary_comparison_do_not_drop",
+    "unresolved_ground_truth": "confirmation_inconclusive_no_imputation",
+    "primary_alpha": 0.05,
+    "primary_inference": "paired_family_bootstrap_lower_bound",
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 20261122,
+    "minimum_practical_improvement": null,
+    "minimum_independent_families": null,
+    "interval_level": 0.9,
+    "simultaneous_curve_coverage_secondary": true,
+    "source_calibration_no_ood_guarantee": true,
+    "secondary_claims": "exploratory_unless_separately_registered",
+    "practical_endpoint_tolerance": null,
+    "interval_width_limit": null
+  },
+  "selection": {
+    "anchor_allowance": null,
+    "candidate_id": null,
+    "baseline_id": null,
+    "criterion": "development_family_balanced_terminal_mae_at_primary_prefix",
+    "baseline_tie_break": "measured_inference_cost_then_lexicographic_id",
+    "candidate_tie_break": "measured_inference_cost_then_lexicographic_id",
+    "calibration_used_for_selection": false,
+    "one_confirmatory_candidate": true,
+    "early_forecasts_not_replaced_by_later_updates": true
+  },
+  "methods": [
+    {
+      "id": "M1",
+      "name": "transferable_progress_coordinate",
+      "hypothesis": "A constrained schedule-aware progress coordinate improves long-horizon extrapolation beyond explicit schedule features.",
+      "matched_control": "same_capacity_step_coordinate_and_law_residual",
+      "ablations": [
+        "steps",
+        "fixed_cumulative_lr",
+        "learned_monotone_coordinate"
+      ],
+      "required_inputs": [
+        "complete_planned_schedule"
+      ],
+      "novelty_status": "unverified_candidate"
+    },
+    {
+      "id": "M2",
+      "name": "predictive_state_summary",
+      "hypothesis": "Cheap state summaries distinguish future trajectories whose visible scalar prefixes are similar.",
+      "matched_control": "same_capacity_config_scalar_prefix",
+      "ablations": [
+        "scalar_prefix",
+        "loss_distribution",
+        "loss_distribution_plus_optimizer_summary",
+        "fixed_state_summary",
+        "learned_state_encoder",
+        "within_partition_state_shuffle"
+      ],
+      "required_inputs": [
+        "measured_prefix_state_features"
+      ],
+      "novelty_status": "unverified_candidate"
+    },
+    {
+      "id": "M3",
+      "name": "cross_scale_residual_transport",
+      "hypothesis": "Predicting target-minus-anchor curves transfers across scale better than direct absolute prediction with the same anchor information.",
+      "matched_control": "same_capacity_direct_forecast_with_identical_anchor_context",
+      "ablations": [
+        "anchor_copy",
+        "law_scaled_anchor",
+        "direct_with_anchor",
+        "learned_residual_transport"
+      ],
+      "required_inputs": [
+        "verified_same_recipe_scale_ladder",
+        "explicit_anchor_information_budget"
+      ],
+      "novelty_status": "unverified_candidate"
+    }
+  ],
+  "stages": [
+    {
+      "id": "F0",
+      "purpose": "data_and_query_integrity",
+      "launch_training": false,
+      "gate": "audited_eligibility_fixed_cutoff_and_disjoint_groups"
+    },
+    {
+      "id": "F1",
+      "purpose": "strong_baseline_frontier",
+      "launch_training": true,
+      "gate": "source_specific_error_cost_and_horizon_frontier"
+    },
+    {
+      "id": "F2",
+      "purpose": "isolated_mechanism_screen",
+      "launch_training": true,
+      "gate": "repeatable_development_gain_beyond_matched_ablation"
+    },
+    {
+      "id": "F3",
+      "purpose": "fresh_prospective_confirmation",
+      "launch_training": true,
+      "gate": "all_bindings_resolved_frozen_predictions_before_outcomes"
+    },
+    {
+      "id": "F4",
+      "purpose": "transfer_and_realized_measurement_savings",
+      "launch_training": true,
+      "gate": "new_registration_for_each_claim"
+    }
+  ],
+  "bindings": {
+    "anchor_manifest_sha256": null,
+    "code_revision": null,
+    "corpus_manifest_sha256": null,
+    "split_manifest_sha256": null,
+    "query_manifest_sha256": null,
+    "feature_allowlist_sha256": null,
+    "baseline_registry_sha256": null,
+    "candidate_artifact_sha256": null,
+    "baseline_artifact_sha256": null,
+    "calibration_artifact_sha256": null,
+    "analysis_code_sha256": null,
+    "runtime_manifest_sha256": null,
+    "prospective_sampling_manifest_sha256": null,
+    "power_precision_plan_sha256": null,
+    "forecast_receipt_contract_sha256": null,
+    "status_adjudication_rules_sha256": null
+  },
+  "resources": {
+    "hardware": null,
+    "profile_sha256": null,
+    "cpu_hour_cap": null,
+    "gpu_hour_cap": null,
+    "currency_cap": null,
+    "estimated_cpu_hours": null,
+    "estimated_gpu_hours": null,
+    "estimated_currency": null,
+    "reserve_fraction": null,
+    "retry_limit": null,
+    "fit_attempt_cap": null,
+    "confirmation_reserve_fraction": null
+  },
+  "integrity": {
+    "fixed_cutoff_invariance": null,
+    "feature_future_perturbation_invariance": null,
+    "group_disjointness": null,
+    "training_only_preprocessing": null,
+    "pretraining_overlap_audit": null,
+    "prefix_feature_availability": null,
+    "forecast_sealing_preflight": null
+  },
+  "confirmation": {
+    "independent_family_count": null,
+    "planned_runs": null,
+    "runs_per_family": null,
+    "source_calibration_family_count": null,
+    "primary_family_sampling_rule": null,
+    "family_success_support_rule": null,
+    "complete_status_accounting": null,
+    "freeze_timestamp_utc": null
+  },
+  "limitations": [
+    "Structural validation does not verify referenced artifacts, scientific power, resource authorization, or GPU correctness.",
+    "The existing intervention protocol is separate and unchanged.",
+    "Current corpus recipe_family strings are not proof of scientific independence."
+  ]
+}

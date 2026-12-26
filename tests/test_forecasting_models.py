@@ -101,7 +101,7 @@ def test_preprocessing_does_not_fit_on_prediction_examples():
     np.testing.assert_array_equal(model.vectorizer_.get_feature_names_out(), old_names)
 
 
-@pytest.mark.parametrize("name", ["extratrees_config", "mlp_config"])
+@pytest.mark.parametrize("name", ["extratrees_config", "mlp_config", "progress_config"])
 def test_config_model_does_not_use_prefix_values(name):
     model = ForecastBaseline(name).fit([case(i) for i in range(8)])
     query = case(10, partition="test")
@@ -115,6 +115,18 @@ def test_direct_and_residual_models_use_identical_inputs():
     direct = ForecastBaseline("extratrees_prefix").fit(training)
     residual = ForecastBaseline("residual_extratrees").fit(training)
     assert direct._rows(training) == residual._rows(training)
+
+
+@pytest.mark.parametrize("track", ["config", "prefix"])
+def test_relative_query_is_only_new_feature_and_does_not_need_later_queries(track):
+    train = [case(i) for i in range(10)]
+    raw = ForecastBaseline("extratrees_" + track).fit(train)
+    relative = ForecastBaseline("progress_" + track).fit(train)
+    short = replace(case(50, partition="test"), query_steps=(20.,), truth=())
+    row, = relative._rows([short])
+    assert row.pop("query_fraction") == .25
+    assert [row] == raw._rows([short])
+    np.testing.assert_allclose(relative.predict([short]), relative.predict([case(50, partition="test")])[:1])
 
 
 def test_models_roundtrip_without_retaining_target_cases():

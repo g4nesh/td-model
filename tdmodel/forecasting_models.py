@@ -24,7 +24,9 @@ from .forecasting_data import feature_row
 BASELINE_NAMES = (
     "train_mean", "last_value", "log_curve", "power_curve", "nearest",
     "extratrees_config", "extratrees_prefix", "residual_extratrees", "mlp_config", "mlp_prefix",
+    "progress_config", "progress_prefix",
 )
+CONFIG_ONLY = frozenset({"extratrees_config", "mlp_config", "progress_config"})
 POWER_EXPONENTS = (0.05, 0.1, 0.2, 0.3, 0.5, 0.75, 1.0, 1.5, 2.0)
 
 
@@ -129,10 +131,13 @@ assertion of scientific independence; the runner owns family-level inference.
     def _rows(self, cases):
         rows = []
         for case in cases:
-            base = None if self.name in ("extratrees_config", "mlp_config") else curve_forecast(case, self.target_mean_)
+            base = None if self.name in CONFIG_ONLY else curve_forecast(case, self.target_mean_)
             for index, query in enumerate(case.query_steps):
                 row = dict(feature_row(case, query))
-                if self.name in ("extratrees_config", "mlp_config"):
+                if self.name in ("progress_config", "progress_prefix"):
+                    # Both quantities are supplied at forecast time, even for a single query.
+                    row["query_fraction"] = query / case.horizon
+                if self.name in CONFIG_ONLY:
                     row = {k: v for k, v in row.items() if not k.startswith("prefix.") and k != "prefix_available"}
                 else:
                     # Direct and residual models receive exactly the same inputs.

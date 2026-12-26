@@ -59,3 +59,36 @@ bash scripts/transition_stage.sh "$root" targets
 ```
 
 After completion, compare every remote file to its local copy by SHA256 before stopping an ephemeral pod. Run the verification, scoring and publication steps locally.
+
+## Separate exploratory replay
+
+After inspecting the results, we tested a model of differences among seeds of each development recipe. It centers the training labels and inputs on the four-seed group, clips features at three within-group standard deviations, and regularizes by the number of development rows. These changes were made together. The loss-only version needs only visible validation loss, schedule and learning rate. Every target uses a reference estimated by interpolating the development means, with no observations from other targets.
+
+Use the same `root` and `out` as the replay above. The earlier architecture snapshot is required for the second panel. These commands generate the separate model and predictions and check them against the report.
+
+```sh
+old=runs/architecture-study-2026-12-26
+python -m scripts.transition_centered "$root" "$out"
+python -m scripts.transition_recheck "$root" "$old" "$out"
+python -m scripts.transition_alignment "$root" "$old" "$out"
+for file in centered.json centered-predictions.jsonl recheck.json alignment.json
+do
+  cmp "$out/$file" "reports/transition-gru-2026-12-26/$file"
+done
+```
+
+For one new 800-step run of the same architecture, use the loss-only predictor from the repository root. Supply the step 0, 40, 80, 120 and 160 validation losses, plus peak LR and schedule. Shorter inputs of length 2 or 4 select the 5% or 15% model. The returned validation loss predictions cover steps 200 through 800 in steps of 40. Inputs must have the same evaluation definition as training.
+
+```python
+from pathlib import Path
+from tdmodel.horizon_metrics import read
+from scripts.transition_recheck import loss_only
+
+model = read(Path("reports/transition-gru-2026-12-26/centered.json"))["predictor"]
+
+
+def forecast(lr, schedule, observed_losses):
+    loss, reference, shift = loss_only(model, lr, schedule, observed_losses)
+    return dict(steps=list(range(200, 801, 40)), nll=loss.tolist(),
+                recipe_reference=reference.tolist(), shift_steps=shift)
+```

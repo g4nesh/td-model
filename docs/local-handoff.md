@@ -40,6 +40,16 @@ the preliminary and corrected plans. Keep the preceding supplements for the
 frozen predictor, training histories and text. Use the [offline replay and
 verification commands](architecture-study.md) after restoration. The original
 two-A100 trajectory pod was stopped after the data were verified locally.
+
+The [GRU timing supplement](https://github.com/g4nesh/td-model/releases/tag/transition-gru-2026-12-26)
+adds 577 files (5,330,743,272 raw bytes) and includes all 234 GPU checkpoints,
+the fitted predictor and 144 sealed prefixes. The subsequent
+[exploratory supplement](https://github.com/g4nesh/td-model/releases/tag/transition-centered-2026-12-26)
+adds five files (545,327 raw bytes) for the separate analysis of within-recipe
+seed differences. See the [full findings](../reports/transition-gru-2026-12-26/README.md)
+and [reproduction commands](transition-gru.md). The migrated pod was also stopped
+after all results were verified on this Mac.
+
 Use `--skip-install` when the existing environment is already configured. No
 tokens are embedded in code or archive URLs.
 

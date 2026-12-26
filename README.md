@@ -2,7 +2,9 @@
 
 Research toward a reusable model that forecasts future training trajectories and final metrics from a training recipe and optional early observations. The primary goal, clarified on November 22, is accurate long-horizon forecasting across training conditions, so selected exploratory measurements can be predicted without executing the full run. Intervention selection is a possible downstream application.
 
-**Latest experiment** · We tested one forecast per run on an unseen GRU architecture and a 13.8× larger size. The frozen blend missed the 5% final-perplexity goal on all 48 changed-model runs. Interpolating three completed reference curves per new model and schedule hit 44 of 48 endpoints and 13 of 48 whole curves. The [report and interactive replay](reports/architecture-study-2026-12-26/README.md) show where the large GRU diverged across seeds and why the timing of the loss drop matters.
+**Latest experiment** · On 48 fresh large-GRU runs, averaging historical curves by recipe beat all six learned variants on trajectory error. At 15% of training, adding gradients and Adam statistics improved seed ordering but made loss predictions worse. A separate exploratory fit learned deviations within each recipe at 20% and reduced trajectory error 14.1% on this panel and 16.8% on an earlier one. [See the results and offline replay](reports/transition-gru-2026-12-26/README.md). The improvement still needs prospective validation.
+
+**Architecture and size transfer** · We tested one forecast per run on an unseen GRU architecture and a 13.8× larger size. The frozen blend missed the 5% final-perplexity goal on all 48 changed-model runs. Interpolating three completed reference curves per new model and schedule hit 44 of 48 endpoints and 13 of 48 whole curves. The [report and interactive replay](reports/architecture-study-2026-12-26/README.md) show where the large GRU diverged across seeds and why the timing of the loss drop matters.
 
 **Longer training horizons** · We froze forecasts after 5% of training and finished 120 new target runs on two A100s. On 40 fresh 1,200-step runs the preselected blend reduced trajectory MAE by 21.4% versus the cumulative learning-rate anchor. It stayed within 5% relative byte perplexity at every measured future point on 29 runs. The [report, offline explorers and standalone predictor](reports/horizon-pilot-2026-12-26/README.md) cover the high-rate failure, matched optimizer-state tests and separate public model-size diagnostics.
 
@@ -25,6 +27,7 @@ See the [November 22 forecasting research and experiment proposal](reports/forec
 
 ## Start here
 
+- [Timing, observation budgets and seed differences on a large GRU](reports/transition-gru-2026-12-26/README.md) and [replay commands and predictor](docs/transition-gru.md)
 - [Architecture and size transfer on 64 targets](reports/architecture-study-2026-12-26/README.md) and [reproduction guide](docs/architecture-study.md)
 - [Single-cutoff forecasts at 400, 800 and 1,200 steps](reports/horizon-pilot-2026-12-26/README.md) and [Marin model-size transfer](reports/horizon-pilot-2026-12-26/marin.md)
 - [Two-A100 trajectory and internal state experiment](reports/trajectory-gpu-2026-12-26/README.md) and [reproduction guide](docs/trajectory-gpu-pilot.md)

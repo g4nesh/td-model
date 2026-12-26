@@ -1,0 +1,24 @@
+{
+  "archive_bytes": 120514,
+  "archive_sha256": "dc4af6996faf98e0e11ee587ad7c8227555b8ec326319905cfe3e60936fe0da2",
+  "contents": [
+    "data",
+    "runs"
+  ],
+  "file_count": 5,
+  "files_manifest": "transition-centered-2026-12-26.files.json",
+  "files_manifest_sha256": "c0e5b3c7162b73e368567fd3899bebadf4cea0e4e322950c3afcbe4ea03992a5",
+  "parts": [
+    {
+      "bytes": 120514,
+      "name": "experiments.tar.zst.part-0000",
+      "sha256": "dc4af6996faf98e0e11ee587ad7c8227555b8ec326319905cfe3e60936fe0da2"
+    }
+  ],
+  "publication_status": "prepared; verify release before claiming it is uploaded",
+  "release_url": "https://github.com/g4nesh/td-model/releases/tag/transition-centered-2026-12-26",
+  "repository": "g4nesh/td-model",
+  "schema_version": 1,
+  "tag": "transition-centered-2026-12-26",
+  "uncompressed_bytes": 545327
+}

@@ -12,12 +12,14 @@ import json
 from pathlib import Path
 import sys
 
+import numpy as np
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from tdmodel.trajectory_metrics import METHODS, evaluate  # noqa: E402
+from tdmodel.trajectory_metrics import METHODS, evaluate, _accuracy, _paired  # noqa: E402
 
 
-def build_payload(plan_path, input_dir, predictions_path):
+def build_payload(plan_path, input_dir, predictions_path, residual=None):
     report = evaluate(plan_path, input_dir, predictions_path)
     provenance = report["provenance"]
     def checked_json(path, expected):
@@ -35,10 +37,32 @@ def build_payload(plan_path, input_dir, predictions_path):
         if line.strip():
             prediction = json.loads(line)
             predictions[prediction["run_id"]][prediction["method"]] = prediction["prediction"]
+    methods = list(METHODS)
+    if residual is not None:
+        from scripts.verify_trajectory_residual import verify
+        root = Path(plan_path).parent
+        if (Path(input_dir).resolve() != (root / "inputs").resolve() or
+                Path(predictions_path).resolve() != (root / "forecast/predictions.jsonl").resolve()):
+            raise ValueError("The correction verifier needs the original pilot directory layout")
+        verify(root, residual)
+        extra = (residual / "predictions.jsonl").read_bytes()
+        provenance["corrections_sha256"] = hashlib.sha256(extra).hexdigest()
+        for line in extra.splitlines():
+            item = json.loads(line)
+            if item["method"] != "lookup":
+                predictions[item["run_id"]]["corrected_" + item["method"]] = item["prediction"]
+        ix = {r["run_id"]: i for i, r in enumerate(rows)}
+        lo, hi = np.array([[ix[p["lower_seed_run_id"]], ix[p["higher_seed_run_id"]]]
+                           for p in report["cohort"]["seed_pairs_metadata"]]).T
+        y = np.array([r["future"] for r in rows])
+        for method in ("corrected_prefix", "corrected_loss", "corrected_full"):
+            methods.append(method)
+            x = np.array([predictions[r["run_id"]][method] for r in rows])
+            report["methods"][method] = {**_accuracy(x, y), "paired_seed_delta": _paired(x[hi]-x[lo], y[hi]-y[lo])}
     for row in rows:
         row["predictions"] = predictions[row["run_id"]]
     rows.sort(key=lambda r: (r["recipe"], r["steps"], r["schedule"], r["seed"], r["run_id"]))
-    return {"rows": rows, "methods": list(METHODS), "summary": report["methods"],
+    return {"rows": rows, "methods": methods, "summary": report["methods"],
             "cohort": report["cohort"], "provenance": provenance,
             "renderer_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
             "example_rule": "The first recipe in alphabetical order uses 200 updates and cosine decay. Both seeds are shown, with the lower seed selected."}
@@ -82,6 +106,9 @@ main{max-width:1250px;margin:auto;padding:36px 24px 50px}header{display:flex;jus
 const DATA=JSON.parse(document.getElementById('payload').textContent);
 const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
 const METHODS={
+ corrected_prefix:{name:'Correction · early losses',color:'#8c643d',description:'Follow-up on the same runs. Correct the historical curve using the difference between this run’s early losses and those of matched prior runs.'},
+ corrected_loss:{name:'Correction · loss distribution',color:'#00857d',description:'Follow-up on the same runs. Include early losses and differences in token loss distributions.'},
+ corrected_full:{name:'Correction · all summaries',color:'#125fad',description:'Follow-up on the same runs. Adjust the historical curve using early losses, token loss distributions, gradients and Adam statistics.'},
  lookup:{name:'Historical lookup',color:'#66727c',description:'Average of six training curves with the same learning rate, duration and schedule, drawn from three other weight decay settings.'},
  time:{name:'Raw progress',color:'#a45b2a',description:'The shared forecasting head uses raw normalized training progress, recipe inputs and the four scalar prefix values.'},
  lr_clock:{name:'Cumulative learning-rate clock',color:'#8b7423',description:'The same head uses the known remaining cumulative learning rate as its progress coordinate.'},
@@ -92,7 +119,7 @@ const METHODS={
  progress_swap:{name:'Full model · swapped state',color:'#bd614d',description:'The model receives the other seed’s state summaries while keeping the target recipe and early losses.'}
 };
 const recipes=[...new Set(DATA.rows.map(r=>r.recipe))].sort();
-const state={recipe:recipes[0],budget:200,schedule:'cosine',seedSlot:0,method:'progress_full',reference:'progress',paired:true,revealed:0};
+const state={recipe:recipes[0],budget:200,schedule:'cosine',seedSlot:0,method:DATA.methods.includes('corrected_full')?'corrected_full':'progress_full',reference:'lookup',paired:true,revealed:0};
 const fmt=x=>Number.isFinite(x)?x.toFixed(4):'—';
 function el(tag,attrs={},text){const node=document.createElementNS(NS,tag);for(const[k,v]of Object.entries(attrs))node.setAttribute(k,String(v));if(text!==undefined)node.textContent=text;return node;}
 function option(select,value,label){const o=document.createElement('option');o.value=String(value);o.textContent=label;select.append(o);}
@@ -154,19 +181,19 @@ option($('reference'),'','No reference');DATA.methods.forEach(m=>{option($('meth
 $('recipe').onchange=e=>{state.recipe=e.target.value;state.revealed=0;render();};$('budget').onchange=e=>{state.budget=Number(e.target.value);state.revealed=0;render();};$('schedule').onchange=e=>{state.schedule=e.target.value;state.revealed=0;render();};$('seed').onchange=e=>{state.seedSlot=Number(e.target.value);state.revealed=0;render();};
 $('method').onchange=e=>{state.method=e.target.value;if(state.reference===state.method)state.reference='';render();};$('reference').onchange=e=>{state.reference=e.target.value;render();};$('paired').onchange=e=>{state.paired=e.target.checked;render();};
 $('nextRecipe').onclick=()=>{state.recipe=recipes[(recipes.indexOf(state.recipe)+1)%recipes.length];state.revealed=0;render();};$('otherSeed').onclick=()=>{state.seedSlot=1-state.seedSlot;state.revealed=0;render();};$('otherSchedule').onclick=()=>{state.schedule=state.schedule==='cosine'?'flat':'cosine';state.revealed=0;render();};
-$('reveal').onclick=()=>{state.revealed=state.revealed===19?0:19;render();};$('timeline').oninput=e=>{state.revealed=Number(e.target.value);syncControls();replay();};$('reset').onclick=()=>{Object.assign(state,{recipe:recipes[0],budget:200,schedule:'cosine',seedSlot:0,method:'progress_full',reference:'progress',paired:true,revealed:0});render();};
+$('reveal').onclick=()=>{state.revealed=state.revealed===19?0:19;render();};$('timeline').oninput=e=>{state.revealed=Number(e.target.value);syncControls();replay();};$('reset').onclick=()=>{Object.assign(state,{recipe:recipes[0],budget:200,schedule:'cosine',seedSlot:0,method:DATA.methods.includes('corrected_full')?'corrected_full':'progress_full',reference:'lookup',paired:true,revealed:0});render();};
 $('runCount').textContent=DATA.cohort.runs;$('recipeCount').textContent=DATA.cohort.recipes;$('exampleRule').textContent=DATA.example_rule;
-[['Plan SHA256',DATA.provenance.plan_sha256],['Predictions SHA256',DATA.provenance.predictions_sha256],['Evaluator SHA256',DATA.provenance.evaluator_sha256],['Renderer SHA256',DATA.renderer_sha256],['Hashed input run files',Object.keys(DATA.provenance.input_sha256_by_run).length],['Cross-fit certification','Not established by this viewer']].forEach(([label,value])=>{const p=document.createElement('p');p.textContent=label+': '+value;$('provenance').append(p);});
+[['Plan SHA256',DATA.provenance.plan_sha256],['Predictions SHA256',DATA.provenance.predictions_sha256],['Corrections SHA256',DATA.provenance.corrections_sha256||'No follow-up'],['Evaluator SHA256',DATA.provenance.evaluator_sha256],['Renderer SHA256',DATA.renderer_sha256],['Hashed input run files',Object.keys(DATA.provenance.input_sha256_by_run).length],['Cross-fit certification','Not established by this viewer']].forEach(([label,value])=>{const p=document.createElement('p');p.textContent=label+': '+value;$('provenance').append(p);});
 render();
 window.addEventListener('resize',replay);
 </script></body></html>'''
 
 
-def render(plan_path, input_dir, predictions_path, output):
+def render(plan_path, input_dir, predictions_path, output, residual=None):
     output = Path(output)
     if output.exists():
         raise FileExistsError("Output already exists; select a fresh HTML path")
-    payload = build_payload(plan_path, input_dir, predictions_path)
+    payload = build_payload(plan_path, input_dir, predictions_path, residual)
     # JSON is embedded as text; escaping angle brackets prevents script-tag injection.
     encoded = json.dumps(payload, ensure_ascii=True, separators=(",", ":"), allow_nan=False)
     encoded = encoded.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
@@ -184,9 +211,10 @@ def main(argv=None):
     parser.add_argument("--input", required=True, type=Path)
     parser.add_argument("--predictions", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--residual", type=Path, help="Include independently checked post-hoc corrections")
     args = parser.parse_args(argv)
     try:
-        result = render(args.plan, args.input, args.predictions, args.output)
+        result = render(args.plan, args.input, args.predictions, args.output, args.residual)
     except (ValueError, OSError, TypeError, KeyError) as exc:
         parser.exit(1, f"Replay rejected: {exc}\n")
     print(json.dumps(result))

@@ -164,9 +164,13 @@ def verify(root, output):
             weights = np.array([vector(v, 19, "coefficient row") for v in raw_weights])
             require(weights.shape == (z.shape[1], 19), "Coefficient dimension mismatch")
             target = np.array([residual[rid] for rid in train])
+            require(np.isfinite(z).all() and np.isfinite(q).all() and np.isfinite(target).all(),
+                    "Nonfinite centered/scaled values")
             normal = (z.T @ z + len(train)*.1*np.eye(z.shape[1])) @ weights - z.T @ target
+            require(np.isfinite(normal).all(), "Nonfinite normal-equation residual")
             max_normal = max(max_normal, float(np.max(abs(normal))))
             reconstructed = q @ weights + np.array([reference[rid] for rid in held])
+            require(np.isfinite(reconstructed).all(), "Nonfinite reconstructed prediction")
             max_prediction = max(max_prediction, max(float(np.max(abs(reconstructed[i] - supplied[rid, method])))
                                                      for i, rid in enumerate(held)))
             for rid in held:

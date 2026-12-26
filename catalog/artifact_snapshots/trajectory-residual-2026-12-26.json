@@ -1,0 +1,24 @@
+{
+  "archive_bytes": 201180,
+  "archive_sha256": "f764e4d6166047e3fb9950b4f6e1a17679cebb08966823e9904707e48c2f3ee2",
+  "contents": [
+    "data",
+    "runs"
+  ],
+  "file_count": 16,
+  "files_manifest": "trajectory-residual-2026-12-26.files.json",
+  "files_manifest_sha256": "b7df3856fd7cb6d0d42e8643a96f92386943aaae75d57fb4e313e2ae95dfadd5",
+  "parts": [
+    {
+      "bytes": 201180,
+      "name": "experiments.tar.zst.part-0000",
+      "sha256": "f764e4d6166047e3fb9950b4f6e1a17679cebb08966823e9904707e48c2f3ee2"
+    }
+  ],
+  "publication_status": "prepared; verify release before claiming it is uploaded",
+  "release_url": "https://github.com/g4nesh/td-model/releases/tag/trajectory-residual-2026-12-26",
+  "repository": "g4nesh/td-model",
+  "schema_version": 1,
+  "tag": "trajectory-residual-2026-12-26",
+  "uncompressed_bytes": 974754
+}

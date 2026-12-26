@@ -1,0 +1,27 @@
+{
+  "device": "NVIDIA A100-SXM4-80GB",
+  "elapsed_s": 3.9502368769899476,
+  "forecast": {
+    "held_future_supplied_to_inference": false,
+    "individual_forecasts": 4032,
+    "max_abs_prediction_error": 0.0,
+    "training_only_scalers_equal": true,
+    "verified_models": 72
+  },
+  "forecast_tolerance": 1e-06,
+  "source_sha256": "37556af239ced23718dd40ad6c94eac639c3969442602fe19c8d108db1712102",
+  "transfer-200-to-400": {
+    "held_future_supplied_to_inference": false,
+    "individual_forecasts": 864,
+    "max_abs_prediction_error": 0.0,
+    "training_only_scalers_equal": true,
+    "verified_models": 36
+  },
+  "transfer-flat-to-cosine": {
+    "held_future_supplied_to_inference": false,
+    "individual_forecasts": 864,
+    "max_abs_prediction_error": 0.0,
+    "training_only_scalers_equal": true,
+    "verified_models": 36
+  }
+}

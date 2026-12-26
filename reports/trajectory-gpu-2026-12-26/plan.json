@@ -1,0 +1,1730 @@
+[
+  {
+    "run_id": "r00-200-0-flat",
+    "recipe": "r00",
+    "lr": 0.0003,
+    "wd": 0.0,
+    "steps": 200,
+    "schedule": "flat",
+    "seed": 261200
+  },
+  {
+    "run_id": "r00-200-0-cosine",
+    "recipe": "r00",
+    "lr": 0.0003,
+    "wd": 0.0,
+    "steps": 200,
+    "schedule": "cosine",
+    "seed": 261200
+  },
+  {
+    "run_id": "r00-200-1-cosine",
+    "recipe": "r00",
+    "lr": 0.0003,
+    "wd": 0.0,
+    "steps": 200,
+    "schedule": "cosine",
+    "seed": 261201
+  },
+  {
+    "run_id": "r00-200-1-flat",
+    "recipe": "r00",
+    "lr": 0.0003,
+    "wd": 0.0,
+    "steps": 200,
+    "schedule": "flat",
+    "seed": 261201
+  },
+  {
+    "run_id": "r00-400-0-cosine",
+    "recipe": "r00",
+    "lr": 0.0003,
+    "wd": 0.0,
+    "steps": 400,
+    "schedule": "cosine",
+    "seed": 261202
+  },
+  {
+    "run_id": "r00-400-0-flat",
+    "recipe": "r00",
+    "lr": 0.0003,
+    "wd": 0.0,
+    "steps": 400,
+    "schedule": "flat",
+    "seed": 261202
+  },
+  {
+    "run_id": "r00-400-1-flat",
+    "recipe": "r00",
+    "lr": 0.0003,
+    "wd": 0.0,
+    "steps": 400,
+    "schedule": "flat",
+    "seed": 261203
+  },
+  {
+    "run_id": "r00-400-1-cosine",
+    "recipe": "r00",
+    "lr": 0.0003,
+    "wd": 0.0,
+    "steps": 400,
+    "schedule": "cosine",
+    "seed": 261203
+  },
+  {
+    "run_id": "r01-200-0-flat",
+    "recipe": "r01",
+    "lr": 0.0003,
+    "wd": 0.03,
+    "steps": 200,
+    "schedule": "flat",
+    "seed": 261204
+  },
+  {
+    "run_id": "r01-200-0-cosine",
+    "recipe": "r01",
+    "lr": 0.0003,
+    "wd": 0.03,
+    "steps": 200,
+    "schedule": "cosine",
+    "seed": 261204
+  },
+  {
+    "run_id": "r01-200-1-cosine",
+    "recipe": "r01",
+    "lr": 0.0003,
+    "wd": 0.03,
+    "steps": 200,
+    "schedule": "cosine",
+    "seed": 261205
+  },
+  {
+    "run_id": "r01-200-1-flat",
+    "recipe": "r01",
+    "lr": 0.0003,
+    "wd": 0.03,
+    "steps": 200,
+    "schedule": "flat",
+    "seed": 261205
+  },
+  {
+    "run_id": "r01-400-0-cosine",
+    "recipe": "r01",
+    "lr": 0.0003,
+    "wd": 0.03,
+    "steps": 400,
+    "schedule": "cosine",
+    "seed": 261206
+  },
+  {
+    "run_id": "r01-400-0-flat",
+    "recipe": "r01",
+    "lr": 0.0003,
+    "wd": 0.03,
+    "steps": 400,
+    "schedule": "flat",
+    "seed": 261206
+  },
+  {
+    "run_id": "r01-400-1-flat",
+    "recipe": "r01",
+    "lr": 0.0003,
+    "wd": 0.03,
+    "steps": 400,
+    "schedule": "flat",
+    "seed": 261207
+  },
+  {
+    "run_id": "r01-400-1-cosine",
+    "recipe": "r01",
+    "lr": 0.0003,
+    "wd": 0.03,
+    "steps": 400,
+    "schedule": "cosine",
+    "seed": 261207
+  },
+  {
+    "run_id": "r02-200-0-flat",
+    "recipe": "r02",
+    "lr": 0.0003,
+    "wd": 0.1,
+    "steps": 200,
+    "schedule": "flat",
+    "seed": 261208
+  },
+  {
+    "run_id": "r02-200-0-cosine",
+    "recipe": "r02",
+    "lr": 0.0003,
+    "wd": 0.1,
+    "steps": 200,
+    "schedule": "cosine",
+    "seed": 261208
+  },
+  {
+    "run_id": "r02-200-1-cosine",
+    "recipe": "r02",
+    "lr": 0.0003,
+    "wd": 0.1,
+    "steps": 200,
+    "schedule": "cosine",
+    "seed": 261209
+  },
+  {
+    "run_id": "r02-200-1-flat",
+    "recipe": "r02",
+    "lr": 0.0003,
+    "wd": 0.1,
+    "steps": 200,
+    "schedule": "flat",
+    "seed": 261209
+  },
+  {
+    "run_id": "r02-400-0-cosine",
+    "recipe": "r02",
+    "lr": 0.0003,
+    "wd": 0.1,
+    "steps": 400,
+    "schedule": "cosine",
+    "seed": 261210
+  },
+  {
+    "run_id": "r02-400-0-flat",
+    "recipe": "r02",
+    "lr": 0.0003,
+    "wd": 0.1,
+    "steps": 400,
+    "schedule": "flat",
+    "seed": 261210
+  },
+  {
+    "run_id": "r02-400-1-flat",
+    "recipe": "r02",
+    "lr": 0.0003,
+    "wd": 0.1,
+    "steps": 400,
+    "schedule": "flat",
+    "seed": 261211
+  },
+  {
+    "run_id": "r02-400-1-cosine",
+    "recipe": "r02",
+    "lr": 0.0003,
+    "wd": 0.1,
+    "steps": 400,
+    "schedule": "cosine",
+    "seed": 261211
+  },
+  {
+    "run_id": "r03-200-0-flat",
+    "recipe": "r03",
+    "lr": 0.0003,
+    "wd": 0.3,
+    "steps": 200,
+    "schedule": "flat",
+    "seed": 261212
+  },
+  {
+    "run_id": "r03-200-0-cosine",
+    "recipe": "r03",
+    "lr": 0.0003,
+    "wd": 0.3,
+    "steps": 200,
+    "schedule": "cosine",
+    "seed": 261212
+  },
+  {
+    "run_id": "r03-200-1-cosine",
+    "recipe": "r03",
+    "lr": 0.0003,
+    "wd": 0.3,
+    "steps": 200,
+    "schedule": "cosine",
+    "seed": 261213
+  },
+  {
+    "run_id": "r03-200-1-flat",
+    "recipe": "r03",
+    "lr": 0.0003,
+    "wd": 0.3,
+    "steps": 200,
+    "schedule": "flat",
+    "seed": 261213
+  },
+  {
+    "run_id": "r03-400-0-cosine",
+    "recipe": "r03",
+    "lr": 0.0003,
+    "wd": 0.3,
+    "steps": 400,
+    "schedule": "cosine",
+    "seed": 261214
+  },
+  {
+    "run_id": "r03-400-0-flat",
+    "recipe": "r03",
+    "lr": 0.0003,
+    "wd": 0.3,
+    "steps": 400,
+    "schedule": "flat",
+    "seed": 261214
+  },
+  {
+    "run_id": "r03-400-1-flat",
+    "recipe": "r03",
+    "lr": 0.0003,
+    "wd": 0.3,
+    "steps": 400,
+    "schedule": "flat",
+    "seed": 261215
+  },
+  {
+    "run_id": "r03-400-1-cosine",
+    "recipe": "r03",
+    "lr": 0.0003,
+    "wd": 0.3,
+    "steps": 400,
+    "schedule": "cosine",
+    "seed": 261215
+  },
+  {
+    "run_id": "r04-200-0-cosine",
+    "recipe": "r04",
+    "lr": 0.0005,
+    "wd": 0.03,
+    "steps": 200,
+    "schedule": "cosine",
+    "seed": 261216
+  },
+  {
+    "run_id": "r04-200-0-flat",
+    "recipe": "r04",
+    "lr": 0.0005,
+    "wd": 0.03,
+    "steps": 200,
+    "schedule": "flat",
+    "seed": 261216
+  },
+  {
+    "run_id": "r04-200-1-flat",
+    "recipe": "r04",
+    "lr": 0.0005,
+    "wd": 0.03,
+    "steps": 200,
+    "schedule": "flat",
+    "seed": 261217
+  },
+  {
+    "run_id": "r04-200-1-cosine",
+    "recipe": "r04",
+    "lr": 0.0005,
+    "wd": 0.03,
+    "steps": 200,
+    "schedule": "cosine",
+    "seed": 261217
+  },
+  {
+    "run_id": "r04-400-0-flat",
+    "recipe": "r04",
+    "lr": 0.0005,
+    "wd": 0.03,
+    "steps": 400,
+    "schedule": "flat",
+    "seed": 261218
+  },
+  {
+    "run_id": "r04-400-0-cosine",
+    "recipe": "r04",
+    "lr": 0.0005,
+    "wd": 0.03,
+    "steps": 400,
+    "schedule": "cosine",
+    "seed": 261218
+  },
+  {
+    "run_id": "r04-400-1-cosine",
+    "recipe": "r04",
+    "lr": 0.0005,
+    "wd": 0.03,
+    "steps": 400,
+    "schedule": "cosine",
+    "seed": 261219
+  },
+  {
+    "run_id": "r04-400-1-flat",
+    "recipe": "r04",
+    "lr": 0.0005,
+    "wd": 0.03,
+    "steps": 400,
+    "schedule": "flat",
+    "seed": 261219
+  },
+  {
+    "run_id": "r05-200-0-cosine",
+    "recipe": "r05",
+    "lr": 0.0005,
+    "wd": 0.1,
+    "steps": 200,
+    "schedule": "cosine",
+    "seed": 261220
+  },
+  {
+    "run_id": "r05-200-0-flat",
+    "recipe": "r05",
+    "lr": 0.0005,
+    "wd": 0.1,
+    "steps": 200,
+    "schedule": "flat",
+    "seed": 261220
+  },
+  {
+    "run_id": "r05-200-1-flat",
+    "recipe": "r05",
+    "lr": 0.0005,
+    "wd": 0.1,
+    "steps": 200,
+    "schedule": "flat",
+    "seed": 261221
+  },
+  {
+    "run_id": "r05-200-1-cosine",
+    "recipe": "r05",
+    "lr": 0.0005,
+    "wd": 0.1,
+    "steps": 200,
+    "schedule": "cosine",
+    "seed": 261221
+  },
+  {
+    "run_id": "r05-400-0-flat",
+    "recipe": "r05",
+    "lr": 0.0005,
+    "wd": 0.1,
+    "steps": 400,
+    "schedule": "flat",
+    "seed": 261222
+  },
+  {
+    "run_id": "r05-400-0-cosine",
+    "recipe": "r05",
+    "lr": 0.0005,
+    "wd": 0.1,
+    "steps": 400,
+    "schedule": "cosine",
+    "seed": 261222
+  },
+  {
+    "run_id": "r05-400-1-cosine",
+    "recipe": "r05",
+    "lr": 0.0005,
+    "wd": 0.1,
+    "steps": 400,
+    "schedule": "cosine",
+    "seed": 261223
+  },
+  {
+    "run_id": "r05-400-1-flat",
+    "recipe": "r05",
+    "lr": 0.0005,
+    "wd": 0.1,
+    "steps": 400,
+    "schedule": "flat",
+    "seed": 261223
+  },
+  {
+    "run_id": "r06-200-0-cosine",
+    "recipe": "r06",
+    "lr": 0.0005,
+    "wd": 0.3,
+    "steps": 200,
+    "schedule": "cosine",
+    "seed": 261224
+  },
+  {
+    "run_id": "r06-200-0-flat",
+    "recipe": "r06",
+    "lr": 0.0005,
+    "wd": 0.3,
+    "steps": 200,
+    "schedule": "flat",
+    "seed": 261224
+  },
+  {
+    "run_id": "r06-200-1-flat",
+    "recipe": "r06",
+    "lr": 0.0005,
+    "wd": 0.3,
+    "steps": 200,
+    "schedule": "flat",
+    "seed": 261225
+  },
+  {
+    "run_id": "r06-200-1-cosine",
+    "recipe": "r06",
+    "lr": 0.0005,
+    "wd": 0.3,
+    "steps": 200,
+    "schedule": "cosine",
+    "seed": 261225
+  },
+  {
+    "run_id": "r06-400-0-flat",
+    "recipe": "r06",
+    "lr": 0.0005,
+    "wd": 0.3,
+    "steps": 400,
+    "schedule": "flat",
+    "seed": 261226
+  },
+  {
+    "run_id": "r06-400-0-cosine",
+    "recipe": "r06",
+    "lr": 0.0005,
+    "wd": 0.3,
+    "steps": 400,
+    "schedule": "cosine",
+    "seed": 261226
+  },
+  {
+    "run_id": "r06-400-1-cosine",
+    "recipe": "r06",
+    "lr": 0.0005,
+    "wd": 0.3,
+    "steps": 400,
+    "schedule": "cosine",
+    "seed": 261227
+  },
+  {
+    "run_id": "r06-400-1-flat",
+    "recipe": "r06",
+    "lr": 0.0005,
+    "wd": 0.3,
+    "steps": 400,
+    "schedule": "flat",
+    "seed": 261227
+  },
+  {
+    "run_id": "r07-200-0-cosine",
+    "recipe": "r07",
+    "lr": 0.0005,
+    "wd": 0.0,
+    "steps": 200,
+    "schedule": "cosine",
+    "seed": 261228
+  },
+  {
+    "run_id": "r07-200-0-flat",
+    "recipe": "r07",
+    "lr": 0.0005,
+    "wd": 0.0,
+    "steps": 200,
+    "schedule": "flat",
+    "seed": 261228
+  },
+  {
+    "run_id": "r07-200-1-flat",
+    "recipe": "r07",
+    "lr": 0.0005,
+    "wd": 0.0,
+    "steps": 200,
+    "schedule": "flat",
+    "seed": 261229
+  },
+  {
+    "run_id": "r07-200-1-cosine",
+    "recipe": "r07",
+    "lr": 0.0005,
+    "wd": 0.0,
+    "steps": 200,
+    "schedule": "cosine",
+    "seed": 261229
+  },
+  {
+    "run_id": "r07-400-0-flat",
+    "recipe": "r07",
+    "lr": 0.0005,
+    "wd": 0.0,
+    "steps": 400,
+    "schedule": "flat",
+    "seed": 261230
+  },
+  {
+    "run_id": "r07-400-0-cosine",
+    "recipe": "r07",
+    "lr": 0.0005,
+    "wd": 0.0,
+    "steps": 400,
+    "schedule": "cosine",
+    "seed": 261230
+  },
+  {
+    "run_id": "r07-400-1-cosine",
+    "recipe": "r07",
+    "lr": 0.0005,
+    "wd": 0.0,
+    "steps": 400,
+    "schedule": "cosine",
+    "seed": 261231
+  },
+  {
+    "run_id": "r07-400-1-flat",
+    "recipe": "r07",
+    "lr": 0.0005,
+    "wd": 0.0,
+    "steps": 400,
+    "schedule": "flat",
+    "seed": 261231
+  },
+  {
+    "run_id": "r08-200-0-flat",
+    "recipe": "r08",
+    "lr": 0.0008,
+    "wd": 0.1,
+    "steps": 200,
+    "schedule": "flat",
+    "seed": 261232
+  },
+  {
+    "run_id": "r08-200-0-cosine",
+    "recipe": "r08",
+    "lr": 0.0008,
+    "wd": 0.1,
+    "steps": 200,
+    "schedule": "cosine",
+    "seed": 261232
+  },
+  {
+    "run_id": "r08-200-1-cosine",
+    "recipe": "r08",
+    "lr": 0.0008,
+    "wd": 0.1,
+    "steps": 200,
+    "schedule": "cosine",
+    "seed": 261233
+  },
+  {
+    "run_id": "r08-200-1-flat",
+    "recipe": "r08",
+    "lr": 0.0008,
+    "wd": 0.1,
+    "steps": 200,
+    "schedule": "flat",
+    "seed": 261233
+  },
+  {
+    "run_id": "r08-400-0-cosine",
+    "recipe": "r08",
+    "lr": 0.0008,
+    "wd": 0.1,
+    "steps": 400,
+    "schedule": "cosine",
+    "seed": 261234
+  },
+  {
+    "run_id": "r08-400-0-flat",
+    "recipe": "r08",
+    "lr": 0.0008,
+    "wd": 0.1,
+    "steps": 400,
+    "schedule": "flat",
+    "seed": 261234
+  },
+  {
+    "run_id": "r08-400-1-flat",
+    "recipe": "r08",
+    "lr": 0.0008,
+    "wd": 0.1,
+    "steps": 400,
+    "schedule": "flat",
+    "seed": 261235
+  },
+  {
+    "run_id": "r08-400-1-cosine",
+    "recipe": "r08",
+    "lr": 0.0008,
+    "wd": 0.1,
+    "steps": 400,
+    "schedule": "cosine",
+    "seed": 261235
+  },
+  {
+    "run_id": "r09-200-0-flat",
+    "recipe": "r09",
+    "lr": 0.0008,
+    "wd": 0.3,
+    "steps": 200,
+    "schedule": "flat",
+    "seed": 261236
+  },
+  {
+    "run_id": "r09-200-0-cosine",
+    "recipe": "r09",
+    "lr": 0.0008,
+    "wd": 0.3,
+    "steps": 200,
+    "schedule": "cosine",
+    "seed": 261236
+  },
+  {
+    "run_id": "r09-200-1-cosine",
+    "recipe": "r09",
+    "lr": 0.0008,
+    "wd": 0.3,
+    "steps": 200,
+    "schedule": "cosine",
+    "seed": 261237
+  },
+  {
+    "run_id": "r09-200-1-flat",
+    "recipe": "r09",
+    "lr": 0.0008,
+    "wd": 0.3,
+    "steps": 200,
+    "schedule": "flat",
+    "seed": 261237
+  },
+  {
+    "run_id": "r09-400-0-cosine",
+    "recipe": "r09",
+    "lr": 0.0008,
+    "wd": 0.3,
+    "steps": 400,
+    "schedule": "cosine",
+    "seed": 261238
+  },
+  {
+    "run_id": "r09-400-0-flat",
+    "recipe": "r09",
+    "lr": 0.0008,
+    "wd": 0.3,
+    "steps": 400,
+    "schedule": "flat",
+    "seed": 261238
+  },
+  {
+    "run_id": "r09-400-1-flat",
+    "recipe": "r09",
+    "lr": 0.0008,
+    "wd": 0.3,
+    "steps": 400,
+    "schedule": "flat",
+    "seed": 261239
+  },
+  {
+    "run_id": "r09-400-1-cosine",
+    "recipe": "r09",
+    "lr": 0.0008,
+    "wd": 0.3,
+    "steps": 400,
+    "schedule": "cosine",
+    "seed": 261239
+  },
+  {
+    "run_id": "r10-200-0-flat",
+    "recipe": "r10",
+    "lr": 0.0008,
+    "wd": 0.0,
+    "steps": 200,
+    "schedule": "flat",
+    "seed": 261240
+  },
+  {
+    "run_id": "r10-200-0-cosine",
+    "recipe": "r10",
+    "lr": 0.0008,
+    "wd": 0.0,
+    "steps": 200,
+    "schedule": "cosine",
+    "seed": 261240
+  },
+  {
+    "run_id": "r10-200-1-cosine",
+    "recipe": "r10",
+    "lr": 0.0008,
+    "wd": 0.0,
+    "steps": 200,
+    "schedule": "cosine",
+    "seed": 261241
+  },
+  {
+    "run_id": "r10-200-1-flat",
+    "recipe": "r10",
+    "lr": 0.0008,
+    "wd": 0.0,
+    "steps": 200,
+    "schedule": "flat",
+    "seed": 261241
+  },
+  {
+    "run_id": "r10-400-0-cosine",
+    "recipe": "r10",
+    "lr": 0.0008,
+    "wd": 0.0,
+    "steps": 400,
+    "schedule": "cosine",
+    "seed": 261242
+  },
+  {
+    "run_id": "r10-400-0-flat",
+    "recipe": "r10",
+    "lr": 0.0008,
+    "wd": 0.0,
+    "steps": 400,
+    "schedule": "flat",
+    "seed": 261242
+  },
+  {
+    "run_id": "r10-400-1-flat",
+    "recipe": "r10",
+    "lr": 0.0008,
+    "wd": 0.0,
+    "steps": 400,
+    "schedule": "flat",
+    "seed": 261243
+  },
+  {
+    "run_id": "r10-400-1-cosine",
+    "recipe": "r10",
+    "lr": 0.0008,
+    "wd": 0.0,
+    "steps": 400,
+    "schedule": "cosine",
+    "seed": 261243
+  },
+  {
+    "run_id": "r11-200-0-flat",
+    "recipe": "r11",
+    "lr": 0.0008,
+    "wd": 0.03,
+    "steps": 200,
+    "schedule": "flat",
+    "seed": 261244
+  },
+  {
+    "run_id": "r11-200-0-cosine",
+    "recipe": "r11",
+    "lr": 0.0008,
+    "wd": 0.03,
+    "steps": 200,
+    "schedule": "cosine",
+    "seed": 261244
+  },
+  {
+    "run_id": "r11-200-1-cosine",
+    "recipe": "r11",
+    "lr": 0.0008,
+    "wd": 0.03,
+    "steps": 200,
+    "schedule": "cosine",
+    "seed": 261245
+  },
+  {
+    "run_id": "r11-200-1-flat",
+    "recipe": "r11",
+    "lr": 0.0008,
+    "wd": 0.03,
+    "steps": 200,
+    "schedule": "flat",
+    "seed": 261245
+  },
+  {
+    "run_id": "r11-400-0-cosine",
+    "recipe": "r11",
+    "lr": 0.0008,
+    "wd": 0.03,
+    "steps": 400,
+    "schedule": "cosine",
+    "seed": 261246
+  },
+  {
+    "run_id": "r11-400-0-flat",
+    "recipe": "r11",
+    "lr": 0.0008,
+    "wd": 0.03,
+    "steps": 400,
+    "schedule": "flat",
+    "seed": 261246
+  },
+  {
+    "run_id": "r11-400-1-flat",
+    "recipe": "r11",
+    "lr": 0.0008,
+    "wd": 0.03,
+    "steps": 400,
+    "schedule": "flat",
+    "seed": 261247
+  },
+  {
+    "run_id": "r11-400-1-cosine",
+    "recipe": "r11",
+    "lr": 0.0008,
+    "wd": 0.03,
+    "steps": 400,
+    "schedule": "cosine",
+    "seed": 261247
+  },
+  {
+    "run_id": "r12-200-0-cosine",
+    "recipe": "r12",
+    "lr": 0.0012,
+    "wd": 0.3,
+    "steps": 200,
+    "schedule": "cosine",
+    "seed": 261248
+  },
+  {
+    "run_id": "r12-200-0-flat",
+    "recipe": "r12",
+    "lr": 0.0012,
+    "wd": 0.3,
+    "steps": 200,
+    "schedule": "flat",
+    "seed": 261248
+  },
+  {
+    "run_id": "r12-200-1-flat",
+    "recipe": "r12",
+    "lr": 0.0012,
+    "wd": 0.3,
+    "steps": 200,
+    "schedule": "flat",
+    "seed": 261249
+  },
+  {
+    "run_id": "r12-200-1-cosine",
+    "recipe": "r12",
+    "lr": 0.0012,
+    "wd": 0.3,
+    "steps": 200,
+    "schedule": "cosine",
+    "seed": 261249
+  },
+  {
+    "run_id": "r12-400-0-flat",
+    "recipe": "r12",
+    "lr": 0.0012,
+    "wd": 0.3,
+    "steps": 400,
+    "schedule": "flat",
+    "seed": 261250
+  },
+  {
+    "run_id": "r12-400-0-cosine",
+    "recipe": "r12",
+    "lr": 0.0012,
+    "wd": 0.3,
+    "steps": 400,
+    "schedule": "cosine",
+    "seed": 261250
+  },
+  {
+    "run_id": "r12-400-1-cosine",
+    "recipe": "r12",
+    "lr": 0.0012,
+    "wd": 0.3,
+    "steps": 400,
+    "schedule": "cosine",
+    "seed": 261251
+  },
+  {
+    "run_id": "r12-400-1-flat",
+    "recipe": "r12",
+    "lr": 0.0012,
+    "wd": 0.3,
+    "steps": 400,
+    "schedule": "flat",
+    "seed": 261251
+  },
+  {
+    "run_id": "r13-200-0-cosine",
+    "recipe": "r13",
+    "lr": 0.0012,
+    "wd": 0.0,
+    "steps": 200,
+    "schedule": "cosine",
+    "seed": 261252
+  },
+  {
+    "run_id": "r13-200-0-flat",
+    "recipe": "r13",
+    "lr": 0.0012,
+    "wd": 0.0,
+    "steps": 200,
+    "schedule": "flat",
+    "seed": 261252
+  },
+  {
+    "run_id": "r13-200-1-flat",
+    "recipe": "r13",
+    "lr": 0.0012,
+    "wd": 0.0,
+    "steps": 200,
+    "schedule": "flat",
+    "seed": 261253
+  },
+  {
+    "run_id": "r13-200-1-cosine",
+    "recipe": "r13",
+    "lr": 0.0012,
+    "wd": 0.0,
+    "steps": 200,
+    "schedule": "cosine",
+    "seed": 261253
+  },
+  {
+    "run_id": "r13-400-0-flat",
+    "recipe": "r13",
+    "lr": 0.0012,
+    "wd": 0.0,
+    "steps": 400,
+    "schedule": "flat",
+    "seed": 261254
+  },
+  {
+    "run_id": "r13-400-0-cosine",
+    "recipe": "r13",
+    "lr": 0.0012,
+    "wd": 0.0,
+    "steps": 400,
+    "schedule": "cosine",
+    "seed": 261254
+  },
+  {
+    "run_id": "r13-400-1-cosine",
+    "recipe": "r13",
+    "lr": 0.0012,
+    "wd": 0.0,
+    "steps": 400,
+    "schedule": "cosine",
+    "seed": 261255
+  },
+  {
+    "run_id": "r13-400-1-flat",
+    "recipe": "r13",
+    "lr": 0.0012,
+    "wd": 0.0,
+    "steps": 400,
+    "schedule": "flat",
+    "seed": 261255
+  },
+  {
+    "run_id": "r14-200-0-cosine",
+    "recipe": "r14",
+    "lr": 0.0012,
+    "wd": 0.03,
+    "steps": 200,
+    "schedule": "cosine",
+    "seed": 261256
+  },
+  {
+    "run_id": "r14-200-0-flat",
+    "recipe": "r14",
+    "lr": 0.0012,
+    "wd": 0.03,
+    "steps": 200,
+    "schedule": "flat",
+    "seed": 261256
+  },
+  {
+    "run_id": "r14-200-1-flat",
+    "recipe": "r14",
+    "lr": 0.0012,
+    "wd": 0.03,
+    "steps": 200,
+    "schedule": "flat",
+    "seed": 261257
+  },
+  {
+    "run_id": "r14-200-1-cosine",
+    "recipe": "r14",
+    "lr": 0.0012,
+    "wd": 0.03,
+    "steps": 200,
+    "schedule": "cosine",
+    "seed": 261257
+  },
+  {
+    "run_id": "r14-400-0-flat",
+    "recipe": "r14",
+    "lr": 0.0012,
+    "wd": 0.03,
+    "steps": 400,
+    "schedule": "flat",
+    "seed": 261258
+  },
+  {
+    "run_id": "r14-400-0-cosine",
+    "recipe": "r14",
+    "lr": 0.0012,
+    "wd": 0.03,
+    "steps": 400,
+    "schedule": "cosine",
+    "seed": 261258
+  },
+  {
+    "run_id": "r14-400-1-cosine",
+    "recipe": "r14",
+    "lr": 0.0012,
+    "wd": 0.03,
+    "steps": 400,
+    "schedule": "cosine",
+    "seed": 261259
+  },
+  {
+    "run_id": "r14-400-1-flat",
+    "recipe": "r14",
+    "lr": 0.0012,
+    "wd": 0.03,
+    "steps": 400,
+    "schedule": "flat",
+    "seed": 261259
+  },
+  {
+    "run_id": "r15-200-0-cosine",
+    "recipe": "r15",
+    "lr": 0.0012,
+    "wd": 0.1,
+    "steps": 200,
+    "schedule": "cosine",
+    "seed": 261260
+  },
+  {
+    "run_id": "r15-200-0-flat",
+    "recipe": "r15",
+    "lr": 0.0012,
+    "wd": 0.1,
+    "steps": 200,
+    "schedule": "flat",
+    "seed": 261260
+  },
+  {
+    "run_id": "r15-200-1-flat",
+    "recipe": "r15",
+    "lr": 0.0012,
+    "wd": 0.1,
+    "steps": 200,
+    "schedule": "flat",
+    "seed": 261261
+  },
+  {
+    "run_id": "r15-200-1-cosine",
+    "recipe": "r15",
+    "lr": 0.0012,
+    "wd": 0.1,
+    "steps": 200,
+    "schedule": "cosine",
+    "seed": 261261
+  },
+  {
+    "run_id": "r15-400-0-flat",
+    "recipe": "r15",
+    "lr": 0.0012,
+    "wd": 0.1,
+    "steps": 400,
+    "schedule": "flat",
+    "seed": 261262
+  },
+  {
+    "run_id": "r15-400-0-cosine",
+    "recipe": "r15",
+    "lr": 0.0012,
+    "wd": 0.1,
+    "steps": 400,
+    "schedule": "cosine",
+    "seed": 261262
+  },
+  {
+    "run_id": "r15-400-1-cosine",
+    "recipe": "r15",
+    "lr": 0.0012,
+    "wd": 0.1,
+    "steps": 400,
+    "schedule": "cosine",
+    "seed": 261263
+  },
+  {
+    "run_id": "r15-400-1-flat",
+    "recipe": "r15",
+    "lr": 0.0012,
+    "wd": 0.1,
+    "steps": 400,
+    "schedule": "flat",
+    "seed": 261263
+  },
+  {
+    "run_id": "r16-200-0-flat",
+    "recipe": "r16",
+    "lr": 0.0018,
+    "wd": 0.0,
+    "steps": 200,
+    "schedule": "flat",
+    "seed": 261264
+  },
+  {
+    "run_id": "r16-200-0-cosine",
+    "recipe": "r16",
+    "lr": 0.0018,
+    "wd": 0.0,
+    "steps": 200,
+    "schedule": "cosine",
+    "seed": 261264
+  },
+  {
+    "run_id": "r16-200-1-cosine",
+    "recipe": "r16",
+    "lr": 0.0018,
+    "wd": 0.0,
+    "steps": 200,
+    "schedule": "cosine",
+    "seed": 261265
+  },
+  {
+    "run_id": "r16-200-1-flat",
+    "recipe": "r16",
+    "lr": 0.0018,
+    "wd": 0.0,
+    "steps": 200,
+    "schedule": "flat",
+    "seed": 261265
+  },
+  {
+    "run_id": "r16-400-0-cosine",
+    "recipe": "r16",
+    "lr": 0.0018,
+    "wd": 0.0,
+    "steps": 400,
+    "schedule": "cosine",
+    "seed": 261266
+  },
+  {
+    "run_id": "r16-400-0-flat",
+    "recipe": "r16",
+    "lr": 0.0018,
+    "wd": 0.0,
+    "steps": 400,
+    "schedule": "flat",
+    "seed": 261266
+  },
+  {
+    "run_id": "r16-400-1-flat",
+    "recipe": "r16",
+    "lr": 0.0018,
+    "wd": 0.0,
+    "steps": 400,
+    "schedule": "flat",
+    "seed": 261267
+  },
+  {
+    "run_id": "r16-400-1-cosine",
+    "recipe": "r16",
+    "lr": 0.0018,
+    "wd": 0.0,
+    "steps": 400,
+    "schedule": "cosine",
+    "seed": 261267
+  },
+  {
+    "run_id": "r17-200-0-flat",
+    "recipe": "r17",
+    "lr": 0.0018,
+    "wd": 0.03,
+    "steps": 200,
+    "schedule": "flat",
+    "seed": 261268
+  },
+  {
+    "run_id": "r17-200-0-cosine",
+    "recipe": "r17",
+    "lr": 0.0018,
+    "wd": 0.03,
+    "steps": 200,
+    "schedule": "cosine",
+    "seed": 261268
+  },
+  {
+    "run_id": "r17-200-1-cosine",
+    "recipe": "r17",
+    "lr": 0.0018,
+    "wd": 0.03,
+    "steps": 200,
+    "schedule": "cosine",
+    "seed": 261269
+  },
+  {
+    "run_id": "r17-200-1-flat",
+    "recipe": "r17",
+    "lr": 0.0018,
+    "wd": 0.03,
+    "steps": 200,
+    "schedule": "flat",
+    "seed": 261269
+  },
+  {
+    "run_id": "r17-400-0-cosine",
+    "recipe": "r17",
+    "lr": 0.0018,
+    "wd": 0.03,
+    "steps": 400,
+    "schedule": "cosine",
+    "seed": 261270
+  },
+  {
+    "run_id": "r17-400-0-flat",
+    "recipe": "r17",
+    "lr": 0.0018,
+    "wd": 0.03,
+    "steps": 400,
+    "schedule": "flat",
+    "seed": 261270
+  },
+  {
+    "run_id": "r17-400-1-flat",
+    "recipe": "r17",
+    "lr": 0.0018,
+    "wd": 0.03,
+    "steps": 400,
+    "schedule": "flat",
+    "seed": 261271
+  },
+  {
+    "run_id": "r17-400-1-cosine",
+    "recipe": "r17",
+    "lr": 0.0018,
+    "wd": 0.03,
+    "steps": 400,
+    "schedule": "cosine",
+    "seed": 261271
+  },
+  {
+    "run_id": "r18-200-0-flat",
+    "recipe": "r18",
+    "lr": 0.0018,
+    "wd": 0.1,
+    "steps": 200,
+    "schedule": "flat",
+    "seed": 261272
+  },
+  {
+    "run_id": "r18-200-0-cosine",
+    "recipe": "r18",
+    "lr": 0.0018,
+    "wd": 0.1,
+    "steps": 200,
+    "schedule": "cosine",
+    "seed": 261272
+  },
+  {
+    "run_id": "r18-200-1-cosine",
+    "recipe": "r18",
+    "lr": 0.0018,
+    "wd": 0.1,
+    "steps": 200,
+    "schedule": "cosine",
+    "seed": 261273
+  },
+  {
+    "run_id": "r18-200-1-flat",
+    "recipe": "r18",
+    "lr": 0.0018,
+    "wd": 0.1,
+    "steps": 200,
+    "schedule": "flat",
+    "seed": 261273
+  },
+  {
+    "run_id": "r18-400-0-cosine",
+    "recipe": "r18",
+    "lr": 0.0018,
+    "wd": 0.1,
+    "steps": 400,
+    "schedule": "cosine",
+    "seed": 261274
+  },
+  {
+    "run_id": "r18-400-0-flat",
+    "recipe": "r18",
+    "lr": 0.0018,
+    "wd": 0.1,
+    "steps": 400,
+    "schedule": "flat",
+    "seed": 261274
+  },
+  {
+    "run_id": "r18-400-1-flat",
+    "recipe": "r18",
+    "lr": 0.0018,
+    "wd": 0.1,
+    "steps": 400,
+    "schedule": "flat",
+    "seed": 261275
+  },
+  {
+    "run_id": "r18-400-1-cosine",
+    "recipe": "r18",
+    "lr": 0.0018,
+    "wd": 0.1,
+    "steps": 400,
+    "schedule": "cosine",
+    "seed": 261275
+  },
+  {
+    "run_id": "r19-200-0-flat",
+    "recipe": "r19",
+    "lr": 0.0018,
+    "wd": 0.3,
+    "steps": 200,
+    "schedule": "flat",
+    "seed": 261276
+  },
+  {
+    "run_id": "r19-200-0-cosine",
+    "recipe": "r19",
+    "lr": 0.0018,
+    "wd": 0.3,
+    "steps": 200,
+    "schedule": "cosine",
+    "seed": 261276
+  },
+  {
+    "run_id": "r19-200-1-cosine",
+    "recipe": "r19",
+    "lr": 0.0018,
+    "wd": 0.3,
+    "steps": 200,
+    "schedule": "cosine",
+    "seed": 261277
+  },
+  {
+    "run_id": "r19-200-1-flat",
+    "recipe": "r19",
+    "lr": 0.0018,
+    "wd": 0.3,
+    "steps": 200,
+    "schedule": "flat",
+    "seed": 261277
+  },
+  {
+    "run_id": "r19-400-0-cosine",
+    "recipe": "r19",
+    "lr": 0.0018,
+    "wd": 0.3,
+    "steps": 400,
+    "schedule": "cosine",
+    "seed": 261278
+  },
+  {
+    "run_id": "r19-400-0-flat",
+    "recipe": "r19",
+    "lr": 0.0018,
+    "wd": 0.3,
+    "steps": 400,
+    "schedule": "flat",
+    "seed": 261278
+  },
+  {
+    "run_id": "r19-400-1-flat",
+    "recipe": "r19",
+    "lr": 0.0018,
+    "wd": 0.3,
+    "steps": 400,
+    "schedule": "flat",
+    "seed": 261279
+  },
+  {
+    "run_id": "r19-400-1-cosine",
+    "recipe": "r19",
+    "lr": 0.0018,
+    "wd": 0.3,
+    "steps": 400,
+    "schedule": "cosine",
+    "seed": 261279
+  },
+  {
+    "run_id": "r20-200-0-cosine",
+    "recipe": "r20",
+    "lr": 0.0027,
+    "wd": 0.03,
+    "steps": 200,
+    "schedule": "cosine",
+    "seed": 261280
+  },
+  {
+    "run_id": "r20-200-0-flat",
+    "recipe": "r20",
+    "lr": 0.0027,
+    "wd": 0.03,
+    "steps": 200,
+    "schedule": "flat",
+    "seed": 261280
+  },
+  {
+    "run_id": "r20-200-1-flat",
+    "recipe": "r20",
+    "lr": 0.0027,
+    "wd": 0.03,
+    "steps": 200,
+    "schedule": "flat",
+    "seed": 261281
+  },
+  {
+    "run_id": "r20-200-1-cosine",
+    "recipe": "r20",
+    "lr": 0.0027,
+    "wd": 0.03,
+    "steps": 200,
+    "schedule": "cosine",
+    "seed": 261281
+  },
+  {
+    "run_id": "r20-400-0-flat",
+    "recipe": "r20",
+    "lr": 0.0027,
+    "wd": 0.03,
+    "steps": 400,
+    "schedule": "flat",
+    "seed": 261282
+  },
+  {
+    "run_id": "r20-400-0-cosine",
+    "recipe": "r20",
+    "lr": 0.0027,
+    "wd": 0.03,
+    "steps": 400,
+    "schedule": "cosine",
+    "seed": 261282
+  },
+  {
+    "run_id": "r20-400-1-cosine",
+    "recipe": "r20",
+    "lr": 0.0027,
+    "wd": 0.03,
+    "steps": 400,
+    "schedule": "cosine",
+    "seed": 261283
+  },
+  {
+    "run_id": "r20-400-1-flat",
+    "recipe": "r20",
+    "lr": 0.0027,
+    "wd": 0.03,
+    "steps": 400,
+    "schedule": "flat",
+    "seed": 261283
+  },
+  {
+    "run_id": "r21-200-0-cosine",
+    "recipe": "r21",
+    "lr": 0.0027,
+    "wd": 0.1,
+    "steps": 200,
+    "schedule": "cosine",
+    "seed": 261284
+  },
+  {
+    "run_id": "r21-200-0-flat",
+    "recipe": "r21",
+    "lr": 0.0027,
+    "wd": 0.1,
+    "steps": 200,
+    "schedule": "flat",
+    "seed": 261284
+  },
+  {
+    "run_id": "r21-200-1-flat",
+    "recipe": "r21",
+    "lr": 0.0027,
+    "wd": 0.1,
+    "steps": 200,
+    "schedule": "flat",
+    "seed": 261285
+  },
+  {
+    "run_id": "r21-200-1-cosine",
+    "recipe": "r21",
+    "lr": 0.0027,
+    "wd": 0.1,
+    "steps": 200,
+    "schedule": "cosine",
+    "seed": 261285
+  },
+  {
+    "run_id": "r21-400-0-flat",
+    "recipe": "r21",
+    "lr": 0.0027,
+    "wd": 0.1,
+    "steps": 400,
+    "schedule": "flat",
+    "seed": 261286
+  },
+  {
+    "run_id": "r21-400-0-cosine",
+    "recipe": "r21",
+    "lr": 0.0027,
+    "wd": 0.1,
+    "steps": 400,
+    "schedule": "cosine",
+    "seed": 261286
+  },
+  {
+    "run_id": "r21-400-1-cosine",
+    "recipe": "r21",
+    "lr": 0.0027,
+    "wd": 0.1,
+    "steps": 400,
+    "schedule": "cosine",
+    "seed": 261287
+  },
+  {
+    "run_id": "r21-400-1-flat",
+    "recipe": "r21",
+    "lr": 0.0027,
+    "wd": 0.1,
+    "steps": 400,
+    "schedule": "flat",
+    "seed": 261287
+  },
+  {
+    "run_id": "r22-200-0-cosine",
+    "recipe": "r22",
+    "lr": 0.0027,
+    "wd": 0.3,
+    "steps": 200,
+    "schedule": "cosine",
+    "seed": 261288
+  },
+  {
+    "run_id": "r22-200-0-flat",
+    "recipe": "r22",
+    "lr": 0.0027,
+    "wd": 0.3,
+    "steps": 200,
+    "schedule": "flat",
+    "seed": 261288
+  },
+  {
+    "run_id": "r22-200-1-flat",
+    "recipe": "r22",
+    "lr": 0.0027,
+    "wd": 0.3,
+    "steps": 200,
+    "schedule": "flat",
+    "seed": 261289
+  },
+  {
+    "run_id": "r22-200-1-cosine",
+    "recipe": "r22",
+    "lr": 0.0027,
+    "wd": 0.3,
+    "steps": 200,
+    "schedule": "cosine",
+    "seed": 261289
+  },
+  {
+    "run_id": "r22-400-0-flat",
+    "recipe": "r22",
+    "lr": 0.0027,
+    "wd": 0.3,
+    "steps": 400,
+    "schedule": "flat",
+    "seed": 261290
+  },
+  {
+    "run_id": "r22-400-0-cosine",
+    "recipe": "r22",
+    "lr": 0.0027,
+    "wd": 0.3,
+    "steps": 400,
+    "schedule": "cosine",
+    "seed": 261290
+  },
+  {
+    "run_id": "r22-400-1-cosine",
+    "recipe": "r22",
+    "lr": 0.0027,
+    "wd": 0.3,
+    "steps": 400,
+    "schedule": "cosine",
+    "seed": 261291
+  },
+  {
+    "run_id": "r22-400-1-flat",
+    "recipe": "r22",
+    "lr": 0.0027,
+    "wd": 0.3,
+    "steps": 400,
+    "schedule": "flat",
+    "seed": 261291
+  },
+  {
+    "run_id": "r23-200-0-cosine",
+    "recipe": "r23",
+    "lr": 0.0027,
+    "wd": 0.0,
+    "steps": 200,
+    "schedule": "cosine",
+    "seed": 261292
+  },
+  {
+    "run_id": "r23-200-0-flat",
+    "recipe": "r23",
+    "lr": 0.0027,
+    "wd": 0.0,
+    "steps": 200,
+    "schedule": "flat",
+    "seed": 261292
+  },
+  {
+    "run_id": "r23-200-1-flat",
+    "recipe": "r23",
+    "lr": 0.0027,
+    "wd": 0.0,
+    "steps": 200,
+    "schedule": "flat",
+    "seed": 261293
+  },
+  {
+    "run_id": "r23-200-1-cosine",
+    "recipe": "r23",
+    "lr": 0.0027,
+    "wd": 0.0,
+    "steps": 200,
+    "schedule": "cosine",
+    "seed": 261293
+  },
+  {
+    "run_id": "r23-400-0-flat",
+    "recipe": "r23",
+    "lr": 0.0027,
+    "wd": 0.0,
+    "steps": 400,
+    "schedule": "flat",
+    "seed": 261294
+  },
+  {
+    "run_id": "r23-400-0-cosine",
+    "recipe": "r23",
+    "lr": 0.0027,
+    "wd": 0.0,
+    "steps": 400,
+    "schedule": "cosine",
+    "seed": 261294
+  },
+  {
+    "run_id": "r23-400-1-cosine",
+    "recipe": "r23",
+    "lr": 0.0027,
+    "wd": 0.0,
+    "steps": 400,
+    "schedule": "cosine",
+    "seed": 261295
+  },
+  {
+    "run_id": "r23-400-1-flat",
+    "recipe": "r23",
+    "lr": 0.0027,
+    "wd": 0.0,
+    "steps": 400,
+    "schedule": "flat",
+    "seed": 261295
+  }
+]

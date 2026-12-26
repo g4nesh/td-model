@@ -21,6 +21,7 @@ See the [November 22 forecasting research and experiment proposal](reports/forec
 
 ## Start here
 
+- [Two-A100 trajectory and internal state experiment](reports/trajectory-gpu-2026-12-26/README.md) and [reproduction guide](docs/trajectory-gpu-pilot.md)
 - [December 26 forecast pilot, offline replay and unseen-size stress test](reports/forecasting-pilot-2026-12-26/README.md)
 - [Implemented forecasting commands and artifact contract](docs/forecasting-runbook.md)
 - [November 22 fixed-prefix baseline results](reports/forecasting-baselines-2026-11-22/README.md) and [what they imply for the next experiments](reports/forecasting-baselines-2026-11-22/interpretation.md)

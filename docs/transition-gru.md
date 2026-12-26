@@ -17,3 +17,45 @@ Group by the six held-out peak rates. Enumerate 6^6 paired bootstrap samples of 
 - Average the four seeds at each development rate and schedule. Interpolate these means linearly in log learning rate. For every development label, omit the entire rate and extrapolate linearly at the two boundary folds. Fit the best time shift in steps from −160 to +160 on a four-step grid by squared error against that held-out curve. Train ridge regression with fixed penalty 10 on these shift labels or directly on the 16 residuals. Linear tail extension beyond step 800 uses steps 680–800 of the reference.
 - Features comprise log learning rate, schedule, visible validation losses at 0 and each 40-step interval and deviations from the reference. State variants add six gradient and/or six Adam statistics at completed visible updates, before restoring any checkpoint. The fitted bundle's generic timing description mentions training-loss telemetry. The executed collector supplies **no training-loss features**. Verify the actual feature names and masks in the saved model. Stored coefficient sizes match across blocks, active feature counts differ.
 - Store the model and seal the development hashes before starting evaluation. Each target stops at 40, 120 and 160 to save complete state and issue seven forecasts from a copy of the permitted prefix. Save and hash them before the next training update. Models receive no run IDs, seeds, predictions from earlier cutoffs, future measurements or other target runs. All seven methods share one physical training trajectory per target. No hyperparameter search on the test panel.
+
+## Replay without GPUs
+
+Follow the [local handoff](local-handoff.md) to restore the snapshot and original text data. With this checkout and its virtual environment active, run the following from the project root. Replay requires NumPy. The verifier hashes checkpoints and reads the recorded CUDA checks. It never deserializes the GPU checkpoints.
+
+```sh
+set -e
+root=runs/transition-gru-2026-12-26
+out=$(mktemp -d)
+python -m scripts.verify_transition --self-test
+python -m scripts.verify_transition "$root" > "$out/audit.json"
+python -m scripts.transition_results "$root" "$out"
+python -m scripts.transition_diagnostics "$root" > "$out/diagnostics.json"
+for file in metrics.json scores.csv diagnostics.json
+do
+  cmp "$out/$file" "reports/transition-gru-2026-12-26/$file"
+done
+```
+
+## Repeating the fixed design on two authorized GPUs
+
+Use the existing project-local environment with CUDA Torch and pinned text in `data/gpu-poc-text-20261120`. Keep an independent copy of the source version, model lock and records. A repeat uses the same seeds. For new scientific evaluation, choose fresh rates and seeds before viewing outcomes, and update the independent plan checks.
+
+```bash
+set -euo pipefail
+export CUBLAS_WORKSPACE_CONFIG=:4096:8 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+root=$(mktemp -d runs/shift-repeat.XXXXXXXX)
+mkdir "$root/logs"
+.venv/bin/python -m pytest tests/test_transition_fit.py tests/test_transition_state.py tests/test_architecture_models.py
+for gpu in 0 1; do
+  CUDA_VISIBLE_DEVICES=$gpu .venv/bin/python -m scripts.transition_preflight "$root" "$gpu" > "$root/logs/pre$gpu.log" 2>&1
+done
+bash scripts/transition_stage.sh "$root" development
+```
+
+Examine both restoration and profile receipts, development completion, and the saved model. Verify the source and development hashes and archive the seal off the pod before starting targets. Copy sealed checkpoints and results to local storage during training. Keep partial attempts, including errors, under their original run IDs.
+
+```bash
+bash scripts/transition_stage.sh "$root" targets
+```
+
+After completion, compare every remote file to its local copy by SHA256 before stopping an ephemeral pod. Run the verification, scoring and publication steps locally.

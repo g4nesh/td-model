@@ -202,7 +202,7 @@ def write_results(root,dest):
     dest=Path(dest);paths=[dest/name for name in ('metrics.json','scores.csv','replay.html')]
     check(not any(p.exists() for p in paths),'Output already exists; use a fresh destination')
     report,csv_rows,rows=evaluate(root)
-    stream=io.StringIO(newline='');writer=csv.DictWriter(stream,fieldnames=list(csv_rows[0]));writer.writeheader();writer.writerows(csv_rows)
+    stream=io.StringIO(newline='');writer=csv.DictWriter(stream,fieldnames=list(csv_rows[0]),lineterminator="\n");writer.writeheader();writer.writerows(csv_rows)
     payload=json.dumps({'metrics':report,'rows':rows},separators=(',',':'),allow_nan=False)
     payload=payload.replace('&','\\u0026').replace('<','\\u003c').replace('>','\\u003e')
     contents=[json.dumps(report,indent=2,sort_keys=True,allow_nan=False)+'\n',stream.getvalue(),HTML.replace('__DATA__',payload)]

@@ -25,7 +25,10 @@ python3 scripts/local_handoff.py
 Use Python 3.11 or newer; `python3.12` can replace `python3` if needed. The current
 snapshot uses an authenticated GitHub CLI (`gh`) with access to the private
 repository. The script checks access first, creates a local `.venv`, installs
-project dependencies, and restores the tag in `catalog/artifact_snapshots/latest.json`.
+project dependencies, and restores the base tag followed by the supplements
+in `catalog/artifact_snapshots/latest.json`. An explicit `--tag` restores only
+the named snapshot. The [December 26 supplement](https://github.com/g4nesh/td-model/releases/tag/forecasting-pilot-2026-12-26)
+adds 123 files (121,577,609 raw bytes) for the paired and Marin replays.
 Use `--skip-install` when the existing environment is already configured. No
 tokens are embedded in code or archive URLs.
 

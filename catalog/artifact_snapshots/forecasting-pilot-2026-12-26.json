@@ -1,0 +1,54 @@
+{
+  "archive_bytes": 108276636,
+  "archive_sha256": "6f42fc228e54c2842b3f5ad23f33b48bcc19a7ddaf0c2df34340b4f728641b55",
+  "contents": [
+    "data",
+    "runs"
+  ],
+  "file_count": 123,
+  "files_manifest": "forecasting-pilot-2026-12-26.files.json",
+  "files_manifest_sha256": "2a57f2a738a1e2d53dfe2113c6ecdefbbd21c7cb2ead0cb7d3a1ee45aed7496f",
+  "parts": [
+    {
+      "bytes": 16777216,
+      "name": "experiments.tar.zst.part-0000",
+      "sha256": "329be7b4b636f25fd875185c04a3cdc745fa0ed912f666a15e97fc120f3c2097"
+    },
+    {
+      "bytes": 16777216,
+      "name": "experiments.tar.zst.part-0001",
+      "sha256": "07dfdff3048dd65f79e212348eeb6c7332ea8fa0cc3572d685e021f7a6b552ea"
+    },
+    {
+      "bytes": 16777216,
+      "name": "experiments.tar.zst.part-0002",
+      "sha256": "c2b7b41ee373a53877f19e3df63503e09b568ef7069082843ac5ca8c6fd97843"
+    },
+    {
+      "bytes": 16777216,
+      "name": "experiments.tar.zst.part-0003",
+      "sha256": "6217b84f2bf1cef82df5c8172f49ddda0fcadaad39a15a3457a71fc4d42b45bc"
+    },
+    {
+      "bytes": 16777216,
+      "name": "experiments.tar.zst.part-0004",
+      "sha256": "437fd0e217b0683d7b767b87be052369472407d03e3c148104222f5e171bc414"
+    },
+    {
+      "bytes": 16777216,
+      "name": "experiments.tar.zst.part-0005",
+      "sha256": "5c361550177e40e15e3e5651ed2bacffb084b83c7e0621e143a1fc0407ebb09e"
+    },
+    {
+      "bytes": 7613340,
+      "name": "experiments.tar.zst.part-0006",
+      "sha256": "6fe8f88a9adc2bb902dba5717258dcd7ad8edf9013f2cb332841fa75b32b6c88"
+    }
+  ],
+  "publication_status": "prepared; verify release before claiming it is uploaded",
+  "release_url": "https://github.com/g4nesh/td-model/releases/tag/forecasting-pilot-2026-12-26",
+  "repository": "g4nesh/td-model",
+  "schema_version": 1,
+  "tag": "forecasting-pilot-2026-12-26",
+  "uncompressed_bytes": 121577609
+}

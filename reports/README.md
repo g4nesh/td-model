@@ -1,7 +1,12 @@
 # Recorded experiments
 
-Start with the [November 22 fixed-prefix forecasting results](forecasting-baselines-2026-11-22/README.md)
-and [interpretation and next experiments](forecasting-baselines-2026-11-22/interpretation.md).
+Start with the [December 26 one-shot forecast pilot](forecasting-pilot-2026-12-26/README.md)
+and [interactive replay](forecasting-pilot-2026-12-26/replay.html). The pilot
+compares relative and raw query time, holds out the largest Marin size,
+and tests a smaller-run reference in the earlier WikiText sweep.
+
+See the [November 22 fixed-prefix forecasting results](forecasting-baselines-2026-11-22/README.md)
+and [interpretation](forecasting-baselines-2026-11-22/interpretation.md) for the original comparison.
 The original baseline screen and supplementary configuration-only MLP control
 contain 174 completed fits on the common 2,235-record logging-dense cohort;
 18 profiling fits are separate. This is retrospective observed-endpoint
@@ -9,7 +14,9 @@ development evidence. The [forecasting runbook](../docs/forecasting-runbook.md)
 documents the implemented runner, explicit future inference and audit commands.
 
 The [formal forecasting study](../docs/forecasting-experiment-plan.md) defines
-three proposed, unimplemented mechanism studies, matched controls and prospective evaluation. Its
+three proposed mechanism studies, matched controls and prospective evaluation.
+The December pilot tests limited components of these ideas. Its results do not
+complete the proposed studies. The
 [corpus readiness audit](forecasting-design-2026-11-22/corpus-readiness.md)
 records newly computed availability and target-consistency checks; this is not
 a new predictor-performance experiment.

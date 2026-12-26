@@ -1,0 +1,2718 @@
+{
+  "code_sha256": "285fec52ebd79b793f1cf283a4483c0231a97e6df0a598a881b629aa4fff2071",
+  "description": "Exposed retrospective pilots. Paired MAE gains resample whole groups, 10000 draws, seed 20261122, conditional on fitted ensembles. Positive favors progress_prefix.",
+  "grouped": {
+    "diagnostics_seconds": 9.340773333999095,
+    "diagnostics_sha256": "320d684cbb352194a6b3f1352e3e775d3c8c3ea78d999266b2ab653e5d5be83a",
+    "fit_receipt_cpu_seconds": 9.758745000000001,
+    "git_head": "866110d137cc53202e61ddc4a2d8153bba778b29",
+    "groups": 121,
+    "manifest_sha256": "80fe19b969efc934a181054979b5158e915c234853f364649d56430719e908b3",
+    "max_training_step": 184319.0,
+    "paired_vs_progress_prefix": {
+      "extratrees_config": {
+        "endpoint": {
+          "descriptive_cluster_interval": [
+            0.0012762945199194656,
+            0.004847078879213693
+          ],
+          "groups_improved": 82,
+          "mae_reduction": 0.0029784197677741025
+        },
+        "five_queries": {
+          "descriptive_cluster_interval": [
+            -0.0022999041273797536,
+            0.002744383370863694
+          ],
+          "groups_improved": 61,
+          "mae_reduction": 0.00026617997283797686
+        }
+      },
+      "extratrees_prefix": {
+        "endpoint": {
+          "descriptive_cluster_interval": [
+            0.00023626324860499392,
+            0.0029541015334346834
+          ],
+          "groups_improved": 71,
+          "mae_reduction": 0.001464947999471375
+        },
+        "five_queries": {
+          "descriptive_cluster_interval": [
+            -0.0007283326406356807,
+            0.0007335531396986525
+          ],
+          "groups_improved": 67,
+          "mae_reduction": 3.882726433471254e-05
+        }
+      },
+      "progress_config": {
+        "endpoint": {
+          "descriptive_cluster_interval": [
+            0.0007133285124549954,
+            0.003481453028342477
+          ],
+          "groups_improved": 74,
+          "mae_reduction": 0.0020401218436334754
+        },
+        "five_queries": {
+          "descriptive_cluster_interval": [
+            -0.001917158317022828,
+            0.002979751409329864
+          ],
+          "groups_improved": 66,
+          "mae_reduction": 0.0005462172730227452
+        }
+      }
+    },
+    "runs": {
+      "development": 280,
+      "test": 194,
+      "train": 592
+    },
+    "runtime_seconds": 14.235413416987285,
+    "scores": {
+      "extratrees_config": {
+        "by_training_horizon_support": {
+          "within": {
+            "hit_rates": {
+              "nats_per_token": [
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.02066115702479339,
+                    "hits": 4,
+                    "raw_run_rate": 0.020618556701030927,
+                    "runs": 194
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.4139417894358606,
+                    "hits": 68,
+                    "raw_run_rate": 0.35051546391752575,
+                    "runs": 194
+                  },
+                  "threshold": 0.005
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.10743801652892562,
+                    "hits": 17,
+                    "raw_run_rate": 0.08762886597938144,
+                    "runs": 194
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.6464247215235358,
+                    "hits": 107,
+                    "raw_run_rate": 0.5515463917525774,
+                    "runs": 194
+                  },
+                  "threshold": 0.01
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.287770990537789,
+                    "hits": 48,
+                    "raw_run_rate": 0.24742268041237114,
+                    "runs": 194
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.8709785603066236,
+                    "hits": 155,
+                    "raw_run_rate": 0.7989690721649485,
+                    "runs": 194
+                  },
+                  "threshold": 0.02
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.64200503054258,
+                    "hits": 126,
+                    "raw_run_rate": 0.6494845360824743,
+                    "runs": 194
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.9433884297520662,
+                    "hits": 182,
+                    "raw_run_rate": 0.9381443298969072,
+                    "runs": 194
+                  },
+                  "threshold": 0.05
+                }
+              ],
+              "relative_perplexity": [
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.10743801652892562,
+                    "hits": 17,
+                    "raw_run_rate": 0.08762886597938144,
+                    "runs": 194
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.6464247215235358,
+                    "hits": 107,
+                    "raw_run_rate": 0.5515463917525774,
+                    "runs": 194
+                  },
+                  "threshold": 0.01
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.287770990537789,
+                    "hits": 48,
+                    "raw_run_rate": 0.24742268041237114,
+                    "runs": 194
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.8709785603066236,
+                    "hits": 155,
+                    "raw_run_rate": 0.7989690721649485,
+                    "runs": 194
+                  },
+                  "threshold": 0.02
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.6416457060725836,
+                    "hits": 125,
+                    "raw_run_rate": 0.6443298969072165,
+                    "runs": 194
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.9433884297520662,
+                    "hits": 182,
+                    "raw_run_rate": 0.9381443298969072,
+                    "runs": 194
+                  },
+                  "threshold": 0.05
+                }
+              ]
+            },
+            "lineage_clusters": 121,
+            "logged_future_queries": 970,
+            "runs": 194,
+            "suffix_mae": 0.02904589201054933,
+            "terminal_mae": 0.012976880798284606,
+            "terminal_rmse": 0.025326346055885515
+          }
+        },
+        "dev_endpoint_mae": 0.011894829007841114,
+        "endpoint_overestimates": 130,
+        "endpoint_p95_unweighted": 0.05935032724353108,
+        "hit_rates": {
+          "nats_per_token": [
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.02066115702479339,
+                "hits": 4,
+                "raw_run_rate": 0.020618556701030927,
+                "runs": 194
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.4139417894358606,
+                "hits": 68,
+                "raw_run_rate": 0.35051546391752575,
+                "runs": 194
+              },
+              "threshold": 0.005
+            },
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.10743801652892562,
+                "hits": 17,
+                "raw_run_rate": 0.08762886597938144,
+                "runs": 194
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.6464247215235358,
+                "hits": 107,
+                "raw_run_rate": 0.5515463917525774,
+                "runs": 194
+              },
+              "threshold": 0.01
+            },
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.287770990537789,
+                "hits": 48,
+                "raw_run_rate": 0.24742268041237114,
+                "runs": 194
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.8709785603066236,
+                "hits": 155,
+                "raw_run_rate": 0.7989690721649485,
+                "runs": 194
+              },
+              "threshold": 0.02
+            },
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.64200503054258,
+                "hits": 126,
+                "raw_run_rate": 0.6494845360824743,
+                "runs": 194
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.9433884297520662,
+                "hits": 182,
+                "raw_run_rate": 0.9381443298969072,
+                "runs": 194
+              },
+              "threshold": 0.05
+            }
+          ],
+          "relative_perplexity": [
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.10743801652892562,
+                "hits": 17,
+                "raw_run_rate": 0.08762886597938144,
+                "runs": 194
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.6464247215235358,
+                "hits": 107,
+                "raw_run_rate": 0.5515463917525774,
+                "runs": 194
+              },
+              "threshold": 0.01
+            },
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.287770990537789,
+                "hits": 48,
+                "raw_run_rate": 0.24742268041237114,
+                "runs": 194
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.8709785603066236,
+                "hits": 155,
+                "raw_run_rate": 0.7989690721649485,
+                "runs": 194
+              },
+              "threshold": 0.02
+            },
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.6416457060725836,
+                "hits": 125,
+                "raw_run_rate": 0.6443298969072165,
+                "runs": 194
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.9433884297520662,
+                "hits": 182,
+                "raw_run_rate": 0.9381443298969072,
+                "runs": 194
+              },
+              "threshold": 0.05
+            }
+          ]
+        },
+        "lineage_clusters": 121,
+        "logged_future_queries": 970,
+        "median_absolute_relative_perplexity_error": 0.008211783205634239,
+        "per_query_mae": [
+          0.03970149688703402,
+          0.04212939491198983,
+          0.0299540521185612,
+          0.020467635336876972,
+          0.012976880798284606
+        ],
+        "runs": 194,
+        "suffix_mae": 0.02904589201054933,
+        "terminal_mae": 0.012976880798284606,
+        "terminal_rmse": 0.025326346055885515
+      },
+      "extratrees_prefix": {
+        "by_training_horizon_support": {
+          "within": {
+            "hit_rates": {
+              "nats_per_token": [
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.028925619834710745,
+                    "hits": 4,
+                    "raw_run_rate": 0.020618556701030927,
+                    "runs": 194
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.4972811115103605,
+                    "hits": 85,
+                    "raw_run_rate": 0.4381443298969072,
+                    "runs": 194
+                  },
+                  "threshold": 0.005
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0743801652892562,
+                    "hits": 11,
+                    "raw_run_rate": 0.05670103092783505,
+                    "runs": 194
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.7230686309737693,
+                    "hits": 125,
+                    "raw_run_rate": 0.6443298969072165,
+                    "runs": 194
+                  },
+                  "threshold": 0.01
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.2977242783566894,
+                    "hits": 60,
+                    "raw_run_rate": 0.30927835051546393,
+                    "runs": 194
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.8704096298957958,
+                    "hits": 166,
+                    "raw_run_rate": 0.8556701030927835,
+                    "runs": 194
+                  },
+                  "threshold": 0.02
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.6406276200742603,
+                    "hits": 126,
+                    "raw_run_rate": 0.6494845360824743,
+                    "runs": 194
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.9447658402203857,
+                    "hits": 182,
+                    "raw_run_rate": 0.9381443298969072,
+                    "runs": 194
+                  },
+                  "threshold": 0.05
+                }
+              ],
+              "relative_perplexity": [
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0743801652892562,
+                    "hits": 11,
+                    "raw_run_rate": 0.05670103092783505,
+                    "runs": 194
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.7230686309737693,
+                    "hits": 125,
+                    "raw_run_rate": 0.6443298969072165,
+                    "runs": 194
+                  },
+                  "threshold": 0.01
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.2977242783566894,
+                    "hits": 60,
+                    "raw_run_rate": 0.30927835051546393,
+                    "runs": 194
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.8704096298957958,
+                    "hits": 166,
+                    "raw_run_rate": 0.8556701030927835,
+                    "runs": 194
+                  },
+                  "threshold": 0.02
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.6488920828841778,
+                    "hits": 127,
+                    "raw_run_rate": 0.654639175257732,
+                    "runs": 194
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.9475206611570248,
+                    "hits": 183,
+                    "raw_run_rate": 0.9432989690721649,
+                    "runs": 194
+                  },
+                  "threshold": 0.05
+                }
+              ]
+            },
+            "lineage_clusters": 121,
+            "logged_future_queries": 970,
+            "runs": 194,
+            "suffix_mae": 0.028818539302046062,
+            "terminal_mae": 0.011463409029981879,
+            "terminal_rmse": 0.021310387316405985
+          }
+        },
+        "dev_endpoint_mae": 0.011075358306047322,
+        "endpoint_overestimates": 131,
+        "endpoint_p95_unweighted": 0.057731099527408986,
+        "hit_rates": {
+          "nats_per_token": [
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.028925619834710745,
+                "hits": 4,
+                "raw_run_rate": 0.020618556701030927,
+                "runs": 194
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.4972811115103605,
+                "hits": 85,
+                "raw_run_rate": 0.4381443298969072,
+                "runs": 194
+              },
+              "threshold": 0.005
+            },
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.0743801652892562,
+                "hits": 11,
+                "raw_run_rate": 0.05670103092783505,
+                "runs": 194
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.7230686309737693,
+                "hits": 125,
+                "raw_run_rate": 0.6443298969072165,
+                "runs": 194
+              },
+              "threshold": 0.01
+            },
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.2977242783566894,
+                "hits": 60,
+                "raw_run_rate": 0.30927835051546393,
+                "runs": 194
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.8704096298957958,
+                "hits": 166,
+                "raw_run_rate": 0.8556701030927835,
+                "runs": 194
+              },
+              "threshold": 0.02
+            },
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.6406276200742603,
+                "hits": 126,
+                "raw_run_rate": 0.6494845360824743,
+                "runs": 194
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.9447658402203857,
+                "hits": 182,
+                "raw_run_rate": 0.9381443298969072,
+                "runs": 194
+              },
+              "threshold": 0.05
+            }
+          ],
+          "relative_perplexity": [
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.0743801652892562,
+                "hits": 11,
+                "raw_run_rate": 0.05670103092783505,
+                "runs": 194
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.7230686309737693,
+                "hits": 125,
+                "raw_run_rate": 0.6443298969072165,
+                "runs": 194
+              },
+              "threshold": 0.01
+            },
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.2977242783566894,
+                "hits": 60,
+                "raw_run_rate": 0.30927835051546393,
+                "runs": 194
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.8704096298957958,
+                "hits": 166,
+                "raw_run_rate": 0.8556701030927835,
+                "runs": 194
+              },
+              "threshold": 0.02
+            },
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.6488920828841778,
+                "hits": 127,
+                "raw_run_rate": 0.654639175257732,
+                "runs": 194
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.9475206611570248,
+                "hits": 183,
+                "raw_run_rate": 0.9432989690721649,
+                "runs": 194
+              },
+              "threshold": 0.05
+            }
+          ]
+        },
+        "lineage_clusters": 121,
+        "logged_future_queries": 970,
+        "median_absolute_relative_perplexity_error": 0.006654645159738125,
+        "per_query_mae": [
+          0.03721267818254031,
+          0.043805298891978754,
+          0.03213073601721645,
+          0.01948057438851292,
+          0.011463409029981879
+        ],
+        "runs": 194,
+        "suffix_mae": 0.028818539302046062,
+        "terminal_mae": 0.011463409029981879,
+        "terminal_rmse": 0.021310387316405985
+      },
+      "progress_config": {
+        "by_training_horizon_support": {
+          "within": {
+            "hit_rates": {
+              "nats_per_token": [
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.01652892561983471,
+                    "hits": 3,
+                    "raw_run_rate": 0.015463917525773196,
+                    "runs": 194
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.39429871840939035,
+                    "hits": 64,
+                    "raw_run_rate": 0.32989690721649484,
+                    "runs": 194
+                  },
+                  "threshold": 0.005
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.08677685950413223,
+                    "hits": 14,
+                    "raw_run_rate": 0.07216494845360824,
+                    "runs": 194
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.6481075577913523,
+                    "hits": 110,
+                    "raw_run_rate": 0.5670103092783505,
+                    "runs": 194
+                  },
+                  "threshold": 0.01
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.29747275122769196,
+                    "hits": 54,
+                    "raw_run_rate": 0.27835051546391754,
+                    "runs": 194
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.8830219187926698,
+                    "hits": 163,
+                    "raw_run_rate": 0.8402061855670103,
+                    "runs": 194
+                  },
+                  "threshold": 0.02
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.6536830758174631,
+                    "hits": 127,
+                    "raw_run_rate": 0.654639175257732,
+                    "runs": 194
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.9471074380165289,
+                    "hits": 184,
+                    "raw_run_rate": 0.9484536082474226,
+                    "runs": 194
+                  },
+                  "threshold": 0.05
+                }
+              ],
+              "relative_perplexity": [
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.08677685950413223,
+                    "hits": 14,
+                    "raw_run_rate": 0.07216494845360824,
+                    "runs": 194
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.6481075577913523,
+                    "hits": 110,
+                    "raw_run_rate": 0.5670103092783505,
+                    "runs": 194
+                  },
+                  "threshold": 0.01
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.29747275122769196,
+                    "hits": 54,
+                    "raw_run_rate": 0.27835051546391754,
+                    "runs": 194
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.8830219187926698,
+                    "hits": 163,
+                    "raw_run_rate": 0.8402061855670103,
+                    "runs": 194
+                  },
+                  "threshold": 0.02
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.6660797700323392,
+                    "hits": 128,
+                    "raw_run_rate": 0.6597938144329897,
+                    "runs": 194
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.9450413223140496,
+                    "hits": 183,
+                    "raw_run_rate": 0.9432989690721649,
+                    "runs": 194
+                  },
+                  "threshold": 0.05
+                }
+              ]
+            },
+            "lineage_clusters": 121,
+            "logged_future_queries": 970,
+            "runs": 194,
+            "suffix_mae": 0.029325929310734092,
+            "terminal_mae": 0.01203858287414398,
+            "terminal_rmse": 0.02186437381786922
+          }
+        },
+        "dev_endpoint_mae": 0.011504606598030319,
+        "endpoint_overestimates": 124,
+        "endpoint_p95_unweighted": 0.05041399911844652,
+        "hit_rates": {
+          "nats_per_token": [
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.01652892561983471,
+                "hits": 3,
+                "raw_run_rate": 0.015463917525773196,
+                "runs": 194
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.39429871840939035,
+                "hits": 64,
+                "raw_run_rate": 0.32989690721649484,
+                "runs": 194
+              },
+              "threshold": 0.005
+            },
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.08677685950413223,
+                "hits": 14,
+                "raw_run_rate": 0.07216494845360824,
+                "runs": 194
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.6481075577913523,
+                "hits": 110,
+                "raw_run_rate": 0.5670103092783505,
+                "runs": 194
+              },
+              "threshold": 0.01
+            },
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.29747275122769196,
+                "hits": 54,
+                "raw_run_rate": 0.27835051546391754,
+                "runs": 194
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.8830219187926698,
+                "hits": 163,
+                "raw_run_rate": 0.8402061855670103,
+                "runs": 194
+              },
+              "threshold": 0.02
+            },
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.6536830758174631,
+                "hits": 127,
+                "raw_run_rate": 0.654639175257732,
+                "runs": 194
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.9471074380165289,
+                "hits": 184,
+                "raw_run_rate": 0.9484536082474226,
+                "runs": 194
+              },
+              "threshold": 0.05
+            }
+          ],
+          "relative_perplexity": [
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.08677685950413223,
+                "hits": 14,
+                "raw_run_rate": 0.07216494845360824,
+                "runs": 194
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.6481075577913523,
+                "hits": 110,
+                "raw_run_rate": 0.5670103092783505,
+                "runs": 194
+              },
+              "threshold": 0.01
+            },
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.29747275122769196,
+                "hits": 54,
+                "raw_run_rate": 0.27835051546391754,
+                "runs": 194
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.8830219187926698,
+                "hits": 163,
+                "raw_run_rate": 0.8402061855670103,
+                "runs": 194
+              },
+              "threshold": 0.02
+            },
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.6660797700323392,
+                "hits": 128,
+                "raw_run_rate": 0.6597938144329897,
+                "runs": 194
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.9450413223140496,
+                "hits": 183,
+                "raw_run_rate": 0.9432989690721649,
+                "runs": 194
+              },
+              "threshold": 0.05
+            }
+          ]
+        },
+        "lineage_clusters": 121,
+        "logged_future_queries": 970,
+        "median_absolute_relative_perplexity_error": 0.00792506186832883,
+        "per_query_mae": [
+          0.040308476949728445,
+          0.04355135517010857,
+          0.03119934455730594,
+          0.019531887002383532,
+          0.01203858287414398
+        ],
+        "runs": 194,
+        "suffix_mae": 0.029325929310734092,
+        "terminal_mae": 0.01203858287414398,
+        "terminal_rmse": 0.02186437381786922
+      },
+      "progress_prefix": {
+        "by_training_horizon_support": {
+          "within": {
+            "hit_rates": {
+              "nats_per_token": [
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.02066115702479339,
+                    "hits": 3,
+                    "raw_run_rate": 0.015463917525773196,
+                    "runs": 194
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.5191819379566416,
+                    "hits": 90,
+                    "raw_run_rate": 0.4639175257731959,
+                    "runs": 194
+                  },
+                  "threshold": 0.005
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.10082644628099173,
+                    "hits": 17,
+                    "raw_run_rate": 0.08762886597938144,
+                    "runs": 194
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.7485267696730147,
+                    "hits": 134,
+                    "raw_run_rate": 0.6907216494845361,
+                    "runs": 194
+                  },
+                  "threshold": 0.01
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.29111270810875556,
+                    "hits": 61,
+                    "raw_run_rate": 0.31443298969072164,
+                    "runs": 194
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.8943765720445562,
+                    "hits": 172,
+                    "raw_run_rate": 0.8865979381443299,
+                    "runs": 194
+                  },
+                  "threshold": 0.02
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.6608216552880585,
+                    "hits": 131,
+                    "raw_run_rate": 0.6752577319587629,
+                    "runs": 194
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.96900826446281,
+                    "hits": 188,
+                    "raw_run_rate": 0.9690721649484536,
+                    "runs": 194
+                  },
+                  "threshold": 0.05
+                }
+              ],
+              "relative_perplexity": [
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.10082644628099173,
+                    "hits": 17,
+                    "raw_run_rate": 0.08762886597938144,
+                    "runs": 194
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.7485267696730147,
+                    "hits": 134,
+                    "raw_run_rate": 0.6907216494845361,
+                    "runs": 194
+                  },
+                  "threshold": 0.01
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.29111270810875556,
+                    "hits": 61,
+                    "raw_run_rate": 0.31443298969072164,
+                    "runs": 194
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.8943765720445562,
+                    "hits": 172,
+                    "raw_run_rate": 0.8865979381443299,
+                    "runs": 194
+                  },
+                  "threshold": 0.02
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.6608216552880585,
+                    "hits": 131,
+                    "raw_run_rate": 0.6752577319587629,
+                    "runs": 194
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.96900826446281,
+                    "hits": 188,
+                    "raw_run_rate": 0.9690721649484536,
+                    "runs": 194
+                  },
+                  "threshold": 0.05
+                }
+              ]
+            },
+            "lineage_clusters": 121,
+            "logged_future_queries": 970,
+            "runs": 194,
+            "suffix_mae": 0.02877971203771135,
+            "terminal_mae": 0.009998461030510504,
+            "terminal_rmse": 0.01831263021064836
+          }
+        },
+        "dev_endpoint_mae": 0.010855725261351657,
+        "endpoint_overestimates": 130,
+        "endpoint_p95_unweighted": 0.0394883974317493,
+        "hit_rates": {
+          "nats_per_token": [
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.02066115702479339,
+                "hits": 3,
+                "raw_run_rate": 0.015463917525773196,
+                "runs": 194
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.5191819379566416,
+                "hits": 90,
+                "raw_run_rate": 0.4639175257731959,
+                "runs": 194
+              },
+              "threshold": 0.005
+            },
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.10082644628099173,
+                "hits": 17,
+                "raw_run_rate": 0.08762886597938144,
+                "runs": 194
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.7485267696730147,
+                "hits": 134,
+                "raw_run_rate": 0.6907216494845361,
+                "runs": 194
+              },
+              "threshold": 0.01
+            },
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.29111270810875556,
+                "hits": 61,
+                "raw_run_rate": 0.31443298969072164,
+                "runs": 194
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.8943765720445562,
+                "hits": 172,
+                "raw_run_rate": 0.8865979381443299,
+                "runs": 194
+              },
+              "threshold": 0.02
+            },
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.6608216552880585,
+                "hits": 131,
+                "raw_run_rate": 0.6752577319587629,
+                "runs": 194
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.96900826446281,
+                "hits": 188,
+                "raw_run_rate": 0.9690721649484536,
+                "runs": 194
+              },
+              "threshold": 0.05
+            }
+          ],
+          "relative_perplexity": [
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.10082644628099173,
+                "hits": 17,
+                "raw_run_rate": 0.08762886597938144,
+                "runs": 194
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.7485267696730147,
+                "hits": 134,
+                "raw_run_rate": 0.6907216494845361,
+                "runs": 194
+              },
+              "threshold": 0.01
+            },
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.29111270810875556,
+                "hits": 61,
+                "raw_run_rate": 0.31443298969072164,
+                "runs": 194
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.8943765720445562,
+                "hits": 172,
+                "raw_run_rate": 0.8865979381443299,
+                "runs": 194
+              },
+              "threshold": 0.02
+            },
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.6608216552880585,
+                "hits": 131,
+                "raw_run_rate": 0.6752577319587629,
+                "runs": 194
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.96900826446281,
+                "hits": 188,
+                "raw_run_rate": 0.9690721649484536,
+                "runs": 194
+              },
+              "threshold": 0.05
+            }
+          ]
+        },
+        "lineage_clusters": 121,
+        "logged_future_queries": 970,
+        "median_absolute_relative_perplexity_error": 0.006096108609606054,
+        "per_query_mae": [
+          0.03795679207623292,
+          0.0444695444443647,
+          0.03225064889458597,
+          0.019223113742862657,
+          0.009998461030510504
+        ],
+        "runs": 194,
+        "suffix_mae": 0.02877971203771135,
+        "terminal_mae": 0.009998461030510504,
+        "terminal_rmse": 0.01831263021064836
+      }
+    },
+    "selected_by_development": "progress_prefix",
+    "verification": {
+      "artifact_bytes": 56664523,
+      "artifacts": 48,
+      "checks": {
+        "artifact_hash": 48,
+        "artifact_inventory": 1,
+        "artifact_size": 48,
+        "case_available": 1066,
+        "code_hash_binding": 4,
+        "config_binding": 34,
+        "corpus_hash": 1,
+        "development_selection": 1,
+        "ensemble_mean": 11376,
+        "full_curve_cross_partition": 1,
+        "manifest_binding": 1,
+        "model_context": 96,
+        "model_hash": 12,
+        "model_index_binding": 12,
+        "model_sample_replay": 72,
+        "model_seed_inventory": 4,
+        "prediction_values": 7584,
+        "receipt_context": 166848,
+        "receipt_hash": 7584,
+        "receipt_inventory": 32,
+        "receipt_label_separation": 7584,
+        "score_reproduction": 1212,
+        "source_cutoff": 1066,
+        "source_prefix": 8656,
+        "source_prefix_hash": 1066,
+        "source_truth": 15990,
+        "split_group": 1066,
+        "truth_inventory": 1,
+        "unique_artifact": 48
+      },
+      "failures_first_100": [],
+      "maximum_numeric_difference": 1.3877787807814457e-17,
+      "model_contexts": 12,
+      "prediction_query_values": 37920,
+      "prediction_receipts": 7584,
+      "reproduced_partition_scores": 8
+    }
+  },
+  "size": {
+    "diagnostics_seconds": 8.661901500017848,
+    "diagnostics_sha256": "b6660f3275422d6643ff869d9ac0f30dd0df501cfcefcc8b67d5f4ebe60b9601",
+    "fit_receipt_cpu_seconds": 11.811505000000002,
+    "git_head": "338b40a099684ff750744f8dbc32e3f66cec697b",
+    "groups": 23,
+    "manifest_sha256": "66f2658bf538f48dae7e2519a5ee16fbd423d0328c470a0456bc4fb813ae3293",
+    "max_training_step": 81919.0,
+    "paired_vs_progress_prefix": {
+      "extratrees_config": {
+        "endpoint": {
+          "descriptive_cluster_interval": [
+            0.013837218250728965,
+            0.01758186938414458
+          ],
+          "groups_improved": 23,
+          "mae_reduction": 0.015489541830502402
+        },
+        "five_queries": {
+          "descriptive_cluster_interval": [
+            -0.009789692314436714,
+            0.0011718102758895843
+          ],
+          "groups_improved": 10,
+          "mae_reduction": -0.004137470843475302
+        }
+      },
+      "extratrees_prefix": {
+        "endpoint": {
+          "descriptive_cluster_interval": [
+            0.008014525261916051,
+            0.013654713359166692
+          ],
+          "groups_improved": 23,
+          "mae_reduction": 0.01060720338444776
+        },
+        "five_queries": {
+          "descriptive_cluster_interval": [
+            -0.007001544350873247,
+            0.002877720336795517
+          ],
+          "groups_improved": 17,
+          "mae_reduction": -0.00162613954383178
+        }
+      },
+      "progress_config": {
+        "endpoint": {
+          "descriptive_cluster_interval": [
+            -0.008248877772692126,
+            -0.0059117624911710675
+          ],
+          "groups_improved": 1,
+          "mae_reduction": -0.007195182115624446
+        },
+        "five_queries": {
+          "descriptive_cluster_interval": [
+            -0.008201180354086884,
+            -0.0014550693018145903
+          ],
+          "groups_improved": 5,
+          "mae_reduction": -0.004907307911987374
+        }
+      }
+    },
+    "runs": {
+      "development": 260,
+      "test": 38,
+      "train": 768
+    },
+    "runtime_seconds": 15.164052083011484,
+    "scores": {
+      "extratrees_config": {
+        "by_training_horizon_support": {
+          "beyond": {
+            "hit_rates": {
+              "nats_per_token": [
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "threshold": 0.005
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "threshold": 0.01
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "threshold": 0.02
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "threshold": 0.05
+                }
+              ],
+              "relative_perplexity": [
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "threshold": 0.01
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "threshold": 0.02
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "threshold": 0.05
+                }
+              ]
+            },
+            "lineage_clusters": 5,
+            "logged_future_queries": 50,
+            "runs": 10,
+            "suffix_mae": 0.10515757363103388,
+            "terminal_mae": 0.21358403686434185,
+            "terminal_rmse": 0.22064578964271503
+          },
+          "within": {
+            "hit_rates": {
+              "nats_per_token": [
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "threshold": 0.005
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "threshold": 0.01
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "threshold": 0.02
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "threshold": 0.05
+                }
+              ],
+              "relative_perplexity": [
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "threshold": 0.01
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "threshold": 0.02
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "threshold": 0.05
+                }
+              ]
+            },
+            "lineage_clusters": 22,
+            "logged_future_queries": 140,
+            "runs": 28,
+            "suffix_mae": 0.12357137242102702,
+            "terminal_mae": 0.14458928235216786,
+            "terminal_rmse": 0.1451871096582679
+          }
+        },
+        "dev_endpoint_mae": 0.010680958107202106,
+        "endpoint_overestimates": 37,
+        "endpoint_p95_unweighted": 0.2519112120206602,
+        "hit_rates": {
+          "nats_per_token": [
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "threshold": 0.005
+            },
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "threshold": 0.01
+            },
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "threshold": 0.02
+            },
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "threshold": 0.05
+            }
+          ],
+          "relative_perplexity": [
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "threshold": 0.01
+            },
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "threshold": 0.02
+            },
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "threshold": 0.05
+            }
+          ]
+        },
+        "lineage_clusters": 23,
+        "logged_future_queries": 190,
+        "median_absolute_relative_perplexity_error": 0.15806337907239182,
+        "per_query_mae": [
+          0.09523232040068248,
+          0.09904520026894692,
+          0.13309529160371183,
+          0.1255200518351355,
+          0.15351266019180998
+        ],
+        "runs": 38,
+        "suffix_mae": 0.12128110486005733,
+        "terminal_mae": 0.15351266019180998,
+        "terminal_rmse": 0.15713111538171864
+      },
+      "extratrees_prefix": {
+        "by_training_horizon_support": {
+          "beyond": {
+            "hit_rates": {
+              "nats_per_token": [
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "threshold": 0.005
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "threshold": 0.01
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "threshold": 0.02
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "threshold": 0.05
+                }
+              ],
+              "relative_perplexity": [
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "threshold": 0.01
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "threshold": 0.02
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.1,
+                    "hits": 1,
+                    "raw_run_rate": 0.1,
+                    "runs": 10
+                  },
+                  "threshold": 0.05
+                }
+              ]
+            },
+            "lineage_clusters": 5,
+            "logged_future_queries": 50,
+            "runs": 10,
+            "suffix_mae": 0.10602936225303217,
+            "terminal_mae": 0.2154455317023202,
+            "terminal_rmse": 0.2228483189781814
+          },
+          "within": {
+            "hit_rates": {
+              "nats_per_token": [
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "threshold": 0.005
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "threshold": 0.01
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "threshold": 0.02
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "threshold": 0.05
+                }
+              ],
+              "relative_perplexity": [
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "threshold": 0.01
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "threshold": 0.02
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "threshold": 0.05
+                }
+              ]
+            },
+            "lineage_clusters": 22,
+            "logged_future_queries": 140,
+            "runs": 28,
+            "suffix_mae": 0.1263724754532584,
+            "terminal_mae": 0.13906175417435576,
+            "terminal_rmse": 0.1398949573329141
+          }
+        },
+        "dev_endpoint_mae": 0.010064078154973836,
+        "endpoint_overestimates": 37,
+        "endpoint_p95_unweighted": 0.25113377076958043,
+        "hit_rates": {
+          "nats_per_token": [
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "threshold": 0.005
+            },
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "threshold": 0.01
+            },
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "threshold": 0.02
+            },
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "threshold": 0.05
+            }
+          ],
+          "relative_perplexity": [
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "threshold": 0.01
+            },
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "threshold": 0.02
+            },
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.010869565217391304,
+                "hits": 1,
+                "raw_run_rate": 0.02631578947368421,
+                "runs": 38
+              },
+              "threshold": 0.05
+            }
+          ]
+        },
+        "lineage_clusters": 23,
+        "logged_future_queries": 190,
+        "median_absolute_relative_perplexity_error": 0.1498278286143941,
+        "per_query_mae": [
+          0.09052705446938765,
+          0.11066359758447752,
+          0.13578826900567273,
+          0.13335293799321105,
+          0.14863032174575536
+        ],
+        "runs": 38,
+        "suffix_mae": 0.12379243615970086,
+        "terminal_mae": 0.14863032174575536,
+        "terminal_rmse": 0.1529534308551313
+      },
+      "progress_config": {
+        "by_training_horizon_support": {
+          "beyond": {
+            "hit_rates": {
+              "nats_per_token": [
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "threshold": 0.005
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "threshold": 0.01
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "threshold": 0.02
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "threshold": 0.05
+                }
+              ],
+              "relative_perplexity": [
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "threshold": 0.01
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "threshold": 0.02
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "threshold": 0.05
+                }
+              ]
+            },
+            "lineage_clusters": 5,
+            "logged_future_queries": 50,
+            "runs": 10,
+            "suffix_mae": 0.14623440789967104,
+            "terminal_mae": 0.18948857822352064,
+            "terminal_rmse": 0.1932390804226623
+          },
+          "within": {
+            "hit_rates": {
+              "nats_per_token": [
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "threshold": 0.005
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "threshold": 0.01
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "threshold": 0.02
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "threshold": 0.05
+                }
+              ],
+              "relative_perplexity": [
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "threshold": 0.01
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "threshold": 0.02
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "threshold": 0.05
+                }
+              ]
+            },
+            "lineage_clusters": 22,
+            "logged_future_queries": 140,
+            "runs": 28,
+            "suffix_mae": 0.115935466514435,
+            "terminal_mae": 0.12194322415263632,
+            "terminal_rmse": 0.12255432048679911
+          }
+        },
+        "dev_endpoint_mae": 0.010697576951649445,
+        "endpoint_overestimates": 37,
+        "endpoint_p95_unweighted": 0.2210461453312154,
+        "hit_rates": {
+          "nats_per_token": [
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "threshold": 0.005
+            },
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "threshold": 0.01
+            },
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "threshold": 0.02
+            },
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "threshold": 0.05
+            }
+          ],
+          "relative_perplexity": [
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "threshold": 0.01
+            },
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "threshold": 0.02
+            },
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "threshold": 0.05
+            }
+          ]
+        },
+        "lineage_clusters": 23,
+        "logged_future_queries": 190,
+        "median_absolute_relative_perplexity_error": 0.1332908411917592,
+        "per_query_mae": [
+          0.1086449622041157,
+          0.11043895140913079,
+          0.1267180757222494,
+          0.1259264133765473,
+          0.13082793624568315
+        ],
+        "runs": 38,
+        "suffix_mae": 0.12051126779154527,
+        "terminal_mae": 0.13082793624568315,
+        "terminal_rmse": 0.1341755479212863
+      },
+      "progress_prefix": {
+        "by_training_horizon_support": {
+          "beyond": {
+            "hit_rates": {
+              "nats_per_token": [
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "threshold": 0.005
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "threshold": 0.01
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "threshold": 0.02
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "threshold": 0.05
+                }
+              ],
+              "relative_perplexity": [
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "threshold": 0.01
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "threshold": 0.02
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 10
+                  },
+                  "threshold": 0.05
+                }
+              ]
+            },
+            "lineage_clusters": 5,
+            "logged_future_queries": 50,
+            "runs": 10,
+            "suffix_mae": 0.14467612620011433,
+            "terminal_mae": 0.19149271071267565,
+            "terminal_rmse": 0.19554603248824295
+          },
+          "within": {
+            "hit_rates": {
+              "nats_per_token": [
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "threshold": 0.005
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "threshold": 0.01
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "threshold": 0.02
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "threshold": 0.05
+                }
+              ],
+              "relative_perplexity": [
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "threshold": 0.01
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "threshold": 0.02
+                },
+                {
+                  "all_logged_future_queries": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "endpoint": {
+                    "cluster_balanced_rate": 0.0,
+                    "hits": 0,
+                    "raw_run_rate": 0.0,
+                    "runs": 28
+                  },
+                  "threshold": 0.05
+                }
+              ]
+            },
+            "lineage_clusters": 22,
+            "logged_future_queries": 140,
+            "runs": 28,
+            "suffix_mae": 0.12200408687564841,
+            "terminal_mae": 0.13013169126168103,
+            "terminal_rmse": 0.13067193769465324
+          }
+        },
+        "dev_endpoint_mae": 0.009597167818168299,
+        "endpoint_overestimates": 37,
+        "endpoint_p95_unweighted": 0.2161523999558342,
+        "hit_rates": {
+          "nats_per_token": [
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "threshold": 0.005
+            },
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "threshold": 0.01
+            },
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "threshold": 0.02
+            },
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "threshold": 0.05
+            }
+          ],
+          "relative_perplexity": [
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "threshold": 0.01
+            },
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "threshold": 0.02
+            },
+            {
+              "all_logged_future_queries": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "endpoint": {
+                "cluster_balanced_rate": 0.0,
+                "hits": 0,
+                "raw_run_rate": 0.0,
+                "runs": 38
+              },
+              "threshold": 0.05
+            }
+          ]
+        },
+        "lineage_clusters": 23,
+        "logged_future_queries": 190,
+        "median_absolute_relative_perplexity_error": 0.1420539838457054,
+        "per_query_mae": [
+          0.09611395362481477,
+          0.11795391731749617,
+          0.14210669010092902,
+          0.13289519911311562,
+          0.1380231183613076
+        ],
+        "runs": 38,
+        "suffix_mae": 0.12541857570353263,
+        "terminal_mae": 0.1380231183613076,
+        "terminal_rmse": 0.1407922732958271
+      }
+    },
+    "selected_by_development": "progress_prefix",
+    "verification": {
+      "artifact_bytes": 64417142,
+      "artifacts": 48,
+      "checks": {
+        "artifact_hash": 48,
+        "artifact_inventory": 1,
+        "artifact_size": 48,
+        "case_available": 1066,
+        "code_hash_binding": 4,
+        "config_binding": 34,
+        "corpus_hash": 1,
+        "development_selection": 1,
+        "ensemble_mean": 7152,
+        "full_curve_cross_partition": 1,
+        "manifest_binding": 1,
+        "model_context": 96,
+        "model_hash": 12,
+        "model_index_binding": 12,
+        "model_sample_replay": 72,
+        "model_seed_inventory": 4,
+        "prediction_values": 4768,
+        "receipt_context": 104896,
+        "receipt_hash": 4768,
+        "receipt_inventory": 32,
+        "receipt_label_separation": 4768,
+        "score_reproduction": 888,
+        "source_cutoff": 1066,
+        "source_prefix": 8656,
+        "source_prefix_hash": 1066,
+        "source_truth": 15990,
+        "split_group": 1066,
+        "truth_inventory": 1,
+        "unique_artifact": 48
+      },
+      "failures_first_100": [],
+      "maximum_numeric_difference": 4.440892098500626e-16,
+      "model_contexts": 12,
+      "prediction_query_values": 23840,
+      "prediction_receipts": 4768,
+      "reproduced_partition_scores": 8
+    }
+  }
+}

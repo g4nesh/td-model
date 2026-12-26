@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--tag", help="Defaults to the committed latest artifact snapshot")
+    parser.add_argument("--tag", help="Restore only this tag. The default restores the base and its supplements.")
     parser.add_argument("--skip-install", action="store_true", help="Use an already configured .venv")
     args = parser.parse_args()
     if sys.version_info < (3, 11):
@@ -41,8 +41,11 @@ def main():
         venv.EnvBuilder(with_pip=True).create(ROOT / ".venv")
     if not args.skip_install:
         subprocess.run([str(python), "-m", "pip", "install", "-e", ".[ingest,test,train,sync]"], cwd=ROOT, check=True)
-    subprocess.run([str(python), str(ROOT / "scripts" / "experiment_archive.py"), "restore", "--tag", tag], cwd=ROOT, check=True)
-    print("\nAll archived data and experiment outputs are now verified in:", ROOT)
+    tags = [tag] if args.tag else [tag, *latest.get("supplements", [])]
+    for snapshot in tags:
+        subprocess.run([str(python), str(ROOT / "scripts" / "experiment_archive.py"), "restore",
+                        "--tag", snapshot], cwd=ROOT, check=True)
+    print("\nVerified requested snapshots in", ROOT, tags)
     print("Read AGENTS.md and docs/local-handoff.md before continuing the GPU study.")
     print("SSH key available on this machine:", (Path.home() / ".ssh" / "id_ed25519").is_file())
 

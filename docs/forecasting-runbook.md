@@ -18,6 +18,20 @@ Models share the same training query rows within a panel. Preprocessing is fitte
 
 Increasing the prefix changes the remaining training query grid and can change the selected architecture. Therefore cross-prefix curves compare pipelines; they do not isolate the effect of extra observations. Matched tree and MLP controls within a panel provide the more direct history comparison.
 
+## December 26 follow-up
+
+The [forecast pilot](../reports/forecasting-pilot-2026-12-26/README.md) adds
+two optional ExtraTrees variants. `progress_config` uses the recipe and
+known query timing, including the ratio of query step to supplied horizon.
+`progress_prefix` also uses the existing fixed early observations. The
+original configurations still use their original feature sets.
+
+The optional `largest_parameter_count` split holds out every eligible run at
+the largest size, reserves `development_share_of_smaller` of remaining groups
+for development by seeded hash and trains on the rest. It requires a full
+uncapped cohort with known sizes and refuses mixed-size lineage groups.
+See the [reproduction commands](../reports/forecasting-pilot-2026-12-26/reproduce.md).
+
 ## Configurations and commands
 
 Use the existing Python 3.11+ project environment with the dependencies in [the main runbook](experiment-runbook.md). These commands fit CPU forecasting models and use a cooperative wall-time cap checked before each fit. One native fit may overrun the cap. They do not launch a base-model training job. Choose a fresh output directory for each invocation.

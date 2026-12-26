@@ -29,6 +29,11 @@ project dependencies, and restores the base tag followed by the supplements
 in `catalog/artifact_snapshots/latest.json`. An explicit `--tag` restores only
 the named snapshot. The [December 26 supplement](https://github.com/g4nesh/td-model/releases/tag/forecasting-pilot-2026-12-26)
 adds 123 files (121,577,609 raw bytes) for the paired and Marin replays.
+The [prospective horizon supplement](https://github.com/g4nesh/td-model/releases/tag/horizon-pilot-2026-12-26)
+adds 850 files (485,139,037 raw bytes), including the two prospective panels,
+portable model, all 268 checkpoints, and retrospective scale-transfer work.
+See the [replay and audit commands](../reports/horizon-pilot-2026-12-26/README.md)
+after restoring the entire chain.
 Use `--skip-install` when the existing environment is already configured. No
 tokens are embedded in code or archive URLs.
 

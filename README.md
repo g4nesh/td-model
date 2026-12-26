@@ -2,7 +2,9 @@
 
 Research toward a reusable model that forecasts future training trajectories and final metrics from a training recipe and optional early observations. The primary goal, clarified on November 22, is accurate long-horizon forecasting across training conditions, so selected exploratory measurements can be predicted without executing the full run. Intervention selection is a possible downstream application.
 
-**Status:** fixed-prefix, multi-horizon forecasting is implemented and has completed a retrospective baseline screen on 2,235 eligible NCPL trajectories. The original screen and a supplementary configuration-only MLP control contain 174 completed fits, excluding 18 profiling fits. Saved predictors can also forecast explicitly supplied future steps from prefix-only records. These results concern observed endpoints on two source-specific targets; they do not establish a universal training simulator, calibrated uncertainty, novel forecasting methods or training-compute savings. See the [results](reports/forecasting-baselines-2026-11-22/README.md) and [interpretation](reports/forecasting-baselines-2026-11-22/interpretation.md).
+**Latest experiment** · We froze forecasts after 5% of training and finished 120 new target runs on two A100s. On 40 fresh 1,200-step runs the preselected blend reduced trajectory MAE by 21.4% versus the cumulative learning-rate anchor. It stayed within 5% relative byte perplexity at every measured future point on 29 runs. The [report, offline explorers and standalone predictor](reports/horizon-pilot-2026-12-26/README.md) cover the high-rate failure, matched optimizer-state tests and separate public model-size diagnostics.
+
+**Earlier baseline screen** · Fixed-prefix, multi-horizon forecasting is implemented and has completed a retrospective baseline screen on 2,235 eligible NCPL trajectories. The original screen and a supplementary configuration-only MLP control contain 174 completed fits, excluding 18 profiling fits. Saved predictors can also forecast explicitly supplied future steps from prefix-only records. These results concern observed endpoints on two source-specific targets; they do not establish a universal training simulator, calibrated uncertainty, novel forecasting methods or training-compute savings. See the [results](reports/forecasting-baselines-2026-11-22/README.md) and [interpretation](reports/forecasting-baselines-2026-11-22/interpretation.md).
 
 Earlier public-data regression, deterministic CPU checks, and a 48-parent/288-branch RTX 4090 intervention study are preserved. In that GPU study, the validation-selected predictor matched the training-selected constant 2x learning-rate action across all held-out cohorts; it showed no advantage over that baseline.
 
@@ -21,6 +23,7 @@ See the [November 22 forecasting research and experiment proposal](reports/forec
 
 ## Start here
 
+- [Single-cutoff forecasts at 400, 800 and 1,200 steps](reports/horizon-pilot-2026-12-26/README.md) and [Marin model-size transfer](reports/horizon-pilot-2026-12-26/marin.md)
 - [Two-A100 trajectory and internal state experiment](reports/trajectory-gpu-2026-12-26/README.md) and [reproduction guide](docs/trajectory-gpu-pilot.md)
 - [December 26 forecast pilot, offline replay and unseen-size stress test](reports/forecasting-pilot-2026-12-26/README.md)
 - [Implemented forecasting commands and artifact contract](docs/forecasting-runbook.md)

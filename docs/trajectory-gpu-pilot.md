@@ -121,3 +121,16 @@ retrospective experiment.
   lookup composition, monotone clocks and direction of held-seed swaps in a
   separate audit. The generic metrics evaluator by itself does not certify
   these. No measured compute savings are implied by an accurate forecast.
+
+To audit the fitted models on the original GPU image, use the saved weights
+from a trusted collection. Run this once after the fitting script.
+
+```sh
+CUDA_VISIBLE_DEVICES=0 .venv/bin/python -m scripts.replay_trajectory_weights "$R"
+```
+
+The replay rebuilds transforms from the training fold. It strips the held
+runs' future vectors before passing the inputs to each loaded predictor
+and compares predictions, progress and gates to the saved values. The
+audit wrapper has access to outcomes for verification. This is an
+inference check, not a prospective blind trial.

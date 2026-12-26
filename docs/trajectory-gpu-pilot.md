@@ -134,3 +134,35 @@ runs' future vectors before passing the inputs to each loaded predictor
 and compares predictions, progress and gates to the saved values. The
 audit wrapper has access to outcomes for verification. This is an
 inference check, not a prospective blind trial.
+
+The exploratory breakdown by horizon can be recreated using the command
+below. It was added after inspecting the paired diagnostic. Its 19 intervals
+are descriptive and unadjusted for examining multiple queries.
+
+```sh
+.venv/bin/python -m scripts.trajectory_gap_profile "$R/gaps" "$R/gap-by-horizon.csv"
+```
+
+## Follow-up after seeing the primary errors
+
+This exploratory follow-up reuses the same 192 runs and four held-recipe
+folds. Its primary comparison is against the unmodified historical mean.
+Use the original pilot directory as `R`. The two runs that share a prefix
+always stay together.
+
+```sh
+S=runs/trajectory-residual-2026-12-26
+CUDA_VISIBLE_DEVICES=0 .venv/bin/python -m tdmodel.trajectory_residual "$R" "$S" --device cuda
+.venv/bin/python scripts/verify_trajectory_residual.py "$R" "$S"
+```
+
+For every training row, take four references at the same peak rate, duration
+and schedule from the other two training decays. For each held row take six
+references from all three training decays. Subtract the reference mean from
+the early features and, during training only, from the 19 future losses.
+Fit a separate linear correction at each horizon using no-intercept ridge,
+with the same fixed penalty per row and RMS block scaling as the seed-gap
+diagnostic. Add these corrections to the held row's historical reference
+curve. Exclude the redundant token-loss mean. A separate NumPy check verifies
+the donor sets, model equations, reference predictions and every corrected
+prediction. The scorer and verifier see the held labels for evaluation.

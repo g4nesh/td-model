@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "stage": "F1_retrospective_development",
+  "cohorts": ["ncpl-marin"],
+  "prefix_fractions": [0.05],
+  "query_fractions": [0.1, 0.25, 0.5, 0.75, 1.0],
+  "common_eligibility_prefix": 0.05,
+  "minimum_prefix_points": 2,
+  "split_seed": 20261122,
+  "split_strategy": "largest_parameter_count",
+  "development_share_of_smaller": 0.25,
+  "minimum_partition_groups": 8,
+  "models": ["extratrees_config", "extratrees_prefix", "progress_config", "progress_prefix"],
+  "model_seeds": [17, 29, 43],
+  "wall_seconds_cap": 300,
+  "bootstrap_draws": 2000,
+  "maximum_records_per_cohort": null,
+  "selection": "development_group_balanced_terminal_mae_then_inference_time_then_id",
+  "target": "last_observed_curve_value_at_supplied_observed_horizon",
+  "claims": "Exploratory stress test on all eligible 1.2B Marin runs, with only smaller models in fitting and development. Includes changes in horizon and recipe mix. Outcomes previously exposed."
+}

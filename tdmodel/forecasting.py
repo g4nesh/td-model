@@ -68,6 +68,24 @@ def split_groups(records, seed, train_fraction, development_fraction):
             for i, group in enumerate(groups)}
 
 
+def largest_size_split(records, seed, development_share):
+    """Hold out the largest parameter count. Refuse mixed-size or ambiguous groups."""
+    sizes = {}
+    for row in records:
+        size = row["model"].get("parameter_count")
+        if type(size) is not int or size <= 0:
+            raise ValueError("Size holdout requires known positive integer parameter counts")
+        if sizes.setdefault(row["group_id"], size) != size:
+            raise ValueError("Mixed-size lineage would contaminate the size panel")
+    if len(set(sizes.values())) < 2:
+        raise ValueError("Size holdout requires at least two model sizes")
+    largest = max(sizes.values())
+    smaller = sorted((g for g in sizes if sizes[g] < largest), key=lambda g: digest([seed, g]))
+    development = set(smaller[:int(len(smaller) * development_share)])
+    return {g: "test" if n == largest else "development" if g in development else "train"
+            for g, n in sizes.items()}
+
+
 def blind(cases):
     return [replace(case, truth=()) for case in cases]
 
@@ -142,7 +160,13 @@ def _receipt(case, values, model, model_sha, manifest_sha):
 def _check_config(config):
     if config.get("schema_version") != 1 or config.get("stage") != "F1_retrospective_development":
         raise ValueError("Expected a version-1 F1 development configuration")
-    if not 0 < config["train_fraction"] < 1 or not 0 < config["development_fraction"] < 1 - config["train_fraction"]:
+    strategy = config.get("split_strategy", "group_hash")
+    if strategy == "largest_parameter_count":
+        if config["maximum_records_per_cohort"] is not None or not 0 < config["development_share_of_smaller"] < 1:
+            raise ValueError("Size holdout needs the full cohort and a development share of smaller groups")
+    elif strategy != "group_hash":
+        raise ValueError("Unknown forecasting split strategy")
+    elif not 0 < config["train_fraction"] < 1 or not 0 < config["development_fraction"] < 1 - config["train_fraction"]:
         raise ValueError("Invalid partition fractions")
     if any(not 0 <= p < 1 for p in config["prefix_fractions"]):
         raise ValueError("Invalid prefix fractions")
@@ -193,7 +217,10 @@ def run_experiment(records_path, output, config):
                 if count >= limit:
                     break
             eligible = [r for r in eligible if r["group_id"] in set(chosen)]
-        assignments = split_groups(eligible, config["split_seed"], config["train_fraction"], config["development_fraction"])
+        if config.get("split_strategy") == "largest_parameter_count":
+            assignments = largest_size_split(eligible, config["split_seed"], config["development_share_of_smaller"])
+        else:
+            assignments = split_groups(eligible, config["split_seed"], config["train_fraction"], config["development_fraction"])
         prepared[cohort] = (eligible, assignments)
         manifest["cohorts"][cohort] = {"source_rows": len(records), "eligible_rows": len(eligible),
                                       "prefix_point_availability": dict(unavailable),

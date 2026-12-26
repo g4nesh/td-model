@@ -2,6 +2,7 @@
 import json
 
 import numpy as np
+import pytest
 
 from tdmodel import forecasting
 from tdmodel.forecasting_data import COHORT_METRICS
@@ -112,3 +113,16 @@ def test_runner_retains_invalid_and_partial_seed_attempts_without_selecting_them
     assert sum(attempt["status"] == "failed" for attempt in summary["attempts"]) == 2
     assert not list(output.rglob("extratrees_prefix-ensemble-*-predictions.jsonl"))
     assert list(output.rglob("extratrees_prefix-17-test-predictions.jsonl"))
+
+
+def test_size_holdout_is_invariant_to_order_and_excludes_entire_largest_scale():
+    rows = [{"group_id": i, "model": {"parameter_count": 100 if i < 8 else 200}}
+            for i in range(10)]
+    split = forecasting.largest_size_split(rows, 23, .25)
+    assert split == forecasting.largest_size_split(list(reversed(rows)) + [rows[0]], 23, .25)
+    assert {i for i in split if split[i] == "test"} == {8, 9}
+    assert list(split.values()).count("development") == 2
+    with pytest.raises(ValueError, match="Mixed-size"):
+        forecasting.largest_size_split(rows + [dict(rows[-1], group_id=0)], 23, .25)
+    with pytest.raises(ValueError, match="known positive"):
+        forecasting.largest_size_split(rows + [{"group_id": 10, "model": {}}], 23, .25)

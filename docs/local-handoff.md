@@ -34,6 +34,12 @@ adds 850 files (485,139,037 raw bytes), including the two prospective panels,
 portable model, all 268 checkpoints, and retrospective scale-transfer work.
 See the [replay and audit commands](../reports/horizon-pilot-2026-12-26/README.md)
 after restoring the entire chain.
+The [architecture and size supplement](https://github.com/g4nesh/td-model/releases/tag/architecture-study-2026-12-26)
+adds 530 files (2,251,120,724 raw bytes), including all 184 checkpoints and
+the preliminary and corrected plans. Keep the preceding supplements for the
+frozen predictor, training histories and text. Use the [offline replay and
+verification commands](architecture-study.md) after restoration. The original
+two-A100 trajectory pod was stopped after the data were verified locally.
 Use `--skip-install` when the existing environment is already configured. No
 tokens are embedded in code or archive URLs.
 

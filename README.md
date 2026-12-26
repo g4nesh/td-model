@@ -2,7 +2,9 @@
 
 Research toward a reusable model that forecasts future training trajectories and final metrics from a training recipe and optional early observations. The primary goal, clarified on November 22, is accurate long-horizon forecasting across training conditions, so selected exploratory measurements can be predicted without executing the full run. Intervention selection is a possible downstream application.
 
-**Latest experiment** · We froze forecasts after 5% of training and finished 120 new target runs on two A100s. On 40 fresh 1,200-step runs the preselected blend reduced trajectory MAE by 21.4% versus the cumulative learning-rate anchor. It stayed within 5% relative byte perplexity at every measured future point on 29 runs. The [report, offline explorers and standalone predictor](reports/horizon-pilot-2026-12-26/README.md) cover the high-rate failure, matched optimizer-state tests and separate public model-size diagnostics.
+**Latest experiment** · We tested one forecast per run on an unseen GRU architecture and a 13.8× larger size. The frozen blend missed the 5% final-perplexity goal on all 48 changed-model runs. Interpolating three completed reference curves per new model and schedule hit 44 of 48 endpoints and 13 of 48 whole curves. The [report and interactive replay](reports/architecture-study-2026-12-26/README.md) show where the large GRU diverged across seeds and why the timing of the loss drop matters.
+
+**Longer training horizons** · We froze forecasts after 5% of training and finished 120 new target runs on two A100s. On 40 fresh 1,200-step runs the preselected blend reduced trajectory MAE by 21.4% versus the cumulative learning-rate anchor. It stayed within 5% relative byte perplexity at every measured future point on 29 runs. The [report, offline explorers and standalone predictor](reports/horizon-pilot-2026-12-26/README.md) cover the high-rate failure, matched optimizer-state tests and separate public model-size diagnostics.
 
 **Earlier baseline screen** · Fixed-prefix, multi-horizon forecasting is implemented and has completed a retrospective baseline screen on 2,235 eligible NCPL trajectories. The original screen and a supplementary configuration-only MLP control contain 174 completed fits, excluding 18 profiling fits. Saved predictors can also forecast explicitly supplied future steps from prefix-only records. These results concern observed endpoints on two source-specific targets; they do not establish a universal training simulator, calibrated uncertainty, novel forecasting methods or training-compute savings. See the [results](reports/forecasting-baselines-2026-11-22/README.md) and [interpretation](reports/forecasting-baselines-2026-11-22/interpretation.md).
 
@@ -23,6 +25,7 @@ See the [November 22 forecasting research and experiment proposal](reports/forec
 
 ## Start here
 
+- [Architecture and size transfer on 64 targets](reports/architecture-study-2026-12-26/README.md) and [reproduction guide](docs/architecture-study.md)
 - [Single-cutoff forecasts at 400, 800 and 1,200 steps](reports/horizon-pilot-2026-12-26/README.md) and [Marin model-size transfer](reports/horizon-pilot-2026-12-26/marin.md)
 - [Two-A100 trajectory and internal state experiment](reports/trajectory-gpu-2026-12-26/README.md) and [reproduction guide](docs/trajectory-gpu-pilot.md)
 - [December 26 forecast pilot, offline replay and unseen-size stress test](reports/forecasting-pilot-2026-12-26/README.md)

@@ -1,0 +1,76 @@
+scope,method,information,runs,trajectory_mae,endpoint_mae,endpoint_signed_bias,endpoint_hits_5pct,whole_curve_hits_5pct
+cell:gru_large,anchor,Frozen small Transformer,16,0.2645145620739581,0.3506069289295487,0.3506069289295487,0,0
+cell:gru_large,anchor_600,Frozen small Transformer,16,0.26450479873417265,0.3498102511405385,0.3498102511405385,0,0
+cell:gru_large,blend,Frozen small Transformer,16,0.25596344885954964,0.2993515931275966,0.2993515931275966,0,0
+cell:gru_large,donor_curve,Three matched calibration runs,16,0.05658343751889788,0.03333642110711704,0.005230846037572789,12,0
+cell:gru_large,donor_middle_residual,One matched calibration run,16,0.10160569576382734,0.07213553639388165,-0.06780667464220519,5,0
+cell:gru_large,donor_prefix_drop,Three matched calibration runs,16,0.07930382224319733,0.052074365568115816,-0.010515919599769191,6,0
+cell:gru_large,donor_schedule_difference,Three opposite-schedule calibration runs,16,0.08469248204009674,0.09291789377641518,0.005230846037572789,3,0
+cell:gru_large,donor_three_residual,Three matched calibration runs,16,0.05802557049986051,0.0356324754351347,0.00297587453640924,14,0
+cell:gru_large,law_schedule_power,Frozen small Transformer,16,0.2563313549667153,0.24809625732564455,0.24809625732564455,0,0
+cell:gru_large,time_interp,Frozen small Transformer,16,0.3005374919978153,0.43386087693090797,0.43386087693090797,0,0
+cell:gru_large,zero_normalized_drop,Small Transformer history only,16,0.43006029704228155,0.27678357348904553,-0.027307442544777738,0,0
+cell:gru_large,zero_plan_interp,Small Transformer history only,16,0.2595178996741769,0.33423025560021885,0.33423025560021885,0,0
+cell:gru_large,zero_plan_nearest,Small Transformer history only,16,0.2586225071570914,0.33389608122186426,0.33389608122186426,0,0
+cell:gru_large,zero_prefix_ridge,Small Transformer history only,16,0.23599652894958673,0.24310930448436582,0.24310930448436582,0,0
+cell:gru_large,zero_progress_align,Small Transformer history only,16,0.2739064136969119,0.27855366940448334,0.27855366940448334,0,0
+cell:gru_small,anchor,Frozen small Transformer,16,0.19714562371671304,0.27711286151395365,0.27711286151395365,0,0
+cell:gru_small,anchor_600,Frozen small Transformer,16,0.19627600422746574,0.27631618372494343,0.27631618372494343,0,0
+cell:gru_small,blend,Frozen small Transformer,16,0.19593911832092442,0.2735372047454793,0.2735372047454793,0,0
+cell:gru_small,donor_curve,Three matched calibration runs,16,0.032809143671222445,0.013662496445100702,0.008402991904435775,16,2
+cell:gru_small,donor_middle_residual,One matched calibration run,16,0.07612728037493224,0.05355298373129774,-0.03530449095153804,9,2
+cell:gru_small,donor_prefix_drop,Three matched calibration runs,16,0.09131228868785517,0.07312574975872035,-0.001277530406966182,2,0
+cell:gru_small,donor_schedule_difference,Three opposite-schedule calibration runs,16,0.06466458249817757,0.09347104543783441,0.008402991904435997,3,0
+cell:gru_small,donor_three_residual,Three matched calibration runs,16,0.03920251987579632,0.02131574099068459,0.006148020403272364,14,4
+cell:gru_small,law_schedule_power,Frozen small Transformer,16,0.19535126591891958,0.269961547977005,0.269961547977005,0,0
+cell:gru_small,time_interp,Frozen small Transformer,16,0.2346557322690119,0.3603668095153129,0.3603668095153129,0,0
+cell:gru_small,zero_normalized_drop,Small Transformer history only,16,0.1893126257155727,0.2610088306252515,0.2610088306252515,0,0
+cell:gru_small,zero_plan_interp,Small Transformer history only,16,0.19066103576248086,0.2607361881846238,0.2607361881846238,0,0
+cell:gru_small,zero_plan_nearest,Small Transformer history only,16,0.1903017422604206,0.2604020138062692,0.2604020138062692,0,0
+cell:gru_small,zero_prefix_ridge,Small Transformer history only,16,0.19173433522186797,0.2684728453590018,0.2684728453590018,0,0
+cell:gru_small,zero_progress_align,Small Transformer history only,16,0.1926945101145593,0.26464934601135465,0.26464934601135465,0,0
+cell:transformer_large,anchor,Frozen small Transformer,16,0.2432085108282395,0.28999600128815695,0.28999600128815695,0,0
+cell:transformer_large,anchor_600,Frozen small Transformer,16,0.24154287114495349,0.28919932349914673,0.28919932349914673,0,0
+cell:transformer_large,blend,Frozen small Transformer,16,0.18450815887256453,0.23874066946612474,0.23874066946612474,0,0
+cell:transformer_large,donor_curve,Three matched calibration runs,16,0.019795489621526063,0.01774981006124393,0.005618052638871551,16,11
+cell:transformer_large,donor_middle_residual,One matched calibration run,16,0.04787476062964877,0.04849039608228373,-0.04564436386311049,10,0
+cell:transformer_large,donor_prefix_drop,Three matched calibration runs,16,0.029716186069674955,0.026901669152588986,-0.0004369847188286091,14,9
+cell:transformer_large,donor_schedule_difference,Three opposite-schedule calibration runs,16,0.022727209152735878,0.032801724406087585,0.005618052638871551,13,9
+cell:transformer_large,donor_three_residual,Three matched calibration runs,16,0.019776420053702292,0.015003152145735221,0.003363081137708057,16,11
+cell:transformer_large,law_schedule_power,Frozen small Transformer,16,0.1258581926576671,0.18748533764409253,0.18748533764409253,0,0
+cell:transformer_large,time_interp,Frozen small Transformer,16,0.27381126580557724,0.3732499492895162,0.3732499492895162,0,0
+cell:transformer_large,zero_normalized_drop,Small Transformer history only,16,0.35338341993165817,0.28858675383374055,-0.28858675383374055,2,0
+cell:transformer_large,zero_plan_interp,Small Transformer history only,16,0.2367583567769007,0.2736193279588271,0.2736193279588271,0,0
+cell:transformer_large,zero_plan_nearest,Small Transformer history only,16,0.23681134710010932,0.2732851535804725,0.2732851535804725,0,0
+cell:transformer_large,zero_prefix_ridge,Small Transformer history only,16,0.11291658756342587,0.06985650337297059,0.04416690041204949,4,0
+cell:transformer_large,zero_progress_align,Small Transformer history only,16,0.13777395333731665,0.21217104998603264,0.21217104998603264,0,0
+cell:transformer_small,anchor,Frozen small Transformer,16,0.013559212691469839,0.021744324377294233,0.0192126737682633,13,13
+cell:transformer_small,anchor_600,Frozen small Transformer,16,0.014550037829315644,0.021307860746981544,0.018415995979253086,13,11
+cell:transformer_small,blend,Frozen small Transformer,16,0.01468765038331977,0.01751425464706355,0.007819300330472595,14,10
+cell:transformer_small,donor_curve,Three matched calibration runs,16,0.018062779604721253,0.013034665743322127,-0.004031556741205478,16,2
+cell:transformer_small,donor_middle_residual,One matched calibration run,16,0.01768925377529886,0.0179373786213069,-0.017379625243782948,16,6
+cell:transformer_small,donor_prefix_drop,Three matched calibration runs,16,0.08059583822309131,0.07596585293601146,-0.036335866186854776,6,0
+cell:transformer_small,donor_schedule_difference,Three opposite-schedule calibration runs,16,0.018210009197621273,0.014161102532463055,-0.004031556741205533,16,2
+cell:transformer_small,donor_three_residual,Three matched calibration runs,16,0.026292736307282506,0.019515404710202577,-0.006286528242369027,16,8
+cell:transformer_small,law_schedule_power,Frozen small Transformer,16,0.021821436097246096,0.02499637594062079,-0.0035740731073181375,15,11
+cell:transformer_small,time_interp,Frozen small Transformer,16,0.05248015073501115,0.10246662176962257,0.10246662176962257,0,0
+cell:transformer_small,zero_normalized_drop,Small Transformer history only,16,0.040005580474374504,0.03960706564679195,0.03084298642480271,10,6
+cell:transformer_small,zero_plan_interp,Small Transformer history only,16,0.010263115242063043,0.008830629042517801,0.0028360004389334503,16,14
+cell:transformer_small,zero_plan_nearest,Small Transformer history only,16,0.010616539585834694,0.00872486919953852,0.00250182606057886,16,14
+cell:transformer_small,zero_prefix_ridge,Small Transformer history only,16,0.01227208950878634,0.014013287217265358,0.006604398298367398,16,14
+cell:transformer_small,zero_progress_align,Small Transformer history only,16,0.01633789607994378,0.010785884821091496,0.002233704365006528,16,8
+three_transfer_cells,anchor,Frozen small Transformer,48,0.23495623220630354,0.3059052639105531,0.3059052639105531,0,0
+three_transfer_cells,anchor_600,Frozen small Transformer,48,0.23410789136886395,0.30510858612154285,0.30510858612154285,0,0
+three_transfer_cells,blend,Frozen small Transformer,48,0.21213690868434623,0.2705431557797336,0.2705431557797336,0,0
+three_transfer_cells,donor_curve,Three matched calibration runs,48,0.03639602360388214,0.021582909204487227,0.0064172968602933715,44,13
+three_transfer_cells,donor_middle_residual,One matched calibration run,48,0.07520257892280278,0.05805963873582104,-0.04958517648561791,24,2
+three_transfer_cells,donor_prefix_drop,Three matched calibration runs,48,0.06677743233357583,0.05070059482647505,-0.004076811575187994,22,9
+three_transfer_cells,donor_schedule_difference,Three opposite-schedule calibration runs,48,0.05736142456367005,0.07306355454011239,0.006417296860293446,19,9
+three_transfer_cells,donor_three_residual,Three matched calibration runs,48,0.039001503476453044,0.023983789523851506,0.004162325359129887,44,15
+three_transfer_cells,law_schedule_power,Frozen small Transformer,48,0.19251360451443394,0.23518104764891404,0.23518104764891404,0,0
+three_transfer_cells,time_interp,Frozen small Transformer,48,0.2696681633574682,0.38915921191191233,0.38915921191191233,0,0
+three_transfer_cells,zero_normalized_drop,Small Transformer history only,48,0.3242521142298374,0.2754597193160125,-0.018295121917755588,2,0
+three_transfer_cells,zero_plan_interp,Small Transformer history only,48,0.22897909740451947,0.28952859058122327,0.28952859058122327,0,0
+three_transfer_cells,zero_plan_nearest,Small Transformer history only,48,0.2285785321725404,0.2891944162028686,0.2891944162028686,0,0
+three_transfer_cells,zero_prefix_ridge,Small Transformer history only,48,0.1802158172449602,0.19381288440544608,0.18524968341847237,4,0
+three_transfer_cells,zero_progress_align,Small Transformer history only,48,0.20145829238292923,0.2517913551339569,0.2517913551339569,0,0

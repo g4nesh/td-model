@@ -1,0 +1,544 @@
+{
+  "audit_script_sha256": "5d9d640fceda563fc49631cf17b37974979ab4e3b74e2cab694f272033dc6b4f",
+  "limitations": [
+    "No predictive model refitting; validation is conditional on the frozen source and saved training provenance.",
+    "Outcomes were previously exposed; this is retrospective development, not new confirmation.",
+    "Size, duration and recipe shifts remain entangled. Scaling coefficients need not be physically identified.",
+    "Development selects among the four new methods only; archived controls remain comparators."
+  ],
+  "panels": {
+    "familiar": {
+      "case_counts": {
+        "development": 280,
+        "test": 194,
+        "train": 592
+      },
+      "checks": [
+        "exact archived membership and query/label reconstruction",
+        "disjoint conservative groups and size boundary",
+        "training-only saved examples, vocabulary, standardization and masks",
+        "artifact hashes and independently reloadable classes",
+        "future-empty and future-poisoned predictions identical",
+        "independent formula and metric reproduction",
+        "exact archived controls and development-only selection"
+      ],
+      "indexed_artifacts": 10,
+      "lowest_development_mae_including_archived": "archived_progress_prefix",
+      "maximum_independent_formula_difference": 8.881784197001252e-16,
+      "maximum_reload_difference": 0.0,
+      "models_reloaded": 4,
+      "prediction_rows_checked": 3792,
+      "scaling_fit": {
+        "converged": true,
+        "evaluations": 40,
+        "message": "`ftol` termination condition is satisfied."
+      },
+      "selected_by_development": "smaller_normalized_drop",
+      "size_support": {
+        "development": [
+          134513152.0,
+          302433024.0,
+          537461760.0,
+          1208845824.0
+        ],
+        "test": [
+          134513152.0,
+          302433024.0,
+          537461760.0,
+          1208845824.0
+        ],
+        "train": [
+          134513152.0,
+          302433024.0,
+          537461760.0,
+          1208845824.0
+        ]
+      },
+      "status": "verified",
+      "test_metrics": {
+        "archived_extratrees_config": {
+          "endpoint_mae": 0.012976880798284606,
+          "five_query_mae": 0.02904589201054933,
+          "groups": 121,
+          "per_query_mae": [
+            0.03970149688703402,
+            0.04212939491198983,
+            0.0299540521185612,
+            0.020467635336876972,
+            0.012976880798284606
+          ],
+          "relative_perplexity_hits": {
+            "0.01": {
+              "all_five_cluster_rate": 0.10743801652892562,
+              "all_five_count": 17,
+              "endpoint_cluster_rate": 0.6464247215235358,
+              "endpoint_count": 107
+            },
+            "0.05": {
+              "all_five_cluster_rate": 0.6416457060725835,
+              "all_five_count": 125,
+              "endpoint_cluster_rate": 0.9433884297520662,
+              "endpoint_count": 182
+            }
+          },
+          "runs": 194
+        },
+        "archived_extratrees_prefix": {
+          "endpoint_mae": 0.011463409029981879,
+          "five_query_mae": 0.028818539302046062,
+          "groups": 121,
+          "per_query_mae": [
+            0.03721267818254031,
+            0.043805298891978754,
+            0.03213073601721645,
+            0.01948057438851292,
+            0.011463409029981879
+          ],
+          "relative_perplexity_hits": {
+            "0.01": {
+              "all_five_cluster_rate": 0.0743801652892562,
+              "all_five_count": 11,
+              "endpoint_cluster_rate": 0.7230686309737693,
+              "endpoint_count": 125
+            },
+            "0.05": {
+              "all_five_cluster_rate": 0.6488920828841778,
+              "all_five_count": 127,
+              "endpoint_cluster_rate": 0.9475206611570248,
+              "endpoint_count": 183
+            }
+          },
+          "runs": 194
+        },
+        "archived_progress_config": {
+          "endpoint_mae": 0.012038582874143982,
+          "five_query_mae": 0.029325929310734092,
+          "groups": 121,
+          "per_query_mae": [
+            0.04030847694972845,
+            0.04355135517010857,
+            0.03119934455730594,
+            0.019531887002383536,
+            0.012038582874143982
+          ],
+          "relative_perplexity_hits": {
+            "0.01": {
+              "all_five_cluster_rate": 0.08677685950413223,
+              "all_five_count": 14,
+              "endpoint_cluster_rate": 0.6481075577913523,
+              "endpoint_count": 110
+            },
+            "0.05": {
+              "all_five_cluster_rate": 0.6660797700323392,
+              "all_five_count": 128,
+              "endpoint_cluster_rate": 0.9450413223140496,
+              "endpoint_count": 183
+            }
+          },
+          "runs": 194
+        },
+        "archived_progress_prefix": {
+          "endpoint_mae": 0.009998461030510504,
+          "five_query_mae": 0.028779712037711354,
+          "groups": 121,
+          "per_query_mae": [
+            0.03795679207623291,
+            0.044469544444364704,
+            0.03225064889458597,
+            0.019223113742862657,
+            0.009998461030510504
+          ],
+          "relative_perplexity_hits": {
+            "0.01": {
+              "all_five_cluster_rate": 0.10082644628099173,
+              "all_five_count": 17,
+              "endpoint_cluster_rate": 0.7485267696730147,
+              "endpoint_count": 134
+            },
+            "0.05": {
+              "all_five_cluster_rate": 0.6608216552880585,
+              "all_five_count": 131,
+              "endpoint_cluster_rate": 0.96900826446281,
+              "endpoint_count": 188
+            }
+          },
+          "runs": 194
+        },
+        "log_linear": {
+          "endpoint_mae": 0.040198025241601314,
+          "five_query_mae": 0.0378891166866831,
+          "groups": 121,
+          "per_query_mae": [
+            0.052521636069384356,
+            0.04399723592256947,
+            0.027284732815291635,
+            0.025443953384568722,
+            0.040198025241601314
+          ],
+          "relative_perplexity_hits": {
+            "0.01": {
+              "all_five_cluster_rate": 0.0,
+              "all_five_count": 0,
+              "endpoint_cluster_rate": 0.13808839381961913,
+              "endpoint_count": 41
+            },
+            "0.05": {
+              "all_five_cluster_rate": 0.40558150676727756,
+              "all_five_count": 87,
+              "endpoint_cluster_rate": 0.7192837465564739,
+              "endpoint_count": 149
+            }
+          },
+          "runs": 194
+        },
+        "prefix_drop": {
+          "endpoint_mae": 0.0401949809890511,
+          "five_query_mae": 0.037878241842845294,
+          "groups": 121,
+          "per_query_mae": [
+            0.052505438788104514,
+            0.04398750401591082,
+            0.02729017309093858,
+            0.025413112330221466,
+            0.0401949809890511
+          ],
+          "relative_perplexity_hits": {
+            "0.01": {
+              "all_five_cluster_rate": 0.0,
+              "all_five_count": 0,
+              "endpoint_cluster_rate": 0.12982393100970177,
+              "endpoint_count": 40
+            },
+            "0.05": {
+              "all_five_cluster_rate": 0.40558150676727756,
+              "all_five_count": 87,
+              "endpoint_cluster_rate": 0.7192837465564739,
+              "endpoint_count": 149
+            }
+          },
+          "runs": 194
+        },
+        "size_token_scaling": {
+          "endpoint_mae": 0.038585102012502655,
+          "five_query_mae": 0.03619891236358829,
+          "groups": 121,
+          "per_query_mae": [
+            0.04793964763132412,
+            0.03908118135454763,
+            0.027591997271409794,
+            0.027796633548157295,
+            0.038585102012502655
+          ],
+          "relative_perplexity_hits": {
+            "0.01": {
+              "all_five_cluster_rate": 0.0,
+              "all_five_count": 0,
+              "endpoint_cluster_rate": 0.1847826086956522,
+              "endpoint_count": 49
+            },
+            "0.05": {
+              "all_five_cluster_rate": 0.4504611330698287,
+              "all_five_count": 99,
+              "endpoint_cluster_rate": 0.7077134986225895,
+              "endpoint_count": 149
+            }
+          },
+          "runs": 194
+        },
+        "smaller_normalized_drop": {
+          "endpoint_mae": 0.03254239448315883,
+          "five_query_mae": 0.0466671831650578,
+          "groups": 121,
+          "per_query_mae": [
+            0.04766956491370685,
+            0.06518714468918739,
+            0.0506574275948964,
+            0.03727938414433953,
+            0.03254239448315883
+          ],
+          "relative_perplexity_hits": {
+            "0.01": {
+              "all_five_cluster_rate": 0.09747275122769194,
+              "all_five_count": 23,
+              "endpoint_cluster_rate": 0.38775901305545574,
+              "endpoint_count": 83
+            },
+            "0.05": {
+              "all_five_cluster_rate": 0.5297161336687028,
+              "all_five_count": 110,
+              "endpoint_cluster_rate": 0.7890885135944424,
+              "endpoint_count": 155
+            }
+          },
+          "runs": 194
+        }
+      }
+    },
+    "size": {
+      "case_counts": {
+        "development": 260,
+        "test": 38,
+        "train": 768
+      },
+      "checks": [
+        "exact archived membership and query/label reconstruction",
+        "disjoint conservative groups and size boundary",
+        "training-only saved examples, vocabulary, standardization and masks",
+        "artifact hashes and independently reloadable classes",
+        "future-empty and future-poisoned predictions identical",
+        "independent formula and metric reproduction",
+        "exact archived controls and development-only selection"
+      ],
+      "indexed_artifacts": 10,
+      "lowest_development_mae_including_archived": "archived_progress_prefix",
+      "maximum_independent_formula_difference": 8.881784197001252e-16,
+      "maximum_reload_difference": 0.0,
+      "models_reloaded": 4,
+      "prediction_rows_checked": 2384,
+      "scaling_fit": {
+        "converged": true,
+        "evaluations": 61,
+        "message": "`ftol` termination condition is satisfied."
+      },
+      "selected_by_development": "smaller_normalized_drop",
+      "size_support": {
+        "development": [
+          134513152.0,
+          302433024.0,
+          537461760.0
+        ],
+        "test": [
+          1208845824.0
+        ],
+        "train": [
+          134513152.0,
+          302433024.0,
+          537461760.0
+        ]
+      },
+      "status": "verified",
+      "test_metrics": {
+        "archived_extratrees_config": {
+          "endpoint_mae": 0.15351266019180998,
+          "five_query_mae": 0.12128110486005732,
+          "groups": 23,
+          "per_query_mae": [
+            0.09523232040068248,
+            0.09904520026894692,
+            0.13309529160371183,
+            0.1255200518351355,
+            0.15351266019180998
+          ],
+          "relative_perplexity_hits": {
+            "0.01": {
+              "all_five_cluster_rate": 0.0,
+              "all_five_count": 0,
+              "endpoint_cluster_rate": 0.0,
+              "endpoint_count": 0
+            },
+            "0.05": {
+              "all_five_cluster_rate": 0.0,
+              "all_five_count": 0,
+              "endpoint_cluster_rate": 0.0,
+              "endpoint_count": 0
+            }
+          },
+          "runs": 38
+        },
+        "archived_extratrees_prefix": {
+          "endpoint_mae": 0.14863032174575536,
+          "five_query_mae": 0.12379243615970088,
+          "groups": 23,
+          "per_query_mae": [
+            0.09052705446938765,
+            0.11066359758447752,
+            0.13578826900567273,
+            0.13335293799321105,
+            0.14863032174575536
+          ],
+          "relative_perplexity_hits": {
+            "0.01": {
+              "all_five_cluster_rate": 0.0,
+              "all_five_count": 0,
+              "endpoint_cluster_rate": 0.0,
+              "endpoint_count": 0
+            },
+            "0.05": {
+              "all_five_cluster_rate": 0.0,
+              "all_five_count": 0,
+              "endpoint_cluster_rate": 0.010869565217391304,
+              "endpoint_count": 1
+            }
+          },
+          "runs": 38
+        },
+        "archived_progress_config": {
+          "endpoint_mae": 0.13082793624568315,
+          "five_query_mae": 0.12051126779154527,
+          "groups": 23,
+          "per_query_mae": [
+            0.1086449622041157,
+            0.11043895140913079,
+            0.1267180757222494,
+            0.12592641337654728,
+            0.13082793624568315
+          ],
+          "relative_perplexity_hits": {
+            "0.01": {
+              "all_five_cluster_rate": 0.0,
+              "all_five_count": 0,
+              "endpoint_cluster_rate": 0.0,
+              "endpoint_count": 0
+            },
+            "0.05": {
+              "all_five_cluster_rate": 0.0,
+              "all_five_count": 0,
+              "endpoint_cluster_rate": 0.0,
+              "endpoint_count": 0
+            }
+          },
+          "runs": 38
+        },
+        "archived_progress_prefix": {
+          "endpoint_mae": 0.1380231183613076,
+          "five_query_mae": 0.12541857570353268,
+          "groups": 23,
+          "per_query_mae": [
+            0.0961139536248148,
+            0.11795391731749617,
+            0.14210669010092902,
+            0.13289519911311565,
+            0.1380231183613076
+          ],
+          "relative_perplexity_hits": {
+            "0.01": {
+              "all_five_cluster_rate": 0.0,
+              "all_five_count": 0,
+              "endpoint_cluster_rate": 0.0,
+              "endpoint_count": 0
+            },
+            "0.05": {
+              "all_five_cluster_rate": 0.0,
+              "all_five_count": 0,
+              "endpoint_cluster_rate": 0.0,
+              "endpoint_count": 0
+            }
+          },
+          "runs": 38
+        },
+        "log_linear": {
+          "endpoint_mae": 0.08790879963406717,
+          "five_query_mae": 0.05615493294938857,
+          "groups": 23,
+          "per_query_mae": [
+            0.08678708949334543,
+            0.032491560877228785,
+            0.03757409401477024,
+            0.036013120727531205,
+            0.08790879963406717
+          ],
+          "relative_perplexity_hits": {
+            "0.01": {
+              "all_five_cluster_rate": 0.0,
+              "all_five_count": 0,
+              "endpoint_cluster_rate": 0.010869565217391304,
+              "endpoint_count": 1
+            },
+            "0.05": {
+              "all_five_cluster_rate": 0.010869565217391304,
+              "all_five_count": 1,
+              "endpoint_cluster_rate": 0.07608695652173914,
+              "endpoint_count": 4
+            }
+          },
+          "runs": 38
+        },
+        "prefix_drop": {
+          "endpoint_mae": 0.08771524170247905,
+          "five_query_mae": 0.05600464166968234,
+          "groups": 23,
+          "per_query_mae": [
+            0.08668944462611343,
+            0.03237251337892299,
+            0.03740236504024705,
+            0.035843643600649094,
+            0.08771524170247905
+          ],
+          "relative_perplexity_hits": {
+            "0.01": {
+              "all_five_cluster_rate": 0.0,
+              "all_five_count": 0,
+              "endpoint_cluster_rate": 0.010869565217391304,
+              "endpoint_count": 1
+            },
+            "0.05": {
+              "all_five_cluster_rate": 0.010869565217391304,
+              "all_five_count": 1,
+              "endpoint_cluster_rate": 0.07608695652173914,
+              "endpoint_count": 4
+            }
+          },
+          "runs": 38
+        },
+        "size_token_scaling": {
+          "endpoint_mae": 0.04720954181443106,
+          "five_query_mae": 0.038120727332068935,
+          "groups": 23,
+          "per_query_mae": [
+            0.07827869691598159,
+            0.026099722113397717,
+            0.014658151815302764,
+            0.024357524001231565,
+            0.04720954181443106
+          ],
+          "relative_perplexity_hits": {
+            "0.01": {
+              "all_five_cluster_rate": 0.0,
+              "all_five_count": 0,
+              "endpoint_cluster_rate": 0.12101449275362318,
+              "endpoint_count": 6
+            },
+            "0.05": {
+              "all_five_cluster_rate": 0.14347826086956522,
+              "all_five_count": 9,
+              "endpoint_cluster_rate": 0.6869565217391305,
+              "endpoint_count": 27
+            }
+          },
+          "runs": 38
+        },
+        "smaller_normalized_drop": {
+          "endpoint_mae": 0.13602240942436353,
+          "five_query_mae": 0.14750756919587152,
+          "groups": 23,
+          "per_query_mae": [
+            0.1343598559193788,
+            0.15150410645432552,
+            0.16066182316910924,
+            0.15498965101218054,
+            0.13602240942436353
+          ],
+          "relative_perplexity_hits": {
+            "0.01": {
+              "all_five_cluster_rate": 0.0,
+              "all_five_count": 0,
+              "endpoint_cluster_rate": 0.0,
+              "endpoint_count": 0
+            },
+            "0.05": {
+              "all_five_cluster_rate": 0.021739130434782608,
+              "all_five_count": 2,
+              "endpoint_cluster_rate": 0.041304347826086954,
+              "endpoint_count": 4
+            }
+          },
+          "runs": 38
+        }
+      }
+    }
+  },
+  "root_indexed_artifacts": 23,
+  "run": "runs/horizon-pilot-2026-12-26/marin",
+  "status": "verified",
+  "wall_seconds": 11.170430291997036
+}

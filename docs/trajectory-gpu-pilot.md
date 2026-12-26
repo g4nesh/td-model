@@ -72,3 +72,52 @@ CUDA_VISIBLE_DEVICES=$i .venv/bin/python -u -m tdmodel.trajectory_collect \
   --plan "$R/plan.json" --data data/gpu-poc-text-20261120 \
   --device cuda --shard "$i" --shards 2 --output "$R/panel" > "$R/logs/panel$i.log" 2>&1
 ```
+
+## Fit and verify
+
+```sh
+bash scripts/fit_trajectory_pilot.sh "$R"
+.venv/bin/python -m tdmodel.trajectory_panel "$R"
+.venv/bin/python scripts/render_trajectory_pilot.py --plan "$R/plan.json" \
+  --input "$R/inputs" --predictions "$R/forecast/predictions.jsonl" --output "$R/replay.html"
+```
+
+The launcher verifies plan, code, train/validation and checkpoint hashes,
+matching schedule histories, successful profiles and all expected files. It
+creates a separate directory containing only the planned fields, scalar
+prefix, 60 state summaries and future label vector. Only the training folds'
+labels enter fitting. The scoring process can see held outcomes. This is a
+retrospective experiment.
+
+* GPU 0 runs the primary four-fold comparison. GPU 1 fits a paired diagnostic
+  and two transfer panels. Both require CUDA. Scoring and audit use CPU.
+  Each neural method uses three initializations (17, 29, 43), 400 full-batch
+  Adam steps, LR .003, weight decay .0001, gradient clipping at 5. Average
+  the three predictions per run. No early stopping or calibration on targets.
+* Use a two-layer width-32 tanh encoder. The shared decoder sees the encoded
+  features, five gate values and one progress scalar. Controls use remaining
+  time fraction or cumulative fraction of the remaining LR sum. The learned
+  version takes a softmax-weighted mean of powers 0.5, 0.75, 1, 1.5 and 2.5
+  of that LR coordinate. All end at one. Only the joint fit can change how
+  the endpoint maps to loss. Equal parameter counts allow different numbers
+  of active inputs. Monotonicity applies to the clock, not the predicted loss.
+* Every normalization is learned on training rows. Columns with standard
+  deviation below 1e-10 are suppressed at fit and inference. In the transfer
+  panels, use other recipes at the source level only, e.g. fit flat schedules
+  on 18 recipes and score cosine on six disjoint recipes. The analytic clock
+  still sees the planned schedule. With only one duration in training, the
+  neural head has no learned duration coefficient. These are stress tests of
+  one extrapolation, not evidence of universal transfer.
+* A separate diagnostic sees both early prefixes for a matched pair. Fit
+  signed loss differences (higher numeric seed minus lower) directly with
+  no-intercept ridge on signed input differences. Scale by training RMS and
+  square root of block width. Use a penalty of 0.1 times the number of
+  training pairs. Compare against predicting zero difference. An extra
+  loss mean duplicates the scalar cutoff, so omit it in this diagnostic.
+  This uses two histories and cannot substitute for the single-run forecast.
+* Report 4,000-draw recipe bootstrap intervals conditional on fitted folds.
+  The fixed grid and overlapping training sets limit interpretation. The
+  launcher checks recorded fit splits, ensemble reconstruction, model hashes,
+  lookup composition, monotone clocks and direction of held-seed swaps in a
+  separate audit. The generic metrics evaluator by itself does not certify
+  these. No measured compute savings are implied by an accurate forecast.

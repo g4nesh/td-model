@@ -1,0 +1,23 @@
+# Prospective reversal pilot, 27 December 2026
+
+## Primary question
+
+At a single 20% decision, can a frozen numerical model reduce mean excess final validation NLL relative to each of gap ratio, 75% standardized gap ratio plus 25% standardized Qwen score, Qwen alone, current validation and a fixed exposure rule? The primary budget completes one of four candidates. The preselected method is reversal. Require lower mean regret against **all five** controls to call the pilot a practical win. Check direction on each book and on dense validation. Any disagreement, sparse event support, or bootstrap range crossing zero weakens the evidence. No post hoc promotion of a winning variant. Results describe this grid only.
+
+## Population and freeze
+
+Train 128 new byte LMs on Moby Dick and Middlemarch, unseen by the fit. Cross two known architectures (128-wide mixer and EMA SSM), two horizons (2,560 and 5,120 steps), and two exposures (5 and 20 planned passes). For each of 16 cells run two seed replicates, four rates per replicate, with matched initialization and batch stream. Peak rates are 0.00167, 0.00260, 0.00410, 0.00640 under cosine decay. A pass is 512 times steps divided by training bytes with replacement. The subsets are nested. Content, reuse and size can be confounded. Use the existing fixed train and validation probes every 5% and withhold the test split. Preserve all attempts. Require all 32 menus complete to score.
+
+Freeze the fit, collected-data plan, method code, metric code and this protocol before training. Fit on the two previous studies only (192 runs, 12 positives) and keep the original gap weights unchanged. After the prefix wave, issue all estimates and collect Qwen votes. Publish a hash-bound gate with all rankings before releasing any continuation. Measure every suffix once for audit, including those a selector would have pruned. All policies share the same four prefixes, maximum of four Qwen3-14B forward passes per menu and the same number of continued runs. The raw prompts are counterbalanced. Hidden numerical inputs never enter Qwen. Use the same vote vectors for every fusion. Numerical methods ignore the LLM. Report their zero standalone LLM cost and distinguish actual work from simulated policy costs.
+
+## Predictions
+
+The primary combines 50% local interpolation in historical exposure and rate, 25% regularized regression and 25% neighbors. Sort by predicted final NLL. Other numerical methods include those components, a train-plus-gap decomposition, metadata only, validation without training losses, and a fit without explicit exposure. Also test risk penalties of 0.05 and 0.15 nats per unit risk, 25%, 50% or 75% reversal weight in Qwen fusions and the previous no-speed ridge. Keep all variations exploratory. For the fixed rule use ascending rates at 10 or more passes. Below 10 use descending rates, swapping the top two for EMA SSM as suggested by the older data. Compare with exact uniform selection and exhaustive evaluation.
+
+## Estimands
+
+* Regret is chosen final validation NLL minus the best final NLL in the same menu, nats per byte. Average equally across menus. Report winner retention. Secondary budget completes two and picks lower final validation. Re-evaluate deployed choices on dense validation without changing picks. Separately compare the best logged validation in all four prefixes and retained suffixes with the best logged across the full grid in that menu. This last sensitivity presumes checkpoint retention and carries selection bias.
+* A run-level event requires final validation more than 0.01 above its own 20% value while training loss falls. Report risk Brier, average precision, prevalence and confusion at 0.5, with endpoint MAE. Call this an overfitting signature. It does not identify the cause or the exact onset time.
+* A leader reversal requires the 20% favorite to finish more than 0.01 behind the final winner. Predict from the forecast disadvantage with the same threshold. Also count strict swaps and report overlap with the run-level event.
+* Use paired descriptive percentile ranges from 10,000 draws of the 16 seed-averaged cells with replacement, seed 20261227. Books, architectures, and training prefixes recur. These ranges cannot establish generalization to unseen domains. No tests of significance across the multiple alternatives.
+* Completing one costs 40% and two costs 60% of exhaustive training targets for **any** ranking. Show full collection cost, LLM queries, numerical latency and limitations of time allocation with concurrent workers. No claim of realized savings from an exhaustive audit.

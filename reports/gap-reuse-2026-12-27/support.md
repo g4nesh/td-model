@@ -1,0 +1,5 @@
+# Support amendment before secondary decisions
+
+The initial forecast attempt stopped before writing any issued predictions. The older curve forecaster in scripts/simulate_prefix.py rejected an unsupported learning rate with the message `ValueError: Outside supported peak LR range`. Its maximum is 0.00265. The planned rates 0.00410 and 0.00640 exceed it in all 16 groups.
+
+We kept the original [plan](plan.json) and training protocol unchanged, preserved the original runner, and used [the restricted comparison](../../scripts/gap_supported.py) before calling Qwen or continuing any stress checkpoint. Dropping previous_blend for the entire study also removes its three probability fusions and one endpoint average. This leaves 22 forecasts and 115 policies. All 64 runs, the primary hybrid, training budgets, Qwen queries and paired comparisons are unchanged. Every remaining numerical output reproduces the registered calculation on the original eligible inputs. The first study still includes the older curve model. No fallback scores or clipped rates are used.

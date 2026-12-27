@@ -42,7 +42,7 @@ def inventory(root, report):
 def verify_decisions(root, *, reuse=False):
     gate = read(root/"gate.json")
     if reuse:
-        from scripts.gap_stress_gate import seal as repeat
+        from scripts.gap_supported import seal as repeat
         reproduced = repeat(root, file_sha(root/"plan.json"))
     else:
         check(file_sha(root/"gate.json") == GATE, "Main gate changed")
@@ -54,7 +54,7 @@ def verify_decisions(root, *, reuse=False):
     corpora = {s:{k:v for k,v in d.items() if k not in ("subsets", "validation")} for s,d in plan["corpora"].items()}
     check(corpora == {r["dataset"]:r for r in read(root/"corpora.json")["datasets"]}, "Corpus mismatch")
     check(stamp(wave["completed"]) < stamp(issued["issued"]) < stamp(gate["created"]), "Issue order")
-    check(len(gate["rankings"]) == 120 and len(issued["forecasts"]) == 23, "Policy coverage")
+    check(len(gate["rankings"]) == (115 if reuse else 120) and len(issued["forecasts"]) == (22 if reuse else 23), "Policy coverage")
     times = []
     for p in plan["panels"]:
         for rec in read(root/"qwen"/(p+".json"))["records"]:
@@ -192,5 +192,5 @@ def verified(root, report):
     audit = dict(status="passed", manifest_sha256=file_sha(report/"pod-files.sha256"), pod_files=len(files),
                  plan=plan_sha, gate=gate_sha, queries=timing, issued=issued["issued"], sealed=gate["created"],
                  checkpoints=checkpoints, profiles=profiles, reused_profiles=4 if reuse else 0, completed=len(final), dense_exact=len(dense), warmup_pairs=pairs,
-                 waves=waves, exclusions=[], failed_training_workers=0, workers=8*len(waves))
+                 waves=waves, exclusions=[], policy_exclusion=issued.get('exclusions'), failed_training_workers=0, workers=8*len(waves))
     return audit, plan, gate, issued, prefix, final, dense

@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from scripts import gap_stress_gate
+from scripts import gap_stress_gate, gap_supported
 from scripts.gap_audit import verify_resume, warmups, stamp, inventory
 from scripts.gap_stress_collect import design
 from scripts.gap_gate import rank_all
@@ -20,6 +20,9 @@ def test_prior_predictions_recover_identically_and_control_mask():
     result = gap_stress_gate.forecast(issued["inputs"],model)
     assert result["forecasts"] == issued["forecasts"]
     assert result["previous_curves"] == issued["previous_curves"]
+    amended = gap_supported.forecast(issued["inputs"],model)
+    assert amended["forecasts"] == {m:v for m,v in result["forecasts"].items() if m != "previous_blend"}
+    assert amended["previous_curves"] == {}
     gate = json.loads((REPORT/"gate.json").read_text())
     assert rank_all(issued, gate["scores"]) == gate["rankings"]
 

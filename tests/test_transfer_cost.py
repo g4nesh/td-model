@@ -2,7 +2,10 @@ import unittest
 from tdmodel.transfer_cost import allocation, cost_for, dense_deploy, staged_choices
 from scripts.transfer_results import compute
 from scripts.transfer_gate import ARMS
-from tests.test_transfer_gate import PLAN, read
+from pathlib import Path
+from tdmodel.horizon_metrics import read
+
+PLAN=Path("reports/transfer-cost-2026-12-27/plan.json")
 
 
 class Cost(unittest.TestCase):

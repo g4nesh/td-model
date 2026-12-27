@@ -1,6 +1,6 @@
 # Reproduce the portfolio experiment
 
-Start at the repository root. See the [GPU prerequisites](gpu-poc-runbook.md), [shortlist CLI](shortlist.md) and [snapshot procedure](local-handoff.md). Review [A and B](../scripts/portfolio.md), [C and D](../scripts/portfolio_transfer.md), the [locked follow-up](../scripts/portfolio_followup.md) [E](../scripts/portfolio_grid.md) and [F](../scripts/portfolio_cross.md). The six letters identify distinct tests. Within a test the four learning rates share starting weights and batches. One seed contributes one menu. Paired seeds do not count as independent settings.
+Start at the repository root. See the [GPU prerequisites](gpu-poc-runbook.md), [shortlist CLI](shortlist.md) and [snapshot procedure](local-handoff.md). Review [A and B](../scripts/portfolio.md), [C and D](../scripts/portfolio_transfer.md), the [locked follow-up](../scripts/portfolio_followup.md), [E](../scripts/portfolio_grid.md) and [F](../scripts/portfolio_cross.md). The six letters identify distinct tests. Within a test the four learning rates share starting weights and batches. One seed contributes one menu. Paired seeds do not count as independent settings.
 
 ## Replay without GPUs
 
@@ -69,5 +69,7 @@ PY
 done
 python -m scripts.portfolio_audit "$R" reports/portfolio-reproduction A B C D E F
 ```
+
+See the [telemetry protocol](../scripts/portfolio_telemetry.md) to replay the separate A/B fit and C/D/E tests. The original A–D path summary remains separate from the E and F path files. The [secondary selection record](../reports/portfolio-2026-12-27/selection.md) makes the pre-F comparison explicit.
 
 The training workers stop on failed wave checks. Retain incomplete attempts with their original paths, logs and timing. A launcher refusing to reuse an existing folder prevents a silent second attempt from replacing one with different outcomes. Byte-level test scores use non-overlapping 64-target windows. Their role is to check the deployment selected by validation after a shortlist. They are never inputs to training, forecast fitting or the rate choice.

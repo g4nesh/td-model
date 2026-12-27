@@ -1,0 +1,234 @@
+{
+  "budget": "Split and matched exposure use 60% of full training. Direct pairs use 50%. Dense reuses validation text. Deploy using only the fixed validation probe.",
+  "controls": {
+    "all": {
+      "dense_regret": 0.00025301241294822807,
+      "dense_winner_deployed": 29,
+      "dense_winner_included": 32,
+      "mean_probe_regret": 0.0,
+      "missed": [],
+      "probe_winners": 32
+    },
+    "by_architecture": {
+      "dense_regret": 0.00025301241294822807,
+      "dense_winner_deployed": 29,
+      "dense_winner_included": 32,
+      "mean_probe_regret": 0.0,
+      "missed": [],
+      "probe_winners": 32
+    },
+    "by_passes": {
+      "dense_regret": 0.0006669412792487117,
+      "dense_winner_deployed": 26,
+      "dense_winner_included": 28,
+      "mean_probe_regret": 0.0004714124370366335,
+      "missed": [
+        "R030",
+        "R031",
+        "R070"
+      ],
+      "probe_winners": 29
+    },
+    "exposure": {
+      "dense_regret": 0.005061269202276841,
+      "dense_winner_deployed": 26,
+      "dense_winner_included": 28,
+      "mean_probe_regret": 0.006628548493608832,
+      "missed": [
+        "R010",
+        "R011",
+        "R050",
+        "R051",
+        "R071"
+      ],
+      "probe_winners": 27
+    },
+    "reversal_split": {
+      "dense_regret": 7.271520948386873e-05,
+      "dense_winner_deployed": 30,
+      "dense_winner_included": 32,
+      "mean_probe_regret": 0.0004582235123962164,
+      "missed": [
+        "R071"
+      ],
+      "probe_winners": 31
+    }
+  },
+  "fixed": [
+    {
+      "dense_regret": 0.018811361275856163,
+      "dense_winner_deployed": 12,
+      "dense_winner_included": 12,
+      "mean_probe_regret": 0.022161578061059117,
+      "missed": [
+        "R000",
+        "R001",
+        "R010",
+        "R011",
+        "R020",
+        "R021",
+        "R040",
+        "R041",
+        "R050",
+        "R051",
+        "R060",
+        "R061",
+        "R071",
+        "R080",
+        "R081",
+        "R100",
+        "R101",
+        "R120",
+        "R121",
+        "R140",
+        "R141"
+      ],
+      "probe_winners": 11,
+      "rates": [
+        0.00167,
+        0.0026
+      ]
+    },
+    {
+      "dense_regret": 0.003867870919308028,
+      "dense_winner_deployed": 22,
+      "dense_winner_included": 22,
+      "mean_probe_regret": 0.004685328807681799,
+      "missed": [
+        "R000",
+        "R001",
+        "R020",
+        "R021",
+        "R030",
+        "R031",
+        "R040",
+        "R041",
+        "R060",
+        "R070",
+        "R140"
+      ],
+      "probe_winners": 21,
+      "rates": [
+        0.00167,
+        0.0041
+      ]
+    },
+    {
+      "dense_regret": 0.005616808779308695,
+      "dense_winner_deployed": 14,
+      "dense_winner_included": 14,
+      "mean_probe_regret": 0.006297173211351037,
+      "missed": [
+        "R010",
+        "R011",
+        "R030",
+        "R031",
+        "R050",
+        "R051",
+        "R061",
+        "R070",
+        "R071",
+        "R080",
+        "R081",
+        "R100",
+        "R101",
+        "R120",
+        "R121",
+        "R141"
+      ],
+      "probe_winners": 16,
+      "rates": [
+        0.00167,
+        0.0064
+      ]
+    },
+    {
+      "dense_regret": 0.020775470427018668,
+      "dense_winner_deployed": 17,
+      "dense_winner_included": 18,
+      "mean_probe_regret": 0.019733940716832876,
+      "missed": [
+        "R000",
+        "R001",
+        "R020",
+        "R021",
+        "R040",
+        "R041",
+        "R060",
+        "R090",
+        "R091",
+        "R110",
+        "R111",
+        "R130",
+        "R131",
+        "R140",
+        "R150",
+        "R151"
+      ],
+      "probe_winners": 16,
+      "rates": [
+        0.0026,
+        0.0041
+      ]
+    },
+    {
+      "dense_regret": 0.021367798112012615,
+      "dense_winner_deployed": 10,
+      "dense_winner_included": 10,
+      "mean_probe_regret": 0.02014763280749321,
+      "missed": [
+        "R010",
+        "R011",
+        "R050",
+        "R051",
+        "R061",
+        "R071",
+        "R080",
+        "R081",
+        "R090",
+        "R091",
+        "R100",
+        "R101",
+        "R110",
+        "R111",
+        "R120",
+        "R121",
+        "R130",
+        "R131",
+        "R141",
+        "R150",
+        "R151"
+      ],
+      "probe_winners": 11,
+      "rates": [
+        0.0026,
+        0.0064
+      ]
+    },
+    {
+      "dense_regret": 0.030579144701692873,
+      "dense_winner_deployed": 18,
+      "dense_winner_included": 20,
+      "mean_probe_regret": 0.02692083758302033,
+      "missed": [
+        "R030",
+        "R031",
+        "R070",
+        "R090",
+        "R091",
+        "R110",
+        "R111",
+        "R130",
+        "R131",
+        "R150",
+        "R151"
+      ],
+      "probe_winners": 21,
+      "rates": [
+        0.0041,
+        0.0064
+      ]
+    }
+  ],
+  "status": "Retrospective diagnostic only. Both new rules were chosen after seeing this grid."
+}

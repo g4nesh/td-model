@@ -78,6 +78,14 @@ The simulator example uses committed reports only. To replay the complete
 historical fitting audit, also restore the hybrid transfer supplement. Public
 Qwen3-14B weights are pinned in the report by revision and file hashes.
 
+The [reversal supplement](https://github.com/g4nesh/td-model/releases/tag/reversal-2026-12-27)
+preserves 742 files (1,311,650,942 raw bytes), including 264 checkpoints for
+128 runs and eight preflight checks. All 12 parts and all local files passed
+[verification](../catalog/artifact_snapshots/reversal-2026-12-27.verified.json).
+See the [report and restore steps](../reports/reversal-2026-12-27/README.md)
+and [editable proposal](early-leaders.docx). The historical fits use prior
+reports already tracked in the repository.
+
 The [matched-budget gap supplement](https://github.com/g4nesh/td-model/releases/tag/gap-match-2026-12-27)
 covers both the [main experiment](../reports/gap-match-2026-12-27/README.md)
 and the [high-reuse challenge](../reports/gap-reuse-2026-12-27/README.md).

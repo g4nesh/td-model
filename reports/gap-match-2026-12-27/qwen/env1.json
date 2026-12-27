@@ -1,0 +1,27 @@
+{
+  "gpu": "1",
+  "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+  "seconds": 12.604392290115356,
+  "torch": "2.8.0+cu129",
+  "transformers": "4.57.3",
+  "warmup": {
+    "code": "e943d1458e74404e5a34438abad548a0a2ea857e6bb0606e1c6e8a5b92f613d3",
+    "created": "2026-12-27T06:29:17.196850+00:00",
+    "gpu_s": 0.473753756377846,
+    "input_tokens": 24,
+    "letter_mass": 0.9999962449073792,
+    "model": "Qwen/Qwen3-14B",
+    "option_p": [
+      0.9997958540916443,
+      0.00012338461237959564,
+      4.539066139841452e-05,
+      3.535028372425586e-05
+    ],
+    "output_tokens": 1,
+    "query": {
+      "prompt": "Reply A, B, C or D with one letter."
+    },
+    "response": "A",
+    "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18"
+  }
+}

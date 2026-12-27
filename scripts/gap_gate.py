@@ -8,6 +8,7 @@ import sys
 import time
 
 from scripts.gap_collect import plan_for
+from scripts.gap_version import issued_sources
 from scripts.gap_qwen import ARMS, REV, prompt
 from scripts.simulate_prefix import simulate
 from tdmodel import gap_forecast as gf
@@ -57,7 +58,7 @@ def bundle(root):
     check(file_sha(root/"plan.json")==PLAN,"Plan digest")
     plan=read(root/"plan.json")
     check(plan==plan_for(root),"Collection changed")
-    return dict(plan=PLAN,weights=plan["weights"],model=gf.fit(),sources={s:file_sha(s) for s in SOURCES},
+    return dict(plan=PLAN,weights=plan["weights"],model=gf.fit(),sources=issued_sources(SOURCES),
                 fixed_weights=list(WEIGHTS),primary="50% standardized raw option probability, 50% standardized negative gap_ensemble NLL",
                 recipe_controls=["current_cosine","previous_blend","llm_design","llm_advice","llm_endpoint"],
                 additional="Raw Qwen shared for late fusion. Separate estimate prompts for averaging numerical endpoints.")
@@ -119,7 +120,7 @@ def decode(root,issued):
         for rec in data["records"]:
             q=rec["query"]
             a,j=q["arm"],q["order"]
-            check(j not in by_arm[a] and q==prompt(issued,p,a,j) and rec["code"]==file_sha("scripts/gap_qwen.py")
+            check(j not in by_arm[a] and q==prompt(issued,p,a,j) and rec["code"]==file_sha("scripts/transfer_qwen.py" if a=="estimate" else "scripts/gap_qwen.py")
                   and rec["revision"]==REV and rec["input_tokens"]>0 and rec["gpu_s"]>0,"Query drift")
             by_arm[a][j]=rec
             if a=="estimate":

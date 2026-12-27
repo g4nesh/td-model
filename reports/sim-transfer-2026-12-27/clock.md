@@ -14,3 +14,7 @@ A schedule can slow forward progress and change final loss through annealing. [S
 4. A schedule-restricted control simply retains the best two current losses within each schedule. This measures whether the shortlist is largely explained by preferring one schedule.
 
 The model uses global rate coefficients and has no guarantee of transfer across the change in architecture or horizon. It is deliberately small enough to expose where the timing assumption fails.
+
+## Step-matched decision control
+
+I added a secondary staged replay while the GPU was training, before downloading suffixes. Compare the two-of-six policy with the following allocation. Run all six to 20%, rank by a specified forecast or current loss, advance the top three to 60%, then complete the one with the lowest measured loss at 60%. The replay uses 6 × 0.20 + 3 × 0.40 + 1 × 0.40 = 2.8 full-run equivalents per panel, identical to completing two after observing all six prefixes. This is a fixed successive-halving style control. It uses no measurements from a candidate after its simulated rejection. The complete runs supply the oracle and audit labels.

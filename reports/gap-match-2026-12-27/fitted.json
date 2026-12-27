@@ -1,0 +1,867 @@
+{
+  "additional": "Raw Qwen shared for late fusion. Separate estimate prompts for averaging numerical endpoints.",
+  "fixed_weights": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "model": {
+    "fitted": {
+      "joint_full": {
+        "coefficients": [
+          [
+            0.3814606805630481,
+            0.15764856453278286
+          ],
+          [
+            0.03182906587906349,
+            -0.022076826294969792
+          ],
+          [
+            0.02282128783624894,
+            -0.02028244324772959
+          ],
+          [
+            -0.009100052166719191,
+            -0.008371417138415852
+          ],
+          [
+            0.009544516519135507,
+            -0.011012517183950276
+          ],
+          [
+            -0.020501735586645108,
+            -0.014643843915964617
+          ],
+          [
+            0.03510936250863186,
+            0.028206965030746604
+          ],
+          [
+            -0.013454609124948226,
+            -0.002956225662409216
+          ],
+          [
+            -0.013233558952000332,
+            0.005264198861450894
+          ],
+          [
+            -0.0008499442002493006,
+            0.007621873634273846
+          ],
+          [
+            -0.003538353046680533,
+            -0.000752719365539161
+          ],
+          [
+            -0.023648797665686977,
+            -0.003191729676281186
+          ]
+        ],
+        "features": [
+          "validation_cutoff",
+          "validation_recent_gain",
+          "validation_early_gain",
+          "validation_curvature",
+          "log_lr",
+          "cosine",
+          "log_steps",
+          "log_exposure",
+          "log_capacity_per_byte",
+          "log_updates_per_parameter",
+          "gap_cutoff"
+        ],
+        "mean": [
+          1.6200607913539742,
+          0.3275452914337317,
+          0.240508155276378,
+          0.11255483950177829,
+          -6.8966898994848025,
+          0.5,
+          9.771504779618896,
+          2.585198882124676,
+          2.0730687850484832,
+          0.3033117032668461,
+          0.08796555554239371
+        ],
+        "ridge_alpha": 10.0,
+        "scale": [
+          0.23166185017723734,
+          0.1777919864650009,
+          0.10958821347152778,
+          0.11901868952227629,
+          0.4102084900918208,
+          0.5,
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.05836928322477596
+        ],
+        "z_clip": 4.0
+      },
+      "joint_no_exposure": {
+        "coefficients": [
+          [
+            0.3814606805630481,
+            0.15764856453278286
+          ],
+          [
+            0.036256615673945156,
+            -0.025706249011174114
+          ],
+          [
+            0.022704524181990756,
+            -0.020151122919232215
+          ],
+          [
+            -0.010515044820528197,
+            -0.0071334534482840216
+          ],
+          [
+            0.006105574197640875,
+            -0.008904646367414431
+          ],
+          [
+            -0.020851637503125915,
+            -0.01492446398327051
+          ],
+          [
+            0.03510140091296262,
+            0.02820171733575269
+          ],
+          [
+            -0.015496800375306683,
+            -0.0024300029695020343
+          ],
+          [
+            -0.021189533836162337,
+            -0.005919826848147974
+          ]
+        ],
+        "features": [
+          "validation_cutoff",
+          "validation_recent_gain",
+          "validation_early_gain",
+          "validation_curvature",
+          "log_lr",
+          "cosine",
+          "log_steps",
+          "gap_cutoff"
+        ],
+        "mean": [
+          1.6200607913539742,
+          0.3275452914337317,
+          0.240508155276378,
+          0.11255483950177829,
+          -6.8966898994848025,
+          0.5,
+          9.771504779618896,
+          0.08796555554239371
+        ],
+        "ridge_alpha": 10.0,
+        "scale": [
+          0.23166185017723734,
+          0.1777919864650009,
+          0.10958821347152778,
+          0.11901868952227629,
+          0.4102084900918208,
+          0.5,
+          0.25,
+          0.05836928322477596
+        ],
+        "z_clip": 4.0
+      },
+      "joint_no_speed": {
+        "coefficients": [
+          [
+            0.3814606805630481,
+            0.15764856453278286
+          ],
+          [
+            0.04696481105240454,
+            -0.033846966011346784
+          ],
+          [
+            -0.02292096071101421,
+            -0.013392375312916998
+          ],
+          [
+            0.0351025645133658,
+            0.028259796990786443
+          ],
+          [
+            -0.00948464862167456,
+            -0.006838371979791551
+          ],
+          [
+            -0.008035323100603153,
+            -0.0032011314202918125
+          ],
+          [
+            0.0005367940369538349,
+            0.0030833820061316685
+          ],
+          [
+            -0.0025208044714666016,
+            -0.0017430055441080507
+          ],
+          [
+            -0.03657992127698256,
+            0.012466161846015022
+          ]
+        ],
+        "features": [
+          "validation_cutoff",
+          "log_lr",
+          "cosine",
+          "log_steps",
+          "log_exposure",
+          "log_capacity_per_byte",
+          "log_updates_per_parameter",
+          "gap_cutoff"
+        ],
+        "mean": [
+          1.6200607913539742,
+          -6.8966898994848025,
+          0.5,
+          9.771504779618896,
+          2.585198882124676,
+          2.0730687850484832,
+          0.3033117032668461,
+          0.08796555554239371
+        ],
+        "ridge_alpha": 10.0,
+        "scale": [
+          0.23166185017723734,
+          0.4102084900918208,
+          0.5,
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.05836928322477596
+        ],
+        "z_clip": 4.0
+      },
+      "joint_strong": {
+        "coefficients": [
+          [
+            0.38146068056304816,
+            0.15764856453278292
+          ],
+          [
+            0.009314461532310869,
+            -0.007638346372908503
+          ],
+          [
+            0.0105261176840451,
+            -0.006770664314652348
+          ],
+          [
+            -0.002987833491992378,
+            -0.0005400527690049852
+          ],
+          [
+            0.005648974504725809,
+            -0.003622412358998205
+          ],
+          [
+            -0.007001319306550384,
+            -0.00401259005058941
+          ],
+          [
+            0.009623885460404193,
+            0.007760378282472643
+          ],
+          [
+            -0.0026138133857844035,
+            -0.0008491566860718265
+          ],
+          [
+            -0.002798418700841887,
+            0.001908115084561341
+          ],
+          [
+            -0.0003912561901934935,
+            0.0025658919372791
+          ],
+          [
+            -0.0006907255941243545,
+            -0.0002155771750049733
+          ],
+          [
+            -0.006049386055734789,
+            -0.0006476277375190066
+          ]
+        ],
+        "features": [
+          "validation_cutoff",
+          "validation_recent_gain",
+          "validation_early_gain",
+          "validation_curvature",
+          "log_lr",
+          "cosine",
+          "log_steps",
+          "log_exposure",
+          "log_capacity_per_byte",
+          "log_updates_per_parameter",
+          "gap_cutoff"
+        ],
+        "mean": [
+          1.6200607913539742,
+          0.3275452914337317,
+          0.240508155276378,
+          0.11255483950177829,
+          -6.8966898994848025,
+          0.5,
+          9.771504779618896,
+          2.585198882124676,
+          2.0730687850484832,
+          0.3033117032668461,
+          0.08796555554239371
+        ],
+        "ridge_alpha": 100.0,
+        "scale": [
+          0.23166185017723734,
+          0.1777919864650009,
+          0.10958821347152778,
+          0.11901868952227629,
+          0.4102084900918208,
+          0.5,
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.05836928322477596
+        ],
+        "z_clip": 4.0
+      },
+      "power": {
+        "coefficients": [
+          [
+            -1.8931765722450242
+          ],
+          [
+            0.0633798462300642
+          ],
+          [
+            0.0923844757681449
+          ],
+          [
+            -0.09983402952552181
+          ],
+          [
+            0.16359159579997942
+          ],
+          [
+            0.06522008862523718
+          ]
+        ],
+        "features": [
+          "log_exposure",
+          "log_capacity_per_byte",
+          "log_lr",
+          "cosine",
+          "gap_cutoff"
+        ],
+        "mean": [
+          2.585198882124676,
+          2.0730687850484832,
+          -6.8966898994848025,
+          0.5,
+          0.08796555554239371
+        ],
+        "ridge_alpha": 10.0,
+        "scale": [
+          0.25,
+          0.25,
+          0.4102084900918208,
+          0.5,
+          0.05836928322477596
+        ],
+        "z_clip": 4.0
+      },
+      "train_gain": {
+        "coefficients": [
+          [
+            0.3814606805630481
+          ],
+          [
+            0.028956523138274272
+          ],
+          [
+            0.02795785608625587
+          ],
+          [
+            -0.006653261041265962
+          ],
+          [
+            0.015477426406805645
+          ],
+          [
+            -0.02381415970839958
+          ],
+          [
+            0.03525061268309124
+          ],
+          [
+            -0.016573503292072057
+          ],
+          [
+            -0.009371152973695819
+          ],
+          [
+            0.005512469174509622
+          ],
+          [
+            -0.004356625626219857
+          ]
+        ],
+        "features": [
+          "validation_cutoff",
+          "validation_recent_gain",
+          "validation_early_gain",
+          "validation_curvature",
+          "log_lr",
+          "cosine",
+          "log_steps",
+          "log_exposure",
+          "log_capacity_per_byte",
+          "log_updates_per_parameter"
+        ],
+        "mean": [
+          1.6200607913539742,
+          0.3275452914337317,
+          0.240508155276378,
+          0.11255483950177829,
+          -6.8966898994848025,
+          0.5,
+          9.771504779618896,
+          2.585198882124676,
+          2.0730687850484832,
+          0.3033117032668461
+        ],
+        "ridge_alpha": 10.0,
+        "scale": [
+          0.23166185017723734,
+          0.1777919864650009,
+          0.10958821347152778,
+          0.11901868952227629,
+          0.4102084900918208,
+          0.5,
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "z_clip": 4.0
+      },
+      "validation_full": {
+        "coefficients": [
+          [
+            0.22381211603026535
+          ],
+          [
+            0.05142103848373075
+          ],
+          [
+            0.04754704898149175
+          ],
+          [
+            0.0013879280679210905
+          ],
+          [
+            0.025689216009469436
+          ],
+          [
+            -0.008723258714976319
+          ],
+          [
+            0.007024584003529385
+          ],
+          [
+            -0.013196340074565301
+          ],
+          [
+            -0.015156636509195442
+          ],
+          [
+            -0.0029680994288725565
+          ],
+          [
+            -0.003493469150417282
+          ]
+        ],
+        "features": [
+          "validation_cutoff",
+          "validation_recent_gain",
+          "validation_early_gain",
+          "validation_curvature",
+          "log_lr",
+          "cosine",
+          "log_steps",
+          "log_exposure",
+          "log_capacity_per_byte",
+          "log_updates_per_parameter"
+        ],
+        "mean": [
+          1.6200607913539742,
+          0.3275452914337317,
+          0.240508155276378,
+          0.11255483950177829,
+          -6.8966898994848025,
+          0.5,
+          9.771504779618896,
+          2.585198882124676,
+          2.0730687850484832,
+          0.3033117032668461
+        ],
+        "ridge_alpha": 10.0,
+        "scale": [
+          0.23166185017723734,
+          0.1777919864650009,
+          0.10958821347152778,
+          0.11901868952227629,
+          0.4102084900918208,
+          0.5,
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "z_clip": 4.0
+      },
+      "validation_no_exposure": {
+        "coefficients": [
+          [
+            0.2238121160302654
+          ],
+          [
+            0.05788414787429107
+          ],
+          [
+            0.0465852798483279
+          ],
+          [
+            -0.0009436740295929804
+          ],
+          [
+            0.020386573554752346
+          ],
+          [
+            -0.00846261560889342
+          ],
+          [
+            0.006996797919515234
+          ],
+          [
+            -0.015033987011436344
+          ]
+        ],
+        "features": [
+          "validation_cutoff",
+          "validation_recent_gain",
+          "validation_early_gain",
+          "validation_curvature",
+          "log_lr",
+          "cosine",
+          "log_steps"
+        ],
+        "mean": [
+          1.6200607913539742,
+          0.3275452914337317,
+          0.240508155276378,
+          0.11255483950177829,
+          -6.8966898994848025,
+          0.5,
+          9.771504779618896
+        ],
+        "ridge_alpha": 10.0,
+        "scale": [
+          0.23166185017723734,
+          0.1777919864650009,
+          0.10958821347152778,
+          0.11901868952227629,
+          0.4102084900918208,
+          0.5,
+          0.25
+        ],
+        "z_clip": 4.0
+      },
+      "validation_no_speed": {
+        "coefficients": [
+          [
+            0.2238121160302653
+          ],
+          [
+            0.08309874723731243
+          ],
+          [
+            -0.019638431159672898
+          ],
+          [
+            0.007079488872657158
+          ],
+          [
+            -0.006682762769151665
+          ],
+          [
+            0.014304316852558232
+          ],
+          [
+            0.018972473132337988
+          ],
+          [
+            -0.001862848582055101
+          ]
+        ],
+        "features": [
+          "validation_cutoff",
+          "log_lr",
+          "cosine",
+          "log_steps",
+          "log_exposure",
+          "log_capacity_per_byte",
+          "log_updates_per_parameter"
+        ],
+        "mean": [
+          1.6200607913539742,
+          -6.8966898994848025,
+          0.5,
+          9.771504779618896,
+          2.585198882124676,
+          2.0730687850484832,
+          0.3033117032668461
+        ],
+        "ridge_alpha": 10.0,
+        "scale": [
+          0.23166185017723734,
+          0.4102084900918208,
+          0.5,
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "z_clip": 4.0
+      },
+      "validation_strong": {
+        "coefficients": [
+          [
+            0.2238121160302654
+          ],
+          [
+            0.016627915282184463
+          ],
+          [
+            0.01777991256300762
+          ],
+          [
+            -0.002079141323867166
+          ],
+          [
+            0.009909455611526138
+          ],
+          [
+            -0.003377754831388121
+          ],
+          [
+            0.001871345621620121
+          ],
+          [
+            -0.0018270204452966196
+          ],
+          [
+            -0.004237502606539381
+          ],
+          [
+            -0.0024600799674641995
+          ],
+          [
+            -0.0004917033564275436
+          ]
+        ],
+        "features": [
+          "validation_cutoff",
+          "validation_recent_gain",
+          "validation_early_gain",
+          "validation_curvature",
+          "log_lr",
+          "cosine",
+          "log_steps",
+          "log_exposure",
+          "log_capacity_per_byte",
+          "log_updates_per_parameter"
+        ],
+        "mean": [
+          1.6200607913539742,
+          0.3275452914337317,
+          0.240508155276378,
+          0.11255483950177829,
+          -6.8966898994848025,
+          0.5,
+          9.771504779618896,
+          2.585198882124676,
+          2.0730687850484832,
+          0.3033117032668461
+        ],
+        "ridge_alpha": 100.0,
+        "scale": [
+          0.23166185017723734,
+          0.1777919864650009,
+          0.10958821347152778,
+          0.11901868952227629,
+          0.4102084900918208,
+          0.5,
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "z_clip": 4.0
+      }
+    },
+    "fixed": {
+      "aggregation": "coordinate medians of validation/train endpoints; gap is their difference",
+      "capacity_power": 0.25,
+      "ensemble": [
+        "gap_schedule",
+        "gap_ratio",
+        "gap_power",
+        "gap_exposure_scaled",
+        "gap_ridge"
+      ],
+      "exposure_factor_clip": [
+        0.25,
+        4.0
+      ],
+      "exposure_power": 0.5,
+      "gap_definition": "Final validation NLL minus final train NLL; predicted growth is this gap minus the observed 20% gap.",
+      "growth_clip": [
+        -2.0,
+        2.0
+      ],
+      "loss_clip": [
+        0.01,
+        20.0
+      ],
+      "power_floor": 0.01,
+      "ratio_floor": 0.02,
+      "train_gain_clip": [
+        -2.0,
+        3.0
+      ]
+    },
+    "limitations": [
+      "Historical train/dense validation are measured only at 20% and 100%; early train observations are not used.",
+      "Historical validation speed uses primary sparse windows, offset to the dense 20% level; this is not an observed dense validation prefix.",
+      "Historical train evaluation uses 65,536 targets and dense validation; target measurement uses 8,192 fixed targets. Sampling-definition shift is uncalibrated.",
+      "Only four historical panels and almost-constant approximately 5M parameter models support fitting. Transfer to 0.3\u20130.9M parameters is extrapolation, not validated scaling.",
+      "Exposure formulas assume 512 training byte targets per update; parameter/data effects are confounded in the historical panels.",
+      "Methods, penalties, clipping and ensemble membership are fixed without fresh labels. Historical diagnostics are descriptive, not tuning or independent confirmation."
+    ],
+    "methods": [
+      "gap_retention",
+      "gap_schedule",
+      "gap_ratio",
+      "gap_power",
+      "gap_exposure_scaled",
+      "gap_ridge",
+      "gap_ridge_no_exposure",
+      "gap_ridge_no_speed",
+      "gap_ridge_strong",
+      "gap_ensemble",
+      "validation_persistence",
+      "validation_schedule",
+      "validation_ridge",
+      "validation_ridge_no_exposure",
+      "validation_ridge_no_speed",
+      "validation_ridge_strong"
+    ],
+    "primary": "gap_ensemble",
+    "schedules": {
+      "cosine": {
+        "capacity_per_byte": 7.065941723468631,
+        "exposure": 12.312457114679162,
+        "gap_growth": 0.1859474522294315,
+        "gap_growth_ratio": 2.2418449829149583,
+        "records": 12,
+        "validation_gain": 0.23582846337701702
+      },
+      "flat": {
+        "capacity_per_byte": 7.065941723468631,
+        "exposure": 12.312457114679162,
+        "gap_growth": 0.10344636708829968,
+        "gap_growth_ratio": 1.4679861535430985,
+        "records": 12,
+        "validation_gain": 0.1889868204166636
+      }
+    },
+    "schema_version": 1,
+    "training": {
+      "groups": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "implementation_sha256": "8f18649867e76023c061ea1b0dad89275c5a138d13851a008beee483fd528508",
+      "parameter_range": [
+        5077248,
+        5084224
+      ],
+      "run_ids": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6"
+      ],
+      "runs": 24,
+      "source_sha256": {
+        "freeze.json": "c81a533d208068a5ddd08853132537a8ceac8a818dcb3857a908ec7de66880f0",
+        "gap.json": "a6ff800cdd40dc2e708e76cfe665f2791cdd6427285573d210b1d8f09ee19209",
+        "plan.json": "41ff636216821c417396bce58084f1cd8d88fea85efbfc486197b1b755aa599d",
+        "replay-data.json": "58b5165f2d3a2b4b2083ef3f30866b84c6b2750eda4486f59e62a4d193afd0bc"
+      }
+    }
+  },
+  "plan": "4e8f9f3c75e693e346148a51401149f9247ca2eaa19a74deaa6c9e1b9ff0c163",
+  "primary": "50% standardized raw option probability, 50% standardized negative gap_ensemble NLL",
+  "recipe_controls": [
+    "current_cosine",
+    "previous_blend",
+    "llm_design",
+    "llm_advice",
+    "llm_endpoint"
+  ],
+  "sources": {
+    "scripts/gap_gate.py": "c013990649bfa23e1b3289efd475c002db2ac6ee46ea25a909805a614238e927",
+    "scripts/gap_qwen.py": "e943d1458e74404e5a34438abad548a0a2ea857e6bb0606e1c6e8a5b92f613d3",
+    "scripts/simulate_prefix.py": "f619b1f3c521f59d80a6c3b3c92eda6a26d5a930fd2db29eebc2b9dfe27bdd6d",
+    "scripts/simulation_local.py": "232d13846ca016236399c17a0475dbaa418e60bbddae46da6cbbda7543213fb9",
+    "scripts/transfer_qwen.py": "73608273578bcb134fd0880d55ca1936f25ccf4dbe2765e57d3aa8fe9cb3996f",
+    "tdmodel/gap_forecast.py": "8f18649867e76023c061ea1b0dad89275c5a138d13851a008beee483fd528508"
+  },
+  "weights": "567de5170cc5c2b7ab0ff6d147540822ed1786d8d75fffeeba750276d9c13c86"
+}

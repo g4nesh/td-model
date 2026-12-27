@@ -17,7 +17,7 @@ SVG = "{http://www.w3.org/2000/svg}"
 def fixture(value=.2):
     reports = []
     for index, horizon in enumerate((1600, 3200)):
-        methods = [m for m, _ in METHODS][:5+index]
+        methods = [m for m, _ in METHODS][:6+2*index]
         population = dict(horizon=horizon, cutoff=horizon//5, architectures=list(ARCHITECTURES),
                           query_steps=list(range(horizon//4, horizon+1, horizon//20)),
                           runs_per_architecture=24 if index == 0 else 8, live_methods=methods)
@@ -35,17 +35,17 @@ class HybridFigureTests(unittest.TestCase):
         long["methods_by_scope"]["tcn"]["pca"]["all"]["endpoint_mae"] = .731
         tree = ET.fromstring(render(short, long))
         bars = [e for e in tree.iter(SVG+"rect") if "data-value" in e.attrib]
-        self.assertEqual(len(bars), 66)
+        self.assertEqual(len(bars), 84)
         self.assertEqual(sum(b.attrib["data-method"] == "doubled_lr_clock" for b in bars), 6)
         self.assertFalse(any(b.attrib["data-method"] == "doubled_lr_clock" and b.attrib["data-horizon"] == "1600" for b in bars))
         found = [b for b in bars if b.attrib["data-architecture"] == "tcn" and b.attrib["data-method"] == "pca"
                  and b.attrib["data-metric"] == "endpoint_mae" and b.attrib["data-horizon"] == "3200"]
         self.assertEqual(float(found[0].attrib["data-value"]), .731)
         labels = [e.text for e in tree.iter(SVG+"text")]
-        self.assertEqual(labels.count("—"), 6)
+        self.assertEqual(labels.count("—"), 12)
         self.assertLess(labels.index("Fixed hybrid"), labels.index("PCA"))
         self.assertIn("unseen architecture", labels)
-        self.assertIn("not paired duration effects", " ".join(labels))
+        self.assertIn("Duration effects cannot be isolated", " ".join(labels))
 
     def test_equal_zero_and_small_values_have_finite_geometry(self):
         for value in (0., 1e-12, .000013, .2, 1000.):
@@ -83,7 +83,7 @@ class HybridFigureTests(unittest.TestCase):
         before = copy.deepcopy(reports)
         svg = render(*reports)
         self.assertEqual(reports, before)
-        self.assertNotIn("Doubled LR clock", svg)
+        self.assertNotIn("LR clock", svg)
 
     def test_report_only_io_provenance_cli_and_no_overwrite(self):
         with tempfile.TemporaryDirectory() as directory:

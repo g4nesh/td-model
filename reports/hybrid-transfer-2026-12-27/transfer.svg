@@ -1,0 +1,337 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="1316" viewBox="0 0 1520 1316" role="img" aria-labelledby="title desc">
+<title id="title">Long-range forecast accuracy at 1,600 and 3,200 steps</title>
+<desc id="desc">Grouped bars compare validation-loss mean absolute errors for fixed methods across GRU, LSTM and TCN. Blue is 1,600 steps and orange is 3,200 steps. Lower is better. Horizons use different target cohorts. Missing measurements are shown as dashes.</desc>
+<style>text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;fill:#172435} .muted{fill:#607085} .value{font-variant-numeric:tabular-nums} .grid{stroke:#e4eaf2;stroke-width:1}</style>
+<rect width="1520" height="1316" fill="#f7f9fc"/>
+<text x="44" y="52" font-size="32" font-weight="700">Long-range forecast accuracy</text>
+<text x="44" y="83" font-size="17" font-weight="400" style="fill:#607085">Fixed forecasts from a 20% prefix · validation loss error in nats/byte · lower is better</text>
+<rect x="44" y="109" width="714" height="76" rx="12" fill="white" stroke="#e1e7ef"/>
+<rect x="64" y="129" width="7" height="35" rx="3" fill="#2864d7"/>
+<text x="86" y="141" font-size="19" font-weight="700" style="fill:#2864d7">1,600 training steps</text>
+<text x="86" y="165" font-size="14" font-weight="400" style="fill:#607085">24 runs / architecture · 6 learning rates · 2 seeds / rate · both schedules</text>
+<rect x="778" y="109" width="714" height="76" rx="12" fill="white" stroke="#e1e7ef"/>
+<rect x="798" y="129" width="7" height="35" rx="3" fill="#c66320"/>
+<text x="820" y="141" font-size="19" font-weight="700" style="fill:#c66320">3,200 training steps</text>
+<text x="820" y="165" font-size="14" font-weight="400" style="fill:#607085">8 runs / architecture · 4 learning rates · 1 seed / rate · both schedules</text>
+<text x="44" y="238" font-size="23" font-weight="700">Full future trajectory</text>
+<text x="1476" y="237" font-size="14" font-weight="400" style="fill:#607085" text-anchor="end">Mean absolute error across all 16 future queries</text>
+<rect x="44" y="257" width="464" height="426" rx="12" fill="white" stroke="#e1e7ef"/>
+<text x="62" y="288" font-size="19" font-weight="700">GRU</text>
+<text x="490" y="288" font-size="12" font-weight="400" style="fill:#607085" text-anchor="end">source architecture</text>
+<line x1="200.0" y1="324" x2="200.0" y2="664" class="grid"/>
+<text x="200.0" y="316" font-size="10" font-weight="400" style="fill:#7a8798" text-anchor="middle" class="value">0</text>
+<line x1="254.0" y1="324" x2="254.0" y2="664" class="grid"/>
+<text x="254.0" y="316" font-size="10" font-weight="400" style="fill:#7a8798" text-anchor="middle" class="value">0.500</text>
+<line x1="308.0" y1="324" x2="308.0" y2="664" class="grid"/>
+<text x="308.0" y="316" font-size="10" font-weight="400" style="fill:#7a8798" text-anchor="middle" class="value">1.000</text>
+<line x1="362.0" y1="324" x2="362.0" y2="664" class="grid"/>
+<text x="362.0" y="316" font-size="10" font-weight="400" style="fill:#7a8798" text-anchor="middle" class="value">1.500</text>
+<line x1="416.0" y1="324" x2="416.0" y2="664" class="grid"/>
+<text x="416.0" y="316" font-size="10" font-weight="400" style="fill:#7a8798" text-anchor="middle" class="value">2.000</text>
+<rect x="53" y="330" width="446" height="37" rx="5" fill="#edf3ff"/>
+<text x="62" y="354" font-size="13" font-weight="650">Fixed hybrid</text>
+<rect data-method="hybrid_primary" data-architecture="gru" data-metric="trajectory_mae" data-horizon="1600" data-value="0.07060526536472332" x="200" y="338" width="7.62536866" height="7" rx="2" fill="#2864d7"><title>Fixed hybrid · GRU · 1,600 steps: 0.0706052653647 nats/byte</title></rect>
+<text x="490" y="345" font-size="11" font-weight="600" style="fill:#2864d7" text-anchor="end" class="value">0.071</text>
+<rect data-method="hybrid_primary" data-architecture="gru" data-metric="trajectory_mae" data-horizon="3200" data-value="0.2911698846080205" x="200" y="352" width="31.44634754" height="7" rx="2" fill="#c66320"><title>Fixed hybrid · GRU · 3,200 steps: 0.291169884608 nats/byte</title></rect>
+<text x="490" y="359" font-size="11" font-weight="600" style="fill:#c66320" text-anchor="end" class="value">0.291</text>
+<text x="62" y="396" font-size="13" font-weight="400">Frozen 20%</text>
+<rect data-method="frozen_20" data-architecture="gru" data-metric="trajectory_mae" data-horizon="1600" data-value="0.38431288621271326" x="200" y="380" width="41.50579171" height="7" rx="2" fill="#2864d7"><title>Frozen 20% · GRU · 1,600 steps: 0.384312886213 nats/byte</title></rect>
+<text x="490" y="387" font-size="11" font-weight="600" style="fill:#2864d7" text-anchor="end" class="value">0.384</text>
+<rect data-method="frozen_20" data-architecture="gru" data-metric="trajectory_mae" data-horizon="3200" data-value="0.5975894542041864" x="200" y="394" width="64.53966105" height="7" rx="2" fill="#c66320"><title>Frozen 20% · GRU · 3,200 steps: 0.597589454204 nats/byte</title></rect>
+<text x="490" y="401" font-size="11" font-weight="600" style="fill:#c66320" text-anchor="end" class="value">0.598</text>
+<text x="62" y="438" font-size="13" font-weight="400">PCA</text>
+<rect data-method="pca" data-architecture="gru" data-metric="trajectory_mae" data-horizon="1600" data-value="0.39407355484780426" x="200" y="422" width="42.55994392" height="7" rx="2" fill="#2864d7"><title>PCA · GRU · 1,600 steps: 0.394073554848 nats/byte</title></rect>
+<text x="490" y="429" font-size="11" font-weight="600" style="fill:#2864d7" text-anchor="end" class="value">0.394</text>
+<rect data-method="pca" data-architecture="gru" data-metric="trajectory_mae" data-horizon="3200" data-value="1.203116450381171" x="200" y="436" width="129.93657664" height="7" rx="2" fill="#c66320"><title>PCA · GRU · 3,200 steps: 1.20311645038 nats/byte</title></rect>
+<text x="490" y="443" font-size="11" font-weight="600" style="fill:#c66320" text-anchor="end" class="value">1.203</text>
+<text x="62" y="480" font-size="13" font-weight="400">1,600-step mean</text>
+<rect data-method="recipe_1600" data-architecture="gru" data-metric="trajectory_mae" data-horizon="1600" data-value="0.025343165194460036" x="200" y="464" width="2.73706184" height="7" rx="2" fill="#2864d7"><title>1,600-step mean · GRU · 1,600 steps: 0.0253431651945 nats/byte</title></rect>
+<text x="490" y="471" font-size="11" font-weight="600" style="fill:#2864d7" text-anchor="end" class="value">0.025</text>
+<rect data-method="recipe_1600" data-architecture="gru" data-metric="trajectory_mae" data-horizon="3200" data-value="0.23113788259835355" x="200" y="478" width="24.96289132" height="7" rx="2" fill="#c66320"><title>1,600-step mean · GRU · 3,200 steps: 0.231137882598 nats/byte</title></rect>
+<text x="490" y="485" font-size="11" font-weight="600" style="fill:#c66320" text-anchor="end" class="value">0.231</text>
+<text x="62" y="522" font-size="13" font-weight="400">Reference decay</text>
+<rect data-method="reference_decay" data-architecture="gru" data-metric="trajectory_mae" data-horizon="1600" data-value="0.022022330223386333" x="200" y="506" width="2.37841166" height="7" rx="2" fill="#2864d7"><title>Reference decay · GRU · 1,600 steps: 0.0220223302234 nats/byte</title></rect>
+<text x="490" y="513" font-size="11" font-weight="600" style="fill:#2864d7" text-anchor="end" class="value">0.022</text>
+<rect data-method="reference_decay" data-architecture="gru" data-metric="trajectory_mae" data-horizon="3200" data-value="0.07705800104982972" x="200" y="520" width="8.32226411" height="7" rx="2" fill="#c66320"><title>Reference decay · GRU · 3,200 steps: 0.0770580010498 nats/byte</title></rect>
+<text x="490" y="527" font-size="11" font-weight="600" style="fill:#c66320" text-anchor="end" class="value">0.077</text>
+<text x="62" y="564" font-size="13" font-weight="400">State hybrid</text>
+<rect data-method="hybrid_state" data-architecture="gru" data-metric="trajectory_mae" data-horizon="1600" data-value="0.016545059579972595" x="200" y="548" width="1.78686643" height="7" rx="2" fill="#2864d7"><title>State hybrid · GRU · 1,600 steps: 0.01654505958 nats/byte</title></rect>
+<text x="490" y="555" font-size="11" font-weight="600" style="fill:#2864d7" text-anchor="end" class="value">0.017</text>
+<rect data-method="hybrid_state" data-architecture="gru" data-metric="trajectory_mae" data-horizon="3200" data-value="0.19580798558599338" x="200" y="562" width="21.14726244" height="7" rx="2" fill="#c66320"><title>State hybrid · GRU · 3,200 steps: 0.195807985586 nats/byte</title></rect>
+<text x="490" y="569" font-size="11" font-weight="600" style="fill:#c66320" text-anchor="end" class="value">0.196</text>
+<text x="62" y="606" font-size="13" font-weight="400">LR clock</text>
+<text x="490" y="597" font-size="11" font-weight="600" style="fill:#2864d7" text-anchor="end" class="value">—</text>
+<rect data-method="doubled_lr_clock" data-architecture="gru" data-metric="trajectory_mae" data-horizon="3200" data-value="0.038663377373560556" x="200" y="604" width="4.17564476" height="7" rx="2" fill="#c66320"><title>LR clock · GRU · 3,200 steps: 0.0386633773736 nats/byte</title></rect>
+<text x="490" y="611" font-size="11" font-weight="600" style="fill:#c66320" text-anchor="end" class="value">0.039</text>
+<text x="62" y="648" font-size="13" font-weight="400">Joint alignment</text>
+<text x="490" y="639" font-size="11" font-weight="600" style="fill:#2864d7" text-anchor="end" class="value">—</text>
+<rect data-method="joint_offset" data-architecture="gru" data-metric="trajectory_mae" data-horizon="3200" data-value="0.04635666846581164" x="200" y="646" width="5.00652019" height="7" rx="2" fill="#c66320"><title>Joint alignment · GRU · 3,200 steps: 0.0463566684658 nats/byte</title></rect>
+<text x="490" y="653" font-size="11" font-weight="600" style="fill:#c66320" text-anchor="end" class="value">0.046</text>
+<rect x="528" y="257" width="464" height="426" rx="12" fill="white" stroke="#e1e7ef"/>
+<text x="546" y="288" font-size="19" font-weight="700">LSTM</text>
+<text x="974" y="288" font-size="12" font-weight="400" style="fill:#607085" text-anchor="end">unseen architecture</text>
+<line x1="684.0" y1="324" x2="684.0" y2="664" class="grid"/>
+<text x="684.0" y="316" font-size="10" font-weight="400" style="fill:#7a8798" text-anchor="middle" class="value">0</text>
+<line x1="738.0" y1="324" x2="738.0" y2="664" class="grid"/>
+<text x="738.0" y="316" font-size="10" font-weight="400" style="fill:#7a8798" text-anchor="middle" class="value">0.500</text>
+<line x1="792.0" y1="324" x2="792.0" y2="664" class="grid"/>
+<text x="792.0" y="316" font-size="10" font-weight="400" style="fill:#7a8798" text-anchor="middle" class="value">1.000</text>
+<line x1="846.0" y1="324" x2="846.0" y2="664" class="grid"/>
+<text x="846.0" y="316" font-size="10" font-weight="400" style="fill:#7a8798" text-anchor="middle" class="value">1.500</text>
+<line x1="900.0" y1="324" x2="900.0" y2="664" class="grid"/>
+<text x="900.0" y="316" font-size="10" font-weight="400" style="fill:#7a8798" text-anchor="middle" class="value">2.000</text>
+<rect x="537" y="330" width="446" height="37" rx="5" fill="#edf3ff"/>
+<text x="546" y="354" font-size="13" font-weight="650">Fixed hybrid</text>
+<rect data-method="hybrid_primary" data-architecture="lstm" data-metric="trajectory_mae" data-horizon="1600" data-value="0.2615366011386952" x="684" y="338" width="28.24595292" height="7" rx="2" fill="#2864d7"><title>Fixed hybrid · LSTM · 1,600 steps: 0.261536601139 nats/byte</title></rect>
+<text x="974" y="345" font-size="11" font-weight="600" style="fill:#2864d7" text-anchor="end" class="value">0.262</text>
+<rect data-method="hybrid_primary" data-architecture="lstm" data-metric="trajectory_mae" data-horizon="3200" data-value="0.09071790358982867" x="684" y="352" width="9.79753359" height="7" rx="2" fill="#c66320"><title>Fixed hybrid · LSTM · 3,200 steps: 0.0907179035898 nats/byte</title></rect>
+<text x="974" y="359" font-size="11" font-weight="600" style="fill:#c66320" text-anchor="end" class="value">0.091</text>
+<text x="546" y="396" font-size="13" font-weight="400">Frozen 20%</text>
+<rect data-method="frozen_20" data-architecture="lstm" data-metric="trajectory_mae" data-horizon="1600" data-value="0.1542359220409434" x="684" y="380" width="16.65747958" height="7" rx="2" fill="#2864d7"><title>Frozen 20% · LSTM · 1,600 steps: 0.154235922041 nats/byte</title></rect>
+<text x="974" y="387" font-size="11" font-weight="600" style="fill:#2864d7" text-anchor="end" class="value">0.154</text>
+<rect data-method="frozen_20" data-architecture="lstm" data-metric="trajectory_mae" data-horizon="3200" data-value="0.37664197391292153" x="684" y="394" width="40.67733318" height="7" rx="2" fill="#c66320"><title>Frozen 20% · LSTM · 3,200 steps: 0.376641973913 nats/byte</title></rect>
+<text x="974" y="401" font-size="11" font-weight="600" style="fill:#c66320" text-anchor="end" class="value">0.377</text>
+<text x="546" y="438" font-size="13" font-weight="400">PCA</text>
+<rect data-method="pca" data-architecture="lstm" data-metric="trajectory_mae" data-horizon="1600" data-value="0.16640707382451272" x="684" y="422" width="17.97196397" height="7" rx="2" fill="#2864d7"><title>PCA · LSTM · 1,600 steps: 0.166407073825 nats/byte</title></rect>
+<text x="974" y="429" font-size="11" font-weight="600" style="fill:#2864d7" text-anchor="end" class="value">0.166</text>
+<rect data-method="pca" data-architecture="lstm" data-metric="trajectory_mae" data-horizon="3200" data-value="0.40554748658249423" x="684" y="436" width="43.79912855" height="7" rx="2" fill="#c66320"><title>PCA · LSTM · 3,200 steps: 0.405547486582 nats/byte</title></rect>
+<text x="974" y="443" font-size="11" font-weight="600" style="fill:#c66320" text-anchor="end" class="value">0.406</text>
+<text x="546" y="480" font-size="13" font-weight="400">1,600-step mean</text>
+<rect data-method="recipe_1600" data-architecture="lstm" data-metric="trajectory_mae" data-horizon="1600" data-value="0.394216273118285" x="684" y="464" width="42.57535750" height="7" rx="2" fill="#2864d7"><title>1,600-step mean · LSTM · 1,600 steps: 0.394216273118 nats/byte</title></rect>
+<text x="974" y="471" font-size="11" font-weight="600" style="fill:#2864d7" text-anchor="end" class="value">0.394</text>
+<rect data-method="recipe_1600" data-architecture="lstm" data-metric="trajectory_mae" data-horizon="3200" data-value="0.07297013452447151" x="684" y="478" width="7.88077453" height="7" rx="2" fill="#c66320"><title>1,600-step mean · LSTM · 3,200 steps: 0.0729701345245 nats/byte</title></rect>
+<text x="974" y="485" font-size="11" font-weight="600" style="fill:#c66320" text-anchor="end" class="value">0.073</text>
+<text x="546" y="522" font-size="13" font-weight="400">Reference decay</text>
+<rect data-method="reference_decay" data-architecture="lstm" data-metric="trajectory_mae" data-horizon="1600" data-value="0.1871041920462019" x="684" y="506" width="20.20725274" height="7" rx="2" fill="#2864d7"><title>Reference decay · LSTM · 1,600 steps: 0.187104192046 nats/byte</title></rect>
+<text x="974" y="513" font-size="11" font-weight="600" style="fill:#2864d7" text-anchor="end" class="value">0.187</text>
+<rect data-method="reference_decay" data-architecture="lstm" data-metric="trajectory_mae" data-horizon="3200" data-value="0.04181659850209022" x="684" y="520" width="4.51619264" height="7" rx="2" fill="#c66320"><title>Reference decay · LSTM · 3,200 steps: 0.0418165985021 nats/byte</title></rect>
+<text x="974" y="527" font-size="11" font-weight="600" style="fill:#c66320" text-anchor="end" class="value">0.042</text>
+<text x="546" y="564" font-size="13" font-weight="400">State hybrid</text>
+<rect data-method="hybrid_state" data-architecture="lstm" data-metric="trajectory_mae" data-horizon="1600" data-value="0.3151944050912325" x="684" y="548" width="34.04099575" height="7" rx="2" fill="#2864d7"><title>State hybrid · LSTM · 1,600 steps: 0.315194405091 nats/byte</title></rect>
+<text x="974" y="555" font-size="11" font-weight="600" style="fill:#2864d7" text-anchor="end" class="value">0.315</text>
+<rect data-method="hybrid_state" data-architecture="lstm" data-metric="trajectory_mae" data-horizon="3200" data-value="0.06181925060852157" x="684" y="562" width="6.67647907" height="7" rx="2" fill="#c66320"><title>State hybrid · LSTM · 3,200 steps: 0.0618192506085 nats/byte</title></rect>
+<text x="974" y="569" font-size="11" font-weight="600" style="fill:#c66320" text-anchor="end" class="value">0.062</text>
+<text x="546" y="606" font-size="13" font-weight="400">LR clock</text>
+<text x="974" y="597" font-size="11" font-weight="600" style="fill:#2864d7" text-anchor="end" class="value">—</text>
+<rect data-method="doubled_lr_clock" data-architecture="lstm" data-metric="trajectory_mae" data-horizon="3200" data-value="0.08070823346030409" x="684" y="604" width="8.71648921" height="7" rx="2" fill="#c66320"><title>LR clock · LSTM · 3,200 steps: 0.0807082334603 nats/byte</title></rect>
+<text x="974" y="611" font-size="11" font-weight="600" style="fill:#c66320" text-anchor="end" class="value">0.081</text>
+<text x="546" y="648" font-size="13" font-weight="400">Joint alignment</text>
+<text x="974" y="639" font-size="11" font-weight="600" style="fill:#2864d7" text-anchor="end" class="value">—</text>
+<rect data-method="joint_offset" data-architecture="lstm" data-metric="trajectory_mae" data-horizon="3200" data-value="0.029999121406448857" x="684" y="646" width="3.23990511" height="7" rx="2" fill="#c66320"><title>Joint alignment · LSTM · 3,200 steps: 0.0299991214064 nats/byte</title></rect>
+<text x="974" y="653" font-size="11" font-weight="600" style="fill:#c66320" text-anchor="end" class="value">0.030</text>
+<rect x="1012" y="257" width="464" height="426" rx="12" fill="white" stroke="#e1e7ef"/>
+<text x="1030" y="288" font-size="19" font-weight="700">TCN</text>
+<text x="1458" y="288" font-size="12" font-weight="400" style="fill:#607085" text-anchor="end">unseen architecture</text>
+<line x1="1168.0" y1="324" x2="1168.0" y2="664" class="grid"/>
+<text x="1168.0" y="316" font-size="10" font-weight="400" style="fill:#7a8798" text-anchor="middle" class="value">0</text>
+<line x1="1222.0" y1="324" x2="1222.0" y2="664" class="grid"/>
+<text x="1222.0" y="316" font-size="10" font-weight="400" style="fill:#7a8798" text-anchor="middle" class="value">0.500</text>
+<line x1="1276.0" y1="324" x2="1276.0" y2="664" class="grid"/>
+<text x="1276.0" y="316" font-size="10" font-weight="400" style="fill:#7a8798" text-anchor="middle" class="value">1.000</text>
+<line x1="1330.0" y1="324" x2="1330.0" y2="664" class="grid"/>
+<text x="1330.0" y="316" font-size="10" font-weight="400" style="fill:#7a8798" text-anchor="middle" class="value">1.500</text>
+<line x1="1384.0" y1="324" x2="1384.0" y2="664" class="grid"/>
+<text x="1384.0" y="316" font-size="10" font-weight="400" style="fill:#7a8798" text-anchor="middle" class="value">2.000</text>
+<rect x="1021" y="330" width="446" height="37" rx="5" fill="#edf3ff"/>
+<text x="1030" y="354" font-size="13" font-weight="650">Fixed hybrid</text>
+<rect data-method="hybrid_primary" data-architecture="tcn" data-metric="trajectory_mae" data-horizon="1600" data-value="0.40333078305388365" x="1168" y="338" width="43.55972457" height="7" rx="2" fill="#2864d7"><title>Fixed hybrid · TCN · 1,600 steps: 0.403330783054 nats/byte</title></rect>
+<text x="1458" y="345" font-size="11" font-weight="600" style="fill:#2864d7" text-anchor="end" class="value">0.403</text>
+<rect data-method="hybrid_primary" data-architecture="tcn" data-metric="trajectory_mae" data-horizon="3200" data-value="0.41159077122112825" x="1168" y="352" width="44.45180329" height="7" rx="2" fill="#c66320"><title>Fixed hybrid · TCN · 3,200 steps: 0.411590771221 nats/byte</title></rect>
+<text x="1458" y="359" font-size="11" font-weight="600" style="fill:#c66320" text-anchor="end" class="value">0.412</text>
+<text x="1030" y="396" font-size="13" font-weight="400">Frozen 20%</text>
+<rect data-method="frozen_20" data-architecture="tcn" data-metric="trajectory_mae" data-horizon="1600" data-value="0.6098816139104931" x="1168" y="380" width="65.86721430" height="7" rx="2" fill="#2864d7"><title>Frozen 20% · TCN · 1,600 steps: 0.60988161391 nats/byte</title></rect>
+<text x="1458" y="387" font-size="11" font-weight="600" style="fill:#2864d7" text-anchor="end" class="value">0.610</text>
+<rect data-method="frozen_20" data-architecture="tcn" data-metric="trajectory_mae" data-horizon="3200" data-value="0.7156537101183146" x="1168" y="394" width="77.29060069" height="7" rx="2" fill="#c66320"><title>Frozen 20% · TCN · 3,200 steps: 0.715653710118 nats/byte</title></rect>
+<text x="1458" y="401" font-size="11" font-weight="600" style="fill:#c66320" text-anchor="end" class="value">0.716</text>
+<text x="1030" y="438" font-size="13" font-weight="400">PCA</text>
+<rect data-method="pca" data-architecture="tcn" data-metric="trajectory_mae" data-horizon="1600" data-value="1.5238985199197754" x="1168" y="422" width="164.58104015" height="7" rx="2" fill="#2864d7"><title>PCA · TCN · 1,600 steps: 1.52389851992 nats/byte</title></rect>
+<text x="1458" y="429" font-size="11" font-weight="600" style="fill:#2864d7" text-anchor="end" class="value">1.524</text>
+<rect data-method="pca" data-architecture="tcn" data-metric="trajectory_mae" data-horizon="3200" data-value="1.6471034852841793" x="1168" y="436" width="177.88717641" height="7" rx="2" fill="#c66320"><title>PCA · TCN · 3,200 steps: 1.64710348528 nats/byte</title></rect>
+<text x="1458" y="443" font-size="11" font-weight="600" style="fill:#c66320" text-anchor="end" class="value">1.647</text>
+<text x="1030" y="480" font-size="13" font-weight="400">1,600-step mean</text>
+<rect data-method="recipe_1600" data-architecture="tcn" data-metric="trajectory_mae" data-horizon="1600" data-value="0.20630247194148332" x="1168" y="464" width="22.28066697" height="7" rx="2" fill="#2864d7"><title>1,600-step mean · TCN · 1,600 steps: 0.206302471941 nats/byte</title></rect>
+<text x="1458" y="471" font-size="11" font-weight="600" style="fill:#2864d7" text-anchor="end" class="value">0.206</text>
+<rect data-method="recipe_1600" data-architecture="tcn" data-metric="trajectory_mae" data-horizon="3200" data-value="0.3086712247754019" x="1168" y="478" width="33.33649228" height="7" rx="2" fill="#c66320"><title>1,600-step mean · TCN · 3,200 steps: 0.308671224775 nats/byte</title></rect>
+<text x="1458" y="485" font-size="11" font-weight="600" style="fill:#c66320" text-anchor="end" class="value">0.309</text>
+<text x="1030" y="522" font-size="13" font-weight="400">Reference decay</text>
+<rect data-method="reference_decay" data-architecture="tcn" data-metric="trajectory_mae" data-horizon="1600" data-value="0.035119188643381066" x="1168" y="506" width="3.79287237" height="7" rx="2" fill="#2864d7"><title>Reference decay · TCN · 1,600 steps: 0.0351191886434 nats/byte</title></rect>
+<text x="1458" y="513" font-size="11" font-weight="600" style="fill:#2864d7" text-anchor="end" class="value">0.035</text>
+<rect data-method="reference_decay" data-architecture="tcn" data-metric="trajectory_mae" data-horizon="3200" data-value="0.08490155075054401" x="1168" y="520" width="9.16936748" height="7" rx="2" fill="#c66320"><title>Reference decay · TCN · 3,200 steps: 0.0849015507505 nats/byte</title></rect>
+<text x="1458" y="527" font-size="11" font-weight="600" style="fill:#c66320" text-anchor="end" class="value">0.085</text>
+<text x="1030" y="564" font-size="13" font-weight="400">State hybrid</text>
+<rect data-method="hybrid_state" data-architecture="tcn" data-metric="trajectory_mae" data-horizon="1600" data-value="0.1788611976225225" x="1168" y="548" width="19.31700934" height="7" rx="2" fill="#2864d7"><title>State hybrid · TCN · 1,600 steps: 0.178861197623 nats/byte</title></rect>
+<text x="1458" y="555" font-size="11" font-weight="600" style="fill:#2864d7" text-anchor="end" class="value">0.179</text>
+<rect data-method="hybrid_state" data-architecture="tcn" data-metric="trajectory_mae" data-horizon="3200" data-value="0.2815592319053084" x="1168" y="562" width="30.40839705" height="7" rx="2" fill="#c66320"><title>State hybrid · TCN · 3,200 steps: 0.281559231905 nats/byte</title></rect>
+<text x="1458" y="569" font-size="11" font-weight="600" style="fill:#c66320" text-anchor="end" class="value">0.282</text>
+<text x="1030" y="606" font-size="13" font-weight="400">LR clock</text>
+<text x="1458" y="597" font-size="11" font-weight="600" style="fill:#2864d7" text-anchor="end" class="value">—</text>
+<rect data-method="doubled_lr_clock" data-architecture="tcn" data-metric="trajectory_mae" data-horizon="3200" data-value="0.038397405625653254" x="1168" y="604" width="4.14691981" height="7" rx="2" fill="#c66320"><title>LR clock · TCN · 3,200 steps: 0.0383974056257 nats/byte</title></rect>
+<text x="1458" y="611" font-size="11" font-weight="600" style="fill:#c66320" text-anchor="end" class="value">0.038</text>
+<text x="1030" y="648" font-size="13" font-weight="400">Joint alignment</text>
+<text x="1458" y="639" font-size="11" font-weight="600" style="fill:#2864d7" text-anchor="end" class="value">—</text>
+<rect data-method="joint_offset" data-architecture="tcn" data-metric="trajectory_mae" data-horizon="3200" data-value="0.054464495895463434" x="1168" y="646" width="5.88216556" height="7" rx="2" fill="#c66320"><title>Joint alignment · TCN · 3,200 steps: 0.0544644958955 nats/byte</title></rect>
+<text x="1458" y="653" font-size="11" font-weight="600" style="fill:#c66320" text-anchor="end" class="value">0.054</text>
+<text x="44" y="727" font-size="23" font-weight="700">Endpoint validation loss</text>
+<text x="1476" y="726" font-size="14" font-weight="400" style="fill:#607085" text-anchor="end">Mean absolute error at the final query</text>
+<rect x="44" y="746" width="464" height="426" rx="12" fill="white" stroke="#e1e7ef"/>
+<text x="62" y="777" font-size="19" font-weight="700">GRU</text>
+<text x="490" y="777" font-size="12" font-weight="400" style="fill:#607085" text-anchor="end">source architecture</text>
+<line x1="200.0" y1="813" x2="200.0" y2="1153" class="grid"/>
+<text x="200.0" y="805" font-size="10" font-weight="400" style="fill:#7a8798" text-anchor="middle" class="value">0</text>
+<line x1="254.0" y1="813" x2="254.0" y2="1153" class="grid"/>
+<text x="254.0" y="805" font-size="10" font-weight="400" style="fill:#7a8798" text-anchor="middle" class="value">0.250</text>
+<line x1="308.0" y1="813" x2="308.0" y2="1153" class="grid"/>
+<text x="308.0" y="805" font-size="10" font-weight="400" style="fill:#7a8798" text-anchor="middle" class="value">0.500</text>
+<line x1="362.0" y1="813" x2="362.0" y2="1153" class="grid"/>
+<text x="362.0" y="805" font-size="10" font-weight="400" style="fill:#7a8798" text-anchor="middle" class="value">0.750</text>
+<line x1="416.0" y1="813" x2="416.0" y2="1153" class="grid"/>
+<text x="416.0" y="805" font-size="10" font-weight="400" style="fill:#7a8798" text-anchor="middle" class="value">1.000</text>
+<rect x="53" y="819" width="446" height="37" rx="5" fill="#edf3ff"/>
+<text x="62" y="843" font-size="13" font-weight="650">Fixed hybrid</text>
+<rect data-method="hybrid_primary" data-architecture="gru" data-metric="endpoint_mae" data-horizon="1600" data-value="0.09493398221243622" x="200" y="827" width="20.50574016" height="7" rx="2" fill="#2864d7"><title>Fixed hybrid · GRU · 1,600 steps: 0.0949339822124 nats/byte</title></rect>
+<text x="490" y="834" font-size="11" font-weight="600" style="fill:#2864d7" text-anchor="end" class="value">0.095</text>
+<rect data-method="hybrid_primary" data-architecture="gru" data-metric="endpoint_mae" data-horizon="3200" data-value="0.3757498250238315" x="200" y="841" width="81.16196221" height="7" rx="2" fill="#c66320"><title>Fixed hybrid · GRU · 3,200 steps: 0.375749825024 nats/byte</title></rect>
+<text x="490" y="848" font-size="11" font-weight="600" style="fill:#c66320" text-anchor="end" class="value">0.376</text>
+<text x="62" y="885" font-size="13" font-weight="400">Frozen 20%</text>
+<rect data-method="frozen_20" data-architecture="gru" data-metric="endpoint_mae" data-horizon="1600" data-value="0.28442934790741853" x="200" y="869" width="61.43673915" height="7" rx="2" fill="#2864d7"><title>Frozen 20% · GRU · 1,600 steps: 0.284429347907 nats/byte</title></rect>
+<text x="490" y="876" font-size="11" font-weight="600" style="fill:#2864d7" text-anchor="end" class="value">0.284</text>
+<rect data-method="frozen_20" data-architecture="gru" data-metric="endpoint_mae" data-horizon="3200" data-value="0.46605906000203345" x="200" y="883" width="100.66875696" height="7" rx="2" fill="#c66320"><title>Frozen 20% · GRU · 3,200 steps: 0.466059060002 nats/byte</title></rect>
+<text x="490" y="890" font-size="11" font-weight="600" style="fill:#c66320" text-anchor="end" class="value">0.466</text>
+<text x="62" y="927" font-size="13" font-weight="400">PCA</text>
+<rect data-method="pca" data-architecture="gru" data-metric="endpoint_mae" data-horizon="1600" data-value="0.127362637321929" x="200" y="911" width="27.51032966" height="7" rx="2" fill="#2864d7"><title>PCA · GRU · 1,600 steps: 0.127362637322 nats/byte</title></rect>
+<text x="490" y="918" font-size="11" font-weight="600" style="fill:#2864d7" text-anchor="end" class="value">0.127</text>
+<rect data-method="pca" data-architecture="gru" data-metric="endpoint_mae" data-horizon="3200" data-value="0.14488725682214004" x="200" y="925" width="31.29564747" height="7" rx="2" fill="#c66320"><title>PCA · GRU · 3,200 steps: 0.144887256822 nats/byte</title></rect>
+<text x="490" y="932" font-size="11" font-weight="600" style="fill:#c66320" text-anchor="end" class="value">0.145</text>
+<text x="62" y="969" font-size="13" font-weight="400">1,600-step mean</text>
+<rect data-method="recipe_1600" data-architecture="gru" data-metric="endpoint_mae" data-horizon="1600" data-value="0.02046986479622165" x="200" y="953" width="4.42149080" height="7" rx="2" fill="#2864d7"><title>1,600-step mean · GRU · 1,600 steps: 0.0204698647962 nats/byte</title></rect>
+<text x="490" y="960" font-size="11" font-weight="600" style="fill:#2864d7" text-anchor="end" class="value">0.020</text>
+<rect data-method="recipe_1600" data-architecture="gru" data-metric="endpoint_mae" data-horizon="3200" data-value="0.19350839596947444" x="200" y="967" width="41.79781353" height="7" rx="2" fill="#c66320"><title>1,600-step mean · GRU · 3,200 steps: 0.193508395969 nats/byte</title></rect>
+<text x="490" y="974" font-size="11" font-weight="600" style="fill:#c66320" text-anchor="end" class="value">0.194</text>
+<text x="62" y="1011" font-size="13" font-weight="400">Reference decay</text>
+<rect data-method="reference_decay" data-architecture="gru" data-metric="endpoint_mae" data-horizon="1600" data-value="0.016761946657071158" x="200" y="995" width="3.62058048" height="7" rx="2" fill="#2864d7"><title>Reference decay · GRU · 1,600 steps: 0.0167619466571 nats/byte</title></rect>
+<text x="490" y="1002" font-size="11" font-weight="600" style="fill:#2864d7" text-anchor="end" class="value">0.017</text>
+<rect data-method="reference_decay" data-architecture="gru" data-metric="endpoint_mae" data-horizon="3200" data-value="0.10840749841487732" x="200" y="1009" width="23.41601966" height="7" rx="2" fill="#c66320"><title>Reference decay · GRU · 3,200 steps: 0.108407498415 nats/byte</title></rect>
+<text x="490" y="1016" font-size="11" font-weight="600" style="fill:#c66320" text-anchor="end" class="value">0.108</text>
+<text x="62" y="1053" font-size="13" font-weight="400">State hybrid</text>
+<rect data-method="hybrid_state" data-architecture="gru" data-metric="endpoint_mae" data-horizon="1600" data-value="0.01733511063159397" x="200" y="1037" width="3.74438390" height="7" rx="2" fill="#2864d7"><title>State hybrid · GRU · 1,600 steps: 0.0173351106316 nats/byte</title></rect>
+<text x="490" y="1044" font-size="11" font-weight="600" style="fill:#2864d7" text-anchor="end" class="value">0.017</text>
+<rect data-method="hybrid_state" data-architecture="gru" data-metric="endpoint_mae" data-horizon="3200" data-value="0.16320159121148822" x="200" y="1051" width="35.25154370" height="7" rx="2" fill="#c66320"><title>State hybrid · GRU · 3,200 steps: 0.163201591211 nats/byte</title></rect>
+<text x="490" y="1058" font-size="11" font-weight="600" style="fill:#c66320" text-anchor="end" class="value">0.163</text>
+<text x="62" y="1095" font-size="13" font-weight="400">LR clock</text>
+<text x="490" y="1086" font-size="11" font-weight="600" style="fill:#2864d7" text-anchor="end" class="value">—</text>
+<rect data-method="doubled_lr_clock" data-architecture="gru" data-metric="endpoint_mae" data-horizon="3200" data-value="0.04007863374001347" x="200" y="1093" width="8.65698489" height="7" rx="2" fill="#c66320"><title>LR clock · GRU · 3,200 steps: 0.04007863374 nats/byte</title></rect>
+<text x="490" y="1100" font-size="11" font-weight="600" style="fill:#c66320" text-anchor="end" class="value">0.040</text>
+<text x="62" y="1137" font-size="13" font-weight="400">Joint alignment</text>
+<text x="490" y="1128" font-size="11" font-weight="600" style="fill:#2864d7" text-anchor="end" class="value">—</text>
+<rect data-method="joint_offset" data-architecture="gru" data-metric="endpoint_mae" data-horizon="3200" data-value="0.050708241863524434" x="200" y="1135" width="10.95298024" height="7" rx="2" fill="#c66320"><title>Joint alignment · GRU · 3,200 steps: 0.0507082418635 nats/byte</title></rect>
+<text x="490" y="1142" font-size="11" font-weight="600" style="fill:#c66320" text-anchor="end" class="value">0.051</text>
+<rect x="528" y="746" width="464" height="426" rx="12" fill="white" stroke="#e1e7ef"/>
+<text x="546" y="777" font-size="19" font-weight="700">LSTM</text>
+<text x="974" y="777" font-size="12" font-weight="400" style="fill:#607085" text-anchor="end">unseen architecture</text>
+<line x1="684.0" y1="813" x2="684.0" y2="1153" class="grid"/>
+<text x="684.0" y="805" font-size="10" font-weight="400" style="fill:#7a8798" text-anchor="middle" class="value">0</text>
+<line x1="738.0" y1="813" x2="738.0" y2="1153" class="grid"/>
+<text x="738.0" y="805" font-size="10" font-weight="400" style="fill:#7a8798" text-anchor="middle" class="value">0.250</text>
+<line x1="792.0" y1="813" x2="792.0" y2="1153" class="grid"/>
+<text x="792.0" y="805" font-size="10" font-weight="400" style="fill:#7a8798" text-anchor="middle" class="value">0.500</text>
+<line x1="846.0" y1="813" x2="846.0" y2="1153" class="grid"/>
+<text x="846.0" y="805" font-size="10" font-weight="400" style="fill:#7a8798" text-anchor="middle" class="value">0.750</text>
+<line x1="900.0" y1="813" x2="900.0" y2="1153" class="grid"/>
+<text x="900.0" y="805" font-size="10" font-weight="400" style="fill:#7a8798" text-anchor="middle" class="value">1.000</text>
+<rect x="537" y="819" width="446" height="37" rx="5" fill="#edf3ff"/>
+<text x="546" y="843" font-size="13" font-weight="650">Fixed hybrid</text>
+<rect data-method="hybrid_primary" data-architecture="lstm" data-metric="endpoint_mae" data-horizon="1600" data-value="0.24220711341617548" x="684" y="827" width="52.31673650" height="7" rx="2" fill="#2864d7"><title>Fixed hybrid · LSTM · 1,600 steps: 0.242207113416 nats/byte</title></rect>
+<text x="974" y="834" font-size="11" font-weight="600" style="fill:#2864d7" text-anchor="end" class="value">0.242</text>
+<rect data-method="hybrid_primary" data-architecture="lstm" data-metric="endpoint_mae" data-horizon="3200" data-value="0.0882116008115196" x="684" y="841" width="19.05370578" height="7" rx="2" fill="#c66320"><title>Fixed hybrid · LSTM · 3,200 steps: 0.0882116008115 nats/byte</title></rect>
+<text x="974" y="848" font-size="11" font-weight="600" style="fill:#c66320" text-anchor="end" class="value">0.088</text>
+<text x="546" y="885" font-size="13" font-weight="400">Frozen 20%</text>
+<rect data-method="frozen_20" data-architecture="lstm" data-metric="endpoint_mae" data-horizon="1600" data-value="0.10807181808231332" x="684" y="869" width="23.34351271" height="7" rx="2" fill="#2864d7"><title>Frozen 20% · LSTM · 1,600 steps: 0.108071818082 nats/byte</title></rect>
+<text x="974" y="876" font-size="11" font-weight="600" style="fill:#2864d7" text-anchor="end" class="value">0.108</text>
+<rect data-method="frozen_20" data-architecture="lstm" data-metric="endpoint_mae" data-horizon="3200" data-value="0.299446567367161" x="684" y="883" width="64.68045855" height="7" rx="2" fill="#c66320"><title>Frozen 20% · LSTM · 3,200 steps: 0.299446567367 nats/byte</title></rect>
+<text x="974" y="890" font-size="11" font-weight="600" style="fill:#c66320" text-anchor="end" class="value">0.299</text>
+<text x="546" y="927" font-size="13" font-weight="400">PCA</text>
+<rect data-method="pca" data-architecture="lstm" data-metric="endpoint_mae" data-horizon="1600" data-value="0.11572885628180028" x="684" y="911" width="24.99743296" height="7" rx="2" fill="#2864d7"><title>PCA · LSTM · 1,600 steps: 0.115728856282 nats/byte</title></rect>
+<text x="974" y="918" font-size="11" font-weight="600" style="fill:#2864d7" text-anchor="end" class="value">0.116</text>
+<rect data-method="pca" data-architecture="lstm" data-metric="endpoint_mae" data-horizon="3200" data-value="0.2022571916482994" x="684" y="925" width="43.68755340" height="7" rx="2" fill="#c66320"><title>PCA · LSTM · 3,200 steps: 0.202257191648 nats/byte</title></rect>
+<text x="974" y="932" font-size="11" font-weight="600" style="fill:#c66320" text-anchor="end" class="value">0.202</text>
+<text x="546" y="969" font-size="13" font-weight="400">1,600-step mean</text>
+<rect data-method="recipe_1600" data-architecture="lstm" data-metric="endpoint_mae" data-horizon="1600" data-value="0.29390453956962065" x="684" y="953" width="63.48338055" height="7" rx="2" fill="#2864d7"><title>1,600-step mean · LSTM · 1,600 steps: 0.29390453957 nats/byte</title></rect>
+<text x="974" y="960" font-size="11" font-weight="600" style="fill:#2864d7" text-anchor="end" class="value">0.294</text>
+<rect data-method="recipe_1600" data-architecture="lstm" data-metric="endpoint_mae" data-horizon="3200" data-value="0.06359957675080208" x="684" y="967" width="13.73750858" height="7" rx="2" fill="#c66320"><title>1,600-step mean · LSTM · 3,200 steps: 0.0635995767508 nats/byte</title></rect>
+<text x="974" y="974" font-size="11" font-weight="600" style="fill:#c66320" text-anchor="end" class="value">0.064</text>
+<text x="546" y="1011" font-size="13" font-weight="400">Reference decay</text>
+<rect data-method="reference_decay" data-architecture="lstm" data-metric="endpoint_mae" data-horizon="1600" data-value="0.16957398746021704" x="684" y="995" width="36.62798129" height="7" rx="2" fill="#2864d7"><title>Reference decay · LSTM · 1,600 steps: 0.16957398746 nats/byte</title></rect>
+<text x="974" y="1002" font-size="11" font-weight="600" style="fill:#2864d7" text-anchor="end" class="value">0.170</text>
+<rect data-method="reference_decay" data-architecture="lstm" data-metric="endpoint_mae" data-horizon="3200" data-value="0.049961430250462346" x="684" y="1009" width="10.79166893" height="7" rx="2" fill="#c66320"><title>Reference decay · LSTM · 3,200 steps: 0.0499614302505 nats/byte</title></rect>
+<text x="974" y="1016" font-size="11" font-weight="600" style="fill:#c66320" text-anchor="end" class="value">0.050</text>
+<text x="546" y="1053" font-size="13" font-weight="400">State hybrid</text>
+<rect data-method="hybrid_state" data-architecture="lstm" data-metric="endpoint_mae" data-horizon="1600" data-value="0.23596537468476217" x="684" y="1037" width="50.96852093" height="7" rx="2" fill="#2864d7"><title>State hybrid · LSTM · 1,600 steps: 0.235965374685 nats/byte</title></rect>
+<text x="974" y="1044" font-size="11" font-weight="600" style="fill:#2864d7" text-anchor="end" class="value">0.236</text>
+<rect data-method="hybrid_state" data-architecture="lstm" data-metric="endpoint_mae" data-horizon="3200" data-value="0.05808861153132569" x="684" y="1051" width="12.54714009" height="7" rx="2" fill="#c66320"><title>State hybrid · LSTM · 3,200 steps: 0.0580886115313 nats/byte</title></rect>
+<text x="974" y="1058" font-size="11" font-weight="600" style="fill:#c66320" text-anchor="end" class="value">0.058</text>
+<text x="546" y="1095" font-size="13" font-weight="400">LR clock</text>
+<text x="974" y="1086" font-size="11" font-weight="600" style="fill:#2864d7" text-anchor="end" class="value">—</text>
+<rect data-method="doubled_lr_clock" data-architecture="lstm" data-metric="endpoint_mae" data-horizon="3200" data-value="0.10877740396142088" x="684" y="1093" width="23.49591926" height="7" rx="2" fill="#c66320"><title>LR clock · LSTM · 3,200 steps: 0.108777403961 nats/byte</title></rect>
+<text x="974" y="1100" font-size="11" font-weight="600" style="fill:#c66320" text-anchor="end" class="value">0.109</text>
+<text x="546" y="1137" font-size="13" font-weight="400">Joint alignment</text>
+<text x="974" y="1128" font-size="11" font-weight="600" style="fill:#2864d7" text-anchor="end" class="value">—</text>
+<rect data-method="joint_offset" data-architecture="lstm" data-metric="endpoint_mae" data-horizon="3200" data-value="0.03588474521524487" x="684" y="1135" width="7.75110497" height="7" rx="2" fill="#c66320"><title>Joint alignment · LSTM · 3,200 steps: 0.0358847452152 nats/byte</title></rect>
+<text x="974" y="1142" font-size="11" font-weight="600" style="fill:#c66320" text-anchor="end" class="value">0.036</text>
+<rect x="1012" y="746" width="464" height="426" rx="12" fill="white" stroke="#e1e7ef"/>
+<text x="1030" y="777" font-size="19" font-weight="700">TCN</text>
+<text x="1458" y="777" font-size="12" font-weight="400" style="fill:#607085" text-anchor="end">unseen architecture</text>
+<line x1="1168.0" y1="813" x2="1168.0" y2="1153" class="grid"/>
+<text x="1168.0" y="805" font-size="10" font-weight="400" style="fill:#7a8798" text-anchor="middle" class="value">0</text>
+<line x1="1222.0" y1="813" x2="1222.0" y2="1153" class="grid"/>
+<text x="1222.0" y="805" font-size="10" font-weight="400" style="fill:#7a8798" text-anchor="middle" class="value">0.250</text>
+<line x1="1276.0" y1="813" x2="1276.0" y2="1153" class="grid"/>
+<text x="1276.0" y="805" font-size="10" font-weight="400" style="fill:#7a8798" text-anchor="middle" class="value">0.500</text>
+<line x1="1330.0" y1="813" x2="1330.0" y2="1153" class="grid"/>
+<text x="1330.0" y="805" font-size="10" font-weight="400" style="fill:#7a8798" text-anchor="middle" class="value">0.750</text>
+<line x1="1384.0" y1="813" x2="1384.0" y2="1153" class="grid"/>
+<text x="1384.0" y="805" font-size="10" font-weight="400" style="fill:#7a8798" text-anchor="middle" class="value">1.000</text>
+<rect x="1021" y="819" width="446" height="37" rx="5" fill="#edf3ff"/>
+<text x="1030" y="843" font-size="13" font-weight="650">Fixed hybrid</text>
+<rect data-method="hybrid_primary" data-architecture="tcn" data-metric="endpoint_mae" data-horizon="1600" data-value="0.5276248693368005" x="1168" y="827" width="113.96697178" height="7" rx="2" fill="#2864d7"><title>Fixed hybrid · TCN · 1,600 steps: 0.527624869337 nats/byte</title></rect>
+<text x="1458" y="834" font-size="11" font-weight="600" style="fill:#2864d7" text-anchor="end" class="value">0.528</text>
+<rect data-method="hybrid_primary" data-architecture="tcn" data-metric="endpoint_mae" data-horizon="3200" data-value="0.5427764015807814" x="1168" y="841" width="117.23970274" height="7" rx="2" fill="#c66320"><title>Fixed hybrid · TCN · 3,200 steps: 0.542776401581 nats/byte</title></rect>
+<text x="1458" y="848" font-size="11" font-weight="600" style="fill:#c66320" text-anchor="end" class="value">0.543</text>
+<text x="1030" y="885" font-size="13" font-weight="400">Frozen 20%</text>
+<rect data-method="frozen_20" data-architecture="tcn" data-metric="endpoint_mae" data-horizon="1600" data-value="0.4234795045351361" x="1168" y="869" width="91.47157298" height="7" rx="2" fill="#2864d7"><title>Frozen 20% · TCN · 1,600 steps: 0.423479504535 nats/byte</title></rect>
+<text x="1458" y="876" font-size="11" font-weight="600" style="fill:#2864d7" text-anchor="end" class="value">0.423</text>
+<rect data-method="frozen_20" data-architecture="tcn" data-metric="endpoint_mae" data-horizon="3200" data-value="0.5222957337870776" x="1168" y="883" width="112.81587850" height="7" rx="2" fill="#c66320"><title>Frozen 20% · TCN · 3,200 steps: 0.522295733787 nats/byte</title></rect>
+<text x="1458" y="890" font-size="11" font-weight="600" style="fill:#c66320" text-anchor="end" class="value">0.522</text>
+<text x="1030" y="927" font-size="13" font-weight="400">PCA</text>
+<rect data-method="pca" data-architecture="tcn" data-metric="endpoint_mae" data-horizon="1600" data-value="0.08312741665474482" x="1168" y="911" width="17.95552200" height="7" rx="2" fill="#2864d7"><title>PCA · TCN · 1,600 steps: 0.0831274166547 nats/byte</title></rect>
+<text x="1458" y="918" font-size="11" font-weight="600" style="fill:#2864d7" text-anchor="end" class="value">0.083</text>
+<rect data-method="pca" data-architecture="tcn" data-metric="endpoint_mae" data-horizon="3200" data-value="0.08545192859443282" x="1168" y="925" width="18.45761658" height="7" rx="2" fill="#c66320"><title>PCA · TCN · 3,200 steps: 0.0854519285944 nats/byte</title></rect>
+<text x="1458" y="932" font-size="11" font-weight="600" style="fill:#c66320" text-anchor="end" class="value">0.085</text>
+<text x="1030" y="969" font-size="13" font-weight="400">1,600-step mean</text>
+<rect data-method="recipe_1600" data-architecture="tcn" data-metric="endpoint_mae" data-horizon="1600" data-value="0.1441164087510066" x="1168" y="953" width="31.12914429" height="7" rx="2" fill="#2864d7"><title>1,600-step mean · TCN · 1,600 steps: 0.144116408751 nats/byte</title></rect>
+<text x="1458" y="960" font-size="11" font-weight="600" style="fill:#2864d7" text-anchor="end" class="value">0.144</text>
+<rect data-method="recipe_1600" data-architecture="tcn" data-metric="endpoint_mae" data-horizon="3200" data-value="0.23965794038733257" x="1168" y="967" width="51.76611512" height="7" rx="2" fill="#c66320"><title>1,600-step mean · TCN · 3,200 steps: 0.239657940387 nats/byte</title></rect>
+<text x="1458" y="974" font-size="11" font-weight="600" style="fill:#c66320" text-anchor="end" class="value">0.240</text>
+<text x="1030" y="1011" font-size="13" font-weight="400">Reference decay</text>
+<rect data-method="reference_decay" data-architecture="tcn" data-metric="endpoint_mae" data-horizon="1600" data-value="0.050765195238828255" x="1168" y="995" width="10.96528217" height="7" rx="2" fill="#2864d7"><title>Reference decay · TCN · 1,600 steps: 0.0507651952388 nats/byte</title></rect>
+<text x="1458" y="1002" font-size="11" font-weight="600" style="fill:#2864d7" text-anchor="end" class="value">0.051</text>
+<rect data-method="reference_decay" data-architecture="tcn" data-metric="endpoint_mae" data-horizon="3200" data-value="0.11931087550080144" x="1168" y="1009" width="25.77114911" height="7" rx="2" fill="#c66320"><title>Reference decay · TCN · 3,200 steps: 0.119310875501 nats/byte</title></rect>
+<text x="1458" y="1016" font-size="11" font-weight="600" style="fill:#c66320" text-anchor="end" class="value">0.119</text>
+<text x="1030" y="1053" font-size="13" font-weight="400">State hybrid</text>
+<rect data-method="hybrid_state" data-architecture="tcn" data-metric="endpoint_mae" data-horizon="1600" data-value="0.11979060523247032" x="1168" y="1037" width="25.87477073" height="7" rx="2" fill="#2864d7"><title>State hybrid · TCN · 1,600 steps: 0.119790605232 nats/byte</title></rect>
+<text x="1458" y="1044" font-size="11" font-weight="600" style="fill:#2864d7" text-anchor="end" class="value">0.120</text>
+<rect data-method="hybrid_state" data-architecture="tcn" data-metric="endpoint_mae" data-horizon="3200" data-value="0.21563044111623572" x="1168" y="1051" width="46.57617528" height="7" rx="2" fill="#c66320"><title>State hybrid · TCN · 3,200 steps: 0.215630441116 nats/byte</title></rect>
+<text x="1458" y="1058" font-size="11" font-weight="600" style="fill:#c66320" text-anchor="end" class="value">0.216</text>
+<text x="1030" y="1095" font-size="13" font-weight="400">LR clock</text>
+<text x="1458" y="1086" font-size="11" font-weight="600" style="fill:#2864d7" text-anchor="end" class="value">—</text>
+<rect data-method="doubled_lr_clock" data-architecture="tcn" data-metric="endpoint_mae" data-horizon="3200" data-value="0.04268822734086211" x="1168" y="1093" width="9.22065711" height="7" rx="2" fill="#c66320"><title>LR clock · TCN · 3,200 steps: 0.0426882273409 nats/byte</title></rect>
+<text x="1458" y="1100" font-size="11" font-weight="600" style="fill:#c66320" text-anchor="end" class="value">0.043</text>
+<text x="1030" y="1137" font-size="13" font-weight="400">Joint alignment</text>
+<text x="1458" y="1128" font-size="11" font-weight="600" style="fill:#2864d7" text-anchor="end" class="value">—</text>
+<rect data-method="joint_offset" data-architecture="tcn" data-metric="endpoint_mae" data-horizon="3200" data-value="0.07881942235657088" x="1168" y="1135" width="17.02499523" height="7" rx="2" fill="#c66320"><title>Joint alignment · TCN · 3,200 steps: 0.0788194223566 nats/byte</title></rect>
+<text x="1458" y="1142" font-size="11" font-weight="600" style="fill:#c66320" text-anchor="end" class="value">0.079</text>
+<text x="44" y="1209" font-size="15" font-weight="650">Read across architectures and compare the colored bars for each method.</text>
+<text x="44" y="1235" font-size="14" font-weight="400" style="fill:#607085">Both schedules are pooled. Each panel shares a scale across architectures. A dash marks a method outside the sealed panel.</text>
+<text x="44" y="1259" font-size="14" font-weight="400" style="fill:#607085">The two horizons use different target rates and seeds. Duration effects cannot be isolated from these cohort means.</text>
+<text x="44" y="1283" font-size="13" font-weight="400" style="fill:#607085">Joint alignment estimates an effective rate and time shift from the prefix. Its 1,600-step offline replay is reported separately.</text>
+<metadata>{&quot;methods&quot;: [&quot;hybrid_primary&quot;, &quot;frozen_20&quot;, &quot;pca&quot;, &quot;recipe_1600&quot;, &quot;reference_decay&quot;, &quot;hybrid_state&quot;, &quot;doubled_lr_clock&quot;, &quot;joint_offset&quot;], &quot;metric_unit&quot;: &quot;nats/byte&quot;, &quot;raw_runs_read&quot;: false, &quot;sources&quot;: {&quot;double.json&quot;: &quot;5071645a62367808c80c4392a9e55a7444d439632201480c2e31f444f58fd838&quot;, &quot;metrics.json&quot;: &quot;d480ecea07ba334b70c856a26bbff53e2e4d17e38a9f832509a89fb40ddc4f17&quot;, &quot;renderer_sha256&quot;: &quot;c5217aa6be89d89e6c345246ec5eb4e3b1ef2fe0e97d98d93db42ef65b630817&quot;}}</metadata>
+</svg>

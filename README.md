@@ -2,7 +2,9 @@
 
 Research toward a reusable model that forecasts future training trajectories and final metrics from a training recipe and optional early observations. The primary goal, clarified on November 22, is accurate long-horizon forecasting across training conditions, so selected exploratory measurements can be predicted without executing the full run. Intervention selection is a possible downstream application.
 
-**Latest experiment** · We froze the 20% predictor and compared 24 methods on 96 new GRU runs. It reduced average trajectory error 5.6% versus the recipe mean, winning 6 of 12 learning rates. Almost all the improvement came from the next five measurements. It was within 5% of final perplexity on 87 runs and stayed within 5% over the full curve on nine. Compressed internal state had the best pooled error and needs fresh replication. [Results and limitations](reports/meta-gru-2026-12-27/README.md) · [Interactive replay](reports/meta-gru-2026-12-27/replay.html)
+**Latest experiment** · The [hybrid transfer study](reports/hybrid-transfer-2026-12-27/README.md) tested 96 fresh runs at 1,600 and 3,200 updates. A fixed hybrid beat the two older models on pooled unseen trajectory error but lost to the same-data GRU mean. At 3,200 updates, joint alignment of learning rate and time reduced unseen trajectory error by 33% versus a decaying offset, with all 16 future perplexities within 5% on 5 of 16 runs. It needs fresh replication. [Forecast from five loss measurements](docs/hybrid-transfer.md#run-the-saved-predictor-on-one-prefix) · [1,600 replay](reports/hybrid-transfer-2026-12-27/replay.html) · [3,200 replay](reports/hybrid-transfer-2026-12-27/double-replay.html)
+
+**Earlier 800-step study** · We froze the 20% predictor and compared 24 methods on 96 new GRU runs. It reduced average trajectory error 5.6% versus the recipe mean, winning 6 of 12 learning rates. Almost all the improvement came from the next five measurements. It was within 5% of final perplexity on 87 runs and stayed within 5% over the full curve on nine. Compressed internal state had the best pooled error and needs fresh replication. [Results and limitations](reports/meta-gru-2026-12-27/README.md) · [Interactive replay](reports/meta-gru-2026-12-27/replay.html)
 
 **Earlier GRU pilot** · On 48 fresh large-GRU runs, averaging historical curves by recipe beat all six learned variants on trajectory error. At 15% of training, adding gradients and Adam statistics improved seed ordering but made loss predictions worse. A separate exploratory fit learned deviations within each recipe at 20% and reduced trajectory error 14.1% on this panel and 16.8% on an earlier one. [See the results and offline replay](reports/transition-gru-2026-12-26/README.md). The 96-run study above tested that exploratory predictor prospectively.
 
@@ -29,6 +31,7 @@ See the [November 22 forecasting research and experiment proposal](reports/forec
 
 ## Start here
 
+- [Hybrid forecasts across GRU, LSTM and causal convolution](reports/hybrid-transfer-2026-12-27/README.md) and [commands for inference, audits and replay](docs/hybrid-transfer.md)
 - [Prospective test of 24 methods on 96 GRUs](reports/meta-gru-2026-12-27/README.md) and [standalone prediction and replay commands](docs/meta-gru.md)
 - [Timing, observation budgets and seed differences on a large GRU](reports/transition-gru-2026-12-26/README.md) and [replay commands and predictor](docs/transition-gru.md)
 - [Architecture and size transfer on 64 targets](reports/architecture-study-2026-12-26/README.md) and [reproduction guide](docs/architecture-study.md)

@@ -23,12 +23,14 @@ METHODS = (
     ("pca", "PCA"),
     ("recipe_1600", "1,600-step mean"),
     ("reference_decay", "Reference decay"),
-    ("doubled_lr_clock", "Doubled LR clock"),
+    ("hybrid_state", "State hybrid"),
+    ("doubled_lr_clock", "LR clock"),
+    ("joint_offset", "Joint alignment"),
 )
 METRICS = (("trajectory_mae", "Full future trajectory", "Mean absolute error across all 16 future queries"),
            ("endpoint_mae", "Endpoint validation loss", "Mean absolute error at the final query"))
 COLORS = ("#2864d7", "#c66320")
-WIDTH, HEIGHT = 1520, 1148
+WIDTH, HEIGHT = 1520, 1316
 
 
 def require(condition, message):
@@ -60,7 +62,7 @@ def axis_limit(values):
 
 
 def extract(reports):
-    """Validate the aggregate cells needed by the fixed, outcome-independent figure."""
+    """Validate the aggregate cells needed by the comparison figure."""
     values = {}
     for index, (report, horizon) in enumerate(zip(reports, (1600, 3200))):
         population = report.get("population", {})
@@ -75,7 +77,7 @@ def extract(reports):
             cells = report.get("methods_by_scope", {}).get(architecture, {})
             for method, _ in METHODS:
                 if method not in cells:
-                    require(method == "doubled_lr_clock", f"Missing {architecture}/{method} at {horizon}")
+                    require(method == "doubled_lr_clock" or (method=="joint_offset" and index==0), f"Missing {architecture}/{method} at {horizon}")
                     continue
                 if index == 1:
                     require(method in population.get("live_methods", []), f"{method} is not a live doubled forecast")
@@ -127,13 +129,13 @@ def render(short, doubled, provenance=None):
         text(x+42, 165, f"{population['runs_per_architecture']} runs / architecture · {rates} learning rates · {seeds} seed{'s' if seeds != 1 else ''} / rate · both schedules", 14, color="#607085")
 
     for metric_index, (metric, title, description) in enumerate(METRICS):
-        top = 214 + metric_index * 405
+        top = 214 + metric_index * 489
         text(44, top+24, title, 23, 700)
         text(1476, top+23, description, 14, anchor="end", color="#607085")
         maximum = axis_limit([v for key, v in values.items() if key[3] == metric])
         for column, architecture in enumerate(ARCHITECTURES):
             x, y = 44+484*column, top+43
-            parts.append(f'<rect x="{x}" y="{y}" width="464" height="342" rx="12" fill="white" stroke="#e1e7ef"/>')
+            parts.append(f'<rect x="{x}" y="{y}" width="464" height="426" rx="12" fill="white" stroke="#e1e7ef"/>')
             text(x+18, y+31, architecture.upper(), 19, 700)
             text(x+446, y+31, "source architecture" if architecture == "gru" else "unseen architecture", 12, anchor="end", color="#607085")
             bar_x, bar_width = x+156, 216
@@ -155,10 +157,10 @@ def render(short, doubled, provenance=None):
                         parts.append(f'<rect data-method="{method}" data-architecture="{architecture}" data-metric="{metric}" data-horizon="{1600*(index+1)}" data-value="{value!r}" x="{bar_x}" y="{bar_y}" width="{width:.8f}" height="7" rx="2" fill="{color}"><title>{escape(label)} · {architecture.upper()} · {1600*(index+1):,} steps: {value:.12g} nats/byte</title></rect>')
                     text(x+446, bar_y+7, compact(value) if value is not None else "—", 11, 600, color, "end", "value")
 
-    text(44, 1041, "Read across architectures; compare colored bars within each method.", 15, 650)
-    text(44, 1067, "Both schedules are pooled. Shared scales within each metric; trajectory and endpoint scales may differ. — means not measured.", 14, color="#607085")
-    text(44, 1091, "The two horizons use different target rates and seeds: these are descriptive cohort means, not paired duration effects or uncertainty intervals.", 14, color="#607085")
-    text(44, 1115, "Fixed hybrid = hybrid_primary; 1,600-step mean = recipe_1600. Retrospective few-shot methods are excluded. All 16 future queries are scored.", 13, color="#607085")
+    text(44, 1209, "Read across architectures and compare the colored bars for each method.", 15, 650)
+    text(44, 1235, "Both schedules are pooled. Each panel shares a scale across architectures. A dash marks a method outside the sealed panel.", 14, color="#607085")
+    text(44, 1259, "The two horizons use different target rates and seeds. Duration effects cannot be isolated from these cohort means.", 14, color="#607085")
+    text(44, 1283, "Joint alignment estimates an effective rate and time shift from the prefix. Its 1,600-step offline replay is reported separately.", 13, color="#607085")
     parts.append('<metadata>'+escape(json.dumps({"sources": provenance or {}, "methods": [m for m, _ in methods],
                                                 "metric_unit": "nats/byte", "raw_runs_read": False}, sort_keys=True))+'</metadata>')
     parts.append('</svg>')

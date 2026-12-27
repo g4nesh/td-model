@@ -65,9 +65,11 @@ The [inference bundle](../reports/hybrid-transfer-2026-12-27/) on main includes 
 report=reports/hybrid-transfer-2026-12-27
 .venv/bin/python -m scripts.forecast_hybrid "$report/example-prefix.json"
 .venv/bin/python -m scripts.forecast_hybrid "$report/example-prefix.json" --method pca
+.venv/bin/python -m scripts.forecast_hybrid "$report/example-progress.json" --method joint_offset
+.venv/bin/python -m scripts.forecast_hybrid "$report/example-progress.json" --method adaptive
 ```
 
-The example is the first flat GRU **development** prefix, provided to exercise the API. Supply a single object with exactly these fields.
+The full-state example is the first flat GRU **development** prefix. The progress example is the first 3,200-step LSTM in plan order, with just the five losses and recipe. Supply a single object with the following fields.
 
 | Field | Meaning |
 |---|---|
@@ -78,7 +80,7 @@ The example is the first flat GRU **development** prefix, provided to exercise t
 | loss | Five validation NLLs in nats per byte, from initialization through 20% in increments of 5% |
 | state | Four twelve-field snapshots for the nonzero observations, using the same measurement implementation as training |
 
-The common input interface requires state even when selecting a loss-only control. Use the exact [measurement procedure](../tdmodel/transition_state.py) and [architecture mapping](../tdmodel/hybrid_engine.py). The CLI checks the model and code hashes, rejects extra future observations and returns predicted validation NLL and byte perplexity together. There is no predictive interval or KL estimate.
+Omit state for the six progress methods or the retrospective adaptive rule. The 19 original methods use a common schema and require state even when selecting a loss-only control. Use the exact [measurement procedure](../tdmodel/transition_state.py) and [architecture mapping](../tdmodel/hybrid_engine.py). The CLI checks the model and code hashes, rejects extra future observations and returns predicted validation NLL and byte perplexity together. There is no predictive interval or KL estimate.
 
 ## Additional tests
 
@@ -117,6 +119,9 @@ cp "$scratch/double/double.json" "$out/"
 .venv/bin/python -m scripts.hybrid_one_reference "$root" "$long" "$out" "$scratch/one"
 .venv/bin/python -m scripts.hybrid_pca_audit "$root" "$long" "$out" "$scratch/pca"
 .venv/bin/python -m scripts.hybrid_figure "$out"
+.venv/bin/python -m scripts.double_replay "$long" "$scratch/double" "$out"
+.venv/bin/python -m scripts.hybrid_shift_sensitivity "$root" "$long" "$out"
+.venv/bin/python -m scripts.hybrid_adaptive "$root" "$long" "$out"
 ```
 
 Keep the analyses separate.
@@ -127,3 +132,4 @@ Keep the analyses separate.
 - Two-rate calibration takes both seeds at the lowest and highest rate in each architecture and schedule. Compare on the 48 interior 1,600-step runs and all 24 longer runs. No paired comparisons across unequal evaluation subsets.
 - Both calibration tests are retrospective. They require target-architecture training. The full budget is six or 24 completed 1,600-step references across three architectures and two schedules. Reusing these runs for analysis adds no new GPU training. Any deployment cost analysis must count them.
 - A PCA sensitivity analysis designed after the first panel limits standardized loss inputs or state component scores to ±3, or sets one block to its training mean. These ablations leave the fitted coefficients unchanged.
+- The alignment sensitivity grid and adaptive rule were designed after seeing the 3,200-step results. Both JSON reports contain all derived predictions. In the adaptive replay the shift limit is 15% if the current loss beats every same-schedule GRU mean at its halfway point and 7.5% otherwise. No architecture label or additional training is used. This rule needs a new test.

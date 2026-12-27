@@ -24,3 +24,24 @@ def test_prefix_only(steps,tmp_path):
     with pytest.raises(ValueError):forecast(x,"fake_method")
     (tmp_path/"model.json").write_text("{}")
     with pytest.raises(ValueError,match="Changed model"):forecast(x,bundle=tmp_path)
+
+
+def test_progress_uses_only_validation_losses():
+    prefix=read(BUNDLE/"example-progress.json")
+    result=forecast(prefix,"joint_offset")
+    assert result["study_evaluation"]=="sealed at 20%"
+    assert result["observations"]==[0,160,320,480,640]
+    assert result["forecast"][-1]["step"]==3200
+    assert abs(result["shift_at_cutoff_updates"])<=320
+    assert .00031<=result["effective_rate"]<=.00265
+    assert forecast(dict(prefix,steps=1600),"joint_offset")["study_evaluation"]=="offline prefix replay"
+    with pytest.raises(ValueError):forecast(prefix)
+    for k,v in [("lr",True),("future",1.),("loss",prefix["loss"]+[1]),("architecture","other")]:
+        with pytest.raises(ValueError):forecast(dict(prefix,**{k:v}),"joint_offset")
+
+
+def test_retrospective_rule_is_explicit():
+    result=forecast(read(BUNDLE/"example-progress.json"),"adaptive")
+    assert result["study_evaluation"].startswith("retrospective")
+    assert result["shift_limit_updates"] in (240,480)
+    assert abs(result["shift_at_cutoff_updates"])<=result["shift_limit_updates"]

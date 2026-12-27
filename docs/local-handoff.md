@@ -58,6 +58,18 @@ published coefficients, previous rate and seed lists, and text corpus. See the
 [results](../reports/meta-gru-2026-12-27/README.md) and [replay commands](meta-gru.md).
 All 500 original pod files matched this Mac before the one-A100 instance stopped.
 
+The [hybrid transfer supplement](https://github.com/g4nesh/td-model/releases/tag/hybrid-transfer-2026-12-27)
+has 603 files (5,179,401,532 raw bytes) with 227 complete checkpoints, 16
+development and 96 target runs, sealed predictions, telemetry and offline
+analyses. All 591 files from the two GPU stages matched locally before the
+migrated A100 stopped. All 48 release parts were downloaded again and all 603
+members matched the Mac. See the [verification receipt](../catalog/artifact_snapshots/hybrid-transfer-2026-12-27.verified.json)
+and [transfer report](../reports/hybrid-transfer-2026-12-27/README.md).
+The [inference examples](hybrid-transfer.md#run-the-saved-predictor-on-one-prefix)
+use the small JSON fits on main. For the full audit restore the prior snapshots
+and hybrid transfer supplement. The subsequent time-shift and adaptive
+diagnostics, including all of their predictions, are in the report folder.
+
 Use `--skip-install` when the existing environment is already configured. No
 tokens are embedded in code or archive URLs.
 

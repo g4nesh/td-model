@@ -1,0 +1,31 @@
+\section{Decision problem}
+
+Let $T_i(u)$ and $V_i(u)$ be the mean training and validation negative log-likelihoods for rate $i$ at fraction $u$ of the scheduled updates. We measure loss in nats per byte and write $G_i=V_i-T_i$ for the generalization gap. At $c=0.2$, a policy ranks four rates and retains the first $k$. Call this subset $S_k$. We finish these candidates and choose the one with the lowest final validation loss. For each four-way comparison, our metrics are
+\begin{equation}
+   \regret_k=\min_{i\in S_k}V_i(1)-\min_{i\in\{1,\dots,4\}} V_i(1),
+   \qquad H_k=\mathbf{1}\{\regret_k=0\}.
+   \label{eq:objective}
+\end{equation}
+Regret $\regret_k$ measures the cost of a wrong choice. Retention $H_k$ records whether the winner survived at all. We average both metrics equally over comparisons. The distinction matters when close races are common and occasional mistakes are expensive.
+
+\paragraph{Two definitions of a reversal.}
+Let $j$ minimize $V_i(c)$ and let $\delta=0.01$ nats per byte. We call a change of leader material when $V_j(1)>\min_i V_i(1)+\delta$. We flag an overfitting signature in candidate $i$ when both $V_i(1)>V_i(c)+\delta$ and $T_i(1)<T_i(c)$. This second definition describes two measurements and cannot establish the cause of a loss change. It can miss a large rebound from a minimum reached after $c$.
+
+\paragraph{Screening cost.}
+With equal training horizons and resumable prefixes, the fraction of exhaustive training targets spent by a policy that screens all four is
+\begin{equation}
+   f(c,k)=c+(1-c)\,k/4.
+   \label{eq:budget}
+\end{equation}
+Finishing one costs 40\% of the targets and finishing two costs 60\%. Starting two directly costs 50\%. Screening to choose two must therefore justify a 20\% increase over a direct choice of two, even if inference were free.
+
+\section{Pilot design}
+
+\paragraph{New trajectories.}
+We took contiguous train, validation and test partitions of \href{https://www.gutenberg.org/ebooks/2701}{\emph{Moby Dick}} and \href{https://www.gutenberg.org/ebooks/145}{\emph{Middlemarch}} from Project Gutenberg. Neither novel supplied labels for fitting our numerical predictors. We crossed the two books with two familiar architectures, two horizons (2,560 and 5,120 updates) and two nominal pass counts (5 and 20). Two training seeds per setting yield 32 comparisons. Each comparison contains four cosine schedules with peak rates $10^{-3}\times(1.67,2.60,4.10,6.40)$, the same initialization and the same sampled batches. We use 512 target bytes per update. A nominal pass is the number of target bytes processed divided by the number of training bytes available. Sampling is with replacement. Varying the lengths of nested training subsets changes their content as well as their reuse.
+
+\paragraph{Forecast lock.}
+We fitted the new predictors on 192 earlier runs from two other books. We fixed the main evaluation before training. At 0, 5, 10, 15 and 20\%, we measured dropout-free training and validation losses on fixed probes. We recorded every ranking before continuing any candidate, then ran all 128 models to completion. A denser validation evaluation rescored the chosen models without changing the decisions. The pilot held back the test partitions.
+
+\paragraph{Primary comparison.}
+Our primary predictor averages three estimates of $V_i(1)$, weighting interpolation across historical rates and exposure by $1/2$, ridge regression by $1/4$ and kernel regression by $1/4$. Its prespecified goal was lower mean $\regret_1$ than all five controls in Table~\ref{tab:paired}. All remaining comparisons, including the two-finisher budget, were exploratory in this pilot. Appendix~\ref{app:methods} details the forecasts and controls.

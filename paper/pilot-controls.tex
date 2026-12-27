@@ -1,0 +1,49 @@
+\section{What did the strongest shortlist learn?}
+
+Of the 19 policies fixed before continuation, the best one-finisher regret came from ridge regression without explicit exposure (0.00961). The best two-finisher result came from predicting final training loss and the gap separately, then adding them. This \emph{split predictor} retained 31/32 winners at mean regret 0.00046. We selected these findings after inspecting the pilot. We ran the following retrospective checks to explain them.
+
+\subsection{A decomposition alone cannot help linear ridge regression}
+
+For a training design $X$ with an intercept, a penalty matrix $P$ and a query design $Z$, define $L_X=Z(X^{\mathsf T}X+4P)^{-1}X^{\mathsf T}$. Let $t$ and $g$ denote historical training loss and gap at completion. Holding the design and penalty fixed gives
+\begin{equation}
+       L_X t + L_X g = L_X(t+g) = L_X v.
+       \label{eq:linearity}
+\end{equation}
+Thus the split changes the forecast only through differences in the two fits. Our training features $A$ include validation level, current gap and recent training gain. Gap features $B$ emphasize the current gap, its change and its interactions with rate and validation level. Both include the same recipe and exposure variables. We crossed $A$, $B$ and their union $U$ across the two targets. All nine combinations used the same historical runs and regularization.
+
+\begin{table}[ht]
+\centering
+\caption{Retrospective feature controls. Only $(A,B)$ was locked before continuation. Matching designs on the diagonal reproduce direct validation ridge to numerical precision. Kept counts the winning rates retained out of 32.}
+\label{tab:ridge}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccrrrrr@{}}
+\toprule
+Training & Gap & MAE & $\regret_1$ & Kept & $\regret_2$ & Kept \\
+\midrule
+\inputrows generated/crossed.tex
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The direct union fit $(U,U)$ had lower single-choice regret than $(A,B)$ despite larger absolute errors. The original split kept four more winners with two finishers. Exchanging the two feature sets sharply increased regret at both budgets.
+
+\subsection{Swapping the rankings while holding the recipe fixed}
+
+\begin{table}[ht]
+\centering
+\caption{Regret after borrowing the order of the four rates from the other seed or the other book. Training horizons, rate grids, architectures and exposure match. We average the two donors on the other book and score outcomes only on the recipient.}
+\label{tab:swaps}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{One finisher} & \multicolumn{3}{c}{Two finishers}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Policy & Own & Seed & Book & Own & Seed & Book\\
+\midrule
+\inputrows generated/swaps.tex
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The split predictor chose the same pair for both seeds in all 16 settings. Borrowing rankings from the other book changed eight of 32 pairs and retained 31 winners. On this grid a previously observed ranking is a strong alternative to measuring a new prefix.

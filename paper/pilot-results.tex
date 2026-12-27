@@ -1,0 +1,40 @@
+\section{Pilot results}
+
+\begin{table}[ht]
+\centering
+\caption{Primary blend minus comparator in mean one-finisher regret. Negative values favor the blend. W/T/L counts its wins, ties and losses over 32 comparisons. Intervals describe paired resampling of the 16 settings, with seeds averaged first.}
+\label{tab:paired}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Comparator & Difference & 95\% resampling interval & W/T/L \\
+\midrule
+\inputrows generated/primary.tex
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{The primary predictor missed its target.}
+The blend's mean regret was 0.02788 nats per byte. Three controls performed better on average. Every interval in Table~\ref{tab:paired} includes zero. We drew 10,000 bootstrap samples of 16 settings with replacement. The same two books recur across settings, so this calculation describes sensitivity within the grid. It cannot support a claim about a population of languages, domains or architectures.
+
+\paragraph{The direction depends on architecture.}
+Compared with continuing the early favorite, the blend reduced mean regret from 0.05900 to 0.00763 on the exponential moving average (EMA) models. On the mixers it raised regret from 0.00692 to 0.04813. In Figure~\ref{fig:cases}a, it selected the smallest rate, which finished at 2.018 against the winning 1.788. In Figure~\ref{fig:cases}b, it made the same choice and won by 0.150 over the early leader. Across all 32 comparisons, changing the early selection helped 15 times and hurt 12 times. Five selections stayed the same.
+
+\paragraph{Rank changes were common and endpoint deterioration was rare.}
+Of 32 early favorites, 20 lost their lead and 15 lost by more than $\delta$. Thirteen material reversals occurred at 20 passes and two at five passes. Only one of the 15 affected leaders met both conditions for the overfitting signature. Among all 128 candidates, just three met those conditions. All three belonged to one setting, the EMA model on \emph{Moby Dick} at 20 passes and 2,560 steps.
+
+\begin{table}[ht]
+\centering
+\caption{Overfitting alerts at a risk threshold of 0.5. TP and FP count true and false alerts. AP is average precision. The Brier score is mean squared probability error. MAE measures absolute error in predicted final validation loss, averaged over 128 candidates.}
+\label{tab:events}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Predictor & TP & FP & AP & Brier & MAE \\
+\midrule
+\inputrows generated/alerts.tex
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The primary predictor made 24 alerts with 12.5\% precision. Flagging every EMA model at 20 passes with peak rate at least 0.00260 reproduced the alerts exactly. Always predicting the historical prevalence of $12/192$ gave a Brier score of 0.0244, lower than every model in Table~\ref{tab:events}. No run met both loss conditions at two consecutive checks after 20\%. The supplementary onset forecasts therefore have no positive examples for measuring timing error.

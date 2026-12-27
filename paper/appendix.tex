@@ -1,0 +1,70 @@
+\section{Reproducibility of the initial pilot}\label{app:methods}
+
+\paragraph{Models and optimization.}
+The two width-128, two-layer byte models have 346,880 parameters (causal temporal mixer) and 429,312 parameters (gated EMA state-space model). The mixer applies learned lower-triangular temporal maps per channel. The EMA model mixes eight fixed exponential traces. Each step uses eight contexts of 64 bytes. AdamW uses $\beta=(0.9,0.95)$, weight decay 0.075, gradient clipping at norm 1 and output dropout 0.1. A 5\% warmup precedes cosine decay to 10\% of the peak rate. We evaluate fixed 8,192-target probes every 5\% of training. The dense check uses the same validation partition. It provides a sensitivity analysis, with no independent test claim.
+
+\paragraph{Numerical fits.}
+Our new loss regressions use an unpenalized intercept and a ridge penalty of 4 on coefficients for standardized features. We floor feature scales at 0.03 and clip standardized values at $\pm4$. The shared recipe variables are log rate $r$, $r^2$, cosine indicator $d$, log parameter count $s$, log horizon $h$, $rh$ and $rd$. Log exposure $p$ and interactions $pr$ and $ps$ form the exposure block. Reference values for $r,s,h$ are 0.00260, 400,000 parameters and 3,200 steps. For $v=V(c)$, $g=G(c)$, $\tau=T(0.1)-T(c)$ and $\gamma=g-G(0.1)$, the additional fields in Table~\ref{tab:ridge} are
+\[
+ A:\ (v,g,\tau), \qquad
+ B:\ (g,gr,g(v-2),\gamma,\tau).
+\]
+Full ridge adds validation decreases from 5 to 10, 10 to 20 and 15 to 20 percent and the interaction $r(v-2)$ to $U$. The ridge without exposure removes the three exposure fields. Logistic regressions predict the overfitting event with a unit penalty. For the split predictor we instead multiply smooth indicators of the two event inequalities, using logistic functions with scale 0.05. These scores carry no calibration guarantee.
+
+\paragraph{Ensemble components.}
+Interpolation uses the closest historical model size for the schedule, then linear interpolation in log rate and log exposure, with boundary clipping. It adds one quarter of the difference between observed and interpolated 20\% validation loss. Kernel regression averages historical targets with Gaussian weights on size, exposure, rate, horizon, schedule, validation level, recent improvement and gap. Risk penalties add the stated coefficient times the primary risk score to the predicted loss.
+
+\paragraph{Earlier control.}
+The gap ratio predictor uses 24 older trajectories and a ridge estimate of remaining training improvement. It estimates gap growth as $(|g|+0.02)$ times the historical schedule-specific median of $(G(1)-g)/(|g|+0.02)$. We preserve its original clipping rules. The direct exposure rule ranks rates from low to high at 20 passes and high to low at five, swapping the two highest for the five-pass EMA model.
+
+\paragraph{Language model.}
+We use Qwen3-14B \citep{yang2025} with thinking disabled. Four balanced orders show the same recipe and both sets of losses. Each call scores the four answer letters by normalizing their next-token logits. We average by candidate across orders. For model weight $w$, the hybrid ranks by decreasing $(1-w)z(q_i)-wz(\widehat V_i)$, where $q_i$ is mean letter probability and $z$ standardizes within a comparison. We used 88,128 prompt tokens and 128 scored outputs, with 14.98 warm GPU-seconds and 23.00 seconds of loading time summed over devices. Numerical selectors use zero language model calls.
+
+\paragraph{Audit.}
+The \repo{blob/f9b947a9024a46c74d543dd5a37e6875a9ca4189/scripts/reversal.md}{protocol}, \repo{blob/3d3c854d748244213e15f5b7b8e5a2b55aa257b0/reports/reversal-2026-12-27/gate.json}{prediction lock} and \repo{tree/058c0b7/reports/reversal-2026-12-27}{reports} are in the private project repository. Two A100 80\,GB GPUs ran 491,520 updates in 1,174 seconds across training stages. Both terminal probes replayed exactly on all 128 models. No candidates were excluded.
+
+\clearpage
+\section{All pilot rankings}\label{app:results}
+
+\begin{table}[ht]
+\centering
+\caption{All 19 pilot policies, fixed before any candidate continued beyond 20\%. Kept counts exact winners retained out of 32 comparisons. Dense denotes regret on the larger validation sample for the candidate chosen by the original probe. All losses are measured in nats per byte.}
+\label{tab:all}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{One finisher} & \multicolumn{3}{c}{Two finishers} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Policy & Kept & $\regret_1$ & Dense & Kept & $\regret_2$ & Dense \\
+\midrule
+\inputrows generated/policies.tex
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Probe sensitivity.}
+The split predictor's one missed winner occurred on the longer high-exposure mixer run on \emph{Middlemarch}. The probe preferred 0.00410. The split predictor had retained 0.00167 and 0.00260. Across all 32 comparisons its pairs contained every dense validation winner. The original probe picked that dense winner in 30 comparisons. Even with all four candidates available, the probe chose the dense winner just 29 times. A ranking can therefore look better on a different sample through selection noise alone.
+
+\paragraph{Deployment arithmetic.}
+The 32 comparisons require 100,663,296 training targets for one finisher or 150,994,944 for two after screening. Each method in a column has this same training budget. The language model calls and historical fits differ. The pilot collected all suffixes once to score every policy against the same outcomes. Its counterfactual costs allocate measured prefix and continuation time in proportion to training work. A change in device utilization under pruning could invalidate this approximation.
+
+\begin{table}[ht]
+\centering
+\caption{Illustrative costs per grid of 32 pilot decisions at \$4.39 per dual-A100 hour. Projected costs include warm inference and omit model loading, history, CPU, setup, audit and idle time. They are separate from provider billing.}
+\label{tab:costs}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Policy & Finishers & Targets (M) & LLM tokens & USD \\
+\midrule
+Direct exposure & 1 & 62.91 & 0 & 0.358\\
+Primary blend & 1 & 100.66 & 0 & 0.578\\
+75\% gap ratio + 25\% Qwen & 1 & 100.66 & 88,256 & 0.587\\
+Qwen3-14B & 1 & 100.66 & 88,256 & 0.587\\
+Direct exposure & 2 & 125.83 & 0 & 0.716\\
+Training loss + gap & 2 & 150.99 & 0 & 0.862\\
+Exhaustive training & 4 & 251.66 & 0 & 1.431\\
+\bottomrule
+\end{tabular*}
+\end{table}

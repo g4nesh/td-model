@@ -1,0 +1,24 @@
+{
+  "gpu": "1",
+  "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+  "seconds": 13.396667500957847,
+  "torch": "2.8.0+cu129",
+  "transformers": "4.57.3",
+  "warmup": {
+    "code": "73608273578bcb134fd0880d55ca1936f25ccf4dbe2765e57d3aa8fe9cb3996f",
+    "created": "2026-12-27T05:30:11.840754+00:00",
+    "gpu_s": 0.5202484522014856,
+    "input_tokens": 21,
+    "model": "Qwen/Qwen3-14B",
+    "output_tokens": 1,
+    "query": {
+      "menu": {
+        "A": 1,
+        "B": 2
+      },
+      "prompt": "Choose a single letter from A or B."
+    },
+    "response": "A",
+    "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18"
+  }
+}

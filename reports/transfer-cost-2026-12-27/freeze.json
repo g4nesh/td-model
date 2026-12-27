@@ -1,0 +1,173 @@
+{
+  "architectures": {
+    "causal_mixer": {
+      "ff_hidden": 1792,
+      "layers": 3,
+      "parameters": 5084224,
+      "width": 448
+    },
+    "ema_ssm": {
+      "ff_hidden": 1536,
+      "heads": 8,
+      "layers": 3,
+      "parameters": 5077248,
+      "width": 384
+    }
+  },
+  "arms": [
+    "qwen_all",
+    "qwen_short",
+    "qwen_all_aided",
+    "qwen_short_aided"
+  ],
+  "corpora": {
+    "prose": {
+      "dataset": "prose",
+      "manifest_sha256": "fe5242d1da30328518493503843d6270183cd4ff7f890551fc3bfbe908762822",
+      "source_sha256": "db9ada266958b1876bb95abedc2e9531813daafcb2ff9c6cf1218d1bfe856883",
+      "split_bytes": {
+        "test": 75249,
+        "train": 601991,
+        "validation": 75249
+      },
+      "status": "passed"
+    },
+    "shakespeare": {
+      "dataset": "shakespeare",
+      "manifest_sha256": "bfcdd21e3f1f7f35dab61ed58427aac9845256f7cb661999a3d6b1c388825cf8",
+      "source_sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+      "split_bytes": {
+        "test": 111540,
+        "train": 892315,
+        "validation": 111539
+      },
+      "status": "passed"
+    }
+  },
+  "created": "2026-12-27T05:29:38.822792+00:00",
+  "default": 0.000971,
+  "historical_commit": "c022cf76aef2a9f9aa368a8d743aeb9fb55fb633",
+  "history": {
+    "reports/sim-transfer-2026-12-27/clock.json": "9c0c70195256f84174d243c8e9e4de05aa09e6235fae3006c5fee979396d314b",
+    "reports/sim-transfer-2026-12-27/gain.json": "fd27ef0eaed00fd47136c28cfbf5ae1ebe52b08e75bc7ab6735ab9a189bc665b",
+    "reports/sim-transfer-2026-12-27/issued.json": "4ca16c887997c92461245409eecc9b5d54567a41111f3965f95369e6805f5466",
+    "reports/sim-transfer-2026-12-27/plan.json": "c73d66e1e7dc1067d62f8a61d38338b57e18d807648276abb4430549cc986969",
+    "reports/sim-transfer-2026-12-27/recalibration.json": "1bfa5005a83e9c10faf029d12a3d652305db82343251037f2fb63bf119bae11e",
+    "reports/sim-transfer-2026-12-27/replay-data.json": "f37328cf2bb4886019e52485cfeb52ef9b93bf5fc3800e6b55b770b711003f38"
+  },
+  "llm_sha256": "567de5170cc5c2b7ab0ff6d147540822ed1786d8d75fffeeba750276d9c13c86",
+  "menu_rates": [
+    0.000347,
+    0.000479,
+    0.000613,
+    0.000809,
+    0.001187,
+    0.001393,
+    0.001729,
+    0.002069
+  ],
+  "model": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+  "orders": [
+    107,
+    233
+  ],
+  "panels": {
+    "A": [
+      "causal_mixer",
+      "shakespeare",
+      16000
+    ],
+    "B": [
+      "causal_mixer",
+      "prose",
+      19200
+    ],
+    "C": [
+      "ema_ssm",
+      "prose",
+      16000
+    ],
+    "D": [
+      "ema_ssm",
+      "shakespeare",
+      19200
+    ]
+  },
+  "protocol": [
+    "Pilot. Each panel crosses two schedules with three peak rates: default, local Qwen proposal, seeded nonduplicate draw.",
+    "Predict all 16 remaining validation losses using only five losses through 20%, LR, schedule, horizon.",
+    "Primary accuracy: equal-panel mean absolute endpoint and future-curve error for 0.5 adaptive + 0.5 speed_area.",
+    "Radius = historical schedule maximum + half absolute component disagreement at endpoint.",
+    "Live: lowest hybrid endpoint then lowest remaining endpoint minus radius. Ties by ID. Audit all rejects after live.",
+    "Compare k=1,2,3 endpoint ranking by each numeric method and current loss, plus retain if lower <= best upper.",
+    "Average Qwen forecasts over two orderings. Retain one or two, with/without hybrid hints on full or live pool.",
+    "Also compare training the cosine default plus one as-proposed suggestion vs the default plus one seeded draw.",
+    "Select best completed validation loss. Primary score per panel = .6 regret / mean random-one regret + .3 allocated GPU seconds / full GPU seconds + .1 warm LLM tokens / qwen_all tokens. Average over panels.",
+    "Allocate two GPUs times synchronized round wall by elapsed worker run shares within round. Replay uses matching prefix/suffix costs. Include warm inference and shared Qwen proposal for pooled policies. Report cold load and setup separately. Training tokens count 512 targets/update. No API pricing.",
+    "Any failed run halts scoring. Do not drop it. One seed per panel and partial factorial limit attribution."
+  ],
+  "replay": {
+    "interpretation": "Max prior endpoint error by schedule. Heuristic under shift, no coverage guarantee.",
+    "max_diff": 0.0,
+    "radius": {
+      "cosine": 0.08988546278213172,
+      "flat": 0.07245596031464796
+    },
+    "reproduced_points": 384
+  },
+  "schedules": [
+    "flat",
+    "cosine"
+  ],
+  "seeds": [
+    171000,
+    171001,
+    171002,
+    171003
+  ],
+  "sources": {
+    "scripts/hybrid_adaptive.py": "d0d1bd5423a5497952a20644a4808b482f2eccba170137125ea6d821d49ec35b",
+    "scripts/hybrid_progress.py": "3ab3dadcf54ae3a6424c72f368a93a9bfdda03ae4df8edaf147fd9fff2176a03",
+    "scripts/hybrid_results.py": "be74913416f59396399ada59f8176ac6e6168e8d48f14f9d89ee8e3de9f9f378",
+    "scripts/hybrid_shift_sensitivity.py": "2583ed1b7a24dfc21b0ff579d08286e1efd15b41d550b26e2ca763bee5b69dbc",
+    "scripts/simulate_prefix.py": "f619b1f3c521f59d80a6c3b3c92eda6a26d5a930fd2db29eebc2b9dfe27bdd6d",
+    "scripts/simulation_clock.py": "c3b30bf65fd8c720aa34837d353f20afb2b49432609649e0816f8fa8d2bd2373",
+    "scripts/simulation_frontier.py": "3078ed2dcfd62bd2f1b31a0afcf0eba9da0b9a39ab0a5806e56d110fef57e747",
+    "scripts/transfer_data.py": "a3ecd7435ade3faa4dc3d9350b6a47e13492b0b33260db488f491fb8b3f4cbf9",
+    "scripts/transfer_freeze.py": "1fbb84b93881888a35ce642c3e79c1a369ec458c7b03e3a36b4f93776d5ded77",
+    "scripts/transfer_preflight.py": "b4e8d0a33fcd63bd5ea961233c2efd303df9cb420fcc28c89c027c82e5523938",
+    "scripts/transfer_qwen.py": "73608273578bcb134fd0880d55ca1936f25ccf4dbe2765e57d3aa8fe9cb3996f",
+    "tdmodel/architecture_collect.py": "e17365b2416d6af842b2a7a2c58d168a19eb43c1ad536c4f0f991ca93abf300b",
+    "tdmodel/branching.py": "3bf08c51de2bdde82a041fb2777d1974f56a841902c05fff5d05d806a2d0e360",
+    "tdmodel/double_collect.py": "e6140b6afd31df6b41468a91ca8a2dc90ce5bc46561813591a1c08f98cb1f9c7",
+    "tdmodel/horizon_collect.py": "f0c47bb7f0b225104ee922c6ac6f61b1cbb0fa6838d1c652d4a5c63811d68ed9",
+    "tdmodel/simulation_forecast.py": "6909be2bd68a048a5f360ed436f86462914057eabb4e8027bf53e785461376f4",
+    "tdmodel/simulation_gain.py": "771fd42df055a6933e636f3b4e2fc52d183c666bd9e6e427d00388bdedd4ae46",
+    "tdmodel/simulation_metrics.py": "8a188966da55e6ae92faf2a54bb8289aa59b1342b96e4fa4354d7cce51313919",
+    "tdmodel/trajectory_collect.py": "bc57e11e52c4962d8edc4910be7a487f14d07f394078ba600a9b768972578560",
+    "tdmodel/transfer_engine.py": "dfdf47bd70f8c559eae7e59ce742e1a147dfb3717217d27ffd0b3ac92a5a4c39",
+    "tdmodel/transfer_metrics.py": "19306612b3ed5146d749d6a1e1b5d15775f2858f6815c31efdff31365a005bc4"
+  },
+  "weights": {
+    "accuracy_first": {
+      "gpu_s": 0.15,
+      "llm_tokens": 0.05,
+      "regret": 0.8
+    },
+    "cost_first": {
+      "gpu_s": 0.6,
+      "llm_tokens": 0.1,
+      "regret": 0.3
+    },
+    "no_separate_token_weight": {
+      "gpu_s": 0.4,
+      "llm_tokens": 0.0,
+      "regret": 0.6
+    },
+    "primary": {
+      "gpu_s": 0.3,
+      "llm_tokens": 0.1,
+      "regret": 0.6
+    }
+  }
+}

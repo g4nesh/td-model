@@ -1,0 +1,80 @@
+{
+  "code": "73608273578bcb134fd0880d55ca1936f25ccf4dbe2765e57d3aa8fe9cb3996f",
+  "created": "2026-12-27T05:30:12.107738+00:00",
+  "gpu_s": 0.11825351091101766,
+  "input_tokens": 546,
+  "model": "Qwen/Qwen3-14B",
+  "output_tokens": 1,
+  "query": {
+    "menu": {
+      "A": {
+        "lr": 0.001393,
+        "schedule": "flat"
+      },
+      "B": {
+        "lr": 0.000613,
+        "schedule": "cosine"
+      },
+      "C": {
+        "lr": 0.000613,
+        "schedule": "flat"
+      },
+      "D": {
+        "lr": 0.002069,
+        "schedule": "cosine"
+      },
+      "E": {
+        "lr": 0.001187,
+        "schedule": "flat"
+      },
+      "F": {
+        "lr": 0.000809,
+        "schedule": "flat"
+      },
+      "G": {
+        "lr": 0.000479,
+        "schedule": "flat"
+      },
+      "H": {
+        "lr": 0.000347,
+        "schedule": "cosine"
+      },
+      "I": {
+        "lr": 0.001729,
+        "schedule": "flat"
+      },
+      "J": {
+        "lr": 0.000347,
+        "schedule": "flat"
+      },
+      "K": {
+        "lr": 0.000479,
+        "schedule": "cosine"
+      },
+      "L": {
+        "lr": 0.001393,
+        "schedule": "cosine"
+      },
+      "M": {
+        "lr": 0.000809,
+        "schedule": "cosine"
+      },
+      "N": {
+        "lr": 0.001187,
+        "schedule": "cosine"
+      },
+      "O": {
+        "lr": 0.002069,
+        "schedule": "flat"
+      },
+      "P": {
+        "lr": 0.001729,
+        "schedule": "cosine"
+      }
+    },
+    "panel": "D",
+    "prompt": "Task: byte language modeling on Tiny Shakespeare, English plays, using a gated state-space model with banks of exponential traces, about 5 million parameters, context 64, 512 targets/update, 19200 updates. AdamW betas 0.9 and 0.95, weight decay 0.075, gradient clipping at 1, output dropout 0.1, linear warmup over 5% then constant peak LR (flat) or cosine to 10% of peak. Lower final validation loss in nats/byte is better. Design one additional training experiment alongside the shared default (0.000971, cosine). Pick the peak learning rate and schedule most likely to improve final validation loss. Return only the capital letter of your chosen configuration. Options in random order: {\"A\": {\"lr\": 0.001393, \"schedule\": \"flat\"}, \"B\": {\"lr\": 0.000613, \"schedule\": \"cosine\"}, \"C\": {\"lr\": 0.000613, \"schedule\": \"flat\"}, \"D\": {\"lr\": 0.002069, \"schedule\": \"cosine\"}, \"E\": {\"lr\": 0.001187, \"schedule\": \"flat\"}, \"F\": {\"lr\": 0.000809, \"schedule\": \"flat\"}, \"G\": {\"lr\": 0.000479, \"schedule\": \"flat\"}, \"H\": {\"lr\": 0.000347, \"schedule\": \"cosine\"}, \"I\": {\"lr\": 0.001729, \"schedule\": \"flat\"}, \"J\": {\"lr\": 0.000347, \"schedule\": \"flat\"}, \"K\": {\"lr\": 0.000479, \"schedule\": \"cosine\"}, \"L\": {\"lr\": 0.001393, \"schedule\": \"cosine\"}, \"M\": {\"lr\": 0.000809, \"schedule\": \"cosine\"}, \"N\": {\"lr\": 0.001187, \"schedule\": \"cosine\"}, \"O\": {\"lr\": 0.002069, \"schedule\": \"flat\"}, \"P\": {\"lr\": 0.001729, \"schedule\": \"cosine\"}}"
+  },
+  "response": "A",
+  "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18"
+}

@@ -1,0 +1,322 @@
+{
+  "collector": "6c474e020343f3b0495701025e562f5a1830158870f067266a8c82c40605dd09",
+  "freeze": "c81a533d208068a5ddd08853132537a8ceac8a818dcb3857a908ec7de66880f0",
+  "profiles": {
+    "preflight/0/causal_mixer.json": "042d4e9cca2bddcad5ce6760dc424b9d20fa494db2d04ad7e5d13bce7541213c",
+    "preflight/0/ema_ssm.json": "09dd4998472a0d0394b5110649f1bee989cb8a0524ee2e51ece1512106eea5a9",
+    "preflight/1/causal_mixer.json": "f03ac72b528aceab3f46e2e7fa2274ac7b96320cd4eef81264704c8b18a3b5a6",
+    "preflight/1/ema_ssm.json": "bc984c669fa73c7c5fcf3f618a32f2ee91aeb490943e971dfd995c3bf5ce9cf1"
+  },
+  "proposals": {
+    "A": {
+      "chosen": {
+        "lr": 0.000809,
+        "schedule": "cosine"
+      },
+      "control": {
+        "lr": 0.001393,
+        "schedule": "flat"
+      },
+      "sha256": "ed74fce3d1fbe99c125a31ffea34ef1ce72ecf859607b479ae927700edc7472c"
+    },
+    "B": {
+      "chosen": {
+        "lr": 0.001187,
+        "schedule": "cosine"
+      },
+      "control": {
+        "lr": 0.000809,
+        "schedule": "flat"
+      },
+      "sha256": "ebf15dd48429cd536b7463a096c22caa056e12dae465635723d0fa617c8eb0a1"
+    },
+    "C": {
+      "chosen": {
+        "lr": 0.000347,
+        "schedule": "cosine"
+      },
+      "control": {
+        "lr": 0.001187,
+        "schedule": "flat"
+      },
+      "sha256": "f2bb1cfb17b1cfdb476b3a755f9a354e55a98a5011c2b6e79427e70b3153b866"
+    },
+    "D": {
+      "chosen": {
+        "lr": 0.001393,
+        "schedule": "flat"
+      },
+      "control": {
+        "lr": 0.002069,
+        "schedule": "cosine"
+      },
+      "sha256": "da35e21c60ed420212207adc1b9f9125b6e1967a3e63ab31b43333f8dbea93ec"
+    }
+  },
+  "rows": {
+    "A1": {
+      "architecture": "causal_mixer",
+      "cell": "causal_mixer",
+      "dataset": "shakespeare",
+      "lr": 0.000971,
+      "run_id": "A1",
+      "schedule": "flat",
+      "seed": 171000,
+      "steps": 16000,
+      "wd": 0.075
+    },
+    "A2": {
+      "architecture": "causal_mixer",
+      "cell": "causal_mixer",
+      "dataset": "shakespeare",
+      "lr": 0.000971,
+      "run_id": "A2",
+      "schedule": "cosine",
+      "seed": 171000,
+      "steps": 16000,
+      "wd": 0.075
+    },
+    "A3": {
+      "architecture": "causal_mixer",
+      "cell": "causal_mixer",
+      "dataset": "shakespeare",
+      "lr": 0.000809,
+      "run_id": "A3",
+      "schedule": "flat",
+      "seed": 171000,
+      "steps": 16000,
+      "wd": 0.075
+    },
+    "A4": {
+      "architecture": "causal_mixer",
+      "cell": "causal_mixer",
+      "dataset": "shakespeare",
+      "lr": 0.000809,
+      "run_id": "A4",
+      "schedule": "cosine",
+      "seed": 171000,
+      "steps": 16000,
+      "wd": 0.075
+    },
+    "A5": {
+      "architecture": "causal_mixer",
+      "cell": "causal_mixer",
+      "dataset": "shakespeare",
+      "lr": 0.001393,
+      "run_id": "A5",
+      "schedule": "flat",
+      "seed": 171000,
+      "steps": 16000,
+      "wd": 0.075
+    },
+    "A6": {
+      "architecture": "causal_mixer",
+      "cell": "causal_mixer",
+      "dataset": "shakespeare",
+      "lr": 0.001393,
+      "run_id": "A6",
+      "schedule": "cosine",
+      "seed": 171000,
+      "steps": 16000,
+      "wd": 0.075
+    },
+    "B1": {
+      "architecture": "causal_mixer",
+      "cell": "causal_mixer",
+      "dataset": "prose",
+      "lr": 0.000971,
+      "run_id": "B1",
+      "schedule": "flat",
+      "seed": 171001,
+      "steps": 19200,
+      "wd": 0.075
+    },
+    "B2": {
+      "architecture": "causal_mixer",
+      "cell": "causal_mixer",
+      "dataset": "prose",
+      "lr": 0.000971,
+      "run_id": "B2",
+      "schedule": "cosine",
+      "seed": 171001,
+      "steps": 19200,
+      "wd": 0.075
+    },
+    "B3": {
+      "architecture": "causal_mixer",
+      "cell": "causal_mixer",
+      "dataset": "prose",
+      "lr": 0.001187,
+      "run_id": "B3",
+      "schedule": "flat",
+      "seed": 171001,
+      "steps": 19200,
+      "wd": 0.075
+    },
+    "B4": {
+      "architecture": "causal_mixer",
+      "cell": "causal_mixer",
+      "dataset": "prose",
+      "lr": 0.001187,
+      "run_id": "B4",
+      "schedule": "cosine",
+      "seed": 171001,
+      "steps": 19200,
+      "wd": 0.075
+    },
+    "B5": {
+      "architecture": "causal_mixer",
+      "cell": "causal_mixer",
+      "dataset": "prose",
+      "lr": 0.000809,
+      "run_id": "B5",
+      "schedule": "flat",
+      "seed": 171001,
+      "steps": 19200,
+      "wd": 0.075
+    },
+    "B6": {
+      "architecture": "causal_mixer",
+      "cell": "causal_mixer",
+      "dataset": "prose",
+      "lr": 0.000809,
+      "run_id": "B6",
+      "schedule": "cosine",
+      "seed": 171001,
+      "steps": 19200,
+      "wd": 0.075
+    },
+    "C1": {
+      "architecture": "ema_ssm",
+      "cell": "ema_ssm",
+      "dataset": "prose",
+      "lr": 0.000971,
+      "run_id": "C1",
+      "schedule": "flat",
+      "seed": 171002,
+      "steps": 16000,
+      "wd": 0.075
+    },
+    "C2": {
+      "architecture": "ema_ssm",
+      "cell": "ema_ssm",
+      "dataset": "prose",
+      "lr": 0.000971,
+      "run_id": "C2",
+      "schedule": "cosine",
+      "seed": 171002,
+      "steps": 16000,
+      "wd": 0.075
+    },
+    "C3": {
+      "architecture": "ema_ssm",
+      "cell": "ema_ssm",
+      "dataset": "prose",
+      "lr": 0.000347,
+      "run_id": "C3",
+      "schedule": "flat",
+      "seed": 171002,
+      "steps": 16000,
+      "wd": 0.075
+    },
+    "C4": {
+      "architecture": "ema_ssm",
+      "cell": "ema_ssm",
+      "dataset": "prose",
+      "lr": 0.000347,
+      "run_id": "C4",
+      "schedule": "cosine",
+      "seed": 171002,
+      "steps": 16000,
+      "wd": 0.075
+    },
+    "C5": {
+      "architecture": "ema_ssm",
+      "cell": "ema_ssm",
+      "dataset": "prose",
+      "lr": 0.001187,
+      "run_id": "C5",
+      "schedule": "flat",
+      "seed": 171002,
+      "steps": 16000,
+      "wd": 0.075
+    },
+    "C6": {
+      "architecture": "ema_ssm",
+      "cell": "ema_ssm",
+      "dataset": "prose",
+      "lr": 0.001187,
+      "run_id": "C6",
+      "schedule": "cosine",
+      "seed": 171002,
+      "steps": 16000,
+      "wd": 0.075
+    },
+    "D1": {
+      "architecture": "ema_ssm",
+      "cell": "ema_ssm",
+      "dataset": "shakespeare",
+      "lr": 0.000971,
+      "run_id": "D1",
+      "schedule": "flat",
+      "seed": 171003,
+      "steps": 19200,
+      "wd": 0.075
+    },
+    "D2": {
+      "architecture": "ema_ssm",
+      "cell": "ema_ssm",
+      "dataset": "shakespeare",
+      "lr": 0.000971,
+      "run_id": "D2",
+      "schedule": "cosine",
+      "seed": 171003,
+      "steps": 19200,
+      "wd": 0.075
+    },
+    "D3": {
+      "architecture": "ema_ssm",
+      "cell": "ema_ssm",
+      "dataset": "shakespeare",
+      "lr": 0.001393,
+      "run_id": "D3",
+      "schedule": "flat",
+      "seed": 171003,
+      "steps": 19200,
+      "wd": 0.075
+    },
+    "D4": {
+      "architecture": "ema_ssm",
+      "cell": "ema_ssm",
+      "dataset": "shakespeare",
+      "lr": 0.001393,
+      "run_id": "D4",
+      "schedule": "cosine",
+      "seed": 171003,
+      "steps": 19200,
+      "wd": 0.075
+    },
+    "D5": {
+      "architecture": "ema_ssm",
+      "cell": "ema_ssm",
+      "dataset": "shakespeare",
+      "lr": 0.002069,
+      "run_id": "D5",
+      "schedule": "flat",
+      "seed": 171003,
+      "steps": 19200,
+      "wd": 0.075
+    },
+    "D6": {
+      "architecture": "ema_ssm",
+      "cell": "ema_ssm",
+      "dataset": "shakespeare",
+      "lr": 0.002069,
+      "run_id": "D6",
+      "schedule": "cosine",
+      "seed": 171003,
+      "steps": 19200,
+      "wd": 0.075
+    }
+  }
+}

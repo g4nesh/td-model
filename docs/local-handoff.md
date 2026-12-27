@@ -50,6 +50,14 @@ seed differences. See the [full findings](../reports/transition-gru-2026-12-26/R
 and [reproduction commands](transition-gru.md). The migrated pod was also stopped
 after all results were verified on this Mac.
 
+The [frozen 20% GRU supplement](https://github.com/g4nesh/td-model/releases/tag/meta-gru-2026-12-27)
+adds 502 files (4,422,227,481 raw bytes), including the frozen bundle, 194
+checkpoints, 96 fresh targets, 2,304 sealed forecasts and a separate state-swap
+diagnostic. Keep the earlier snapshots to verify the development records,
+published coefficients, previous rate and seed lists, and text corpus. See the
+[results](../reports/meta-gru-2026-12-27/README.md) and [replay commands](meta-gru.md).
+All 500 original pod files matched this Mac before the one-A100 instance stopped.
+
 Use `--skip-install` when the existing environment is already configured. No
 tokens are embedded in code or archive URLs.
 

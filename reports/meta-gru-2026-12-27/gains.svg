@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-labelledby="title desc">
+<title id="title">Frozen 20% forecast compared with historical recipe means</title>
+<desc id="desc">The frozen forecast reduces early loss error. The two curves converge later. Six learning rates favor each method.</desc>
+<rect width="960" height="440" rx="14" fill="#f7faf9"/>
+<g font-family="system-ui,sans-serif" font-variant-numeric="tabular-nums">
+<text x="28" y="38" fill="#142f40" font-size="22" font-weight="700" text-anchor="start">Where the forecast helped</text>
+<text x="28" y="61" fill="#4e6572" font-size="13" font-weight="450" text-anchor="start">Mean absolute error in validation loss, nats per byte</text>
+<text x="540" y="38" fill="#142f40" font-size="20" font-weight="700" text-anchor="start">How much each rate gained</text>
+<text x="540" y="61" fill="#4e6572" font-size="13" font-weight="450" text-anchor="start">Recipe error minus frozen error, averaged over 8 runs</text>
+<line x1="513" y1="25" x2="513" y2="414" stroke="#dae4e4" stroke-width="1"/>
+<line x1="75" y1="354" x2="477" y2="354" stroke="#dae4e4" stroke-width="1"/>
+<text x="64" y="359" fill="#4e6572" font-size="13" font-weight="450" text-anchor="end">0.00</text>
+<line x1="75" y1="306" x2="477" y2="306" stroke="#dae4e4" stroke-width="1"/>
+<text x="64" y="311" fill="#4e6572" font-size="13" font-weight="450" text-anchor="end">0.02</text>
+<line x1="75" y1="258" x2="477" y2="258" stroke="#dae4e4" stroke-width="1"/>
+<text x="64" y="263" fill="#4e6572" font-size="13" font-weight="450" text-anchor="end">0.04</text>
+<line x1="75" y1="210" x2="477" y2="210" stroke="#dae4e4" stroke-width="1"/>
+<text x="64" y="215" fill="#4e6572" font-size="13" font-weight="450" text-anchor="end">0.06</text>
+<line x1="75" y1="162" x2="477" y2="162" stroke="#dae4e4" stroke-width="1"/>
+<text x="64" y="167" fill="#4e6572" font-size="13" font-weight="450" text-anchor="end">0.08</text>
+<line x1="75" y1="114" x2="477" y2="114" stroke="#dae4e4" stroke-width="1"/>
+<text x="64" y="119" fill="#4e6572" font-size="13" font-weight="450" text-anchor="end">0.10</text>
+<text x="75.0" y="377" fill="#4e6572" font-size="13" font-weight="450" text-anchor="middle">200</text>
+<text x="155.4" y="377" fill="#4e6572" font-size="13" font-weight="450" text-anchor="middle">320</text>
+<text x="235.8" y="377" fill="#4e6572" font-size="13" font-weight="450" text-anchor="middle">440</text>
+<text x="316.2" y="377" fill="#4e6572" font-size="13" font-weight="450" text-anchor="middle">560</text>
+<text x="396.6" y="377" fill="#4e6572" font-size="13" font-weight="450" text-anchor="middle">680</text>
+<text x="477.0" y="377" fill="#4e6572" font-size="13" font-weight="450" text-anchor="middle">800</text>
+<text x="276" y="407" fill="#4e6572" font-size="14" font-weight="450" text-anchor="middle">Training step</text>
+<line x1="74" y1="85" x2="98" y2="85" stroke="#4e6572" stroke-width="3"/>
+<text x="106" y="89" fill="#4e6572" font-size="14" font-weight="650" text-anchor="start">Recipe mean</text>
+<polyline fill="none" stroke="#4e6572" stroke-width="3" points="75.00,170.75 101.80,148.66 128.60,138.48 155.40,147.24 182.20,179.46 209.00,220.10 235.80,241.93 262.60,264.46 289.40,271.74 316.20,281.87 343.00,290.36 369.80,296.68 396.60,296.16 423.40,297.69 450.20,297.07 477.00,300.72"/>
+<circle cx="75.00" cy="170.75" r="3.2" fill="#4e6572"/>
+<circle cx="101.80" cy="148.66" r="3.2" fill="#4e6572"/>
+<circle cx="128.60" cy="138.48" r="3.2" fill="#4e6572"/>
+<circle cx="155.40" cy="147.24" r="3.2" fill="#4e6572"/>
+<circle cx="182.20" cy="179.46" r="3.2" fill="#4e6572"/>
+<circle cx="209.00" cy="220.10" r="3.2" fill="#4e6572"/>
+<circle cx="235.80" cy="241.93" r="3.2" fill="#4e6572"/>
+<circle cx="262.60" cy="264.46" r="3.2" fill="#4e6572"/>
+<circle cx="289.40" cy="271.74" r="3.2" fill="#4e6572"/>
+<circle cx="316.20" cy="281.87" r="3.2" fill="#4e6572"/>
+<circle cx="343.00" cy="290.36" r="3.2" fill="#4e6572"/>
+<circle cx="369.80" cy="296.68" r="3.2" fill="#4e6572"/>
+<circle cx="396.60" cy="296.16" r="3.2" fill="#4e6572"/>
+<circle cx="423.40" cy="297.69" r="3.2" fill="#4e6572"/>
+<circle cx="450.20" cy="297.07" r="3.2" fill="#4e6572"/>
+<circle cx="477.00" cy="300.72" r="3.2" fill="#4e6572"/>
+<line x1="248" y1="85" x2="272" y2="85" stroke="#05786a" stroke-width="3"/>
+<text x="280" y="89" fill="#05786a" font-size="14" font-weight="650" text-anchor="start">Frozen 20%</text>
+<polyline fill="none" stroke="#05786a" stroke-width="3" points="75.00,209.57 101.80,173.42 128.60,157.71 155.40,157.77 182.20,185.13 209.00,221.51 235.80,244.48 262.60,262.56 289.40,272.99 316.20,283.45 343.00,290.44 369.80,294.78 396.60,296.34 423.40,297.69 450.20,296.96 477.00,300.94"/>
+<circle cx="75.00" cy="209.57" r="3.2" fill="#05786a"/>
+<circle cx="101.80" cy="173.42" r="3.2" fill="#05786a"/>
+<circle cx="128.60" cy="157.71" r="3.2" fill="#05786a"/>
+<circle cx="155.40" cy="157.77" r="3.2" fill="#05786a"/>
+<circle cx="182.20" cy="185.13" r="3.2" fill="#05786a"/>
+<circle cx="209.00" cy="221.51" r="3.2" fill="#05786a"/>
+<circle cx="235.80" cy="244.48" r="3.2" fill="#05786a"/>
+<circle cx="262.60" cy="262.56" r="3.2" fill="#05786a"/>
+<circle cx="289.40" cy="272.99" r="3.2" fill="#05786a"/>
+<circle cx="316.20" cy="283.45" r="3.2" fill="#05786a"/>
+<circle cx="343.00" cy="290.44" r="3.2" fill="#05786a"/>
+<circle cx="369.80" cy="294.78" r="3.2" fill="#05786a"/>
+<circle cx="396.60" cy="296.34" r="3.2" fill="#05786a"/>
+<circle cx="423.40" cy="297.69" r="3.2" fill="#05786a"/>
+<circle cx="450.20" cy="296.96" r="3.2" fill="#05786a"/>
+<circle cx="477.00" cy="300.94" r="3.2" fill="#05786a"/>
+<text x="540" y="90" fill="#4e6572" font-size="12" font-weight="600" text-anchor="start">Peak LR</text>
+<text x="725" y="90" fill="#4e6572" font-size="12" font-weight="600" text-anchor="middle">0</text>
+<text x="932" y="90" fill="#4e6572" font-size="12" font-weight="600" text-anchor="end">MAE gain</text>
+<line x1="725" y1="100" x2="725" y2="384" stroke="#4e6572" stroke-width="1"/>
+<text x="540" y="115" fill="#142f40" font-size="13" font-weight="450" text-anchor="start">0.000347</text>
+<line x1="725" y1="110" x2="722.70" y2="110" stroke="#b54d32" stroke-width="10"/>
+<text x="932" y="115" fill="#b54d32" font-size="13" font-weight="650" text-anchor="end">-0.00043</text>
+<text x="540" y="139" fill="#142f40" font-size="13" font-weight="450" text-anchor="start">0.000411</text>
+<line x1="725" y1="134" x2="682.68" y2="134" stroke="#b54d32" stroke-width="10"/>
+<text x="932" y="139" fill="#b54d32" font-size="13" font-weight="650" text-anchor="end">-0.00784</text>
+<text x="540" y="163" fill="#142f40" font-size="13" font-weight="450" text-anchor="start">0.000503</text>
+<line x1="725" y1="158" x2="767.40" y2="158" stroke="#05786a" stroke-width="10"/>
+<text x="932" y="163" fill="#05786a" font-size="13" font-weight="650" text-anchor="end">+0.00785</text>
+<text x="540" y="187" fill="#142f40" font-size="13" font-weight="450" text-anchor="start">0.000601</text>
+<line x1="725" y1="182" x2="712.54" y2="182" stroke="#b54d32" stroke-width="10"/>
+<text x="932" y="187" fill="#b54d32" font-size="13" font-weight="650" text-anchor="end">-0.00231</text>
+<text x="540" y="211" fill="#142f40" font-size="13" font-weight="450" text-anchor="start">0.000719</text>
+<line x1="725" y1="206" x2="649.08" y2="206" stroke="#b54d32" stroke-width="10"/>
+<text x="932" y="211" fill="#b54d32" font-size="13" font-weight="650" text-anchor="end">-0.01406</text>
+<text x="540" y="235" fill="#142f40" font-size="13" font-weight="450" text-anchor="start">0.000861</text>
+<line x1="725" y1="230" x2="723.30" y2="230" stroke="#b54d32" stroke-width="10"/>
+<text x="932" y="235" fill="#b54d32" font-size="13" font-weight="650" text-anchor="end">-0.00032</text>
+<text x="540" y="259" fill="#142f40" font-size="13" font-weight="450" text-anchor="start">0.001031</text>
+<line x1="725" y1="254" x2="766.99" y2="254" stroke="#05786a" stroke-width="10"/>
+<text x="932" y="259" fill="#05786a" font-size="13" font-weight="650" text-anchor="end">+0.00778</text>
+<text x="540" y="283" fill="#142f40" font-size="13" font-weight="450" text-anchor="start">0.001233</text>
+<line x1="725" y1="278" x2="767.86" y2="278" stroke="#05786a" stroke-width="10"/>
+<text x="932" y="283" fill="#05786a" font-size="13" font-weight="650" text-anchor="end">+0.00794</text>
+<text x="540" y="307" fill="#142f40" font-size="13" font-weight="450" text-anchor="start">0.001477</text>
+<line x1="725" y1="302" x2="763.29" y2="302" stroke="#05786a" stroke-width="10"/>
+<text x="932" y="307" fill="#05786a" font-size="13" font-weight="650" text-anchor="end">+0.00709</text>
+<text x="540" y="331" fill="#142f40" font-size="13" font-weight="450" text-anchor="start">0.001769</text>
+<line x1="725" y1="326" x2="844.23" y2="326" stroke="#05786a" stroke-width="10"/>
+<text x="932" y="331" fill="#05786a" font-size="13" font-weight="650" text-anchor="end">+0.02208</text>
+<text x="540" y="355" fill="#142f40" font-size="13" font-weight="450" text-anchor="start">0.002119</text>
+<line x1="725" y1="350" x2="713.45" y2="350" stroke="#b54d32" stroke-width="10"/>
+<text x="932" y="355" fill="#b54d32" font-size="13" font-weight="650" text-anchor="end">-0.00214</text>
+<text x="540" y="379" fill="#142f40" font-size="13" font-weight="450" text-anchor="start">0.002537</text>
+<line x1="725" y1="374" x2="759.23" y2="374" stroke="#05786a" stroke-width="10"/>
+<text x="932" y="379" fill="#05786a" font-size="13" font-weight="650" text-anchor="end">+0.00634</text>
+<text x="540" y="411" fill="#b54d32" font-size="13" font-weight="600" text-anchor="start">← Recipe mean better</text>
+<text x="932" y="411" fill="#05786a" font-size="13" font-weight="600" text-anchor="end">Frozen forecast better →</text>
+</g></svg>

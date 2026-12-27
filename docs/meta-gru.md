@@ -67,10 +67,11 @@ When only one A100 is available on the designated instance, run the same two pro
 
 ## Mechanism checks after scoring
 
-The audit separately binds the exact plan, source, model, checkpoints, training records and issued forecasts. The scorer enforces the screen and confirmation split. Use both. Once the selection, audit and score files exist, the following command replays descriptive diagnostics. The diagnostics use every rate after selection. They cannot change the chosen method.
+The audit separately binds the exact plan, source, model, checkpoints, training records and issued forecasts. The scorer enforces the screen and confirmation split. Use both. Once the selection, audit and score files exist, the following command replays descriptive diagnostics. To reproduce the published metrics byte for byte, use the original selection.json in place of repeating the select stage. A new selection records a new timestamp and hash. The diagnostics use every rate after selection. They cannot change the chosen method.
 
 ```bash
 .venv/bin/python -m scripts.meta_diagnostics "$root" "$out" "$out/diagnostics"
+.venv/bin/python -m scripts.meta_figure "$out/metrics.json" > "$out/gains.svg"
 ```
 
 For seven paired method families, hold loss history fixed and replace the state history with each of the other three seeds at the same rate and schedule. Average the three absolute errors for each query. Verify that loss-only forecasts never change. Compare the real state model with its loss-only counterpart and with its own mismatched state forecasts. These are different questions. A method can rely on a seed's state yet perform worse than a simpler model. Changing inputs can produce unnatural combinations. For kernel and neighbor models, adding state also redistributes the weights in the distance function.

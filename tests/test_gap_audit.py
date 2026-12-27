@@ -80,3 +80,16 @@ def test_warmups_and_prefix_integrity():
     b.update(parent_sha256="wrong")
     with pytest.raises(ValueError):
         verify_resume(rec,b)
+
+
+def test_estimate_diagnostics():
+    from scripts.gap_diagnostics import assess_copy
+    inputs = {"first":{"validation":[5.55,2.22,1.85,1.4,1.34]}}
+    r = {"response":"[5.5500, 2.2200, 1.8500, 1.4000]", "query":{"ids":["first"]}}
+    assert assess_copy(r, inputs)["all_close"]
+    r["response"]="[5.5500, 2.2200, 1.8500, 1.5000]"
+    result=assess_copy(r,inputs)
+    assert result["first_close"] and not result["all_close"]
+    r["response"]="[1.2]"
+    with pytest.raises(ValueError):
+        assess_copy(r,inputs)

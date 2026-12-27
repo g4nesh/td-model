@@ -43,6 +43,8 @@ def verify_decisions(root, *, reuse=False):
     gate = read(root/"gate.json")
     if reuse:
         from scripts.gap_supported import seal as repeat
+        check(file_sha(root/"gate.json") == "d7bccc33e342f220a0046757e9776d44a119aa5845bb6b417faa8fc22f93fe72",
+              "Secondary gate changed")
         reproduced = repeat(root, file_sha(root/"plan.json"))
     else:
         check(file_sha(root/"gate.json") == GATE, "Main gate changed")

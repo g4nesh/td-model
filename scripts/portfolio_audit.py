@@ -49,7 +49,9 @@ def verify(root, report, series):
         sources = pr.SOURCES
         fitted = dict(old=read(pr.FROZEN),new=pr.rp.fit())
     else:
-        if series == "E":
+        if series == "F":
+            from scripts import portfolio_cross as module
+        elif series == "E":
             from scripts import portfolio_grid as module
         else:
             from scripts import portfolio_transfer as module

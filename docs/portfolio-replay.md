@@ -1,6 +1,6 @@
 # Reproduce the portfolio experiment
 
-Start at the repository root. See the [GPU prerequisites](gpu-poc-runbook.md), [shortlist CLI](shortlist.md) and [snapshot procedure](local-handoff.md). Review [A and B](../scripts/portfolio.md), [C and D](../scripts/portfolio_transfer.md), the [locked follow-up](../scripts/portfolio_followup.md) and [E](../scripts/portfolio_grid.md). The five letters identify distinct tests. Within a test the four learning rates share starting weights and batches. One seed contributes one menu. Paired seeds do not count as independent settings.
+Start at the repository root. See the [GPU prerequisites](gpu-poc-runbook.md), [shortlist CLI](shortlist.md) and [snapshot procedure](local-handoff.md). Review [A and B](../scripts/portfolio.md), [C and D](../scripts/portfolio_transfer.md), the [locked follow-up](../scripts/portfolio_followup.md) [E](../scripts/portfolio_grid.md) and [F](../scripts/portfolio_cross.md). The six letters identify distinct tests. Within a test the four learning rates share starting weights and batches. One seed contributes one menu. Paired seeds do not count as independent settings.
 
 ## Replay without GPUs
 
@@ -11,14 +11,15 @@ R=runs/portfolio-2026-12-27
 D=reports/portfolio-2026-12-27
 .venv/bin/python -m scripts.portfolio_text --verify-only
 .venv/bin/python -m scripts.long_text --verify-only
-.venv/bin/python -m scripts.portfolio_audit "$R" "$D" A B C D E
+.venv/bin/python -m scripts.portfolio_audit "$R" "$D" A B C D E F
 .venv/bin/python -m scripts.portfolio_paths "$D" A B C D
 .venv/bin/python -m scripts.portfolio_grid --score-paths "$D"
+.venv/bin/python -m scripts.portfolio_cross --score-paths "$D"
 .venv/bin/python -m scripts.portfolio_followup "$D"
 .venv/bin/python -m scripts.portfolio_explorer "$D"
 ```
 
-From just the checked-in reports, skip corpus verification and the raw audit. The tables, paths, budget replay and local HTML explorer can be reproduced using the tracked files. To recompute individual tables use `python -m scripts.portfolio_analysis "$D"/{A,B,C,D,E}` in Bash. See [paper instructions](../paper/README.md) for typesetting.
+From just the checked-in reports, skip corpus verification and the raw audit. The tables, paths, budget replay and local HTML explorer can be reproduced using the tracked files. To recompute individual tables use `python -m scripts.portfolio_analysis "$D"/{A,B,C,D,E,F}` in Bash. See [paper instructions](../paper/README.md) for typesetting.
 
 ## Replicate on a new trajectory pod
 
@@ -40,7 +41,7 @@ for gpu in 0 1; do
 done
 unset CUDA_VISIBLE_DEVICES
 python -m pytest tests/test_portfolio*.py -o addopts='' -q
-for s in A B C D E; do
+for s in A B C D E F; do
     if [[ "$s" == C ]]; then
         export CUBLAS_WORKSPACE_CONFIG=:4096:8
         for gpu in 0 1; do
@@ -62,10 +63,11 @@ PY
         A|B) python -u -m scripts.portfolio_run "$R" "$s" ;;
         C|D) python -u -m scripts.portfolio_transfer "$R" "$s" ;;
         E) python -u -m scripts.portfolio_grid "$R" ;;
+        F) python -u -m scripts.portfolio_cross "$R" ;;
     esac
     find "$R/$s" -type f -print0 | sort -z | xargs -0 sha256sum > "$R/$s.sha256"
 done
-python -m scripts.portfolio_audit "$R" reports/portfolio-reproduction A B C D E
+python -m scripts.portfolio_audit "$R" reports/portfolio-reproduction A B C D E F
 ```
 
 The training workers stop on failed wave checks. Retain incomplete attempts with their original paths, logs and timing. A launcher refusing to reuse an existing folder prevents a silent second attempt from replacing one with different outcomes. Byte-level test scores use non-overlapping 64-target windows. Their role is to check the deployment selected by validation after a shortlist. They are never inputs to training, forecast fitting or the rate choice.

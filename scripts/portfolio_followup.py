@@ -1,4 +1,4 @@
-"""Budget-matched replays, follow-up tests, and audit summaries for the five series."""
+"""Budget-matched replays, follow-up tests, and audit summaries for the six series."""
 from collections import defaultdict
 from hashlib import sha256
 from pathlib import Path
@@ -125,7 +125,14 @@ def rollup(root):
     report = dict(series=scores, code_sha256=sha(Path(__file__)), protocol_sha256=sha(Path(__file__).with_suffix(".md")))
     for group in ("AB","CD","CDE","ABCD","ABCDE"):
         report[group] = summary({p:v for s in group for p,v in details[s].items()})
-    a = [row["audit"] for row in scores.values()]
+    # F has its own protocol. Keep all A–E pooled metrics untouched.
+    _, last = series(root, "F")
+    final = last["metrics"]
+    reference = final["traj_progress/2"]
+    last["progress_pass"] = bool(reference["regret"] < min(final[m]["regret"] for m in
+        ("reversal_split/2","early/2","direct_rp_fixed_14/2")) and reference["test_difference"] <= .005)
+    report["cross"] = last
+    a = [row["audit"] for row in scores.values()]+[last["audit"]]
     totals = {k:sum(r[k] for r in a) for k in ("runs","training_targets","screen_targets",
             "training_wall_s","screen_wall_s","test_wall_s","query_s","test_targets")}
     totals["training_reduction"] = 1-(totals["screen_wall_s"]+totals["query_s"])/totals["training_wall_s"]

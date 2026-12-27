@@ -95,7 +95,7 @@ def series_data(folder, model):
 def bundle(root):
     model = pt.fit()
     series = {}
-    for letter in "ABCDE":
+    for letter in "ABCDEF":
         folder = root/letter
         if (folder/"audit.json").is_file():
             series[letter] = series_data(folder, model)

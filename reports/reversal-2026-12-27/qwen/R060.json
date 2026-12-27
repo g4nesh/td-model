@@ -1,0 +1,122 @@
+{
+  "device": 0,
+  "issued": "f762bc2974379e5b8909619ccbc5719a4cdb25a16b6a341adfcfca2a40f06491",
+  "records": [
+    {
+      "code": "e943d1458e74404e5a34438abad548a0a2ea857e6bb0606e1c6e8a5b92f613d3",
+      "created": "2026-12-27T20:47:36.817341+00:00",
+      "gpu_s": 0.11579229403287172,
+      "input_tokens": 683,
+      "letter_mass": 0.7017410397529602,
+      "model": "Qwen/Qwen3-14B",
+      "option_p": [
+        0.8688766360282898,
+        0.09157892316579819,
+        0.005854445043951273,
+        0.03369000554084778
+      ],
+      "output_tokens": 1,
+      "query": {
+        "arm": "raw",
+        "ids": [
+          "R060a",
+          "R060b",
+          "R060d",
+          "R060c"
+        ],
+        "order": 0,
+        "panel": "R060",
+        "prompt": "Choose a training configuration for a two-layer causal temporal MLP mixer byte language model, 346880 parameters, on Middlemarch (524288 training bytes). Train 5120 updates of 512 byte targets each, context 64, with AdamW, weight decay 0.075, betas 0.9 and 0.95, clip norm 1, output dropout 0.1, 5% warmup. Flat stays at the peak rate, cosine decays to 10% of peak. Same seed and batches. Minimize final validation NLL in nats per byte. Dropout-free train and validation loss are shown at 0, 5, 10, 15 and 20 percent. Consider the learning speed, generalization gap, possible overfitting and future schedule. External estimate is an optional statistical prediction of final validation loss, possibly unreliable on the new task. Zero means missing. Choose the option most likely to have the lowest final validation loss. Reply with one letter A, B, C or D. {\"A\":{\"peak\":0.00167,\"schedule\":\"cosine\",\"train\":[5.73708,2.45443,2.42716,2.40139,2.25384],\"validation\":[5.74835,2.4312,2.40751,2.3763,2.21451],\"external_estimate\":\"0.00000\"},\"B\":{\"peak\":0.0064,\"schedule\":\"cosine\",\"train\":[5.73708,2.46948,2.22961,1.99205,1.88107],\"validation\":[5.74835,2.43795,2.19896,1.97365,1.87023],\"external_estimate\":\"0.00000\"},\"C\":{\"peak\":0.0026,\"schedule\":\"cosine\",\"train\":[5.73708,2.45973,2.42463,2.25912,2.02624],\"validation\":[5.74835,2.43419,2.40606,2.23938,1.99572],\"external_estimate\":\"0.00000\"},\"D\":{\"peak\":0.0041,\"schedule\":\"cosine\",\"train\":[5.73708,2.465,2.3737,2.08987,1.92648],\"validation\":[5.74835,2.43587,2.36027,2.074,1.90592],\"external_estimate\":\"0.00000\"}}"
+      },
+      "response": "A",
+      "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18"
+    },
+    {
+      "code": "e943d1458e74404e5a34438abad548a0a2ea857e6bb0606e1c6e8a5b92f613d3",
+      "created": "2026-12-27T20:47:36.933422+00:00",
+      "gpu_s": 0.11588716506958008,
+      "input_tokens": 683,
+      "letter_mass": 0.8700023889541626,
+      "model": "Qwen/Qwen3-14B",
+      "option_p": [
+        0.9920027256011963,
+        0.005205552559345961,
+        0.0003327798331156373,
+        0.0024589290842413902
+      ],
+      "output_tokens": 1,
+      "query": {
+        "arm": "raw",
+        "ids": [
+          "R060b",
+          "R060c",
+          "R060a",
+          "R060d"
+        ],
+        "order": 1,
+        "panel": "R060",
+        "prompt": "Choose a training configuration for a two-layer causal temporal MLP mixer byte language model, 346880 parameters, on Middlemarch (524288 training bytes). Train 5120 updates of 512 byte targets each, context 64, with AdamW, weight decay 0.075, betas 0.9 and 0.95, clip norm 1, output dropout 0.1, 5% warmup. Flat stays at the peak rate, cosine decays to 10% of peak. Same seed and batches. Minimize final validation NLL in nats per byte. Dropout-free train and validation loss are shown at 0, 5, 10, 15 and 20 percent. Consider the learning speed, generalization gap, possible overfitting and future schedule. External estimate is an optional statistical prediction of final validation loss, possibly unreliable on the new task. Zero means missing. Choose the option most likely to have the lowest final validation loss. Reply with one letter A, B, C or D. {\"A\":{\"peak\":0.0064,\"schedule\":\"cosine\",\"train\":[5.73708,2.46948,2.22961,1.99205,1.88107],\"validation\":[5.74835,2.43795,2.19896,1.97365,1.87023],\"external_estimate\":\"0.00000\"},\"B\":{\"peak\":0.0041,\"schedule\":\"cosine\",\"train\":[5.73708,2.465,2.3737,2.08987,1.92648],\"validation\":[5.74835,2.43587,2.36027,2.074,1.90592],\"external_estimate\":\"0.00000\"},\"C\":{\"peak\":0.00167,\"schedule\":\"cosine\",\"train\":[5.73708,2.45443,2.42716,2.40139,2.25384],\"validation\":[5.74835,2.4312,2.40751,2.3763,2.21451],\"external_estimate\":\"0.00000\"},\"D\":{\"peak\":0.0026,\"schedule\":\"cosine\",\"train\":[5.73708,2.45973,2.42463,2.25912,2.02624],\"validation\":[5.74835,2.43419,2.40606,2.23938,1.99572],\"external_estimate\":\"0.00000\"}}"
+      },
+      "response": "A",
+      "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18"
+    },
+    {
+      "code": "e943d1458e74404e5a34438abad548a0a2ea857e6bb0606e1c6e8a5b92f613d3",
+      "created": "2026-12-27T20:47:37.055061+00:00",
+      "gpu_s": 0.12145113106817007,
+      "input_tokens": 683,
+      "letter_mass": 0.7860925793647766,
+      "model": "Qwen/Qwen3-14B",
+      "option_p": [
+        0.6780209541320801,
+        0.0016806459752842784,
+        0.3202744424343109,
+        2.397312709945254e-05
+      ],
+      "output_tokens": 1,
+      "query": {
+        "arm": "raw",
+        "ids": [
+          "R060c",
+          "R060d",
+          "R060b",
+          "R060a"
+        ],
+        "order": 2,
+        "panel": "R060",
+        "prompt": "Choose a training configuration for a two-layer causal temporal MLP mixer byte language model, 346880 parameters, on Middlemarch (524288 training bytes). Train 5120 updates of 512 byte targets each, context 64, with AdamW, weight decay 0.075, betas 0.9 and 0.95, clip norm 1, output dropout 0.1, 5% warmup. Flat stays at the peak rate, cosine decays to 10% of peak. Same seed and batches. Minimize final validation NLL in nats per byte. Dropout-free train and validation loss are shown at 0, 5, 10, 15 and 20 percent. Consider the learning speed, generalization gap, possible overfitting and future schedule. External estimate is an optional statistical prediction of final validation loss, possibly unreliable on the new task. Zero means missing. Choose the option most likely to have the lowest final validation loss. Reply with one letter A, B, C or D. {\"A\":{\"peak\":0.0041,\"schedule\":\"cosine\",\"train\":[5.73708,2.465,2.3737,2.08987,1.92648],\"validation\":[5.74835,2.43587,2.36027,2.074,1.90592],\"external_estimate\":\"0.00000\"},\"B\":{\"peak\":0.0026,\"schedule\":\"cosine\",\"train\":[5.73708,2.45973,2.42463,2.25912,2.02624],\"validation\":[5.74835,2.43419,2.40606,2.23938,1.99572],\"external_estimate\":\"0.00000\"},\"C\":{\"peak\":0.0064,\"schedule\":\"cosine\",\"train\":[5.73708,2.46948,2.22961,1.99205,1.88107],\"validation\":[5.74835,2.43795,2.19896,1.97365,1.87023],\"external_estimate\":\"0.00000\"},\"D\":{\"peak\":0.00167,\"schedule\":\"cosine\",\"train\":[5.73708,2.45443,2.42716,2.40139,2.25384],\"validation\":[5.74835,2.4312,2.40751,2.3763,2.21451],\"external_estimate\":\"0.00000\"}}"
+      },
+      "response": "A",
+      "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18"
+    },
+    {
+      "code": "e943d1458e74404e5a34438abad548a0a2ea857e6bb0606e1c6e8a5b92f613d3",
+      "created": "2026-12-27T20:47:37.171869+00:00",
+      "gpu_s": 0.11654445016756654,
+      "input_tokens": 683,
+      "letter_mass": 0.8016121983528137,
+      "model": "Qwen/Qwen3-14B",
+      "option_p": [
+        0.8245318531990051,
+        0.00021541598835028708,
+        0.031970568001270294,
+        0.14328213036060333
+      ],
+      "output_tokens": 1,
+      "query": {
+        "arm": "raw",
+        "ids": [
+          "R060d",
+          "R060a",
+          "R060c",
+          "R060b"
+        ],
+        "order": 3,
+        "panel": "R060",
+        "prompt": "Choose a training configuration for a two-layer causal temporal MLP mixer byte language model, 346880 parameters, on Middlemarch (524288 training bytes). Train 5120 updates of 512 byte targets each, context 64, with AdamW, weight decay 0.075, betas 0.9 and 0.95, clip norm 1, output dropout 0.1, 5% warmup. Flat stays at the peak rate, cosine decays to 10% of peak. Same seed and batches. Minimize final validation NLL in nats per byte. Dropout-free train and validation loss are shown at 0, 5, 10, 15 and 20 percent. Consider the learning speed, generalization gap, possible overfitting and future schedule. External estimate is an optional statistical prediction of final validation loss, possibly unreliable on the new task. Zero means missing. Choose the option most likely to have the lowest final validation loss. Reply with one letter A, B, C or D. {\"A\":{\"peak\":0.0026,\"schedule\":\"cosine\",\"train\":[5.73708,2.45973,2.42463,2.25912,2.02624],\"validation\":[5.74835,2.43419,2.40606,2.23938,1.99572],\"external_estimate\":\"0.00000\"},\"B\":{\"peak\":0.00167,\"schedule\":\"cosine\",\"train\":[5.73708,2.45443,2.42716,2.40139,2.25384],\"validation\":[5.74835,2.4312,2.40751,2.3763,2.21451],\"external_estimate\":\"0.00000\"},\"C\":{\"peak\":0.0041,\"schedule\":\"cosine\",\"train\":[5.73708,2.465,2.3737,2.08987,1.92648],\"validation\":[5.74835,2.43587,2.36027,2.074,1.90592],\"external_estimate\":\"0.00000\"},\"D\":{\"peak\":0.0064,\"schedule\":\"cosine\",\"train\":[5.73708,2.46948,2.22961,1.99205,1.88107],\"validation\":[5.74835,2.43795,2.19896,1.97365,1.87023],\"external_estimate\":\"0.00000\"}}"
+      },
+      "response": "A",
+      "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18"
+    }
+  ]
+}

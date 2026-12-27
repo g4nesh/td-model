@@ -1,0 +1,122 @@
+{
+  "device": 0,
+  "issued": "f762bc2974379e5b8909619ccbc5719a4cdb25a16b6a341adfcfca2a40f06491",
+  "records": [
+    {
+      "code": "e943d1458e74404e5a34438abad548a0a2ea857e6bb0606e1c6e8a5b92f613d3",
+      "created": "2026-12-27T20:47:41.021316+00:00",
+      "gpu_s": 0.11615276709198952,
+      "input_tokens": 688,
+      "letter_mass": 0.8930017352104187,
+      "model": "Qwen/Qwen3-14B",
+      "option_p": [
+        0.9617736339569092,
+        0.0006830270285718143,
+        0.037292011082172394,
+        0.000251271587330848
+      ],
+      "output_tokens": 1,
+      "query": {
+        "arm": "raw",
+        "ids": [
+          "R150a",
+          "R150b",
+          "R150d",
+          "R150c"
+        ],
+        "order": 0,
+        "panel": "R150",
+        "prompt": "Choose a training configuration for a two-layer gated exponential-trace state space byte language model, 429312 parameters, on Middlemarch (131072 training bytes). Train 5120 updates of 512 byte targets each, context 64, with AdamW, weight decay 0.075, betas 0.9 and 0.95, clip norm 1, output dropout 0.1, 5% warmup. Flat stays at the peak rate, cosine decays to 10% of peak. Same seed and batches. Minimize final validation NLL in nats per byte. Dropout-free train and validation loss are shown at 0, 5, 10, 15 and 20 percent. Consider the learning speed, generalization gap, possible overfitting and future schedule. External estimate is an optional statistical prediction of final validation loss, possibly unreliable on the new task. Zero means missing. Choose the option most likely to have the lowest final validation loss. Reply with one letter A, B, C or D. {\"A\":{\"peak\":0.0064,\"schedule\":\"cosine\",\"train\":[5.71325,2.10061,1.81876,1.68482,1.61637],\"validation\":[5.71472,2.14503,1.92846,1.85604,1.79758],\"external_estimate\":\"0.00000\"},\"B\":{\"peak\":0.00167,\"schedule\":\"cosine\",\"train\":[5.71325,2.24458,1.96736,1.79444,1.69427],\"validation\":[5.71472,2.24606,2.02663,1.8935,1.82507],\"external_estimate\":\"0.00000\"},\"C\":{\"peak\":0.0041,\"schedule\":\"cosine\",\"train\":[5.71325,2.14892,1.84101,1.68599,1.6048],\"validation\":[5.71472,2.17337,1.93833,1.84297,1.78305],\"external_estimate\":\"0.00000\"},\"D\":{\"peak\":0.0026,\"schedule\":\"cosine\",\"train\":[5.71325,2.19093,1.88491,1.7229,1.63756],\"validation\":[5.71472,2.20351,1.96188,1.85267,1.7968],\"external_estimate\":\"0.00000\"}}"
+      },
+      "response": "A",
+      "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18"
+    },
+    {
+      "code": "e943d1458e74404e5a34438abad548a0a2ea857e6bb0606e1c6e8a5b92f613d3",
+      "created": "2026-12-27T20:47:41.137877+00:00",
+      "gpu_s": 0.11636802507564425,
+      "input_tokens": 688,
+      "letter_mass": 0.6347324848175049,
+      "model": "Qwen/Qwen3-14B",
+      "option_p": [
+        0.8879261612892151,
+        0.05676322057843208,
+        0.020882023498415947,
+        0.034428633749485016
+      ],
+      "output_tokens": 1,
+      "query": {
+        "arm": "raw",
+        "ids": [
+          "R150b",
+          "R150c",
+          "R150a",
+          "R150d"
+        ],
+        "order": 1,
+        "panel": "R150",
+        "prompt": "Choose a training configuration for a two-layer gated exponential-trace state space byte language model, 429312 parameters, on Middlemarch (131072 training bytes). Train 5120 updates of 512 byte targets each, context 64, with AdamW, weight decay 0.075, betas 0.9 and 0.95, clip norm 1, output dropout 0.1, 5% warmup. Flat stays at the peak rate, cosine decays to 10% of peak. Same seed and batches. Minimize final validation NLL in nats per byte. Dropout-free train and validation loss are shown at 0, 5, 10, 15 and 20 percent. Consider the learning speed, generalization gap, possible overfitting and future schedule. External estimate is an optional statistical prediction of final validation loss, possibly unreliable on the new task. Zero means missing. Choose the option most likely to have the lowest final validation loss. Reply with one letter A, B, C or D. {\"A\":{\"peak\":0.00167,\"schedule\":\"cosine\",\"train\":[5.71325,2.24458,1.96736,1.79444,1.69427],\"validation\":[5.71472,2.24606,2.02663,1.8935,1.82507],\"external_estimate\":\"0.00000\"},\"B\":{\"peak\":0.0026,\"schedule\":\"cosine\",\"train\":[5.71325,2.19093,1.88491,1.7229,1.63756],\"validation\":[5.71472,2.20351,1.96188,1.85267,1.7968],\"external_estimate\":\"0.00000\"},\"C\":{\"peak\":0.0064,\"schedule\":\"cosine\",\"train\":[5.71325,2.10061,1.81876,1.68482,1.61637],\"validation\":[5.71472,2.14503,1.92846,1.85604,1.79758],\"external_estimate\":\"0.00000\"},\"D\":{\"peak\":0.0041,\"schedule\":\"cosine\",\"train\":[5.71325,2.14892,1.84101,1.68599,1.6048],\"validation\":[5.71472,2.17337,1.93833,1.84297,1.78305],\"external_estimate\":\"0.00000\"}}"
+      },
+      "response": "A",
+      "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18"
+    },
+    {
+      "code": "e943d1458e74404e5a34438abad548a0a2ea857e6bb0606e1c6e8a5b92f613d3",
+      "created": "2026-12-27T20:47:41.254882+00:00",
+      "gpu_s": 0.11682093422859907,
+      "input_tokens": 688,
+      "letter_mass": 0.8396338224411011,
+      "model": "Qwen/Qwen3-14B",
+      "option_p": [
+        0.8130568265914917,
+        0.18141750991344452,
+        4.739687210530974e-05,
+        0.005478333681821823
+      ],
+      "output_tokens": 1,
+      "query": {
+        "arm": "raw",
+        "ids": [
+          "R150c",
+          "R150d",
+          "R150b",
+          "R150a"
+        ],
+        "order": 2,
+        "panel": "R150",
+        "prompt": "Choose a training configuration for a two-layer gated exponential-trace state space byte language model, 429312 parameters, on Middlemarch (131072 training bytes). Train 5120 updates of 512 byte targets each, context 64, with AdamW, weight decay 0.075, betas 0.9 and 0.95, clip norm 1, output dropout 0.1, 5% warmup. Flat stays at the peak rate, cosine decays to 10% of peak. Same seed and batches. Minimize final validation NLL in nats per byte. Dropout-free train and validation loss are shown at 0, 5, 10, 15 and 20 percent. Consider the learning speed, generalization gap, possible overfitting and future schedule. External estimate is an optional statistical prediction of final validation loss, possibly unreliable on the new task. Zero means missing. Choose the option most likely to have the lowest final validation loss. Reply with one letter A, B, C or D. {\"A\":{\"peak\":0.0026,\"schedule\":\"cosine\",\"train\":[5.71325,2.19093,1.88491,1.7229,1.63756],\"validation\":[5.71472,2.20351,1.96188,1.85267,1.7968],\"external_estimate\":\"0.00000\"},\"B\":{\"peak\":0.0041,\"schedule\":\"cosine\",\"train\":[5.71325,2.14892,1.84101,1.68599,1.6048],\"validation\":[5.71472,2.17337,1.93833,1.84297,1.78305],\"external_estimate\":\"0.00000\"},\"C\":{\"peak\":0.00167,\"schedule\":\"cosine\",\"train\":[5.71325,2.24458,1.96736,1.79444,1.69427],\"validation\":[5.71472,2.24606,2.02663,1.8935,1.82507],\"external_estimate\":\"0.00000\"},\"D\":{\"peak\":0.0064,\"schedule\":\"cosine\",\"train\":[5.71325,2.10061,1.81876,1.68482,1.61637],\"validation\":[5.71472,2.14503,1.92846,1.85604,1.79758],\"external_estimate\":\"0.00000\"}}"
+      },
+      "response": "A",
+      "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18"
+    },
+    {
+      "code": "e943d1458e74404e5a34438abad548a0a2ea857e6bb0606e1c6e8a5b92f613d3",
+      "created": "2026-12-27T20:47:41.371921+00:00",
+      "gpu_s": 0.11675883596763015,
+      "input_tokens": 688,
+      "letter_mass": 0.9347624182701111,
+      "model": "Qwen/Qwen3-14B",
+      "option_p": [
+        0.9224725961685181,
+        0.07572115957736969,
+        0.0017807910917326808,
+        2.5401621314813383e-05
+      ],
+      "output_tokens": 1,
+      "query": {
+        "arm": "raw",
+        "ids": [
+          "R150d",
+          "R150a",
+          "R150c",
+          "R150b"
+        ],
+        "order": 3,
+        "panel": "R150",
+        "prompt": "Choose a training configuration for a two-layer gated exponential-trace state space byte language model, 429312 parameters, on Middlemarch (131072 training bytes). Train 5120 updates of 512 byte targets each, context 64, with AdamW, weight decay 0.075, betas 0.9 and 0.95, clip norm 1, output dropout 0.1, 5% warmup. Flat stays at the peak rate, cosine decays to 10% of peak. Same seed and batches. Minimize final validation NLL in nats per byte. Dropout-free train and validation loss are shown at 0, 5, 10, 15 and 20 percent. Consider the learning speed, generalization gap, possible overfitting and future schedule. External estimate is an optional statistical prediction of final validation loss, possibly unreliable on the new task. Zero means missing. Choose the option most likely to have the lowest final validation loss. Reply with one letter A, B, C or D. {\"A\":{\"peak\":0.0041,\"schedule\":\"cosine\",\"train\":[5.71325,2.14892,1.84101,1.68599,1.6048],\"validation\":[5.71472,2.17337,1.93833,1.84297,1.78305],\"external_estimate\":\"0.00000\"},\"B\":{\"peak\":0.0064,\"schedule\":\"cosine\",\"train\":[5.71325,2.10061,1.81876,1.68482,1.61637],\"validation\":[5.71472,2.14503,1.92846,1.85604,1.79758],\"external_estimate\":\"0.00000\"},\"C\":{\"peak\":0.0026,\"schedule\":\"cosine\",\"train\":[5.71325,2.19093,1.88491,1.7229,1.63756],\"validation\":[5.71472,2.20351,1.96188,1.85267,1.7968],\"external_estimate\":\"0.00000\"},\"D\":{\"peak\":0.00167,\"schedule\":\"cosine\",\"train\":[5.71325,2.24458,1.96736,1.79444,1.69427],\"validation\":[5.71472,2.24606,2.02663,1.8935,1.82507],\"external_estimate\":\"0.00000\"}}"
+      },
+      "response": "A",
+      "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18"
+    }
+  ]
+}

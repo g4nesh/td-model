@@ -1,0 +1,21 @@
+{
+  "files": 680,
+  "forecasts": 77,
+  "gate": "43b44b845ca038353dd8502a702d519e49e3473e13d2c3ba93ef44e5050699ea",
+  "query_s": 0.34457202441990376,
+  "runs": 128,
+  "screen_targets": 125829120,
+  "screen_wall_s": 650.5388619811274,
+  "stages": {
+    "prefix": 219.4562234110199,
+    "rest": 434.06066479114816,
+    "selected": 431.0826385701075,
+    "test": 30.229964612051845
+  },
+  "status": "passed",
+  "test_targets": 22132736,
+  "test_wall_s": 30.229964612051845,
+  "timing": "Two allocated devices. Per-stage wall times include startup, evaluation and checkpointing. Screen time sums prefix and selected waves. Excludes audit pair, dense test and setup.",
+  "training_targets": 209715200,
+  "training_wall_s": 1084.5995267722756
+}

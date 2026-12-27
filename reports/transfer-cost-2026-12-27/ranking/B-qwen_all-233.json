@@ -1,0 +1,24 @@
+{
+  "code": "73608273578bcb134fd0880d55ca1936f25ccf4dbe2765e57d3aa8fe9cb3996f",
+  "created": "2026-12-27T05:37:53.198683+00:00",
+  "gpu_s": 2.4563597152009606,
+  "input_tokens": 566,
+  "model": "Qwen/Qwen3-14B",
+  "output_tokens": 43,
+  "query": {
+    "arm": "qwen_all",
+    "ids": [
+      "B6",
+      "B4",
+      "B1",
+      "B2",
+      "B5",
+      "B3"
+    ],
+    "order": 233,
+    "panel": "B",
+    "prompt": "Task: byte language modeling on Pride and Prejudice, English prose, using a causal MLP mixer with triangular temporal weights, about 5 million parameters, context 64, 512 targets/update, 19200 updates. AdamW betas 0.9 and 0.95, weight decay 0.075, gradient clipping at 1, output dropout 0.1, linear warmup over 5% then constant peak LR (flat) or cosine to 10% of peak. Lower final validation loss in nats/byte is better. Forecast the FINAL validation loss for each candidate from losses at 0, 5, 10, 15, 20 percent. The runs share a seed. Return a JSON array of numbers, one per candidate, in the given order, four decimal places. [{\"lr\":0.000809,\"schedule\":\"cosine\",\"loss\":[5.676366,2.438272,2.256605,1.7567,1.590892]},{\"lr\":0.001187,\"schedule\":\"cosine\",\"loss\":[5.676366,2.438823,1.946489,1.61993,1.526965]},{\"lr\":0.000971,\"schedule\":\"flat\",\"loss\":[5.676366,2.438855,2.113142,1.66568,1.552656]},{\"lr\":0.000971,\"schedule\":\"cosine\",\"loss\":[5.676366,2.438855,2.114927,1.665281,1.5569]},{\"lr\":0.000809,\"schedule\":\"flat\",\"loss\":[5.676366,2.438272,2.255511,1.754453,1.590204]},{\"lr\":0.001187,\"schedule\":\"flat\",\"loss\":[5.676366,2.438823,1.94575,1.615058,1.52992]}]"
+  },
+  "response": "[1.5165,1.5069,1.5432,1.5584,1.5847,1.5243]",
+  "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18"
+}

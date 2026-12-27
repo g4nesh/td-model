@@ -14,7 +14,7 @@ This prospective replication tests one published predictor under the same distri
 
 - **Timing and simple controls** include the frozen predictor, half its predicted shift, the same centered model with gradients, Adam or both, last-loss alignment and a constant vertical offset. These isolate sensitivity to shift magnitude, state and how a prefix is aligned.
 - **Original ridge predictors** use earlier leave-one-rate-out timing and direct residual fits. The previous model bundle is copied intact.
-- **New residual models** estimate a seed's departure from the other three at the same development rate and schedule. Compare multi-output ridge, Gaussian kernel regression, same-schedule nearest neighbors, compressed state features and a fixed ensemble. Matched loss and state versions isolate the contribution of internal measurements. At deployment they use the same interpolated development reference with no access to other targets.
+- **New residual models** estimate a seed's departure from the other three at the same development rate and schedule. Compare multi-output ridge, Gaussian kernel regression, same-schedule nearest neighbors, compressed state features and a fixed ensemble. Matched versions compare using loss alone with adding internal measurements. At deployment they use the same interpolated development reference with no access to other targets.
 - **Ranking models** train on endpoint order within development recipes. A fixed calibration maps the scalar score to a 16-point deviation. A model can rank seeds well even when its absolute curve error is high.
 
 ## Execution
@@ -64,3 +64,25 @@ out=$(mktemp -d)
 ### Single-GPU launch
 
 When only one A100 is available on the designated instance, run the same two profile seeds with CUDA_VISIBLE_DEVICES=0 for each. Record the physical device count. Two successful profile receipts on this host describe two checks on one device. Use `bash scripts/meta_one_gpu.sh "$root" "$EXPECTED"` in place of the two-device launcher. All four workers share GPU 0. The collection module, model, observations and scoring remain unchanged.
+
+## Mechanism checks after scoring
+
+The audit separately binds the exact plan, source, model, checkpoints, training records and issued forecasts. The scorer enforces the screen and confirmation split. Use both. Once the selection, audit and score files exist, the following command replays descriptive diagnostics. The diagnostics use every rate after selection. They cannot change the chosen method.
+
+```bash
+.venv/bin/python -m scripts.meta_diagnostics "$root" "$out" "$out/diagnostics"
+```
+
+For seven paired method families, hold loss history fixed and replace the state history with each of the other three seeds at the same rate and schedule. Average the three absolute errors for each query. Verify that loss-only forecasts never change. Compare the real state model with its loss-only counterpart and with its own mismatched state forecasts. These are different questions. A method can rely on a seed's state yet perform worse than a simpler model. Changing inputs can produce unnatural combinations. For kernel and neighbor models, adding state also redistributes the weights in the distance function.
+
+For each method, average squared errors over seeds, schedules, rates and queries. The squared mean error of each four-seed group at a particular query plus the variance of its errors across seeds equals that group's mean squared error. Averaging both components over queries and recipes separates error common to a recipe from missed seed differences. This diagnostic uses squared error. The primary comparison continues to use absolute error. The three time windows cover steps 200–360, 400–560 and 600–800. Omit each learning rate once to check sensitivity to any single group.
+
+## Predict from five numbers
+
+The standalone entry point needs only the checkout and NumPy. Supply the same 1.89M GRU, AdamW and pinned validation setup, a peak learning rate in [0.00031, 0.00265], the planned schedule and five validation losses in nats per byte. The following numbers illustrate the input format. They are not a measured run.
+
+```bash
+.venv/bin/python -m scripts.forecast_gru20 --lr .001 --schedule flat --losses 5.53 3.21 3.13 3.08 3.03
+```
+
+It verifies the saved coefficients and inference code, then returns the estimated shift and 16 forecasts of validation NLL and byte perplexity alongside the reference NLL. The caller is responsible for matching the training configuration. Inputs from a different tokenizer, optimizer, architecture, dataset or budget have no validation here.

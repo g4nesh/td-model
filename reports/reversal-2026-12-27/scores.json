@@ -1,0 +1,4918 @@
+{
+  "definitions": {
+    "ap": "Average precision groups equal scores. Null if no positives. Only numerical methods issue risks.",
+    "checkpoint": "Best logged validation over every prefix and selected suffixes. Regret uses the minimum over all four full curves. No checkpoint recovery assumed.",
+    "dense": "Dense validation of the same deployed ID. Dense regret uses the lowest dense endpoint in the panel.",
+    "events": "Final validation > 20% validation + margin and final train < 20% train. Risk >= 0.5 predicts positive.",
+    "leaders": "20% leader ends above best final validation + margin. Predicted endpoint margin ranks alerts. Displaced counts all strict losses.",
+    "paired": "Primary minus control loss in nats per byte. Negative favors primary. Average seeds within cells and bootstrap 16 related cells. Descriptive percentile intervals only.",
+    "replay": "Observe 20% of four runs. Complete top k. Choose the lowest terminal validation, breaking ties by ranking order.",
+    "retention": "Fraction of panels retaining any exact terminal winner. Uniform averages every ordered k-subset."
+  },
+  "design": {
+    "cells": 16,
+    "draws": 10000,
+    "margin": 0.01,
+    "panels": 32,
+    "risk_threshold": 0.5,
+    "runs": 128,
+    "seed": 20261227
+  },
+  "events": {
+    "by": {
+      "architecture": {
+        "causal_mixer": {
+          "n": 64,
+          "positives": 0,
+          "prevalence": 0.0,
+          "validation_worse": 0
+        },
+        "ema_ssm": {
+          "n": 64,
+          "positives": 3,
+          "prevalence": 0.046875,
+          "validation_worse": 3
+        }
+      },
+      "dataset": {
+        "middle": {
+          "n": 64,
+          "positives": 0,
+          "prevalence": 0.0,
+          "validation_worse": 0
+        },
+        "moby": {
+          "n": 64,
+          "positives": 3,
+          "prevalence": 0.046875,
+          "validation_worse": 3
+        }
+      },
+      "passes": {
+        "20": {
+          "n": 64,
+          "positives": 3,
+          "prevalence": 0.046875,
+          "validation_worse": 3
+        },
+        "5": {
+          "n": 64,
+          "positives": 0,
+          "prevalence": 0.0,
+          "validation_worse": 0
+        }
+      },
+      "steps": {
+        "2560": {
+          "n": 64,
+          "positives": 3,
+          "prevalence": 0.046875,
+          "validation_worse": 3
+        },
+        "5120": {
+          "n": 64,
+          "positives": 0,
+          "prevalence": 0.0,
+          "validation_worse": 0
+        }
+      }
+    },
+    "methods": {
+      "reversal": {
+        "accuracy": 0.8359375,
+        "ap": 0.17777777777777778,
+        "brier": 0.10150435083454912,
+        "endpoint_mae": 0.14960474942319546,
+        "fn": 0,
+        "fp": 21,
+        "tn": 104,
+        "tp": 3
+      },
+      "reversal_interpolate": {
+        "accuracy": 0.8359375,
+        "ap": 0.125,
+        "brier": 0.14495401343552514,
+        "endpoint_mae": 0.18481587115117293,
+        "fn": 0,
+        "fp": 21,
+        "tn": 104,
+        "tp": 3
+      },
+      "reversal_metadata": {
+        "accuracy": 0.8671875,
+        "ap": 0.25,
+        "brier": 0.08930885515501114,
+        "endpoint_mae": 0.17965376778560194,
+        "fn": 0,
+        "fp": 17,
+        "tn": 108,
+        "tp": 3
+      },
+      "reversal_neighbors": {
+        "accuracy": 0.8359375,
+        "ap": 0.4888888888888889,
+        "brier": 0.10725034701628877,
+        "endpoint_mae": 0.17291699776226263,
+        "fn": 0,
+        "fp": 21,
+        "tn": 104,
+        "tp": 3
+      },
+      "reversal_no_reuse": {
+        "accuracy": 0.9609375,
+        "ap": 0.13714063714063715,
+        "brier": 0.028832775692866734,
+        "endpoint_mae": 0.06833680494083283,
+        "fn": 3,
+        "fp": 2,
+        "tn": 123,
+        "tp": 0
+      },
+      "reversal_ridge": {
+        "accuracy": 0.8984375,
+        "ap": 0.15961538461538463,
+        "brier": 0.049093430623493854,
+        "endpoint_mae": 0.08042695978128053,
+        "fn": 1,
+        "fp": 12,
+        "tn": 113,
+        "tp": 2
+      },
+      "reversal_split": {
+        "accuracy": 0.890625,
+        "ap": 0.07962095875139354,
+        "brier": 0.080914764410963,
+        "endpoint_mae": 0.07756367943806952,
+        "fn": 3,
+        "fp": 11,
+        "tn": 114,
+        "tp": 0
+      },
+      "reversal_validation": {
+        "accuracy": 0.890625,
+        "ap": 0.34074074074074073,
+        "brier": 0.0931990904684245,
+        "endpoint_mae": 0.15165914875809683,
+        "fn": 0,
+        "fp": 14,
+        "tn": 111,
+        "tp": 3
+      }
+    },
+    "n": 128,
+    "positives": 3,
+    "prevalence": 0.0234375,
+    "validation_worse": 3
+  },
+  "k1": {
+    "early": {
+      "by": {
+        "architecture": {
+          "causal_mixer": {
+            "checkpoint_loss": 1.7292894632555544,
+            "checkpoint_regret": 0.0066449264995753765,
+            "dense_loss": 1.7505507146417432,
+            "dense_regret": 0.007207715917074489,
+            "mean_loss": 1.7307035201229155,
+            "panels": 16,
+            "regret": 0.006921182386577129,
+            "retained": 7,
+            "retention": 0.4375
+          },
+          "ema_ssm": {
+            "checkpoint_loss": 1.6815066239796579,
+            "checkpoint_regret": 0.016894797328859568,
+            "dense_loss": 1.7595714229083708,
+            "dense_regret": 0.06532378258068308,
+            "mean_loss": 1.7285382896661758,
+            "panels": 16,
+            "regret": 0.05899561382830143,
+            "retained": 5,
+            "retention": 0.3125
+          }
+        },
+        "dataset": {
+          "middle": {
+            "checkpoint_loss": 1.6259169420227408,
+            "checkpoint_regret": 0.014123272616416216,
+            "dense_loss": 1.6795726042750563,
+            "dense_regret": 0.0382349074726082,
+            "mean_loss": 1.6498403721489012,
+            "panels": 16,
+            "regret": 0.03525769570842385,
+            "retained": 5,
+            "retention": 0.3125
+          },
+          "moby": {
+            "checkpoint_loss": 1.7848791452124715,
+            "checkpoint_regret": 0.009416451212018728,
+            "dense_loss": 1.8305495332750576,
+            "dense_regret": 0.03429659102514937,
+            "mean_loss": 1.8094014376401901,
+            "panels": 16,
+            "regret": 0.030659100506454706,
+            "retained": 7,
+            "retention": 0.4375
+          }
+        },
+        "passes": {
+          "20": {
+            "checkpoint_loss": 1.8125246176496148,
+            "checkpoint_regret": 0.019309694878757,
+            "dense_loss": 1.8948563559436953,
+            "dense_regret": 0.06969467959371801,
+            "mean_loss": 1.8608679384924471,
+            "panels": 16,
+            "regret": 0.06191894877701998,
+            "retained": 0,
+            "retention": 0.0
+          },
+          "5": {
+            "checkpoint_loss": 1.5982714695855975,
+            "checkpoint_regret": 0.004230028949677944,
+            "dense_loss": 1.6152657816064186,
+            "dense_regret": 0.0028368189040395564,
+            "mean_loss": 1.5983738712966442,
+            "panels": 16,
+            "regret": 0.0039978474378585815,
+            "retained": 12,
+            "retention": 0.75
+          }
+        },
+        "steps": {
+          "2560": {
+            "checkpoint_loss": 1.7687483923509717,
+            "checkpoint_regret": 0.01546894060447812,
+            "dense_loss": 1.8233778910012017,
+            "dense_regret": 0.042903713582424036,
+            "mean_loss": 1.7965738833881915,
+            "panels": 16,
+            "regret": 0.04003739031031728,
+            "retained": 6,
+            "retention": 0.375
+          },
+          "5120": {
+            "checkpoint_loss": 1.6420476948842406,
+            "checkpoint_regret": 0.008070783223956823,
+            "dense_loss": 1.6867442465489122,
+            "dense_regret": 0.029627784915333535,
+            "mean_loss": 1.6626679264008999,
+            "panels": 16,
+            "regret": 0.02587940590456128,
+            "retained": 6,
+            "retention": 0.375
+          }
+        }
+      },
+      "checkpoint_loss": 1.7053980436176062,
+      "checkpoint_regret": 0.011769861914217472,
+      "dense_loss": 1.755061068775057,
+      "dense_regret": 0.036265749248878786,
+      "mean_loss": 1.7296209048945457,
+      "panels": 32,
+      "regret": 0.03295839810743928,
+      "retained": 12,
+      "retention": 0.375
+    },
+    "exposure": {
+      "by": {
+        "architecture": {
+          "causal_mixer": {
+            "checkpoint_loss": 1.773154548369348,
+            "checkpoint_regret": 0.05051001161336899,
+            "dense_loss": 1.7893721301433607,
+            "dense_regret": 0.046029131418692054,
+            "mean_loss": 1.773358568083495,
+            "panels": 16,
+            "regret": 0.049576230347156525,
+            "retained": 7,
+            "retention": 0.4375
+          },
+          "ema_ssm": {
+            "checkpoint_loss": 1.6654977910220623,
+            "checkpoint_regret": 0.0008859643712639809,
+            "dense_loss": 1.6942476403276876,
+            "dense_regret": 0.0,
+            "mean_loss": 1.6704286402091384,
+            "panels": 16,
+            "regret": 0.0008859643712639809,
+            "retained": 15,
+            "retention": 0.9375
+          }
+        },
+        "dataset": {
+          "middle": {
+            "checkpoint_loss": 1.6412646733224392,
+            "checkpoint_regret": 0.02947100391611457,
+            "dense_loss": 1.6658966628748626,
+            "dense_regret": 0.02455896607241441,
+            "mean_loss": 1.6437673368491232,
+            "panels": 16,
+            "regret": 0.02918466040864587,
+            "retained": 10,
+            "retention": 0.625
+          },
+          "moby": {
+            "checkpoint_loss": 1.7973876660689712,
+            "checkpoint_regret": 0.0219249720685184,
+            "dense_loss": 1.817723107596186,
+            "dense_regret": 0.021470165346277645,
+            "mean_loss": 1.80001987144351,
+            "panels": 16,
+            "regret": 0.021277534309774637,
+            "retained": 12,
+            "retention": 0.75
+          }
+        },
+        "passes": {
+          "20": {
+            "checkpoint_loss": 1.8432643613778055,
+            "checkpoint_regret": 0.05004943860694766,
+            "dense_loss": 1.8709154427617987,
+            "dense_regret": 0.04575376641182127,
+            "mean_loss": 1.8480646470561624,
+            "panels": 16,
+            "regret": 0.0491156573407352,
+            "retained": 8,
+            "retention": 0.5
+          },
+          "5": {
+            "checkpoint_loss": 1.5953879780136049,
+            "checkpoint_regret": 0.0013465373776853085,
+            "dense_loss": 1.6127043277092499,
+            "dense_regret": 0.00027536500687078136,
+            "mean_loss": 1.595722561236471,
+            "panels": 16,
+            "regret": 0.0013465373776853085,
+            "retained": 14,
+            "retention": 0.875
+          }
+        },
+        "steps": {
+          "2560": {
+            "checkpoint_loss": 1.798357468098402,
+            "checkpoint_regret": 0.045078016351908445,
+            "dense_loss": 1.822090830995657,
+            "dense_regret": 0.04161665357687919,
+            "mean_loss": 1.8008719594217837,
+            "panels": 16,
+            "regret": 0.0443354663439095,
+            "retained": 12,
+            "retention": 0.75
+          },
+          "5120": {
+            "checkpoint_loss": 1.6402948712930083,
+            "checkpoint_regret": 0.0063179596327245235,
+            "dense_loss": 1.6615289394753916,
+            "dense_regret": 0.004412477841812867,
+            "mean_loss": 1.6429152488708496,
+            "panels": 16,
+            "regret": 0.0061267283745110035,
+            "retained": 10,
+            "retention": 0.625
+          }
+        }
+      },
+      "checkpoint_loss": 1.7193261696957052,
+      "checkpoint_regret": 0.025697987992316484,
+      "dense_loss": 1.7418098852355242,
+      "dense_regret": 0.023014565709346027,
+      "mean_loss": 1.7218936041463166,
+      "panels": 32,
+      "regret": 0.025231097359210253,
+      "retained": 22,
+      "retention": 0.6875
+    },
+    "fusion25_reversal": {
+      "by": {
+        "architecture": {
+          "causal_mixer": {
+            "checkpoint_loss": 1.7329070609994233,
+            "checkpoint_regret": 0.010262524243444204,
+            "dense_loss": 1.7542149092770178,
+            "dense_regret": 0.010871910552349123,
+            "mean_loss": 1.7344171535223722,
+            "panels": 16,
+            "regret": 0.010634815786033869,
+            "retained": 6,
+            "retention": 0.375
+          },
+          "ema_ssm": {
+            "checkpoint_loss": 1.683448588475585,
+            "checkpoint_regret": 0.018836761824786663,
+            "dense_loss": 1.7571625420719525,
+            "dense_regret": 0.06291490174426495,
+            "mean_loss": 1.7296407027170062,
+            "panels": 16,
+            "regret": 0.060098026879131794,
+            "retained": 5,
+            "retention": 0.3125
+          }
+        },
+        "dataset": {
+          "middle": {
+            "checkpoint_loss": 1.6256431597284973,
+            "checkpoint_regret": 0.013849490322172642,
+            "dense_loss": 1.677975478146738,
+            "dense_regret": 0.03663778134428981,
+            "mean_loss": 1.6489848783239722,
+            "panels": 16,
+            "regret": 0.034402201883494854,
+            "retained": 6,
+            "retention": 0.375
+          },
+          "moby": {
+            "checkpoint_loss": 1.790712489746511,
+            "checkpoint_regret": 0.015249795746058226,
+            "dense_loss": 1.8334019732022324,
+            "dense_regret": 0.03714903095232426,
+            "mean_loss": 1.8150729779154062,
+            "panels": 16,
+            "regret": 0.03633064078167081,
+            "retained": 5,
+            "retention": 0.3125
+          }
+        },
+        "passes": {
+          "20": {
+            "checkpoint_loss": 1.8161447504535317,
+            "checkpoint_regret": 0.02292982768267393,
+            "dense_loss": 1.8932830308358481,
+            "dense_regret": 0.06812135448587091,
+            "mean_loss": 1.8637445555068552,
+            "panels": 16,
+            "regret": 0.06479556579142809,
+            "retained": 0,
+            "retention": 0.0
+          },
+          "5": {
+            "checkpoint_loss": 1.6002108990214765,
+            "checkpoint_regret": 0.006169458385556936,
+            "dense_loss": 1.6180944205131222,
+            "dense_regret": 0.005665457810743166,
+            "mean_loss": 1.6003133007325232,
+            "panels": 16,
+            "regret": 0.005937276873737574,
+            "retained": 11,
+            "retention": 0.6875
+          }
+        },
+        "steps": {
+          "2560": {
+            "checkpoint_loss": 1.7735728733241558,
+            "checkpoint_regret": 0.02029342157766223,
+            "dense_loss": 1.8280808251672076,
+            "dense_regret": 0.047606647748429876,
+            "mean_loss": 1.8014944000169635,
+            "panels": 16,
+            "regret": 0.0449579069390893,
+            "retained": 4,
+            "retention": 0.25
+          },
+          "5120": {
+            "checkpoint_loss": 1.6427827761508524,
+            "checkpoint_regret": 0.008805864490568638,
+            "dense_loss": 1.6832966261817628,
+            "dense_regret": 0.026180164548184198,
+            "mean_loss": 1.662563456222415,
+            "panels": 16,
+            "regret": 0.025774935726076365,
+            "retained": 7,
+            "retention": 0.4375
+          }
+        }
+      },
+      "checkpoint_loss": 1.7081778247375041,
+      "checkpoint_regret": 0.014549643034115434,
+      "dense_loss": 1.7556887256744853,
+      "dense_regret": 0.03689340614830704,
+      "mean_loss": 1.7320289281196892,
+      "panels": 32,
+      "regret": 0.03536642133258283,
+      "retained": 11,
+      "retention": 0.34375
+    },
+    "fusion50_reversal": {
+      "by": {
+        "architecture": {
+          "causal_mixer": {
+            "checkpoint_loss": 1.7408431419171393,
+            "checkpoint_regret": 0.01819860516116023,
+            "dense_loss": 1.7591256378326077,
+            "dense_regret": 0.015782639107938867,
+            "mean_loss": 1.7416019230149686,
+            "panels": 16,
+            "regret": 0.017819585278630257,
+            "retained": 9,
+            "retention": 0.5625
+          },
+          "ema_ssm": {
+            "checkpoint_loss": 1.6755560506135225,
+            "checkpoint_regret": 0.010944223962724209,
+            "dense_loss": 1.7172317865257474,
+            "dense_regret": 0.022984146198059635,
+            "mean_loss": 1.6932383668608963,
+            "panels": 16,
+            "regret": 0.023695691023021936,
+            "retained": 8,
+            "retention": 0.5
+          }
+        },
+        "dataset": {
+          "middle": {
+            "checkpoint_loss": 1.624839366413653,
+            "checkpoint_regret": 0.013045697007328272,
+            "dense_loss": 1.6581225657717427,
+            "dense_regret": 0.016784868969294445,
+            "mean_loss": 1.6336540766060352,
+            "panels": 16,
+            "regret": 0.01907140016555786,
+            "retained": 8,
+            "retention": 0.5
+          },
+          "moby": {
+            "checkpoint_loss": 1.791559826117009,
+            "checkpoint_regret": 0.016097132116556168,
+            "dense_loss": 1.8182348585866124,
+            "dense_regret": 0.021981916336704058,
+            "mean_loss": 1.8011862132698298,
+            "panels": 16,
+            "regret": 0.022443876136094332,
+            "retained": 9,
+            "retention": 0.5625
+          }
+        },
+        "passes": {
+          "20": {
+            "checkpoint_loss": 1.8144567641429603,
+            "checkpoint_regret": 0.0212418413721025,
+            "dense_loss": 1.8581365777470973,
+            "dense_regret": 0.03297490139711989,
+            "mean_loss": 1.832826849538833,
+            "panels": 16,
+            "regret": 0.03387785982340574,
+            "retained": 7,
+            "retention": 0.4375
+          },
+          "5": {
+            "checkpoint_loss": 1.6019424283877015,
+            "checkpoint_regret": 0.00790098775178194,
+            "dense_loss": 1.6182208466112575,
+            "dense_regret": 0.005791883908878609,
+            "mean_loss": 1.602013440337032,
+            "panels": 16,
+            "regret": 0.00763741647824645,
+            "retained": 10,
+            "retention": 0.625
+          }
+        },
+        "steps": {
+          "2560": {
+            "checkpoint_loss": 1.7761481669731438,
+            "checkpoint_regret": 0.022868715226650238,
+            "dense_loss": 1.802368753224157,
+            "dense_regret": 0.021894575805379374,
+            "mean_loss": 1.7799634151160717,
+            "panels": 16,
+            "regret": 0.023426922038197517,
+            "retained": 8,
+            "retention": 0.5
+          },
+          "5120": {
+            "checkpoint_loss": 1.640251025557518,
+            "checkpoint_regret": 0.006274113897234201,
+            "dense_loss": 1.6739886711341978,
+            "dense_regret": 0.01687220950061913,
+            "mean_loss": 1.6548768747597933,
+            "panels": 16,
+            "regret": 0.018088354263454676,
+            "retained": 9,
+            "retention": 0.5625
+          }
+        }
+      },
+      "checkpoint_loss": 1.708199596265331,
+      "checkpoint_regret": 0.01457141456194222,
+      "dense_loss": 1.7381787121791774,
+      "dense_regret": 0.01938339265299925,
+      "mean_loss": 1.7174201449379325,
+      "panels": 32,
+      "regret": 0.020757638150826097,
+      "retained": 17,
+      "retention": 0.53125
+    },
+    "fusion75_gap_ratio": {
+      "by": {
+        "architecture": {
+          "causal_mixer": {
+            "checkpoint_loss": 1.7458195895887911,
+            "checkpoint_regret": 0.02317505283281207,
+            "dense_loss": 1.7659179086542347,
+            "dense_regret": 0.02257490992956604,
+            "mean_loss": 1.7464978378266096,
+            "panels": 16,
+            "regret": 0.022715500090271235,
+            "retained": 8,
+            "retention": 0.5
+          },
+          "ema_ssm": {
+            "checkpoint_loss": 1.677876502275467,
+            "checkpoint_regret": 0.013264675624668598,
+            "dense_loss": 1.70622165977912,
+            "dense_regret": 0.011974019451432408,
+            "mean_loss": 1.682582083158195,
+            "panels": 16,
+            "regret": 0.013039407320320606,
+            "retained": 10,
+            "retention": 0.625
+          }
+        },
+        "dataset": {
+          "middle": {
+            "checkpoint_loss": 1.6173443971201777,
+            "checkpoint_regret": 0.005550727713853121,
+            "dense_loss": 1.6460626970635033,
+            "dense_regret": 0.004725000261055046,
+            "mean_loss": 1.6205253088846803,
+            "panels": 16,
+            "regret": 0.0059426324442029,
+            "retained": 10,
+            "retention": 0.625
+          },
+          "moby": {
+            "checkpoint_loss": 1.8063516947440803,
+            "checkpoint_regret": 0.030889000743627548,
+            "dense_loss": 1.8260768713698516,
+            "dense_regret": 0.0298239291199434,
+            "mean_loss": 1.8085546121001244,
+            "panels": 16,
+            "regret": 0.02981227496638894,
+            "retained": 8,
+            "retention": 0.5
+          }
+        },
+        "passes": {
+          "20": {
+            "checkpoint_loss": 1.8159294025972486,
+            "checkpoint_regret": 0.022714479826390743,
+            "dense_loss": 1.8474612212726726,
+            "dense_regret": 0.022299544922695258,
+            "mean_loss": 1.821203916799277,
+            "panels": 16,
+            "regret": 0.022254927083849907,
+            "retained": 9,
+            "retention": 0.5625
+          },
+          "5": {
+            "checkpoint_loss": 1.6077666892670095,
+            "checkpoint_regret": 0.013725248631089926,
+            "dense_loss": 1.6246783471606823,
+            "dense_regret": 0.012249384458303189,
+            "mean_loss": 1.6078760041855276,
+            "panels": 16,
+            "regret": 0.013499980326741934,
+            "retained": 9,
+            "retention": 0.5625
+          }
+        },
+        "steps": {
+          "2560": {
+            "checkpoint_loss": 1.782080368604511,
+            "checkpoint_regret": 0.028800916858017445,
+            "dense_loss": 1.8077783202126623,
+            "dense_regret": 0.02730414279388449,
+            "mean_loss": 1.7848040056414902,
+            "panels": 16,
+            "regret": 0.028267512563616037,
+            "retained": 9,
+            "retention": 0.5625
+          },
+          "5120": {
+            "checkpoint_loss": 1.641615723259747,
+            "checkpoint_regret": 0.007638811599463224,
+            "dense_loss": 1.6643612482206926,
+            "dense_regret": 0.007244786587113958,
+            "mean_loss": 1.6442759153433144,
+            "panels": 16,
+            "regret": 0.007487394846975803,
+            "retained": 9,
+            "retention": 0.5625
+          }
+        }
+      },
+      "checkpoint_loss": 1.711848045932129,
+      "checkpoint_regret": 0.018219864228740335,
+      "dense_loss": 1.7360697842166775,
+      "dense_regret": 0.017274464690499224,
+      "mean_loss": 1.7145399604924023,
+      "panels": 32,
+      "regret": 0.01787745370529592,
+      "retained": 18,
+      "retention": 0.5625
+    },
+    "fusion75_reversal": {
+      "by": {
+        "architecture": {
+          "causal_mixer": {
+            "checkpoint_loss": 1.7652644184418023,
+            "checkpoint_regret": 0.0426198816858232,
+            "dense_loss": 1.7802811292837444,
+            "dense_regret": 0.036938130559075674,
+            "mean_loss": 1.765679427422583,
+            "panels": 16,
+            "regret": 0.041897089686244726,
+            "retained": 7,
+            "retention": 0.4375
+          },
+          "ema_ssm": {
+            "checkpoint_loss": 1.6725203297100961,
+            "checkpoint_regret": 0.0079085030592978,
+            "dense_loss": 1.7001487375516768,
+            "dense_regret": 0.005901097223989085,
+            "mean_loss": 1.6771754971705377,
+            "panels": 16,
+            "regret": 0.007632821332663298,
+            "retained": 9,
+            "retention": 0.5625
+          }
+        },
+        "dataset": {
+          "middle": {
+            "checkpoint_loss": 1.645213518757373,
+            "checkpoint_regret": 0.03341984935104847,
+            "dense_loss": 1.668737403605486,
+            "dense_regret": 0.02739970680303795,
+            "mean_loss": 1.6479262481443584,
+            "panels": 16,
+            "regret": 0.033343571703881025,
+            "retained": 7,
+            "retention": 0.4375
+          },
+          "moby": {
+            "checkpoint_loss": 1.7925712293945253,
+            "checkpoint_regret": 0.017108535394072533,
+            "dense_loss": 1.8116924632299352,
+            "dense_regret": 0.015439520980026808,
+            "mean_loss": 1.7949286764487624,
+            "panels": 16,
+            "regret": 0.016186339315027,
+            "retained": 9,
+            "retention": 0.5625
+          }
+        },
+        "passes": {
+          "20": {
+            "checkpoint_loss": 1.8317871736362576,
+            "checkpoint_regret": 0.03857225086539984,
+            "dense_loss": 1.8587571990349208,
+            "dense_regret": 0.03359552268494338,
+            "mean_loss": 1.8367984485812485,
+            "panels": 16,
+            "regret": 0.03784945886582136,
+            "retained": 10,
+            "retention": 0.625
+          },
+          "5": {
+            "checkpoint_loss": 1.6059975745156407,
+            "checkpoint_regret": 0.011956133879721165,
+            "dense_loss": 1.6216726678005005,
+            "dense_regret": 0.009243705098121377,
+            "mean_loss": 1.6060564760118723,
+            "panels": 16,
+            "regret": 0.011680452153086662,
+            "retained": 6,
+            "retention": 0.375
+          }
+        },
+        "steps": {
+          "2560": {
+            "checkpoint_loss": 1.795589610002935,
+            "checkpoint_regret": 0.042310158256441355,
+            "dense_loss": 1.8179759800305142,
+            "dense_regret": 0.0375018026117364,
+            "mean_loss": 1.797936565708369,
+            "panels": 16,
+            "regret": 0.04140007263049483,
+            "retained": 8,
+            "retention": 0.5
+          },
+          "5120": {
+            "checkpoint_loss": 1.6421951381489635,
+            "checkpoint_regret": 0.008218226488679647,
+            "dense_loss": 1.662453886804907,
+            "dense_regret": 0.005337425171328361,
+            "mean_loss": 1.6449183588847518,
+            "panels": 16,
+            "regret": 0.00812983838841319,
+            "retained": 8,
+            "retention": 0.5
+          }
+        }
+      },
+      "checkpoint_loss": 1.7188923740759492,
+      "checkpoint_regret": 0.0252641923725605,
+      "dense_loss": 1.7402149334177106,
+      "dense_regret": 0.02141961389153238,
+      "mean_loss": 1.7214274622965604,
+      "panels": 32,
+      "regret": 0.024764955509454012,
+      "retained": 16,
+      "retention": 0.5
+    },
+    "gap_ratio": {
+      "by": {
+        "architecture": {
+          "causal_mixer": {
+            "checkpoint_loss": 1.7562826415523887,
+            "checkpoint_regret": 0.03363810479640961,
+            "dense_loss": 1.775069406475938,
+            "dense_regret": 0.031726407751269434,
+            "mean_loss": 1.7570033525116742,
+            "panels": 16,
+            "regret": 0.03322101477533579,
+            "retained": 6,
+            "retention": 0.375
+          },
+          "ema_ssm": {
+            "checkpoint_loss": 1.677876502275467,
+            "checkpoint_regret": 0.013264675624668598,
+            "dense_loss": 1.70622165977912,
+            "dense_regret": 0.011974019451432408,
+            "mean_loss": 1.682582083158195,
+            "panels": 16,
+            "regret": 0.013039407320320606,
+            "retained": 10,
+            "retention": 0.625
+          }
+        },
+        "dataset": {
+          "middle": {
+            "checkpoint_loss": 1.6281082448549569,
+            "checkpoint_regret": 0.01631457544863224,
+            "dense_loss": 1.6557974986881847,
+            "dense_regret": 0.014459801885736687,
+            "mean_loss": 1.6312891566194594,
+            "panels": 16,
+            "regret": 0.01670648017898202,
+            "retained": 10,
+            "retention": 0.625
+          },
+          "moby": {
+            "checkpoint_loss": 1.8060508989728987,
+            "checkpoint_regret": 0.030588204972445965,
+            "dense_loss": 1.8254935675668733,
+            "dense_regret": 0.029240625316965155,
+            "mean_loss": 1.8082962790504098,
+            "panels": 16,
+            "regret": 0.029553941916674376,
+            "retained": 6,
+            "retention": 0.375
+          }
+        },
+        "passes": {
+          "20": {
+            "checkpoint_loss": 1.8260295614600182,
+            "checkpoint_regret": 0.03281463868916035,
+            "dense_loss": 1.8566798630438333,
+            "dense_regret": 0.03151818669385584,
+            "mean_loss": 1.8313465383835137,
+            "panels": 16,
+            "regret": 0.03239754866808653,
+            "retained": 9,
+            "retention": 0.5625
+          },
+          "5": {
+            "checkpoint_loss": 1.6081295823678374,
+            "checkpoint_regret": 0.014088141731917858,
+            "dense_loss": 1.624611203211225,
+            "dense_regret": 0.012182240508846004,
+            "mean_loss": 1.6082388972863555,
+            "panels": 16,
+            "regret": 0.013862873427569866,
+            "retained": 7,
+            "retention": 0.4375
+          }
+        },
+        "steps": {
+          "2560": {
+            "checkpoint_loss": 1.7928442163392901,
+            "checkpoint_regret": 0.039564764592796564,
+            "dense_loss": 1.817513121837344,
+            "dense_regret": 0.03703894441856613,
+            "mean_loss": 1.7955678533762693,
+            "panels": 16,
+            "regret": 0.03903136029839516,
+            "retained": 9,
+            "retention": 0.5625
+          },
+          "5120": {
+            "checkpoint_loss": 1.6413149274885654,
+            "checkpoint_regret": 0.007338015828281641,
+            "dense_loss": 1.6637779444177143,
+            "dense_regret": 0.006661482784135711,
+            "mean_loss": 1.6440175822935998,
+            "panels": 16,
+            "regret": 0.007229061797261238,
+            "retained": 7,
+            "retention": 0.4375
+          }
+        }
+      },
+      "checkpoint_loss": 1.7170795719139278,
+      "checkpoint_regret": 0.023451390210539103,
+      "dense_loss": 1.740645533127529,
+      "dense_regret": 0.02185021360135092,
+      "mean_loss": 1.7197927178349346,
+      "panels": 32,
+      "regret": 0.023130211047828197,
+      "retained": 16,
+      "retention": 0.5
+    },
+    "gap_ridge_no_speed": {
+      "by": {
+        "architecture": {
+          "causal_mixer": {
+            "checkpoint_loss": 1.7379295257851481,
+            "checkpoint_regret": 0.015284989029169083,
+            "dense_loss": 1.75815289577603,
+            "dense_regret": 0.01480989705136121,
+            "mean_loss": 1.7388958395458758,
+            "panels": 16,
+            "regret": 0.01511350180953741,
+            "retained": 6,
+            "retention": 0.375
+          },
+          "ema_ssm": {
+            "checkpoint_loss": 1.6777008436620235,
+            "checkpoint_regret": 0.013089017011225224,
+            "dense_loss": 1.7198047561927519,
+            "dense_regret": 0.02555711586506411,
+            "mean_loss": 1.6947615626268089,
+            "panels": 16,
+            "regret": 0.02521888678893447,
+            "retained": 5,
+            "retention": 0.3125
+          }
+        },
+        "dataset": {
+          "middle": {
+            "checkpoint_loss": 1.6228496488183737,
+            "checkpoint_regret": 0.011055979412049055,
+            "dense_loss": 1.660104508142583,
+            "dense_regret": 0.018766811340134873,
+            "mean_loss": 1.6322137890383601,
+            "panels": 16,
+            "regret": 0.017631112597882748,
+            "retained": 5,
+            "retention": 0.3125
+          },
+          "moby": {
+            "checkpoint_loss": 1.792780720628798,
+            "checkpoint_regret": 0.01731802662834525,
+            "dense_loss": 1.8178531438261987,
+            "dense_regret": 0.021600201576290445,
+            "mean_loss": 1.8014436131343246,
+            "panels": 16,
+            "regret": 0.022701276000589132,
+            "retained": 6,
+            "retention": 0.375
+          }
+        },
+        "passes": {
+          "20": {
+            "checkpoint_loss": 1.8150714123621583,
+            "checkpoint_regret": 0.021856489591300488,
+            "dense_loss": 1.8620078737062598,
+            "dense_regret": 0.03684619735628246,
+            "mean_loss": 1.8330573262646794,
+            "panels": 16,
+            "regret": 0.03410833654925227,
+            "retained": 3,
+            "retention": 0.1875
+          },
+          "5": {
+            "checkpoint_loss": 1.6005589570850134,
+            "checkpoint_regret": 0.006517516449093819,
+            "dense_loss": 1.6159497782625218,
+            "dense_regret": 0.0035208155601428592,
+            "mean_loss": 1.6006000759080052,
+            "panels": 16,
+            "regret": 0.006224052049219608,
+            "retained": 8,
+            "retention": 0.5
+          }
+        },
+        "steps": {
+          "2560": {
+            "checkpoint_loss": 1.7742988145910203,
+            "checkpoint_regret": 0.021019362844526768,
+            "dense_loss": 1.8117041079536058,
+            "dense_regret": 0.03122993053482806,
+            "mean_loss": 1.7875042231753469,
+            "panels": 16,
+            "regret": 0.030967730097472668,
+            "retained": 5,
+            "retention": 0.3125
+          },
+          "5120": {
+            "checkpoint_loss": 1.6413315548561513,
+            "checkpoint_regret": 0.0073546431958675385,
+            "dense_loss": 1.6662535440151758,
+            "dense_regret": 0.009137082381597258,
+            "mean_loss": 1.6461531789973378,
+            "panels": 16,
+            "regret": 0.009364658500999212,
+            "retained": 6,
+            "retention": 0.375
+          }
+        }
+      },
+      "checkpoint_loss": 1.7078151847235858,
+      "checkpoint_regret": 0.014187003020197153,
+      "dense_loss": 1.7389788259843908,
+      "dense_regret": 0.02018350645821266,
+      "mean_loss": 1.7168287010863423,
+      "panels": 32,
+      "regret": 0.02016619429923594,
+      "retained": 11,
+      "retention": 0.34375
+    },
+    "llm": {
+      "by": {
+        "architecture": {
+          "causal_mixer": {
+            "checkpoint_loss": 1.7329070609994233,
+            "checkpoint_regret": 0.010262524243444204,
+            "dense_loss": 1.7542149092770178,
+            "dense_regret": 0.010871910552349123,
+            "mean_loss": 1.7344171535223722,
+            "panels": 16,
+            "regret": 0.010634815786033869,
+            "retained": 6,
+            "retention": 0.375
+          },
+          "ema_ssm": {
+            "checkpoint_loss": 1.6846196330152452,
+            "checkpoint_regret": 0.02000780636444688,
+            "dense_loss": 1.7585062570554832,
+            "dense_regret": 0.06425861672779556,
+            "mean_loss": 1.7308117472566664,
+            "panels": 16,
+            "regret": 0.06126907141879201,
+            "retained": 3,
+            "retention": 0.1875
+          }
+        },
+        "dataset": {
+          "middle": {
+            "checkpoint_loss": 1.626316207461059,
+            "checkpoint_regret": 0.014522538054734468,
+            "dense_loss": 1.6788720613649368,
+            "dense_regret": 0.03753436456248861,
+            "mean_loss": 1.649657926056534,
+            "panels": 16,
+            "regret": 0.03507524961605668,
+            "retained": 5,
+            "retention": 0.3125
+          },
+          "moby": {
+            "checkpoint_loss": 1.7912104865536094,
+            "checkpoint_regret": 0.015747792553156614,
+            "dense_loss": 1.8338491049675643,
+            "dense_regret": 0.037596162717656076,
+            "mean_loss": 1.8155709747225046,
+            "panels": 16,
+            "regret": 0.0368286375887692,
+            "retained": 4,
+            "retention": 0.25
+          }
+        },
+        "passes": {
+          "20": {
+            "checkpoint_loss": 1.8161447504535317,
+            "checkpoint_regret": 0.02292982768267393,
+            "dense_loss": 1.8932830308358481,
+            "dense_regret": 0.06812135448587091,
+            "mean_loss": 1.8637445555068552,
+            "panels": 16,
+            "regret": 0.06479556579142809,
+            "retained": 0,
+            "retention": 0.0
+          },
+          "5": {
+            "checkpoint_loss": 1.6013819435611367,
+            "checkpoint_regret": 0.007340502925217152,
+            "dense_loss": 1.6194381354966527,
+            "dense_regret": 0.00700917279427378,
+            "mean_loss": 1.6014843452721834,
+            "panels": 16,
+            "regret": 0.007108321413397789,
+            "retained": 9,
+            "retention": 0.5625
+          }
+        },
+        "steps": {
+          "2560": {
+            "checkpoint_loss": 1.7742459210567176,
+            "checkpoint_regret": 0.020966469310224056,
+            "dense_loss": 1.8289774083854065,
+            "dense_regret": 0.048503230966628674,
+            "mean_loss": 1.8021674477495253,
+            "panels": 16,
+            "regret": 0.045630954671651125,
+            "retained": 3,
+            "retention": 0.1875
+          },
+          "5120": {
+            "checkpoint_loss": 1.6432807729579508,
+            "checkpoint_regret": 0.009303861297667027,
+            "dense_loss": 1.6837437579470946,
+            "dense_regret": 0.026627296313516013,
+            "mean_loss": 1.6630614530295134,
+            "panels": 16,
+            "regret": 0.026272932533174753,
+            "retained": 6,
+            "retention": 0.375
+          }
+        }
+      },
+      "checkpoint_loss": 1.7087633470073342,
+      "checkpoint_regret": 0.015135165303945541,
+      "dense_loss": 1.7563605831662505,
+      "dense_regret": 0.037565263640072344,
+      "mean_loss": 1.7326144503895193,
+      "panels": 32,
+      "regret": 0.03595194360241294,
+      "retained": 9,
+      "retention": 0.28125
+    },
+    "penalty15": {
+      "by": {
+        "architecture": {
+          "causal_mixer": {
+            "checkpoint_loss": 1.7720334795303643,
+            "checkpoint_regret": 0.049388942774385214,
+            "dense_loss": 1.7875584581022983,
+            "dense_regret": 0.04421545937762958,
+            "mean_loss": 1.7723524528555572,
+            "panels": 16,
+            "regret": 0.048570115119218826,
+            "retained": 7,
+            "retention": 0.4375
+          },
+          "ema_ssm": {
+            "checkpoint_loss": 1.6861934531480074,
+            "checkpoint_regret": 0.021581626497209072,
+            "dense_loss": 1.714168958103203,
+            "dense_regret": 0.019921317775515243,
+            "mean_loss": 1.6908990340307355,
+            "panels": 16,
+            "regret": 0.02135635819286108,
+            "retained": 8,
+            "retention": 0.5
+          }
+        },
+        "dataset": {
+          "middle": {
+            "checkpoint_loss": 1.652406101115048,
+            "checkpoint_regret": 0.04061243170872331,
+            "dense_loss": 1.676090611281598,
+            "dense_regret": 0.034752914479149855,
+            "mean_loss": 1.6551188305020332,
+            "panels": 16,
+            "regret": 0.04053615406155586,
+            "retained": 7,
+            "retention": 0.4375
+          },
+          "moby": {
+            "checkpoint_loss": 1.8058208315633237,
+            "checkpoint_regret": 0.03035813756287098,
+            "dense_loss": 1.8256368049239031,
+            "dense_regret": 0.029383862673994968,
+            "mean_loss": 1.8081326563842595,
+            "panels": 16,
+            "regret": 0.029390319250524044,
+            "retained": 8,
+            "retention": 0.5
+          }
+        },
+        "passes": {
+          "20": {
+            "checkpoint_loss": 1.8397268205881119,
+            "checkpoint_regret": 0.046511897817254066,
+            "dense_loss": 1.8670244397985354,
+            "dense_regret": 0.04186276344855801,
+            "mean_loss": 1.8446420598775148,
+            "panels": 16,
+            "regret": 0.04569307016208768,
+            "retained": 10,
+            "retention": 0.625
+          },
+          "5": {
+            "checkpoint_loss": 1.6185001120902598,
+            "checkpoint_regret": 0.02445867145434022,
+            "dense_loss": 1.6347029764069658,
+            "dense_regret": 0.022274013704586815,
+            "mean_loss": 1.6186094270087779,
+            "panels": 16,
+            "regret": 0.024233403149992228,
+            "retained": 5,
+            "retention": 0.3125
+          }
+        },
+        "steps": {
+          "2560": {
+            "checkpoint_loss": 1.8106207605451345,
+            "checkpoint_regret": 0.057341308798640966,
+            "dense_loss": 1.8329310532795133,
+            "dense_regret": 0.05245687586073568,
+            "mean_loss": 1.8128898809663951,
+            "panels": 16,
+            "regret": 0.056353387888520956,
+            "retained": 8,
+            "retention": 0.5
+          },
+          "5120": {
+            "checkpoint_loss": 1.6476061721332371,
+            "checkpoint_regret": 0.01362926047295332,
+            "dense_loss": 1.6687963629259879,
+            "dense_regret": 0.011679901292409145,
+            "mean_loss": 1.6503616059198976,
+            "panels": 16,
+            "regret": 0.01357308542355895,
+            "retained": 7,
+            "retention": 0.4375
+          }
+        }
+      },
+      "checkpoint_loss": 1.7291134663391858,
+      "checkpoint_regret": 0.03548528463579714,
+      "dense_loss": 1.7508637081027505,
+      "dense_regret": 0.03206838857657241,
+      "mean_loss": 1.7316257434431463,
+      "panels": 32,
+      "regret": 0.03496323665603995,
+      "retained": 15,
+      "retention": 0.46875
+    },
+    "penalty5": {
+      "by": {
+        "architecture": {
+          "causal_mixer": {
+            "checkpoint_loss": 1.7720334795303643,
+            "checkpoint_regret": 0.049388942774385214,
+            "dense_loss": 1.7875584581022983,
+            "dense_regret": 0.04421545937762958,
+            "mean_loss": 1.7723524528555572,
+            "panels": 16,
+            "regret": 0.048570115119218826,
+            "retained": 7,
+            "retention": 0.4375
+          },
+          "ema_ssm": {
+            "checkpoint_loss": 1.6785740498453379,
+            "checkpoint_regret": 0.013962223194539547,
+            "dense_loss": 1.7063376133992159,
+            "dense_regret": 0.012089973071528176,
+            "mean_loss": 1.683279630728066,
+            "panels": 16,
+            "regret": 0.013736954890191555,
+            "retained": 9,
+            "retention": 0.5625
+          }
+        },
+        "dataset": {
+          "middle": {
+            "checkpoint_loss": 1.6466412944719195,
+            "checkpoint_regret": 0.03484762506559491,
+            "dense_loss": 1.670577830649359,
+            "dense_regret": 0.029240133846911,
+            "mean_loss": 1.6493540238589048,
+            "panels": 16,
+            "regret": 0.03477134741842747,
+            "retained": 8,
+            "retention": 0.5
+          },
+          "moby": {
+            "checkpoint_loss": 1.8039662349037826,
+            "checkpoint_regret": 0.02850354090332985,
+            "dense_loss": 1.823318240852155,
+            "dense_regret": 0.027065298602246754,
+            "mean_loss": 1.8062780597247183,
+            "panels": 16,
+            "regret": 0.027535722590982914,
+            "retained": 8,
+            "retention": 0.5
+          }
+        },
+        "passes": {
+          "20": {
+            "checkpoint_loss": 1.8397268205881119,
+            "checkpoint_regret": 0.046511897817254066,
+            "dense_loss": 1.8670244397985354,
+            "dense_regret": 0.04186276344855801,
+            "mean_loss": 1.8446420598775148,
+            "panels": 16,
+            "regret": 0.04569307016208768,
+            "retained": 10,
+            "retention": 0.625
+          },
+          "5": {
+            "checkpoint_loss": 1.6108807087875903,
+            "checkpoint_regret": 0.016839268151670694,
+            "dense_loss": 1.6268716317029788,
+            "dense_regret": 0.014442669000599748,
+            "mean_loss": 1.6109900237061083,
+            "panels": 16,
+            "regret": 0.016613999847322702,
+            "retained": 6,
+            "retention": 0.375
+          }
+        },
+        "steps": {
+          "2560": {
+            "checkpoint_loss": 1.8045252496376634,
+            "checkpoint_regret": 0.051245797891169786,
+            "dense_loss": 1.8269163930918584,
+            "dense_regret": 0.046442215673080614,
+            "mean_loss": 1.806794370058924,
+            "panels": 16,
+            "regret": 0.050257876981049776,
+            "retained": 9,
+            "retention": 0.5625
+          },
+          "5120": {
+            "checkpoint_loss": 1.6460822797380388,
+            "checkpoint_regret": 0.012105368077754974,
+            "dense_loss": 1.6669796784096558,
+            "dense_regret": 0.009863216776077141,
+            "mean_loss": 1.6488377135246992,
+            "panels": 16,
+            "regret": 0.012049193028360605,
+            "retained": 7,
+            "retention": 0.4375
+          }
+        }
+      },
+      "checkpoint_loss": 1.725303764687851,
+      "checkpoint_regret": 0.03167558298446238,
+      "dense_loss": 1.746948035750757,
+      "dense_regret": 0.028152716224578878,
+      "mean_loss": 1.7278160417918116,
+      "panels": 32,
+      "regret": 0.03115353500470519,
+      "retained": 16,
+      "retention": 0.5
+    },
+    "reversal": {
+      "by": {
+        "architecture": {
+          "causal_mixer": {
+            "checkpoint_loss": 1.7713059792295098,
+            "checkpoint_regret": 0.04866144247353077,
+            "dense_loss": 1.7873123482306195,
+            "dense_regret": 0.04396934950595076,
+            "mean_loss": 1.7719112960621715,
+            "panels": 16,
+            "regret": 0.04812895832583308,
+            "retained": 8,
+            "retention": 0.5
+          },
+          "ema_ssm": {
+            "checkpoint_loss": 1.6725203297100961,
+            "checkpoint_regret": 0.0079085030592978,
+            "dense_loss": 1.7001487375516768,
+            "dense_regret": 0.005901097223989085,
+            "mean_loss": 1.6771754971705377,
+            "panels": 16,
+            "regret": 0.007632821332663298,
+            "retained": 9,
+            "retention": 0.5625
+          }
+        },
+        "dataset": {
+          "middle": {
+            "checkpoint_loss": 1.6440254454500973,
+            "checkpoint_regret": 0.0322317760437727,
+            "dense_loss": 1.668328941217819,
+            "dense_regret": 0.02699124441537082,
+            "mean_loss": 1.6470245183445513,
+            "panels": 16,
+            "regret": 0.032441841904073954,
+            "retained": 9,
+            "retention": 0.5625
+          },
+          "moby": {
+            "checkpoint_loss": 1.7998008634895086,
+            "checkpoint_regret": 0.024338169489055872,
+            "dense_loss": 1.8191321445644772,
+            "dense_regret": 0.022879202314569025,
+            "mean_loss": 1.8020622748881578,
+            "panels": 16,
+            "regret": 0.023319937754422426,
+            "retained": 8,
+            "retention": 0.5
+          }
+        },
+        "passes": {
+          "20": {
+            "checkpoint_loss": 1.8389993202872574,
+            "checkpoint_regret": 0.04578439751639962,
+            "dense_loss": 1.8667783299268566,
+            "dense_regret": 0.04161665357687919,
+            "mean_loss": 1.844200903084129,
+            "panels": 16,
+            "regret": 0.045251913368701935,
+            "retained": 11,
+            "retention": 0.6875
+          },
+          "5": {
+            "checkpoint_loss": 1.6048269886523485,
+            "checkpoint_regret": 0.010785548016428947,
+            "dense_loss": 1.6206827558554397,
+            "dense_regret": 0.008253793153060657,
+            "mean_loss": 1.60488589014858,
+            "panels": 16,
+            "regret": 0.010509866289794445,
+            "retained": 6,
+            "retention": 0.375
+          }
+        },
+        "steps": {
+          "2560": {
+            "checkpoint_loss": 1.8019107463769615,
+            "checkpoint_regret": 0.04863129463046789,
+            "dense_loss": 1.8244857393462417,
+            "dense_regret": 0.04401156192746389,
+            "mean_loss": 1.8041616664268076,
+            "panels": 16,
+            "regret": 0.04762517334893346,
+            "retained": 9,
+            "retention": 0.5625
+          },
+          "5120": {
+            "checkpoint_loss": 1.6419155625626445,
+            "checkpoint_regret": 0.007938650902360678,
+            "dense_loss": 1.6629753464360546,
+            "dense_regret": 0.0058588848024759554,
+            "mean_loss": 1.6449251268059015,
+            "panels": 16,
+            "regret": 0.008136606309562922,
+            "retained": 8,
+            "retention": 0.5
+          }
+        }
+      },
+      "checkpoint_loss": 1.721913154469803,
+      "checkpoint_regret": 0.028284972766414285,
+      "dense_loss": 1.743730542891148,
+      "dense_regret": 0.024935223364969922,
+      "mean_loss": 1.7245433966163546,
+      "panels": 32,
+      "regret": 0.02788088982924819,
+      "retained": 17,
+      "retention": 0.53125
+    },
+    "reversal_interpolate": {
+      "by": {
+        "architecture": {
+          "causal_mixer": {
+            "checkpoint_loss": 1.7759868139401078,
+            "checkpoint_regret": 0.05334227718412876,
+            "dense_loss": 1.791349758633875,
+            "dense_regret": 0.048006759909206206,
+            "mean_loss": 1.7765921307727695,
+            "panels": 16,
+            "regret": 0.052809793036431074,
+            "retained": 6,
+            "retention": 0.375
+          },
+          "ema_ssm": {
+            "checkpoint_loss": 1.688903030473739,
+            "checkpoint_regret": 0.024291203822940588,
+            "dense_loss": 1.716829870338547,
+            "dense_regret": 0.02258223001085924,
+            "mean_loss": 1.693608611356467,
+            "panels": 16,
+            "regret": 0.024065935518592596,
+            "retained": 8,
+            "retention": 0.5
+          }
+        },
+        "dataset": {
+          "middle": {
+            "checkpoint_loss": 1.6530601582489908,
+            "checkpoint_regret": 0.04126648884266615,
+            "dense_loss": 1.6772364518870788,
+            "dense_regret": 0.03589875508463067,
+            "mean_loss": 1.6560592311434448,
+            "panels": 16,
+            "regret": 0.041476554702967405,
+            "retained": 8,
+            "retention": 0.5
+          },
+          "moby": {
+            "checkpoint_loss": 1.811829686164856,
+            "checkpoint_regret": 0.0363669921644032,
+            "dense_loss": 1.830943177085343,
+            "dense_regret": 0.03469023483543478,
+            "mean_loss": 1.8141415109857917,
+            "panels": 16,
+            "regret": 0.035399173852056265,
+            "retained": 6,
+            "retention": 0.375
+          }
+        },
+        "passes": {
+          "20": {
+            "checkpoint_loss": 1.8389993202872574,
+            "checkpoint_regret": 0.04578439751639962,
+            "dense_loss": 1.8667783299268566,
+            "dense_regret": 0.04161665357687919,
+            "mean_loss": 1.844200903084129,
+            "panels": 16,
+            "regret": 0.045251913368701935,
+            "retained": 11,
+            "retention": 0.6875
+          },
+          "5": {
+            "checkpoint_loss": 1.6258905241265893,
+            "checkpoint_regret": 0.03184908349066973,
+            "dense_loss": 1.6414012990455653,
+            "dense_regret": 0.02897233634318626,
+            "mean_loss": 1.6259998390451074,
+            "panels": 16,
+            "regret": 0.031623815186321735,
+            "retained": 3,
+            "retention": 0.1875
+          }
+        },
+        "steps": {
+          "2560": {
+            "checkpoint_loss": 1.8198847970925272,
+            "checkpoint_regret": 0.06660534534603357,
+            "dense_loss": 1.8418954036445692,
+            "dense_regret": 0.061421226225791395,
+            "mean_loss": 1.8221539175137877,
+            "panels": 16,
+            "regret": 0.06561742443591356,
+            "retained": 6,
+            "retention": 0.375
+          },
+          "5120": {
+            "checkpoint_loss": 1.6450050473213196,
+            "checkpoint_regret": 0.011028135661035776,
+            "dense_loss": 1.6662842253278527,
+            "dense_regret": 0.00916776369427405,
+            "mean_loss": 1.6480468246154487,
+            "panels": 16,
+            "regret": 0.011258304119110107,
+            "retained": 8,
+            "retention": 0.5
+          }
+        }
+      },
+      "checkpoint_loss": 1.7324449222069234,
+      "checkpoint_regret": 0.038816740503534675,
+      "dense_loss": 1.754089814486211,
+      "dense_regret": 0.03529449496003272,
+      "mean_loss": 1.7351003710646182,
+      "panels": 32,
+      "regret": 0.038437864277511835,
+      "retained": 14,
+      "retention": 0.4375
+    },
+    "reversal_metadata": {
+      "by": {
+        "architecture": {
+          "causal_mixer": {
+            "checkpoint_loss": 1.773154548369348,
+            "checkpoint_regret": 0.05051001161336899,
+            "dense_loss": 1.7893721301433607,
+            "dense_regret": 0.046029131418692054,
+            "mean_loss": 1.773358568083495,
+            "panels": 16,
+            "regret": 0.049576230347156525,
+            "retained": 7,
+            "retention": 0.4375
+          },
+          "ema_ssm": {
+            "checkpoint_loss": 1.67145772324875,
+            "checkpoint_regret": 0.006845896597951651,
+            "dense_loss": 1.7001718854433063,
+            "dense_regret": 0.005924245115618759,
+            "mean_loss": 1.676126497797668,
+            "panels": 16,
+            "regret": 0.006583821959793568,
+            "retained": 9,
+            "retention": 0.5625
+          }
+        },
+        "dataset": {
+          "middle": {
+            "checkpoint_loss": 1.644306952599436,
+            "checkpoint_regret": 0.03251328319311142,
+            "dense_loss": 1.6689225806313597,
+            "dense_regret": 0.027584883828911555,
+            "mean_loss": 1.64680961612612,
+            "panels": 16,
+            "regret": 0.03222693968564272,
+            "retained": 8,
+            "retention": 0.5
+          },
+          "moby": {
+            "checkpoint_loss": 1.800305319018662,
+            "checkpoint_regret": 0.02484262501820922,
+            "dense_loss": 1.8206214349553076,
+            "dense_regret": 0.02436849270539926,
+            "mean_loss": 1.8026754497550428,
+            "panels": 16,
+            "regret": 0.023933112621307373,
+            "retained": 8,
+            "retention": 0.5
+          }
+        },
+        "passes": {
+          "20": {
+            "checkpoint_loss": 1.8432643613778055,
+            "checkpoint_regret": 0.05004943860694766,
+            "dense_loss": 1.8709154427617987,
+            "dense_regret": 0.04575376641182127,
+            "mean_loss": 1.8480646470561624,
+            "panels": 16,
+            "regret": 0.0491156573407352,
+            "retained": 8,
+            "retention": 0.5
+          },
+          "5": {
+            "checkpoint_loss": 1.6013479102402925,
+            "checkpoint_regret": 0.007306469604372978,
+            "dense_loss": 1.6186285728248686,
+            "dense_regret": 0.006199610122489541,
+            "mean_loss": 1.6014204188250005,
+            "panels": 16,
+            "regret": 0.007044394966214895,
+            "retained": 8,
+            "retention": 0.5
+          }
+        },
+        "steps": {
+          "2560": {
+            "checkpoint_loss": 1.8031208906322718,
+            "checkpoint_regret": 0.04984143888577819,
+            "dense_loss": 1.8265876076417558,
+            "dense_regret": 0.046113430222977966,
+            "mean_loss": 1.805403200443834,
+            "panels": 16,
+            "regret": 0.04886670736595988,
+            "retained": 8,
+            "retention": 0.5
+          },
+          "5120": {
+            "checkpoint_loss": 1.6414913809858263,
+            "checkpoint_regret": 0.00751446932554245,
+            "dense_loss": 1.6629564079449115,
+            "dense_regret": 0.005839946311332847,
+            "mean_loss": 1.6440818654373288,
+            "panels": 16,
+            "regret": 0.00729334494099021,
+            "retained": 8,
+            "retention": 0.5
+          }
+        }
+      },
+      "checkpoint_loss": 1.722306135809049,
+      "checkpoint_regret": 0.02867795410566032,
+      "dense_loss": 1.7447720077933335,
+      "dense_regret": 0.025976688267155407,
+      "mean_loss": 1.7247425329405814,
+      "panels": 32,
+      "regret": 0.028080026153475046,
+      "retained": 16,
+      "retention": 0.5
+    },
+    "reversal_neighbors": {
+      "by": {
+        "architecture": {
+          "causal_mixer": {
+            "checkpoint_loss": 1.7673120321705937,
+            "checkpoint_regret": 0.04466749541461468,
+            "dense_loss": 1.7836416587059962,
+            "dense_regret": 0.04029865998132752,
+            "mean_loss": 1.7675235611386597,
+            "panels": 16,
+            "regret": 0.04374122340232134,
+            "retained": 4,
+            "retention": 0.25
+          },
+          "ema_ssm": {
+            "checkpoint_loss": 1.6666275560855865,
+            "checkpoint_regret": 0.002015729434788227,
+            "dense_loss": 1.695414192424105,
+            "dense_regret": 0.0011665520964175141,
+            "mean_loss": 1.6715584052726626,
+            "panels": 16,
+            "regret": 0.002015729434788227,
+            "retained": 14,
+            "retention": 0.875
+          }
+        },
+        "dataset": {
+          "middle": {
+            "checkpoint_loss": 1.6356434244662523,
+            "checkpoint_regret": 0.023849755059927702,
+            "dense_loss": 1.6604028215151008,
+            "dense_regret": 0.019065124712652662,
+            "mean_loss": 1.6381535972468555,
+            "panels": 16,
+            "regret": 0.023570920806378126,
+            "retained": 8,
+            "retention": 0.5
+          },
+          "moby": {
+            "checkpoint_loss": 1.798296163789928,
+            "checkpoint_regret": 0.022833469789475203,
+            "dense_loss": 1.8186530296150005,
+            "dense_regret": 0.022400087365092372,
+            "mean_loss": 1.8009283691644669,
+            "panels": 16,
+            "regret": 0.02218603203073144,
+            "retained": 10,
+            "retention": 0.625
+          }
+        },
+        "passes": {
+          "20": {
+            "checkpoint_loss": 1.8334767883643508,
+            "checkpoint_regret": 0.040261865593492985,
+            "dense_loss": 1.8619527416435582,
+            "dense_regret": 0.03679106529358077,
+            "mean_loss": 1.8382770740427077,
+            "panels": 16,
+            "regret": 0.03932808432728052,
+            "retained": 8,
+            "retention": 0.5
+          },
+          "5": {
+            "checkpoint_loss": 1.6004627998918295,
+            "checkpoint_regret": 0.00642135925590992,
+            "dense_loss": 1.6171031094865433,
+            "dense_regret": 0.004674146784164265,
+            "mean_loss": 1.6008048923686147,
+            "panels": 16,
+            "regret": 0.006428868509829044,
+            "retained": 10,
+            "retention": 0.625
+          }
+        },
+        "steps": {
+          "2560": {
+            "checkpoint_loss": 1.7885698950849473,
+            "checkpoint_regret": 0.03529044333845377,
+            "dense_loss": 1.8131281298774165,
+            "dense_regret": 0.03265395245863868,
+            "mean_loss": 1.791084386408329,
+            "panels": 16,
+            "regret": 0.034547893330454826,
+            "retained": 12,
+            "retention": 0.75
+          },
+          "5120": {
+            "checkpoint_loss": 1.645369693171233,
+            "checkpoint_regret": 0.011392781510949135,
+            "dense_loss": 1.665927721252685,
+            "dense_regret": 0.008811259619106351,
+            "mean_loss": 1.6479975800029933,
+            "panels": 16,
+            "regret": 0.01120905950665474,
+            "retained": 6,
+            "retention": 0.375
+          }
+        }
+      },
+      "checkpoint_loss": 1.7169697941280901,
+      "checkpoint_regret": 0.023341612424701452,
+      "dense_loss": 1.7395279255650506,
+      "dense_regret": 0.020732606038872517,
+      "mean_loss": 1.7195409832056612,
+      "panels": 32,
+      "regret": 0.022878476418554783,
+      "retained": 18,
+      "retention": 0.5625
+    },
+    "reversal_no_reuse": {
+      "by": {
+        "architecture": {
+          "causal_mixer": {
+            "checkpoint_loss": 1.7348140887916088,
+            "checkpoint_regret": 0.01216955203562975,
+            "dense_loss": 1.7532648458783053,
+            "dense_regret": 0.009921847153636587,
+            "mean_loss": 1.736053951550275,
+            "panels": 16,
+            "regret": 0.01227161381393671,
+            "retained": 6,
+            "retention": 0.375
+          },
+          "ema_ssm": {
+            "checkpoint_loss": 1.6681055603548884,
+            "checkpoint_regret": 0.0034937337040901184,
+            "dense_loss": 1.7010907623087506,
+            "dense_regret": 0.006843121981062933,
+            "mean_loss": 1.6764887608587742,
+            "panels": 16,
+            "regret": 0.006946085020899773,
+            "retained": 13,
+            "retention": 0.8125
+          }
+        },
+        "dataset": {
+          "middle": {
+            "checkpoint_loss": 1.6188395605422556,
+            "checkpoint_regret": 0.007045891135931015,
+            "dense_loss": 1.6461425901521307,
+            "dense_regret": 0.0048048933496825375,
+            "mean_loss": 1.6217967406846583,
+            "panels": 16,
+            "regret": 0.007214064244180918,
+            "retained": 9,
+            "retention": 0.5625
+          },
+          "moby": {
+            "checkpoint_loss": 1.7840800886042416,
+            "checkpoint_regret": 0.008617394603788853,
+            "dense_loss": 1.8082130180349252,
+            "dense_regret": 0.011960075785016983,
+            "mean_loss": 1.790745971724391,
+            "panels": 16,
+            "regret": 0.012003634590655565,
+            "retained": 10,
+            "retention": 0.625
+          }
+        },
+        "passes": {
+          "20": {
+            "checkpoint_loss": 1.802634441293776,
+            "checkpoint_regret": 0.009419518522918224,
+            "dense_loss": 1.8367660058514574,
+            "dense_regret": 0.011604329501480132,
+            "mean_loss": 1.811922921333462,
+            "panels": 16,
+            "regret": 0.01297393161803484,
+            "retained": 9,
+            "retention": 0.5625
+          },
+          "5": {
+            "checkpoint_loss": 1.6002852078527212,
+            "checkpoint_regret": 0.006243767216801643,
+            "dense_loss": 1.6175896023355985,
+            "dense_regret": 0.005160639633219388,
+            "mean_loss": 1.6006197910755873,
+            "panels": 16,
+            "regret": 0.006243767216801643,
+            "retained": 10,
+            "retention": 0.625
+          }
+        },
+        "steps": {
+          "2560": {
+            "checkpoint_loss": 1.7617757832631469,
+            "checkpoint_regret": 0.0084963315166533,
+            "dense_loss": 1.7921283472037828,
+            "dense_regret": 0.011654169785005011,
+            "mean_loss": 1.7688735811971128,
+            "panels": 16,
+            "regret": 0.012337088119238615,
+            "retained": 10,
+            "retention": 0.625
+          },
+          "5120": {
+            "checkpoint_loss": 1.6411438658833504,
+            "checkpoint_regret": 0.007166954223066568,
+            "dense_loss": 1.6622272609832731,
+            "dense_regret": 0.005110799349694509,
+            "mean_loss": 1.6436691312119365,
+            "panels": 16,
+            "regret": 0.006880610715597868,
+            "retained": 9,
+            "retention": 0.5625
+          }
+        }
+      },
+      "checkpoint_loss": 1.7014598245732486,
+      "checkpoint_regret": 0.007831642869859934,
+      "dense_loss": 1.727177804093528,
+      "dense_regret": 0.00838248456734976,
+      "mean_loss": 1.7062713562045246,
+      "panels": 32,
+      "regret": 0.009608849417418242,
+      "retained": 19,
+      "retention": 0.59375
+    },
+    "reversal_ridge": {
+      "by": {
+        "architecture": {
+          "causal_mixer": {
+            "checkpoint_loss": 1.7605620953254402,
+            "checkpoint_regret": 0.03791755856946111,
+            "dense_loss": 1.7779558135161415,
+            "dense_regret": 0.03461281479147291,
+            "mean_loss": 1.7611255194060504,
+            "panels": 16,
+            "regret": 0.03734318166971207,
+            "retained": 6,
+            "retention": 0.375
+          },
+          "ema_ssm": {
+            "checkpoint_loss": 1.6692176484502852,
+            "checkpoint_regret": 0.0046058217994868755,
+            "dense_loss": 1.6976134659868791,
+            "dense_regret": 0.0033658256591914265,
+            "mean_loss": 1.674166280310601,
+            "panels": 16,
+            "regret": 0.0046236044727265835,
+            "retained": 12,
+            "retention": 0.75
+          }
+        },
+        "dataset": {
+          "middle": {
+            "checkpoint_loss": 1.6304893726482987,
+            "checkpoint_regret": 0.018695703241974115,
+            "dense_loss": 1.655844973848727,
+            "dense_regret": 0.01450727704627891,
+            "mean_loss": 1.6334465527907014,
+            "panels": 16,
+            "regret": 0.018863876350224018,
+            "retained": 8,
+            "retention": 0.5
+          },
+          "moby": {
+            "checkpoint_loss": 1.7992903711274266,
+            "checkpoint_regret": 0.023827677126973867,
+            "dense_loss": 1.8197243056542938,
+            "dense_regret": 0.023471363404385423,
+            "mean_loss": 1.80184524692595,
+            "panels": 16,
+            "regret": 0.023102909792214632,
+            "retained": 10,
+            "retention": 0.625
+          }
+        },
+        "passes": {
+          "20": {
+            "checkpoint_loss": 1.826887379400432,
+            "checkpoint_regret": 0.0336724566295743,
+            "dense_loss": 1.8560453938478,
+            "dense_regret": 0.030883717497822816,
+            "mean_loss": 1.8320470694452524,
+            "panels": 16,
+            "regret": 0.03309807972982526,
+            "retained": 10,
+            "retention": 0.625
+          },
+          "5": {
+            "checkpoint_loss": 1.6028923643752933,
+            "checkpoint_regret": 0.008850923739373684,
+            "dense_loss": 1.6195238856552205,
+            "dense_regret": 0.0070949229528415175,
+            "mean_loss": 1.603244730271399,
+            "panels": 16,
+            "regret": 0.008868706412613392,
+            "retained": 8,
+            "retention": 0.5
+          }
+        },
+        "steps": {
+          "2560": {
+            "checkpoint_loss": 1.786028721369803,
+            "checkpoint_regret": 0.032749269623309374,
+            "dense_loss": 1.8114077352001254,
+            "dense_regret": 0.030933557781347695,
+            "mean_loss": 1.7889977293089032,
+            "panels": 16,
+            "regret": 0.032461236231029034,
+            "retained": 11,
+            "retention": 0.6875
+          },
+          "5120": {
+            "checkpoint_loss": 1.6437510224059224,
+            "checkpoint_regret": 0.009774110745638609,
+            "dense_loss": 1.6641615443028952,
+            "dense_regret": 0.007045082669316638,
+            "mean_loss": 1.6462940704077482,
+            "panels": 16,
+            "regret": 0.009505549911409616,
+            "retained": 7,
+            "retention": 0.4375
+          }
+        }
+      },
+      "checkpoint_loss": 1.7148898718878627,
+      "checkpoint_regret": 0.02126169018447399,
+      "dense_loss": 1.7377846397515104,
+      "dense_regret": 0.018989320225332167,
+      "mean_loss": 1.7176458998583257,
+      "panels": 32,
+      "regret": 0.020983393071219325,
+      "retained": 18,
+      "retention": 0.5625
+    },
+    "reversal_split": {
+      "by": {
+        "architecture": {
+          "causal_mixer": {
+            "checkpoint_loss": 1.727003846783191,
+            "checkpoint_regret": 0.0043593100272119045,
+            "dense_loss": 1.74595174921154,
+            "dense_regret": 0.0026087504868713,
+            "mean_loss": 1.728832104243338,
+            "panels": 16,
+            "regret": 0.005049766506999731,
+            "retained": 7,
+            "retention": 0.4375
+          },
+          "ema_ssm": {
+            "checkpoint_loss": 1.6770062278956175,
+            "checkpoint_regret": 0.012394401244819164,
+            "dense_loss": 1.7170571781456512,
+            "dense_regret": 0.022809537817963438,
+            "mean_loss": 1.692204867489636,
+            "panels": 16,
+            "regret": 0.022662191651761532,
+            "retained": 7,
+            "retention": 0.4375
+          }
+        },
+        "dataset": {
+          "middle": {
+            "checkpoint_loss": 1.62229019170627,
+            "checkpoint_regret": 0.010496522299945354,
+            "dense_loss": 1.6540620829843684,
+            "dense_regret": 0.012724386181920247,
+            "mean_loss": 1.6297155818901956,
+            "panels": 16,
+            "regret": 0.015132905449718237,
+            "retained": 6,
+            "retention": 0.375
+          },
+          "moby": {
+            "checkpoint_loss": 1.7817198829725385,
+            "checkpoint_regret": 0.006257188972085714,
+            "dense_loss": 1.8089468443728227,
+            "dense_regret": 0.012693902122914491,
+            "mean_loss": 1.7913213898427784,
+            "panels": 16,
+            "regret": 0.012579052709043026,
+            "retained": 8,
+            "retention": 0.5
+          }
+        },
+        "passes": {
+          "20": {
+            "checkpoint_loss": 1.802736519370228,
+            "checkpoint_regret": 0.009521596599370241,
+            "dense_loss": 1.8463703656275556,
+            "dense_regret": 0.021208689277578324,
+            "mean_loss": 1.819661014713347,
+            "panels": 16,
+            "regret": 0.020712024997919798,
+            "retained": 7,
+            "retention": 0.4375
+          },
+          "5": {
+            "checkpoint_loss": 1.6012735553085804,
+            "checkpoint_regret": 0.007232114672660828,
+            "dense_loss": 1.6166385617296355,
+            "dense_regret": 0.004209599027256414,
+            "mean_loss": 1.601375957019627,
+            "panels": 16,
+            "regret": 0.006999933160841465,
+            "retained": 7,
+            "retention": 0.4375
+          }
+        },
+        "steps": {
+          "2560": {
+            "checkpoint_loss": 1.766184731386602,
+            "checkpoint_regret": 0.012905279640108347,
+            "dense_loss": 1.8050662237111825,
+            "dense_regret": 0.02459204629240469,
+            "mean_loss": 1.7801640797406435,
+            "panels": 16,
+            "regret": 0.023627586662769318,
+            "retained": 6,
+            "retention": 0.375
+          },
+          "5120": {
+            "checkpoint_loss": 1.6378253432922065,
+            "checkpoint_regret": 0.003848431631922722,
+            "dense_loss": 1.6579427036460086,
+            "dense_regret": 0.0008262420124300479,
+            "mean_loss": 1.6408728919923306,
+            "panels": 16,
+            "regret": 0.004084371495991945,
+            "retained": 8,
+            "retention": 0.5
+          }
+        }
+      },
+      "checkpoint_loss": 1.7020050373394042,
+      "checkpoint_regret": 0.008376855636015534,
+      "dense_loss": 1.7315044636785955,
+      "dense_regret": 0.012709144152417369,
+      "mean_loss": 1.710518485866487,
+      "panels": 32,
+      "regret": 0.013855979079380631,
+      "retained": 14,
+      "retention": 0.4375
+    },
+    "reversal_validation": {
+      "by": {
+        "architecture": {
+          "causal_mixer": {
+            "checkpoint_loss": 1.7773109003901482,
+            "checkpoint_regret": 0.0546663636341691,
+            "dense_loss": 1.7930756192972994,
+            "dense_regret": 0.049732620572630726,
+            "mean_loss": 1.7777324952185154,
+            "panels": 16,
+            "regret": 0.05395015748217702,
+            "retained": 4,
+            "retention": 0.25
+          },
+          "ema_ssm": {
+            "checkpoint_loss": 1.68118532653898,
+            "checkpoint_regret": 0.016573499888181686,
+            "dense_loss": 1.708706458664954,
+            "dense_regret": 0.014458818337266505,
+            "mean_loss": 1.685890907421708,
+            "panels": 16,
+            "regret": 0.016348231583833694,
+            "retained": 8,
+            "retention": 0.5
+          }
+        },
+        "dataset": {
+          "middle": {
+            "checkpoint_loss": 1.6507811560295522,
+            "checkpoint_regret": 0.038987486623227596,
+            "dense_loss": 1.6741015746737726,
+            "dense_regret": 0.03276387787132451,
+            "mean_loss": 1.6535013946704566,
+            "panels": 16,
+            "regret": 0.03891871822997928,
+            "retained": 6,
+            "retention": 0.375
+          },
+          "moby": {
+            "checkpoint_loss": 1.807715070899576,
+            "checkpoint_regret": 0.03225237689912319,
+            "dense_loss": 1.8276805032884809,
+            "dense_regret": 0.03142756103857272,
+            "mean_loss": 1.8101220079697669,
+            "panels": 16,
+            "regret": 0.03137967083603144,
+            "retained": 6,
+            "retention": 0.375
+          }
+        },
+        "passes": {
+          "20": {
+            "checkpoint_loss": 1.8425681726075709,
+            "checkpoint_regret": 0.049353249836713076,
+            "dense_loss": 1.870172653386271,
+            "dense_regret": 0.04501097703629377,
+            "mean_loss": 1.847578524146229,
+            "panels": 16,
+            "regret": 0.04862953443080187,
+            "retained": 8,
+            "retention": 0.5
+          },
+          "5": {
+            "checkpoint_loss": 1.6159280543215573,
+            "checkpoint_regret": 0.021886613685637712,
+            "dense_loss": 1.6316094245759825,
+            "dense_regret": 0.019180461873603463,
+            "mean_loss": 1.6160448784939945,
+            "panels": 16,
+            "regret": 0.021668854635208845,
+            "retained": 4,
+            "retention": 0.25
+          }
+        },
+        "steps": {
+          "2560": {
+            "checkpoint_loss": 1.8056126339361072,
+            "checkpoint_regret": 0.05233318218961358,
+            "dense_loss": 1.8274685538412647,
+            "dense_regret": 0.04699437642248694,
+            "mean_loss": 1.8078817543573678,
+            "panels": 16,
+            "regret": 0.05134526127949357,
+            "retained": 8,
+            "retention": 0.5
+          },
+          "5120": {
+            "checkpoint_loss": 1.652883592993021,
+            "checkpoint_regret": 0.018906681332737207,
+            "dense_loss": 1.674313524120989,
+            "dense_regret": 0.017197062487410292,
+            "mean_loss": 1.6557416482828557,
+            "panels": 16,
+            "regret": 0.018953127786517143,
+            "retained": 4,
+            "retention": 0.25
+          }
+        }
+      },
+      "checkpoint_loss": 1.729248113464564,
+      "checkpoint_regret": 0.035619931761175394,
+      "dense_loss": 1.7508910389811267,
+      "dense_regret": 0.032095719454948615,
+      "mean_loss": 1.7318117013201118,
+      "panels": 32,
+      "regret": 0.03514919453300536,
+      "retained": 12,
+      "retention": 0.375
+    },
+    "uniform": {
+      "by": {
+        "architecture": {
+          "causal_mixer": {
+            "checkpoint_loss": 1.764679022016935,
+            "checkpoint_regret": 0.04203448526095599,
+            "dense_loss": 1.7830555254866216,
+            "dense_regret": 0.03971252676195283,
+            "mean_loss": 1.7656917388085276,
+            "panels": 16,
+            "regret": 0.04190940107218921,
+            "retained": 4.0,
+            "retention": 0.25
+          },
+          "ema_ssm": {
+            "checkpoint_loss": 1.6838051772210747,
+            "checkpoint_regret": 0.01919335057027638,
+            "dense_loss": 1.7412267217359163,
+            "dense_regret": 0.04697908140822868,
+            "mean_loss": 1.7150165748316795,
+            "panels": 16,
+            "regret": 0.04547389899380505,
+            "retained": 4.0,
+            "retention": 0.25
+          }
+        },
+        "dataset": {
+          "middle": {
+            "checkpoint_loss": 1.6455567441880703,
+            "checkpoint_regret": 0.03376307478174567,
+            "dense_loss": 1.686467678800983,
+            "dense_regret": 0.045129981998534865,
+            "mean_loss": 1.6608961182646453,
+            "panels": 16,
+            "regret": 0.04631344182416797,
+            "retained": 4.0,
+            "retention": 0.25
+          },
+          "moby": {
+            "checkpoint_loss": 1.8029274550499395,
+            "checkpoint_regret": 0.027464761049486697,
+            "dense_loss": 1.837814568421555,
+            "dense_regret": 0.041561626171646646,
+            "mean_loss": 1.8198121953755617,
+            "panels": 16,
+            "regret": 0.041069858241826296,
+            "retained": 4.0,
+            "retention": 0.25
+          }
+        },
+        "passes": {
+          "20": {
+            "checkpoint_loss": 1.8200394845334813,
+            "checkpoint_regret": 0.02682456176262349,
+            "dense_loss": 1.8797717586951523,
+            "dense_regret": 0.054610082345174935,
+            "mean_loss": 1.8521223402349278,
+            "panels": 16,
+            "regret": 0.05317335051950067,
+            "retained": 4.0,
+            "retention": 0.25
+          },
+          "5": {
+            "checkpoint_loss": 1.6284447147045285,
+            "checkpoint_regret": 0.03440327406860888,
+            "dense_loss": 1.6445104885273856,
+            "dense_regret": 0.03208152582500658,
+            "mean_loss": 1.6285859734052792,
+            "panels": 16,
+            "regret": 0.03420994954649359,
+            "retained": 4.0,
+            "retention": 0.25
+          }
+        },
+        "steps": {
+          "2560": {
+            "checkpoint_loss": 1.799673208151944,
+            "checkpoint_regret": 0.046393756405450404,
+            "dense_loss": 1.8406294079414807,
+            "dense_regret": 0.06015523052270286,
+            "mean_loss": 1.817786609637551,
+            "panels": 16,
+            "regret": 0.061250116559676826,
+            "retained": 4.0,
+            "retention": 0.25
+          },
+          "5120": {
+            "checkpoint_loss": 1.6488109910860658,
+            "checkpoint_regret": 0.014834079425781965,
+            "dense_loss": 1.6836528392810572,
+            "dense_regret": 0.02653637764747865,
+            "mean_loss": 1.662921704002656,
+            "panels": 16,
+            "regret": 0.026133183506317437,
+            "retained": 4.0,
+            "retention": 0.25
+          }
+        }
+      },
+      "checkpoint_loss": 1.7242420996190049,
+      "checkpoint_regret": 0.030613917915616184,
+      "dense_loss": 1.762141123611269,
+      "dense_regret": 0.043345804085090756,
+      "mean_loss": 1.7403541568201035,
+      "panels": 32,
+      "regret": 0.04369165003299713,
+      "retained": 8.0,
+      "retention": 0.25
+    }
+  },
+  "k2": {
+    "early": {
+      "by": {
+        "architecture": {
+          "causal_mixer": {
+            "checkpoint_loss": 1.7235816367901862,
+            "checkpoint_regret": 0.0009371000342071056,
+            "dense_loss": 1.7446444633550808,
+            "dense_regret": 0.0013014646304121552,
+            "mean_loss": 1.7247251626104116,
+            "panels": 16,
+            "regret": 0.000942824874073267,
+            "retained": 13,
+            "retention": 0.8125
+          },
+          "ema_ssm": {
+            "checkpoint_loss": 1.6761827864684165,
+            "checkpoint_regret": 0.011570959817618132,
+            "dense_loss": 1.7461575379084464,
+            "dense_regret": 0.05190989758075869,
+            "mean_loss": 1.7169793141074479,
+            "panels": 16,
+            "regret": 0.04743663826957345,
+            "retained": 8,
+            "retention": 0.5
+          }
+        },
+        "dataset": {
+          "middle": {
+            "checkpoint_loss": 1.6173380510881543,
+            "checkpoint_regret": 0.005544381681829691,
+            "dense_loss": 1.6639408430822828,
+            "dense_regret": 0.02260314627983477,
+            "mean_loss": 1.6345491227693856,
+            "panels": 16,
+            "regret": 0.019966446328908205,
+            "retained": 11,
+            "retention": 0.6875
+          },
+          "moby": {
+            "checkpoint_loss": 1.7824263721704483,
+            "checkpoint_regret": 0.006963678169995546,
+            "dense_loss": 1.8268611581812444,
+            "dense_regret": 0.030608215931336072,
+            "mean_loss": 1.807155353948474,
+            "panels": 16,
+            "regret": 0.028413016814738512,
+            "retained": 10,
+            "retention": 0.625
+          }
+        },
+        "passes": {
+          "20": {
+            "checkpoint_loss": 1.805722982622683,
+            "checkpoint_regret": 0.012508059851825237,
+            "dense_loss": 1.8782276081421805,
+            "dense_regret": 0.053065931792203105,
+            "mean_loss": 1.8473284528590739,
+            "panels": 16,
+            "regret": 0.04837946314364672,
+            "retained": 5,
+            "retention": 0.3125
+          },
+          "5": {
+            "checkpoint_loss": 1.5940414406359196,
+            "checkpoint_regret": 0.0,
+            "dense_loss": 1.6125743931213468,
+            "dense_regret": 0.00014543041896773745,
+            "mean_loss": 1.5943760238587856,
+            "panels": 16,
+            "regret": 0.0,
+            "retained": 16,
+            "retention": 1.0
+          }
+        },
+        "steps": {
+          "2560": {
+            "checkpoint_loss": 1.7624671324156225,
+            "checkpoint_regret": 0.009187680669128895,
+            "dense_loss": 1.812267731952681,
+            "dense_regret": 0.03179355453390327,
+            "mean_loss": 1.7866147770546377,
+            "panels": 16,
+            "regret": 0.030078283976763487,
+            "retained": 12,
+            "retention": 0.75
+          },
+          "5120": {
+            "checkpoint_loss": 1.6372972908429801,
+            "checkpoint_regret": 0.0033203791826963425,
+            "dense_loss": 1.6785342693108463,
+            "dense_regret": 0.021417807677267572,
+            "mean_loss": 1.6550896996632218,
+            "panels": 16,
+            "regret": 0.01830117916688323,
+            "retained": 9,
+            "retention": 0.5625
+          }
+        }
+      },
+      "checkpoint_loss": 1.6998822116293013,
+      "checkpoint_regret": 0.006254029925912619,
+      "dense_loss": 1.7454010006317635,
+      "dense_regret": 0.02660568110558542,
+      "mean_loss": 1.7208522383589298,
+      "panels": 32,
+      "regret": 0.02418973157182336,
+      "retained": 21,
+      "retention": 0.65625
+    },
+    "exposure": {
+      "by": {
+        "architecture": {
+          "causal_mixer": {
+            "checkpoint_loss": 1.7357576792128384,
+            "checkpoint_regret": 0.01311314245685935,
+            "dense_loss": 1.7534331192011372,
+            "dense_regret": 0.010090120476468414,
+            "mean_loss": 1.737039434723556,
+            "panels": 16,
+            "regret": 0.013257096987217665,
+            "retained": 11,
+            "retention": 0.6875
+          },
+          "ema_ssm": {
+            "checkpoint_loss": 1.6646118266507983,
+            "checkpoint_regret": 0.0,
+            "dense_loss": 1.6942800582557729,
+            "dense_regret": 3.241792808526822e-05,
+            "mean_loss": 1.6695426758378744,
+            "panels": 16,
+            "regret": 0.0,
+            "retained": 16,
+            "retention": 1.0
+          }
+        },
+        "dataset": {
+          "middle": {
+            "checkpoint_loss": 1.6208073506131768,
+            "checkpoint_regret": 0.009013681206852198,
+            "dense_loss": 1.6480944494616145,
+            "dense_regret": 0.006756752659166476,
+            "mean_loss": 1.6238064235076308,
+            "panels": 16,
+            "regret": 0.009223747067153454,
+            "retained": 13,
+            "retention": 0.8125
+          },
+          "moby": {
+            "checkpoint_loss": 1.77956215525046,
+            "checkpoint_regret": 0.0040994612500071526,
+            "dense_loss": 1.7996187279952955,
+            "dense_regret": 0.0033657857453872064,
+            "mean_loss": 1.7827756870537996,
+            "panels": 16,
+            "regret": 0.004033349920064211,
+            "retained": 14,
+            "retention": 0.875
+          }
+        },
+        "passes": {
+          "20": {
+            "checkpoint_loss": 1.8063280652277172,
+            "checkpoint_regret": 0.01311314245685935,
+            "dense_loss": 1.8351387843355633,
+            "dense_regret": 0.009977107985585945,
+            "mean_loss": 1.8122060867026448,
+            "panels": 16,
+            "regret": 0.013257096987217665,
+            "retained": 11,
+            "retention": 0.6875
+          },
+          "5": {
+            "checkpoint_loss": 1.5940414406359196,
+            "checkpoint_regret": 0.0,
+            "dense_loss": 1.6125743931213468,
+            "dense_regret": 0.00014543041896773745,
+            "mean_loss": 1.5943760238587856,
+            "panels": 16,
+            "regret": 0.0,
+            "retained": 16,
+            "retention": 1.0
+          }
+        },
+        "steps": {
+          "2560": {
+            "checkpoint_loss": 1.7656862130388618,
+            "checkpoint_regret": 0.012406761292368174,
+            "dense_loss": 1.7904512854043637,
+            "dense_regret": 0.009977107985585945,
+            "mean_loss": 1.7688771430402994,
+            "panels": 16,
+            "regret": 0.012340649962425232,
+            "retained": 12,
+            "retention": 0.75
+          },
+          "5120": {
+            "checkpoint_loss": 1.634683292824775,
+            "checkpoint_regret": 0.0007063811644911766,
+            "dense_loss": 1.6572618920525464,
+            "dense_regret": 0.00014543041896773745,
+            "mean_loss": 1.637704967521131,
+            "panels": 16,
+            "regret": 0.0009164470247924328,
+            "retained": 15,
+            "retention": 0.9375
+          }
+        }
+      },
+      "checkpoint_loss": 1.7001847529318184,
+      "checkpoint_regret": 0.006556571228429675,
+      "dense_loss": 1.723856588728455,
+      "dense_regret": 0.005061269202276841,
+      "mean_loss": 1.7032910552807152,
+      "panels": 32,
+      "regret": 0.006628548493608832,
+      "retained": 27,
+      "retention": 0.84375
+    },
+    "fusion25_reversal": {
+      "by": {
+        "architecture": {
+          "causal_mixer": {
+            "checkpoint_loss": 1.726787505671382,
+            "checkpoint_regret": 0.004142968915402889,
+            "dense_loss": 1.7474858437075125,
+            "dense_regret": 0.004142844982843813,
+            "mean_loss": 1.7276639235205948,
+            "panels": 16,
+            "regret": 0.0038815857842564583,
+            "retained": 12,
+            "retention": 0.75
+          },
+          "ema_ssm": {
+            "checkpoint_loss": 1.6778890499845147,
+            "checkpoint_regret": 0.013277223333716393,
+            "dense_loss": 1.7551432046313924,
+            "dense_regret": 0.0608955643037048,
+            "mean_loss": 1.723648409359157,
+            "panels": 16,
+            "regret": 0.05410573352128267,
+            "retained": 7,
+            "retention": 0.4375
+          }
+        },
+        "dataset": {
+          "middle": {
+            "checkpoint_loss": 1.6186443073675036,
+            "checkpoint_regret": 0.006850637961179018,
+            "dense_loss": 1.6727626770232786,
+            "dense_regret": 0.031424980220830415,
+            "mean_loss": 1.6408182107843459,
+            "panels": 16,
+            "regret": 0.026235534343868494,
+            "retained": 10,
+            "retention": 0.625
+          },
+          "moby": {
+            "checkpoint_loss": 1.786032248288393,
+            "checkpoint_regret": 0.010569554287940264,
+            "dense_loss": 1.8298663713156265,
+            "dense_regret": 0.033613429065718195,
+            "mean_loss": 1.810494122095406,
+            "panels": 16,
+            "regret": 0.03175178496167064,
+            "retained": 9,
+            "retention": 0.5625
+          }
+        },
+        "passes": {
+          "20": {
+            "checkpoint_loss": 1.8094282317906618,
+            "checkpoint_regret": 0.016213309019804,
+            "dense_loss": 1.889015915686827,
+            "dense_regret": 0.06385423933684967,
+            "mean_loss": 1.855729425791651,
+            "panels": 16,
+            "regret": 0.05678043607622385,
+            "retained": 4,
+            "retention": 0.25
+          },
+          "5": {
+            "checkpoint_loss": 1.5952483238652349,
+            "checkpoint_regret": 0.001206883229315281,
+            "dense_loss": 1.613613132652078,
+            "dense_regret": 0.0011841699496989433,
+            "mean_loss": 1.595582907088101,
+            "panels": 16,
+            "regret": 0.001206883229315281,
+            "retained": 15,
+            "retention": 0.9375
+          }
+        },
+        "steps": {
+          "2560": {
+            "checkpoint_loss": 1.767989399842918,
+            "checkpoint_regret": 0.014709948096424341,
+            "dense_loss": 1.8204498839173187,
+            "dense_regret": 0.03997570649854097,
+            "mean_loss": 1.794802931137383,
+            "panels": 16,
+            "regret": 0.0382664380595088,
+            "retained": 8,
+            "retention": 0.5
+          },
+          "5120": {
+            "checkpoint_loss": 1.6366871558129787,
+            "checkpoint_regret": 0.0027102441526949406,
+            "dense_loss": 1.6821791644215862,
+            "dense_regret": 0.025062702788007638,
+            "mean_loss": 1.656509401742369,
+            "panels": 16,
+            "regret": 0.01972088124603033,
+            "retained": 11,
+            "retention": 0.6875
+          }
+        }
+      },
+      "checkpoint_loss": 1.7023382778279483,
+      "checkpoint_regret": 0.008710096124559641,
+      "dense_loss": 1.7513145241694525,
+      "dense_regret": 0.032519204643274305,
+      "mean_loss": 1.725656166439876,
+      "panels": 32,
+      "regret": 0.028993659652769566,
+      "retained": 19,
+      "retention": 0.59375
+    },
+    "fusion50_reversal": {
+      "by": {
+        "architecture": {
+          "causal_mixer": {
+            "checkpoint_loss": 1.7288552219979465,
+            "checkpoint_regret": 0.00621068524196744,
+            "dense_loss": 1.7478298010905156,
+            "dense_regret": 0.004486802365846768,
+            "mean_loss": 1.7299801674671471,
+            "panels": 16,
+            "regret": 0.006197829730808735,
+            "retained": 11,
+            "retention": 0.6875
+          },
+          "ema_ssm": {
+            "checkpoint_loss": 1.6710242074914277,
+            "checkpoint_regret": 0.006412380840629339,
+            "dense_loss": 1.7039897791989338,
+            "dense_regret": 0.009742138871246114,
+            "mean_loss": 1.6798001206479967,
+            "panels": 16,
+            "regret": 0.010257444810122252,
+            "retained": 11,
+            "retention": 0.6875
+          }
+        },
+        "dataset": {
+          "middle": {
+            "checkpoint_loss": 1.618302640505135,
+            "checkpoint_regret": 0.006508971098810434,
+            "dense_loss": 1.647848072463464,
+            "dense_regret": 0.006510375661016046,
+            "mean_loss": 1.6226131957955658,
+            "panels": 16,
+            "regret": 0.008030519355088472,
+            "retained": 10,
+            "retention": 0.625
+          },
+          "moby": {
+            "checkpoint_loss": 1.781576788984239,
+            "checkpoint_regret": 0.0061140949837863445,
+            "dense_loss": 1.803971507825985,
+            "dense_regret": 0.007718565576076836,
+            "mean_loss": 1.787167092319578,
+            "panels": 16,
+            "regret": 0.008424755185842514,
+            "retained": 12,
+            "retention": 0.75
+          }
+        },
+        "passes": {
+          "20": {
+            "checkpoint_loss": 1.8021984193474054,
+            "checkpoint_regret": 0.008983496576547623,
+            "dense_loss": 1.8371316489750973,
+            "dense_regret": 0.011969972625120048,
+            "mean_loss": 1.811764694750309,
+            "panels": 16,
+            "regret": 0.01281570503488183,
+            "retained": 9,
+            "retention": 0.5625
+          },
+          "5": {
+            "checkpoint_loss": 1.5976810101419687,
+            "checkpoint_regret": 0.003639569506049156,
+            "dense_loss": 1.6146879313143518,
+            "dense_regret": 0.0022589686119728336,
+            "mean_loss": 1.5980155933648348,
+            "panels": 16,
+            "regret": 0.003639569506049156,
+            "retained": 13,
+            "retention": 0.8125
+          }
+        },
+        "steps": {
+          "2560": {
+            "checkpoint_loss": 1.7629044549539685,
+            "checkpoint_regret": 0.009625003207474947,
+            "dense_loss": 1.791029955993351,
+            "dense_regret": 0.010555778574573169,
+            "mean_loss": 1.7675636773929,
+            "panels": 16,
+            "regret": 0.011027184315025806,
+            "retained": 10,
+            "retention": 0.625
+          },
+          "5120": {
+            "checkpoint_loss": 1.6369749745354056,
+            "checkpoint_regret": 0.002998062875121832,
+            "dense_loss": 1.6607896242960984,
+            "dense_regret": 0.0036731626625197134,
+            "mean_loss": 1.6422166107222438,
+            "panels": 16,
+            "regret": 0.00542809022590518,
+            "retained": 12,
+            "retention": 0.75
+          }
+        }
+      },
+      "checkpoint_loss": 1.699939714744687,
+      "checkpoint_regret": 0.0063115330412983894,
+      "dense_loss": 1.7259097901447247,
+      "dense_regret": 0.007114470618546441,
+      "mean_loss": 1.7048901440575719,
+      "panels": 32,
+      "regret": 0.008227637270465493,
+      "retained": 22,
+      "retention": 0.6875
+    },
+    "fusion75_gap_ratio": {
+      "by": {
+        "architecture": {
+          "causal_mixer": {
+            "checkpoint_loss": 1.7284879740327597,
+            "checkpoint_regret": 0.005843437276780605,
+            "dense_loss": 1.7487721433583663,
+            "dense_regret": 0.005429144633697633,
+            "mean_loss": 1.7295653885230422,
+            "panels": 16,
+            "regret": 0.005783050786703825,
+            "retained": 10,
+            "retention": 0.625
+          },
+          "ema_ssm": {
+            "checkpoint_loss": 1.6675043473951519,
+            "checkpoint_regret": 0.002892520744353533,
+            "dense_loss": 1.6955353320879132,
+            "dense_regret": 0.0012876917602255428,
+            "mean_loss": 1.6721716253086925,
+            "panels": 16,
+            "regret": 0.0026289494708180428,
+            "retained": 13,
+            "retention": 0.8125
+          }
+        },
+        "dataset": {
+          "middle": {
+            "checkpoint_loss": 1.6139830900356174,
+            "checkpoint_regret": 0.0021894206292927265,
+            "dense_loss": 1.6429821433832261,
+            "dense_regret": 0.001644446580777989,
+            "mean_loss": 1.6167094851844013,
+            "panels": 16,
+            "regret": 0.0021268087439239025,
+            "retained": 13,
+            "retention": 0.8125
+          },
+          "moby": {
+            "checkpoint_loss": 1.7820092313922942,
+            "checkpoint_regret": 0.006546537391841412,
+            "dense_loss": 1.8013253320630533,
+            "dense_regret": 0.005072389813145187,
+            "mean_loss": 1.7850275286473334,
+            "panels": 16,
+            "regret": 0.006285191513597965,
+            "retained": 10,
+            "retention": 0.625
+          }
+        },
+        "passes": {
+          "20": {
+            "checkpoint_loss": 1.7990583600476384,
+            "checkpoint_regret": 0.005843437276780605,
+            "dense_loss": 1.8304778084927924,
+            "dense_regret": 0.005316132142815164,
+            "mean_loss": 1.804732040502131,
+            "panels": 16,
+            "regret": 0.005783050786703825,
+            "retained": 10,
+            "retention": 0.625
+          },
+          "5": {
+            "checkpoint_loss": 1.596933961380273,
+            "checkpoint_regret": 0.002892520744353533,
+            "dense_loss": 1.613829666953487,
+            "dense_regret": 0.001400704251108012,
+            "mean_loss": 1.5970049733296037,
+            "panels": 16,
+            "regret": 0.0026289494708180428,
+            "retained": 13,
+            "retention": 0.8125
+          }
+        },
+        "steps": {
+          "2560": {
+            "checkpoint_loss": 1.7601923453621566,
+            "checkpoint_regret": 0.006912893615663052,
+            "dense_loss": 1.7858895491822888,
+            "dense_regret": 0.0054153717635110205,
+            "mean_loss": 1.7631197040900588,
+            "panels": 16,
+            "regret": 0.00658321101218462,
+            "retained": 11,
+            "retention": 0.6875
+          },
+          "5120": {
+            "checkpoint_loss": 1.635799976065755,
+            "checkpoint_regret": 0.0018230644054710865,
+            "dense_loss": 1.6584179262639909,
+            "dense_regret": 0.0013014646304121552,
+            "mean_loss": 1.6386173097416759,
+            "panels": 16,
+            "regret": 0.0018287892453372478,
+            "retained": 12,
+            "retention": 0.75
+          }
+        }
+      },
+      "checkpoint_loss": 1.6979961607139558,
+      "checkpoint_regret": 0.004367979010567069,
+      "dense_loss": 1.7221537377231397,
+      "dense_regret": 0.003358418196961588,
+      "mean_loss": 1.7008685069158673,
+      "panels": 32,
+      "regret": 0.004206000128760934,
+      "retained": 23,
+      "retention": 0.71875
+    },
+    "fusion75_reversal": {
+      "by": {
+        "architecture": {
+          "causal_mixer": {
+            "checkpoint_loss": 1.7357576792128384,
+            "checkpoint_regret": 0.01311314245685935,
+            "dense_loss": 1.7534331192011372,
+            "dense_regret": 0.010090120476468414,
+            "mean_loss": 1.737039434723556,
+            "panels": 16,
+            "regret": 0.013257096987217665,
+            "retained": 11,
+            "retention": 0.6875
+          },
+          "ema_ssm": {
+            "checkpoint_loss": 1.6666230163536966,
+            "checkpoint_regret": 0.002011189702898264,
+            "dense_loss": 1.69501402030686,
+            "dense_regret": 0.000766379979172227,
+            "mean_loss": 1.6715538655407727,
+            "panels": 16,
+            "regret": 0.002011189702898264,
+            "retained": 13,
+            "retention": 0.8125
+          }
+        },
+        "dataset": {
+          "middle": {
+            "checkpoint_loss": 1.6223571104928851,
+            "checkpoint_regret": 0.010563441086560488,
+            "dense_loss": 1.648493769665512,
+            "dense_regret": 0.007156072863063828,
+            "mean_loss": 1.6253561833873391,
+            "panels": 16,
+            "regret": 0.010773506946861744,
+            "retained": 11,
+            "retention": 0.6875
+          },
+          "moby": {
+            "checkpoint_loss": 1.7800235850736499,
+            "checkpoint_regret": 0.004560891073197126,
+            "dense_loss": 1.799953369842485,
+            "dense_regret": 0.003700427592576813,
+            "mean_loss": 1.7832371168769896,
+            "panels": 16,
+            "regret": 0.004494779743254185,
+            "retained": 13,
+            "retention": 0.8125
+          }
+        },
+        "passes": {
+          "20": {
+            "checkpoint_loss": 1.8063280652277172,
+            "checkpoint_regret": 0.01311314245685935,
+            "dense_loss": 1.8351387843355633,
+            "dense_regret": 0.009977107985585945,
+            "mean_loss": 1.8122060867026448,
+            "panels": 16,
+            "regret": 0.013257096987217665,
+            "retained": 11,
+            "retention": 0.6875
+          },
+          "5": {
+            "checkpoint_loss": 1.5960526303388178,
+            "checkpoint_regret": 0.002011189702898264,
+            "dense_loss": 1.6133083551724337,
+            "dense_regret": 0.0008793924700546962,
+            "mean_loss": 1.596387213561684,
+            "panels": 16,
+            "regret": 0.002011189702898264,
+            "retained": 13,
+            "retention": 0.8125
+          }
+        },
+        "steps": {
+          "2560": {
+            "checkpoint_loss": 1.7656862130388618,
+            "checkpoint_regret": 0.012406761292368174,
+            "dense_loss": 1.7904512854043637,
+            "dense_regret": 0.009977107985585945,
+            "mean_loss": 1.7688771430402994,
+            "panels": 16,
+            "regret": 0.012340649962425232,
+            "retained": 12,
+            "retention": 0.75
+          },
+          "5120": {
+            "checkpoint_loss": 1.6366944825276732,
+            "checkpoint_regret": 0.0027175708673894405,
+            "dense_loss": 1.6579958541036333,
+            "dense_regret": 0.0008793924700546962,
+            "mean_loss": 1.6397161572240293,
+            "panels": 16,
+            "regret": 0.0029276367276906967,
+            "retained": 12,
+            "retention": 0.75
+          }
+        }
+      },
+      "checkpoint_loss": 1.7011903477832675,
+      "checkpoint_regret": 0.007562166079878807,
+      "dense_loss": 1.7242235697539985,
+      "dense_regret": 0.005428250227820321,
+      "mean_loss": 1.7042966501321644,
+      "panels": 32,
+      "regret": 0.007634143345057964,
+      "retained": 24,
+      "retention": 0.75
+    },
+    "gap_ratio": {
+      "by": {
+        "architecture": {
+          "causal_mixer": {
+            "checkpoint_loss": 1.7280477648600936,
+            "checkpoint_regret": 0.0054032281041145325,
+            "dense_loss": 1.7485700674639075,
+            "dense_regret": 0.0052270687392388104,
+            "mean_loss": 1.7290827166289091,
+            "panels": 16,
+            "regret": 0.005300378892570734,
+            "retained": 11,
+            "retention": 0.6875
+          },
+          "ema_ssm": {
+            "checkpoint_loss": 1.668584080412984,
+            "checkpoint_regret": 0.003972253762185574,
+            "dense_loss": 1.6962429094643823,
+            "dense_regret": 0.001995269136694622,
+            "mean_loss": 1.6732214652001858,
+            "panels": 16,
+            "regret": 0.0036787893623113632,
+            "retained": 11,
+            "retention": 0.6875
+          }
+        },
+        "dataset": {
+          "middle": {
+            "checkpoint_loss": 1.6139830900356174,
+            "checkpoint_regret": 0.0021894206292927265,
+            "dense_loss": 1.6429821433832261,
+            "dense_regret": 0.001644446580777989,
+            "mean_loss": 1.6167094851844013,
+            "panels": 16,
+            "regret": 0.0021268087439239025,
+            "retained": 13,
+            "retention": 0.8125
+          },
+          "moby": {
+            "checkpoint_loss": 1.7826487552374601,
+            "checkpoint_regret": 0.0071860612370073795,
+            "dense_loss": 1.8018308335450637,
+            "dense_regret": 0.005577891295155443,
+            "mean_loss": 1.7855946966446936,
+            "panels": 16,
+            "regret": 0.006852359510958195,
+            "retained": 9,
+            "retention": 0.5625
+          }
+        },
+        "passes": {
+          "20": {
+            "checkpoint_loss": 1.7986181508749723,
+            "checkpoint_regret": 0.0054032281041145325,
+            "dense_loss": 1.8302757325983336,
+            "dense_regret": 0.005114056248356341,
+            "mean_loss": 1.804249368607998,
+            "panels": 16,
+            "regret": 0.005300378892570734,
+            "retained": 11,
+            "retention": 0.6875
+          },
+          "5": {
+            "checkpoint_loss": 1.5980136943981051,
+            "checkpoint_regret": 0.003972253762185574,
+            "dense_loss": 1.6145372443299562,
+            "dense_regret": 0.002108281627577091,
+            "mean_loss": 1.598054813221097,
+            "panels": 16,
+            "regret": 0.0036787893623113632,
+            "retained": 11,
+            "retention": 0.6875
+          }
+        },
+        "steps": {
+          "2560": {
+            "checkpoint_loss": 1.7601923453621566,
+            "checkpoint_regret": 0.006912893615663052,
+            "dense_loss": 1.7858895491822888,
+            "dense_regret": 0.0054153717635110205,
+            "mean_loss": 1.7631197040900588,
+            "panels": 16,
+            "regret": 0.00658321101218462,
+            "retained": 11,
+            "retention": 0.6875
+          },
+          "5120": {
+            "checkpoint_loss": 1.6364394999109209,
+            "checkpoint_regret": 0.0024625882506370544,
+            "dense_loss": 1.658923427746001,
+            "dense_regret": 0.0018069661124224118,
+            "mean_loss": 1.639184477739036,
+            "panels": 16,
+            "regret": 0.0023959572426974773,
+            "retained": 11,
+            "retention": 0.6875
+          }
+        }
+      },
+      "checkpoint_loss": 1.6983159226365387,
+      "checkpoint_regret": 0.004687740933150053,
+      "dense_loss": 1.722406488464145,
+      "dense_regret": 0.003611168937966716,
+      "mean_loss": 1.7011520909145474,
+      "panels": 32,
+      "regret": 0.004489584127441049,
+      "retained": 22,
+      "retention": 0.6875
+    },
+    "gap_ridge_no_speed": {
+      "by": {
+        "architecture": {
+          "causal_mixer": {
+            "checkpoint_loss": 1.7252289382740855,
+            "checkpoint_regret": 0.0025844015181064606,
+            "dense_loss": 1.7459980428276574,
+            "dense_regret": 0.0026550441029887517,
+            "mean_loss": 1.7260776571929455,
+            "panels": 16,
+            "regret": 0.0022953194566071033,
+            "retained": 10,
+            "retention": 0.625
+          },
+          "ema_ssm": {
+            "checkpoint_loss": 1.6654977910220623,
+            "checkpoint_regret": 0.0008859643712639809,
+            "dense_loss": 1.6942476403276876,
+            "dense_regret": 0.0,
+            "mean_loss": 1.6704286402091384,
+            "panels": 16,
+            "regret": 0.0008859643712639809,
+            "retained": 15,
+            "retention": 0.9375
+          }
+        },
+        "dataset": {
+          "middle": {
+            "checkpoint_loss": 1.6139830900356174,
+            "checkpoint_regret": 0.0021894206292927265,
+            "dense_loss": 1.6429821433832261,
+            "dense_regret": 0.001644446580777989,
+            "mean_loss": 1.6167094851844013,
+            "panels": 16,
+            "regret": 0.0021268087439239025,
+            "retained": 13,
+            "retention": 0.8125
+          },
+          "moby": {
+            "checkpoint_loss": 1.7767436392605305,
+            "checkpoint_regret": 0.001280945260077715,
+            "dense_loss": 1.797263539772119,
+            "dense_regret": 0.0010105975222107627,
+            "mean_loss": 1.7797968122176826,
+            "panels": 16,
+            "regret": 0.0010544750839471817,
+            "retained": 12,
+            "retention": 0.75
+          }
+        },
+        "passes": {
+          "20": {
+            "checkpoint_loss": 1.7957993242889643,
+            "checkpoint_regret": 0.0025844015181064606,
+            "dense_loss": 1.8277037079620837,
+            "dense_regret": 0.0025420316121062825,
+            "mean_loss": 1.8012443091720343,
+            "panels": 16,
+            "regret": 0.0022953194566071033,
+            "retained": 10,
+            "retention": 0.625
+          },
+          "5": {
+            "checkpoint_loss": 1.5949274050071836,
+            "checkpoint_regret": 0.0008859643712639809,
+            "dense_loss": 1.6125419751932615,
+            "dense_regret": 0.00011301249088246923,
+            "mean_loss": 1.5952619882300496,
+            "panels": 16,
+            "regret": 0.0008859643712639809,
+            "retained": 15,
+            "retention": 0.9375
+          }
+        },
+        "steps": {
+          "2560": {
+            "checkpoint_loss": 1.754926753230393,
+            "checkpoint_regret": 0.001647301483899355,
+            "dense_loss": 1.7818277568913543,
+            "dense_regret": 0.0013535794725765965,
+            "mean_loss": 1.757888987660408,
+            "panels": 16,
+            "regret": 0.0013524945825338364,
+            "retained": 13,
+            "retention": 0.8125
+          },
+          "5120": {
+            "checkpoint_loss": 1.635799976065755,
+            "checkpoint_regret": 0.0018230644054710865,
+            "dense_loss": 1.6584179262639909,
+            "dense_regret": 0.0013014646304121552,
+            "mean_loss": 1.6386173097416759,
+            "panels": 16,
+            "regret": 0.0018287892453372478,
+            "retained": 12,
+            "retention": 0.75
+          }
+        }
+      },
+      "checkpoint_loss": 1.695363364648074,
+      "checkpoint_regret": 0.0017351829446852207,
+      "dense_loss": 1.7201228415776726,
+      "dense_regret": 0.0013275220514943759,
+      "mean_loss": 1.698253148701042,
+      "panels": 32,
+      "regret": 0.001590641913935542,
+      "retained": 25,
+      "retention": 0.78125
+    },
+    "llm": {
+      "by": {
+        "architecture": {
+          "causal_mixer": {
+            "checkpoint_loss": 1.7245624489150941,
+            "checkpoint_regret": 0.001917912159115076,
+            "dense_loss": 1.7458846655744849,
+            "dense_regret": 0.002541666849816146,
+            "mean_loss": 1.725572724826634,
+            "panels": 16,
+            "regret": 0.0017903870902955532,
+            "retained": 11,
+            "retention": 0.6875
+          },
+          "ema_ssm": {
+            "checkpoint_loss": 1.6778890499845147,
+            "checkpoint_regret": 0.013277223333716393,
+            "dense_loss": 1.7551432046313924,
+            "dense_regret": 0.0608955643037048,
+            "mean_loss": 1.723648409359157,
+            "panels": 16,
+            "regret": 0.05410573352128267,
+            "retained": 7,
+            "retention": 0.4375
+          }
+        },
+        "dataset": {
+          "middle": {
+            "checkpoint_loss": 1.6178374313749373,
+            "checkpoint_regret": 0.006043761968612671,
+            "dense_loss": 1.6718877702744979,
+            "dense_regret": 0.030550073472049674,
+            "mean_loss": 1.6400113347917795,
+            "panels": 16,
+            "regret": 0.025428658351302147,
+            "retained": 11,
+            "retention": 0.6875
+          },
+          "moby": {
+            "checkpoint_loss": 1.7846140675246716,
+            "checkpoint_regret": 0.009151373524218798,
+            "dense_loss": 1.8291400999313796,
+            "dense_regret": 0.03288715768147127,
+            "mean_loss": 1.8092097993940115,
+            "panels": 16,
+            "regret": 0.03046746226027608,
+            "retained": 7,
+            "retention": 0.4375
+          }
+        },
+        "passes": {
+          "20": {
+            "checkpoint_loss": 1.807203175034374,
+            "checkpoint_regret": 0.013988252263516188,
+            "dense_loss": 1.8874147375537993,
+            "dense_regret": 0.062253061203822,
+            "mean_loss": 1.85363822709769,
+            "panels": 16,
+            "regret": 0.054689237382262945,
+            "retained": 3,
+            "retention": 0.1875
+          },
+          "5": {
+            "checkpoint_loss": 1.5952483238652349,
+            "checkpoint_regret": 0.001206883229315281,
+            "dense_loss": 1.613613132652078,
+            "dense_regret": 0.0011841699496989433,
+            "mean_loss": 1.595582907088101,
+            "panels": 16,
+            "regret": 0.001206883229315281,
+            "retained": 15,
+            "retention": 0.9375
+          }
+        },
+        "steps": {
+          "2560": {
+            "checkpoint_loss": 1.7651834366843104,
+            "checkpoint_regret": 0.011903984937816858,
+            "dense_loss": 1.8176682639811506,
+            "dense_regret": 0.03719408656237273,
+            "mean_loss": 1.7919009323231876,
+            "panels": 16,
+            "regret": 0.035364439245313406,
+            "retained": 9,
+            "retention": 0.5625
+          },
+          "5120": {
+            "checkpoint_loss": 1.6372680622152984,
+            "checkpoint_regret": 0.0032911505550146103,
+            "dense_loss": 1.683359606224727,
+            "dense_regret": 0.02624314459114821,
+            "mean_loss": 1.6573202018626034,
+            "panels": 16,
+            "regret": 0.02053168136626482,
+            "retained": 9,
+            "retention": 0.5625
+          }
+        }
+      },
+      "checkpoint_loss": 1.7012257494498044,
+      "checkpoint_regret": 0.007597567746415734,
+      "dense_loss": 1.7505139351029386,
+      "dense_regret": 0.03171861557676047,
+      "mean_loss": 1.7246105670928955,
+      "panels": 32,
+      "regret": 0.027948060305789113,
+      "retained": 18,
+      "retention": 0.5625
+    },
+    "penalty15": {
+      "by": {
+        "architecture": {
+          "causal_mixer": {
+            "checkpoint_loss": 1.7367610996589065,
+            "checkpoint_regret": 0.014116562902927399,
+            "dense_loss": 1.75340677491287,
+            "dense_regret": 0.010063776188201243,
+            "mean_loss": 1.738042855169624,
+            "panels": 16,
+            "regret": 0.014260517433285713,
+            "retained": 8,
+            "retention": 0.5
+          },
+          "ema_ssm": {
+            "checkpoint_loss": 1.671260567381978,
+            "checkpoint_regret": 0.006648740731179714,
+            "dense_loss": 1.698516678151159,
+            "dense_regret": 0.0042690378234712945,
+            "mean_loss": 1.67589795216918,
+            "panels": 16,
+            "regret": 0.006355276331305504,
+            "retained": 9,
+            "retention": 0.5625
+          }
+        },
+        "dataset": {
+          "middle": {
+            "checkpoint_loss": 1.625010329298675,
+            "checkpoint_regret": 0.013216659892350435,
+            "dense_loss": 1.650376599881496,
+            "dense_regret": 0.009038903079047894,
+            "mean_loss": 1.628009402193129,
+            "panels": 16,
+            "regret": 0.013426725752651691,
+            "retained": 9,
+            "retention": 0.5625
+          },
+          "moby": {
+            "checkpoint_loss": 1.7830113377422094,
+            "checkpoint_regret": 0.007548643741756678,
+            "dense_loss": 1.801546853182533,
+            "dense_regret": 0.005293910932624643,
+            "mean_loss": 1.785931405145675,
+            "panels": 16,
+            "regret": 0.007189068011939526,
+            "retained": 8,
+            "retention": 0.5
+          }
+        },
+        "passes": {
+          "20": {
+            "checkpoint_loss": 1.8063280652277172,
+            "checkpoint_regret": 0.01311314245685935,
+            "dense_loss": 1.8351387843355633,
+            "dense_regret": 0.009977107985585945,
+            "mean_loss": 1.8122060867026448,
+            "panels": 16,
+            "regret": 0.013257096987217665,
+            "retained": 11,
+            "retention": 0.6875
+          },
+          "5": {
+            "checkpoint_loss": 1.6016936018131673,
+            "checkpoint_regret": 0.007652161177247763,
+            "dense_loss": 1.6167846687284657,
+            "dense_regret": 0.004355706026086592,
+            "mean_loss": 1.6017347206361592,
+            "panels": 16,
+            "regret": 0.007358696777373552,
+            "retained": 6,
+            "retention": 0.375
+          }
+        },
+        "steps": {
+          "2560": {
+            "checkpoint_loss": 1.7692394913174212,
+            "checkpoint_regret": 0.01596003957092762,
+            "dense_loss": 1.7928461937549485,
+            "dense_regret": 0.012372016336170646,
+            "mean_loss": 1.7721668500453234,
+            "panels": 16,
+            "regret": 0.015630356967449188,
+            "retained": 9,
+            "retention": 0.5625
+          },
+          "5120": {
+            "checkpoint_loss": 1.6387821757234633,
+            "checkpoint_regret": 0.004805264063179493,
+            "dense_loss": 1.6590772593090806,
+            "dense_regret": 0.0019607976755018908,
+            "mean_loss": 1.6417739572934806,
+            "panels": 16,
+            "regret": 0.004985436797142029,
+            "retained": 8,
+            "retention": 0.5
+          }
+        }
+      },
+      "checkpoint_loss": 1.7040108335204422,
+      "checkpoint_regret": 0.010382651817053556,
+      "dense_loss": 1.7259617265320144,
+      "dense_regret": 0.007166407005836269,
+      "mean_loss": 1.706970403669402,
+      "panels": 32,
+      "regret": 0.010307896882295609,
+      "retained": 17,
+      "retention": 0.53125
+    },
+    "penalty5": {
+      "by": {
+        "architecture": {
+          "causal_mixer": {
+            "checkpoint_loss": 1.7367610996589065,
+            "checkpoint_regret": 0.014116562902927399,
+            "dense_loss": 1.75340677491287,
+            "dense_regret": 0.010063776188201243,
+            "mean_loss": 1.738042855169624,
+            "panels": 16,
+            "regret": 0.014260517433285713,
+            "retained": 8,
+            "retention": 0.5
+          },
+          "ema_ssm": {
+            "checkpoint_loss": 1.6697138454765081,
+            "checkpoint_regret": 0.00510201882570982,
+            "dense_loss": 1.6974094615607997,
+            "dense_regret": 0.003161821233112136,
+            "mean_loss": 1.67435123026371,
+            "panels": 16,
+            "regret": 0.0048085544258356094,
+            "retained": 10,
+            "retention": 0.625
+          }
+        },
+        "dataset": {
+          "middle": {
+            "checkpoint_loss": 1.6234636073932052,
+            "checkpoint_regret": 0.01166993798688054,
+            "dense_loss": 1.649269383291137,
+            "dense_regret": 0.007931686488688736,
+            "mean_loss": 1.6264626802876592,
+            "panels": 16,
+            "regret": 0.011880003847181797,
+            "retained": 10,
+            "retention": 0.625
+          },
+          "moby": {
+            "checkpoint_loss": 1.7830113377422094,
+            "checkpoint_regret": 0.007548643741756678,
+            "dense_loss": 1.801546853182533,
+            "dense_regret": 0.005293910932624643,
+            "mean_loss": 1.785931405145675,
+            "panels": 16,
+            "regret": 0.007189068011939526,
+            "retained": 8,
+            "retention": 0.5
+          }
+        },
+        "passes": {
+          "20": {
+            "checkpoint_loss": 1.8063280652277172,
+            "checkpoint_regret": 0.01311314245685935,
+            "dense_loss": 1.8351387843355633,
+            "dense_regret": 0.009977107985585945,
+            "mean_loss": 1.8122060867026448,
+            "panels": 16,
+            "regret": 0.013257096987217665,
+            "retained": 11,
+            "retention": 0.6875
+          },
+          "5": {
+            "checkpoint_loss": 1.6001468799076974,
+            "checkpoint_regret": 0.006105439271777868,
+            "dense_loss": 1.6156774521381065,
+            "dense_regret": 0.0032484894357274335,
+            "mean_loss": 1.6001879987306893,
+            "panels": 16,
+            "regret": 0.005811974871903658,
+            "retained": 7,
+            "retention": 0.4375
+          }
+        },
+        "steps": {
+          "2560": {
+            "checkpoint_loss": 1.7676927694119513,
+            "checkpoint_regret": 0.014413317665457726,
+            "dense_loss": 1.7917389771645893,
+            "dense_regret": 0.011264799745811488,
+            "mean_loss": 1.7706201281398535,
+            "panels": 16,
+            "regret": 0.014083635061979294,
+            "retained": 10,
+            "retention": 0.625
+          },
+          "5120": {
+            "checkpoint_loss": 1.6387821757234633,
+            "checkpoint_regret": 0.004805264063179493,
+            "dense_loss": 1.6590772593090806,
+            "dense_regret": 0.0019607976755018908,
+            "mean_loss": 1.6417739572934806,
+            "panels": 16,
+            "regret": 0.004985436797142029,
+            "retained": 8,
+            "retention": 0.5
+          }
+        }
+      },
+      "checkpoint_loss": 1.7032374725677073,
+      "checkpoint_regret": 0.00960929086431861,
+      "dense_loss": 1.7254081182368348,
+      "dense_regret": 0.006612798710656689,
+      "mean_loss": 1.706197042716667,
+      "panels": 32,
+      "regret": 0.009534535929560661,
+      "retained": 18,
+      "retention": 0.5625
+    },
+    "reversal": {
+      "by": {
+        "architecture": {
+          "causal_mixer": {
+            "checkpoint_loss": 1.7367610996589065,
+            "checkpoint_regret": 0.014116562902927399,
+            "dense_loss": 1.75340677491287,
+            "dense_regret": 0.010063776188201243,
+            "mean_loss": 1.738042855169624,
+            "panels": 16,
+            "regret": 0.014260517433285713,
+            "retained": 8,
+            "retention": 0.5
+          },
+          "ema_ssm": {
+            "checkpoint_loss": 1.6677072891034186,
+            "checkpoint_regret": 0.003095462452620268,
+            "dense_loss": 1.6961217698005742,
+            "dense_regret": 0.0018741294728865932,
+            "mean_loss": 1.672608245164156,
+            "panels": 16,
+            "regret": 0.0030655693262815475,
+            "retained": 12,
+            "retention": 0.75
+          }
+        },
+        "dataset": {
+          "middle": {
+            "checkpoint_loss": 1.6234636073932052,
+            "checkpoint_regret": 0.01166993798688054,
+            "dense_loss": 1.649269383291137,
+            "dense_regret": 0.007931686488688736,
+            "mean_loss": 1.6264626802876592,
+            "panels": 16,
+            "regret": 0.011880003847181797,
+            "retained": 10,
+            "retention": 0.625
+          },
+          "moby": {
+            "checkpoint_loss": 1.7810047813691199,
+            "checkpoint_regret": 0.005542087368667126,
+            "dense_loss": 1.8002591614223074,
+            "dense_regret": 0.0040062191723991,
+            "mean_loss": 1.7841884200461209,
+            "panels": 16,
+            "regret": 0.005446082912385464,
+            "retained": 10,
+            "retention": 0.625
+          }
+        },
+        "passes": {
+          "20": {
+            "checkpoint_loss": 1.8063280652277172,
+            "checkpoint_regret": 0.01311314245685935,
+            "dense_loss": 1.8351387843355633,
+            "dense_regret": 0.009977107985585945,
+            "mean_loss": 1.8122060867026448,
+            "panels": 16,
+            "regret": 0.013257096987217665,
+            "retained": 11,
+            "retention": 0.6875
+          },
+          "5": {
+            "checkpoint_loss": 1.5981403235346079,
+            "checkpoint_regret": 0.004098882898688316,
+            "dense_loss": 1.614389760377881,
+            "dense_regret": 0.0019607976755018908,
+            "mean_loss": 1.5984450136311352,
+            "panels": 16,
+            "regret": 0.004068989772349596,
+            "retained": 9,
+            "retention": 0.5625
+          }
+        },
+        "steps": {
+          "2560": {
+            "checkpoint_loss": 1.7656862130388618,
+            "checkpoint_regret": 0.012406761292368174,
+            "dense_loss": 1.7904512854043637,
+            "dense_regret": 0.009977107985585945,
+            "mean_loss": 1.7688771430402994,
+            "panels": 16,
+            "regret": 0.012340649962425232,
+            "retained": 12,
+            "retention": 0.75
+          },
+          "5120": {
+            "checkpoint_loss": 1.6387821757234633,
+            "checkpoint_regret": 0.004805264063179493,
+            "dense_loss": 1.6590772593090806,
+            "dense_regret": 0.0019607976755018908,
+            "mean_loss": 1.6417739572934806,
+            "panels": 16,
+            "regret": 0.004985436797142029,
+            "retained": 8,
+            "retention": 0.5
+          }
+        }
+      },
+      "checkpoint_loss": 1.7022341943811625,
+      "checkpoint_regret": 0.008606012677773833,
+      "dense_loss": 1.724764272356722,
+      "dense_regret": 0.005968952830543918,
+      "mean_loss": 1.70532555016689,
+      "panels": 32,
+      "regret": 0.00866304337978363,
+      "retained": 20,
+      "retention": 0.625
+    },
+    "reversal_interpolate": {
+      "by": {
+        "architecture": {
+          "causal_mixer": {
+            "checkpoint_loss": 1.7400979110971093,
+            "checkpoint_regret": 0.017453374341130257,
+            "dense_loss": 1.7567694602432509,
+            "dense_regret": 0.013426461518582122,
+            "mean_loss": 1.741379666607827,
+            "panels": 16,
+            "regret": 0.01759732887148857,
+            "retained": 6,
+            "retention": 0.375
+          },
+          "ema_ssm": {
+            "checkpoint_loss": 1.6723479516804218,
+            "checkpoint_regret": 0.0077361250296235085,
+            "dense_loss": 1.6990688389005653,
+            "dense_regret": 0.004821198572877619,
+            "mean_loss": 1.6769853364676237,
+            "panels": 16,
+            "regret": 0.007442660629749298,
+            "retained": 8,
+            "retention": 0.5
+          }
+        },
+        "dataset": {
+          "middle": {
+            "checkpoint_loss": 1.6260977135971189,
+            "checkpoint_regret": 0.01430404419079423,
+            "dense_loss": 1.6509287606309024,
+            "dense_regret": 0.009591063828454219,
+            "mean_loss": 1.6290967864915729,
+            "panels": 16,
+            "regret": 0.014514110051095486,
+            "retained": 8,
+            "retention": 0.5
+          },
+          "moby": {
+            "checkpoint_loss": 1.7863481491804123,
+            "checkpoint_regret": 0.010885455179959536,
+            "dense_loss": 1.8049095385129137,
+            "dense_regret": 0.008656596263005523,
+            "mean_loss": 1.7892682165838778,
+            "panels": 16,
+            "regret": 0.010525879450142384,
+            "retained": 6,
+            "retention": 0.375
+          }
+        },
+        "passes": {
+          "20": {
+            "checkpoint_loss": 1.8063280652277172,
+            "checkpoint_regret": 0.01311314245685935,
+            "dense_loss": 1.8351387843355633,
+            "dense_regret": 0.009977107985585945,
+            "mean_loss": 1.8122060867026448,
+            "panels": 16,
+            "regret": 0.013257096987217665,
+            "retained": 11,
+            "retention": 0.6875
+          },
+          "5": {
+            "checkpoint_loss": 1.606117797549814,
+            "checkpoint_regret": 0.012076356913894415,
+            "dense_loss": 1.6206995148082528,
+            "dense_regret": 0.008270552105873796,
+            "mean_loss": 1.6061589163728058,
+            "panels": 16,
+            "regret": 0.011782892514020205,
+            "retained": 3,
+            "retention": 0.1875
+          }
+        },
+        "steps": {
+          "2560": {
+            "checkpoint_loss": 1.7736636870540679,
+            "checkpoint_regret": 0.020384235307574272,
+            "dense_loss": 1.7967610398347356,
+            "dense_regret": 0.01628686241595785,
+            "mean_loss": 1.77659104578197,
+            "panels": 16,
+            "regret": 0.02005455270409584,
+            "retained": 6,
+            "retention": 0.375
+          },
+          "5120": {
+            "checkpoint_loss": 1.6387821757234633,
+            "checkpoint_regret": 0.004805264063179493,
+            "dense_loss": 1.6590772593090806,
+            "dense_regret": 0.0019607976755018908,
+            "mean_loss": 1.6417739572934806,
+            "panels": 16,
+            "regret": 0.004985436797142029,
+            "retained": 8,
+            "retention": 0.5
+          }
+        }
+      },
+      "checkpoint_loss": 1.7062229313887656,
+      "checkpoint_regret": 0.012594749685376883,
+      "dense_loss": 1.727919149571908,
+      "dense_regret": 0.00912383004572987,
+      "mean_loss": 1.7091825015377253,
+      "panels": 32,
+      "regret": 0.012519994750618935,
+      "retained": 14,
+      "retention": 0.4375
+    },
+    "reversal_metadata": {
+      "by": {
+        "architecture": {
+          "causal_mixer": {
+            "checkpoint_loss": 1.7357576792128384,
+            "checkpoint_regret": 0.01311314245685935,
+            "dense_loss": 1.7534331192011372,
+            "dense_regret": 0.010090120476468414,
+            "mean_loss": 1.737039434723556,
+            "panels": 16,
+            "regret": 0.013257096987217665,
+            "retained": 11,
+            "retention": 0.6875
+          },
+          "ema_ssm": {
+            "checkpoint_loss": 1.6646118266507983,
+            "checkpoint_regret": 0.0,
+            "dense_loss": 1.6942800582557729,
+            "dense_regret": 3.241792808526822e-05,
+            "mean_loss": 1.6695426758378744,
+            "panels": 16,
+            "regret": 0.0,
+            "retained": 16,
+            "retention": 1.0
+          }
+        },
+        "dataset": {
+          "middle": {
+            "checkpoint_loss": 1.6208073506131768,
+            "checkpoint_regret": 0.009013681206852198,
+            "dense_loss": 1.6480944494616145,
+            "dense_regret": 0.006756752659166476,
+            "mean_loss": 1.6238064235076308,
+            "panels": 16,
+            "regret": 0.009223747067153454,
+            "retained": 13,
+            "retention": 0.8125
+          },
+          "moby": {
+            "checkpoint_loss": 1.77956215525046,
+            "checkpoint_regret": 0.0040994612500071526,
+            "dense_loss": 1.7996187279952955,
+            "dense_regret": 0.0033657857453872064,
+            "mean_loss": 1.7827756870537996,
+            "panels": 16,
+            "regret": 0.004033349920064211,
+            "retained": 14,
+            "retention": 0.875
+          }
+        },
+        "passes": {
+          "20": {
+            "checkpoint_loss": 1.8063280652277172,
+            "checkpoint_regret": 0.01311314245685935,
+            "dense_loss": 1.8351387843355633,
+            "dense_regret": 0.009977107985585945,
+            "mean_loss": 1.8122060867026448,
+            "panels": 16,
+            "regret": 0.013257096987217665,
+            "retained": 11,
+            "retention": 0.6875
+          },
+          "5": {
+            "checkpoint_loss": 1.5940414406359196,
+            "checkpoint_regret": 0.0,
+            "dense_loss": 1.6125743931213468,
+            "dense_regret": 0.00014543041896773745,
+            "mean_loss": 1.5943760238587856,
+            "panels": 16,
+            "regret": 0.0,
+            "retained": 16,
+            "retention": 1.0
+          }
+        },
+        "steps": {
+          "2560": {
+            "checkpoint_loss": 1.7656862130388618,
+            "checkpoint_regret": 0.012406761292368174,
+            "dense_loss": 1.7904512854043637,
+            "dense_regret": 0.009977107985585945,
+            "mean_loss": 1.7688771430402994,
+            "panels": 16,
+            "regret": 0.012340649962425232,
+            "retained": 12,
+            "retention": 0.75
+          },
+          "5120": {
+            "checkpoint_loss": 1.634683292824775,
+            "checkpoint_regret": 0.0007063811644911766,
+            "dense_loss": 1.6572618920525464,
+            "dense_regret": 0.00014543041896773745,
+            "mean_loss": 1.637704967521131,
+            "panels": 16,
+            "regret": 0.0009164470247924328,
+            "retained": 15,
+            "retention": 0.9375
+          }
+        }
+      },
+      "checkpoint_loss": 1.7001847529318184,
+      "checkpoint_regret": 0.006556571228429675,
+      "dense_loss": 1.723856588728455,
+      "dense_regret": 0.005061269202276841,
+      "mean_loss": 1.7032910552807152,
+      "panels": 32,
+      "regret": 0.006628548493608832,
+      "retained": 27,
+      "retention": 0.84375
+    },
+    "reversal_neighbors": {
+      "by": {
+        "architecture": {
+          "causal_mixer": {
+            "checkpoint_loss": 1.7364254975691438,
+            "checkpoint_regret": 0.013780960813164711,
+            "dense_loss": 1.7533609063714446,
+            "dense_regret": 0.010017907646775959,
+            "mean_loss": 1.7377072530798614,
+            "panels": 16,
+            "regret": 0.013924915343523026,
+            "retained": 9,
+            "retention": 0.5625
+          },
+          "ema_ssm": {
+            "checkpoint_loss": 1.6654977910220623,
+            "checkpoint_regret": 0.0008859643712639809,
+            "dense_loss": 1.6942476403276876,
+            "dense_regret": 0.0,
+            "mean_loss": 1.6704286402091384,
+            "panels": 16,
+            "regret": 0.0008859643712639809,
+            "retained": 15,
+            "retention": 0.9375
+          }
+        },
+        "dataset": {
+          "middle": {
+            "checkpoint_loss": 1.622333842329681,
+            "checkpoint_regret": 0.010540172923356295,
+            "dense_loss": 1.6481028311947195,
+            "dense_regret": 0.0067651343922712215,
+            "mean_loss": 1.625332915224135,
+            "panels": 16,
+            "regret": 0.01075023878365755,
+            "retained": 11,
+            "retention": 0.6875
+          },
+          "moby": {
+            "checkpoint_loss": 1.7795894462615252,
+            "checkpoint_regret": 0.004126752261072397,
+            "dense_loss": 1.799505715504413,
+            "dense_regret": 0.003252773254504737,
+            "mean_loss": 1.7828029780648649,
+            "panels": 16,
+            "regret": 0.004060640931129456,
+            "retained": 13,
+            "retention": 0.8125
+          }
+        },
+        "passes": {
+          "20": {
+            "checkpoint_loss": 1.8063280652277172,
+            "checkpoint_regret": 0.01311314245685935,
+            "dense_loss": 1.8351387843355633,
+            "dense_regret": 0.009977107985585945,
+            "mean_loss": 1.8122060867026448,
+            "panels": 16,
+            "regret": 0.013257096987217665,
+            "retained": 11,
+            "retention": 0.6875
+          },
+          "5": {
+            "checkpoint_loss": 1.595595223363489,
+            "checkpoint_regret": 0.0015537827275693417,
+            "dense_loss": 1.612469762363569,
+            "dense_regret": 4.079966119001355e-05,
+            "mean_loss": 1.595929806586355,
+            "panels": 16,
+            "regret": 0.0015537827275693417,
+            "retained": 13,
+            "retention": 0.8125
+          }
+        },
+        "steps": {
+          "2560": {
+            "checkpoint_loss": 1.7656862130388618,
+            "checkpoint_regret": 0.012406761292368174,
+            "dense_loss": 1.7904512854043637,
+            "dense_regret": 0.009977107985585945,
+            "mean_loss": 1.7688771430402994,
+            "panels": 16,
+            "regret": 0.012340649962425232,
+            "retained": 12,
+            "retention": 0.75
+          },
+          "5120": {
+            "checkpoint_loss": 1.6362370755523443,
+            "checkpoint_regret": 0.0022601638920605183,
+            "dense_loss": 1.6571572612947687,
+            "dense_regret": 4.079966119001355e-05,
+            "mean_loss": 1.6392587502487004,
+            "panels": 16,
+            "regret": 0.0024702297523617744,
+            "retained": 12,
+            "retention": 0.75
+          }
+        }
+      },
+      "checkpoint_loss": 1.700961644295603,
+      "checkpoint_regret": 0.007333462592214346,
+      "dense_loss": 1.7238042733495662,
+      "dense_regret": 0.005008953823387979,
+      "mean_loss": 1.7040679466445,
+      "panels": 32,
+      "regret": 0.007405439857393503,
+      "retained": 24,
+      "retention": 0.75
+    },
+    "reversal_no_reuse": {
+      "by": {
+        "architecture": {
+          "causal_mixer": {
+            "checkpoint_loss": 1.7248149113729596,
+            "checkpoint_regret": 0.0021703746169805527,
+            "dense_loss": 1.7435920194432724,
+            "dense_regret": 0.00024902071860360975,
+            "mean_loss": 1.7261627782136202,
+            "panels": 16,
+            "regret": 0.002380440477281809,
+            "retained": 11,
+            "retention": 0.6875
+          },
+          "ema_ssm": {
+            "checkpoint_loss": 1.6646118266507983,
+            "checkpoint_regret": 0.0,
+            "dense_loss": 1.6942800582557729,
+            "dense_regret": 3.241792808526822e-05,
+            "mean_loss": 1.6695426758378744,
+            "panels": 16,
+            "regret": 0.0,
+            "retained": 16,
+            "retention": 1.0
+          }
+        },
+        "dataset": {
+          "middle": {
+            "checkpoint_loss": 1.6136011509224772,
+            "checkpoint_regret": 0.0018074815161526203,
+            "dense_loss": 1.6415732669077117,
+            "dense_regret": 0.0002355701052635939,
+            "mean_loss": 1.6166002238169312,
+            "panels": 16,
+            "regret": 0.0020175473764538765,
+            "retained": 13,
+            "retention": 0.8125
+          },
+          "moby": {
+            "checkpoint_loss": 1.7758255871012807,
+            "checkpoint_regret": 0.00036289310082793236,
+            "dense_loss": 1.7962988107913336,
+            "dense_regret": 4.586854142528407e-05,
+            "mean_loss": 1.7791052302345634,
+            "panels": 16,
+            "regret": 0.00036289310082793236,
+            "retained": 14,
+            "retention": 0.875
+          }
+        },
+        "passes": {
+          "20": {
+            "checkpoint_loss": 1.793921303935349,
+            "checkpoint_regret": 0.0007063811644911766,
+            "dense_loss": 1.8251616763499774,
+            "dense_regret": 0.0,
+            "mean_loss": 1.7998654367402196,
+            "panels": 16,
+            "regret": 0.0009164470247924328,
+            "retained": 15,
+            "retention": 0.9375
+          },
+          "5": {
+            "checkpoint_loss": 1.595505434088409,
+            "checkpoint_regret": 0.001463993452489376,
+            "dense_loss": 1.6127104013490678,
+            "dense_regret": 0.00028143864668887797,
+            "mean_loss": 1.595840017311275,
+            "panels": 16,
+            "regret": 0.001463993452489376,
+            "retained": 12,
+            "retention": 0.75
+          }
+        },
+        "steps": {
+          "2560": {
+            "checkpoint_loss": 1.7532794517464936,
+            "checkpoint_regret": 0.0,
+            "dense_loss": 1.7804741774187778,
+            "dense_regret": 0.0,
+            "mean_loss": 1.7565364930778742,
+            "panels": 16,
+            "regret": 0.0,
+            "retained": 16,
+            "retention": 1.0
+          },
+          "5120": {
+            "checkpoint_loss": 1.6361472862772644,
+            "checkpoint_regret": 0.0021703746169805527,
+            "dense_loss": 1.6573979002802675,
+            "dense_regret": 0.00028143864668887797,
+            "mean_loss": 1.6391689609736204,
+            "panels": 16,
+            "regret": 0.002380440477281809,
+            "retained": 11,
+            "retention": 0.6875
+          }
+        }
+      },
+      "checkpoint_loss": 1.694713369011879,
+      "checkpoint_regret": 0.0010851873084902763,
+      "dense_loss": 1.7189360388495227,
+      "dense_regret": 0.00014071932334443898,
+      "mean_loss": 1.6978527270257473,
+      "panels": 32,
+      "regret": 0.0011902202386409044,
+      "retained": 27,
+      "retention": 0.84375
+    },
+    "reversal_ridge": {
+      "by": {
+        "architecture": {
+          "causal_mixer": {
+            "checkpoint_loss": 1.730148718226701,
+            "checkpoint_regret": 0.00750418147072196,
+            "dense_loss": 1.7486335175400642,
+            "dense_regret": 0.005290518815395467,
+            "mean_loss": 1.7318849903531373,
+            "panels": 16,
+            "regret": 0.008102652616798878,
+            "retained": 8,
+            "retention": 0.5
+          },
+          "ema_ssm": {
+            "checkpoint_loss": 1.6652756221592426,
+            "checkpoint_regret": 0.0006637955084443092,
+            "dense_loss": 1.6947117963877556,
+            "dense_regret": 0.00046415606006788845,
+            "mean_loss": 1.6702064713463187,
+            "panels": 16,
+            "regret": 0.0006637955084443092,
+            "retained": 15,
+            "retention": 0.9375
+          }
+        },
+        "dataset": {
+          "middle": {
+            "checkpoint_loss": 1.6154992920346558,
+            "checkpoint_regret": 0.0037056226283311844,
+            "dense_loss": 1.6437937298819816,
+            "dense_regret": 0.0024560330795333346,
+            "mean_loss": 1.6189528815448284,
+            "panels": 16,
+            "regret": 0.004370205104351044,
+            "retained": 11,
+            "retention": 0.6875
+          },
+          "moby": {
+            "checkpoint_loss": 1.7799250483512878,
+            "checkpoint_regret": 0.004462354350835085,
+            "dense_loss": 1.7995515840458383,
+            "dense_regret": 0.0032986417959300213,
+            "mean_loss": 1.7831385801546276,
+            "panels": 16,
+            "regret": 0.004396243020892143,
+            "retained": 12,
+            "retention": 0.75
+          }
+        },
+        "passes": {
+          "20": {
+            "checkpoint_loss": 1.7997156837955117,
+            "checkpoint_regret": 0.006500761024653912,
+            "dense_loss": 1.8303655269627574,
+            "dense_regret": 0.00520385061278017,
+            "mean_loss": 1.806048221886158,
+            "panels": 16,
+            "regret": 0.007099232170730829,
+            "retained": 11,
+            "retention": 0.6875
+          },
+          "5": {
+            "checkpoint_loss": 1.595708656590432,
+            "checkpoint_regret": 0.0016672159545123577,
+            "dense_loss": 1.6129797869650622,
+            "dense_regret": 0.0005508242626831861,
+            "mean_loss": 1.596043239813298,
+            "panels": 16,
+            "regret": 0.0016672159545123577,
+            "retained": 12,
+            "retention": 0.75
+          }
+        },
+        "steps": {
+          "2560": {
+            "checkpoint_loss": 1.7590738316066563,
+            "checkpoint_regret": 0.005794379860162735,
+            "dense_loss": 1.7856780280315578,
+            "dense_regret": 0.00520385061278017,
+            "mean_loss": 1.7627192782238126,
+            "panels": 16,
+            "regret": 0.0061827851459383965,
+            "retained": 12,
+            "retention": 0.75
+          },
+          "5120": {
+            "checkpoint_loss": 1.6363505087792873,
+            "checkpoint_regret": 0.0023735971190035343,
+            "dense_loss": 1.6576672858962618,
+            "dense_regret": 0.0005508242626831861,
+            "mean_loss": 1.6393721834756434,
+            "panels": 16,
+            "regret": 0.0025836629793047905,
+            "retained": 11,
+            "retention": 0.6875
+          }
+        }
+      },
+      "checkpoint_loss": 1.6977121701929718,
+      "checkpoint_regret": 0.004083988489583135,
+      "dense_loss": 1.7216726569639098,
+      "dense_regret": 0.002877337437731678,
+      "mean_loss": 1.701045730849728,
+      "panels": 32,
+      "regret": 0.0043832240626215935,
+      "retained": 23,
+      "retention": 0.71875
+    },
+    "reversal_split": {
+      "by": {
+        "architecture": {
+          "causal_mixer": {
+            "checkpoint_loss": 1.7233509179204702,
+            "checkpoint_regret": 0.0007063811644911766,
+            "dense_loss": 1.7434560112155513,
+            "dense_regret": 0.00011301249088246923,
+            "mean_loss": 1.7246987847611308,
+            "panels": 16,
+            "regret": 0.0009164470247924328,
+            "retained": 15,
+            "retention": 0.9375
+          },
+          "ema_ssm": {
+            "checkpoint_loss": 1.6646118266507983,
+            "checkpoint_regret": 0.0,
+            "dense_loss": 1.6942800582557729,
+            "dense_regret": 3.241792808526822e-05,
+            "mean_loss": 1.6695426758378744,
+            "panels": 16,
+            "regret": 0.0,
+            "retained": 16,
+            "retention": 1.0
+          }
+        },
+        "dataset": {
+          "middle": {
+            "checkpoint_loss": 1.6125000505708158,
+            "checkpoint_regret": 0.0007063811644911766,
+            "dense_loss": 1.6413701147305333,
+            "dense_regret": 3.241792808526822e-05,
+            "mean_loss": 1.6154991234652698,
+            "panels": 16,
+            "regret": 0.0009164470247924328,
+            "retained": 15,
+            "retention": 0.9375
+          },
+          "moby": {
+            "checkpoint_loss": 1.7754626940004528,
+            "checkpoint_regret": 0.0,
+            "dense_loss": 1.7963659547407906,
+            "dense_regret": 0.00011301249088246923,
+            "mean_loss": 1.7787423371337354,
+            "panels": 16,
+            "regret": 0.0,
+            "retained": 16,
+            "retention": 1.0
+          }
+        },
+        "passes": {
+          "20": {
+            "checkpoint_loss": 1.793921303935349,
+            "checkpoint_regret": 0.0007063811644911766,
+            "dense_loss": 1.8251616763499774,
+            "dense_regret": 0.0,
+            "mean_loss": 1.7998654367402196,
+            "panels": 16,
+            "regret": 0.0009164470247924328,
+            "retained": 15,
+            "retention": 0.9375
+          },
+          "5": {
+            "checkpoint_loss": 1.5940414406359196,
+            "checkpoint_regret": 0.0,
+            "dense_loss": 1.6125743931213468,
+            "dense_regret": 0.00014543041896773745,
+            "mean_loss": 1.5943760238587856,
+            "panels": 16,
+            "regret": 0.0,
+            "retained": 16,
+            "retention": 1.0
+          }
+        },
+        "steps": {
+          "2560": {
+            "checkpoint_loss": 1.7532794517464936,
+            "checkpoint_regret": 0.0,
+            "dense_loss": 1.7804741774187778,
+            "dense_regret": 0.0,
+            "mean_loss": 1.7565364930778742,
+            "panels": 16,
+            "regret": 0.0,
+            "retained": 16,
+            "retention": 1.0
+          },
+          "5120": {
+            "checkpoint_loss": 1.634683292824775,
+            "checkpoint_regret": 0.0007063811644911766,
+            "dense_loss": 1.6572618920525464,
+            "dense_regret": 0.00014543041896773745,
+            "mean_loss": 1.637704967521131,
+            "panels": 16,
+            "regret": 0.0009164470247924328,
+            "retained": 15,
+            "retention": 0.9375
+          }
+        }
+      },
+      "checkpoint_loss": 1.6939813722856343,
+      "checkpoint_regret": 0.0003531905822455883,
+      "dense_loss": 1.718868034735662,
+      "dense_regret": 7.271520948386873e-05,
+      "mean_loss": 1.6971207302995026,
+      "panels": 32,
+      "regret": 0.0004582235123962164,
+      "retained": 31,
+      "retention": 0.96875
+    },
+    "reversal_validation": {
+      "by": {
+        "architecture": {
+          "causal_mixer": {
+            "checkpoint_loss": 1.7367610996589065,
+            "checkpoint_regret": 0.014116562902927399,
+            "dense_loss": 1.75340677491287,
+            "dense_regret": 0.010063776188201243,
+            "mean_loss": 1.738042855169624,
+            "panels": 16,
+            "regret": 0.014260517433285713,
+            "retained": 8,
+            "retention": 0.5
+          },
+          "ema_ssm": {
+            "checkpoint_loss": 1.670801229774952,
+            "checkpoint_regret": 0.006189403124153614,
+            "dense_loss": 1.697961622310206,
+            "dense_regret": 0.0037139819825184606,
+            "mean_loss": 1.6754386145621538,
+            "panels": 16,
+            "regret": 0.005895938724279404,
+            "retained": 9,
+            "retention": 0.5625
+          }
+        },
+        "dataset": {
+          "middle": {
+            "checkpoint_loss": 1.624550991691649,
+            "checkpoint_regret": 0.012757322285324335,
+            "dense_loss": 1.6498215440405433,
+            "dense_regret": 0.00848384723809506,
+            "mean_loss": 1.627550064586103,
+            "panels": 16,
+            "regret": 0.012967388145625591,
+            "retained": 9,
+            "retention": 0.5625
+          },
+          "moby": {
+            "checkpoint_loss": 1.7830113377422094,
+            "checkpoint_regret": 0.007548643741756678,
+            "dense_loss": 1.801546853182533,
+            "dense_regret": 0.005293910932624643,
+            "mean_loss": 1.785931405145675,
+            "panels": 16,
+            "regret": 0.007189068011939526,
+            "retained": 8,
+            "retention": 0.5
+          }
+        },
+        "passes": {
+          "20": {
+            "checkpoint_loss": 1.8063280652277172,
+            "checkpoint_regret": 0.01311314245685935,
+            "dense_loss": 1.8351387843355633,
+            "dense_regret": 0.009977107985585945,
+            "mean_loss": 1.8122060867026448,
+            "panels": 16,
+            "regret": 0.013257096987217665,
+            "retained": 11,
+            "retention": 0.6875
+          },
+          "5": {
+            "checkpoint_loss": 1.6012342642061412,
+            "checkpoint_regret": 0.0071928235702216625,
+            "dense_loss": 1.6162296128875129,
+            "dense_regret": 0.003800650185133758,
+            "mean_loss": 1.601275383029133,
+            "panels": 16,
+            "regret": 0.006899359170347452,
+            "retained": 6,
+            "retention": 0.375
+          }
+        },
+        "steps": {
+          "2560": {
+            "checkpoint_loss": 1.768780153710395,
+            "checkpoint_regret": 0.01550070196390152,
+            "dense_loss": 1.7922911379139956,
+            "dense_regret": 0.011816960495217813,
+            "mean_loss": 1.7717075124382973,
+            "panels": 16,
+            "regret": 0.015171019360423088,
+            "retained": 9,
+            "retention": 0.5625
+          },
+          "5120": {
+            "checkpoint_loss": 1.6387821757234633,
+            "checkpoint_regret": 0.004805264063179493,
+            "dense_loss": 1.6590772593090806,
+            "dense_regret": 0.0019607976755018908,
+            "mean_loss": 1.6417739572934806,
+            "panels": 16,
+            "regret": 0.004985436797142029,
+            "retained": 8,
+            "retention": 0.5
+          }
+        }
+      },
+      "checkpoint_loss": 1.7037811647169292,
+      "checkpoint_regret": 0.010152983013540506,
+      "dense_loss": 1.725684198611538,
+      "dense_regret": 0.006888879085359852,
+      "mean_loss": 1.706740734865889,
+      "panels": 32,
+      "regret": 0.010078228078782558,
+      "retained": 17,
+      "retention": 0.53125
+    },
+    "uniform": {
+      "by": {
+        "architecture": {
+          "causal_mixer": {
+            "checkpoint_loss": 1.733194833310942,
+            "checkpoint_regret": 0.010550296554962793,
+            "dense_loss": 1.7528031824056385,
+            "dense_regret": 0.009460183680969785,
+            "mean_loss": 1.7344377511180937,
+            "panels": 16,
+            "regret": 0.010655413381755352,
+            "retained": 8.0,
+            "retention": 0.5
+          },
+          "ema_ssm": {
+            "checkpoint_loss": 1.673305335842694,
+            "checkpoint_regret": 0.008693509191895524,
+            "dense_loss": 1.7184602747184503,
+            "dense_regret": 0.02421263439076256,
+            "mean_loss": 1.6922027595185984,
+            "panels": 16,
+            "regret": 0.022660083680724103,
+            "retained": 8.0,
+            "retention": 0.5
+          }
+        },
+        "dataset": {
+          "middle": {
+            "checkpoint_loss": 1.6226828708313406,
+            "checkpoint_regret": 0.010889201425015926,
+            "dense_loss": 1.6586940423705125,
+            "dense_regret": 0.017356345568064473,
+            "mean_loss": 1.6321346774542083,
+            "panels": 16,
+            "regret": 0.017552001013730962,
+            "retained": 8.0,
+            "retention": 0.5
+          },
+          "moby": {
+            "checkpoint_loss": 1.7838172983222953,
+            "checkpoint_regret": 0.008354604321842393,
+            "dense_loss": 1.812569414753576,
+            "dense_regret": 0.016316472503667873,
+            "mean_loss": 1.794505833182484,
+            "panels": 16,
+            "regret": 0.015763496048748493,
+            "retained": 8.0,
+            "retention": 0.5
+          }
+        },
+        "passes": {
+          "20": {
+            "checkpoint_loss": 1.802197898272425,
+            "checkpoint_regret": 0.008982975501567125,
+            "dense_loss": 1.8501646455594003,
+            "dense_regret": 0.02500296920942297,
+            "mean_loss": 1.8221409081015736,
+            "panels": 16,
+            "regret": 0.023191918386146426,
+            "retained": 8.0,
+            "retention": 0.5
+          },
+          "5": {
+            "checkpoint_loss": 1.6043022708812107,
+            "checkpoint_regret": 0.010260830245291194,
+            "dense_loss": 1.6210988115646885,
+            "dense_regret": 0.008669848862309378,
+            "mean_loss": 1.6044996025351186,
+            "panels": 16,
+            "regret": 0.01012357867633303,
+            "retained": 8.0,
+            "retention": 0.5
+          }
+        },
+        "steps": {
+          "2560": {
+            "checkpoint_loss": 1.7674823138707627,
+            "checkpoint_regret": 0.014202862124269208,
+            "dense_loss": 1.8021684812349164,
+            "dense_regret": 0.021694303816138554,
+            "mean_loss": 1.7781172175115596,
+            "panels": 16,
+            "regret": 0.021580724433685344,
+            "retained": 8.0,
+            "retention": 0.5
+          },
+          "5120": {
+            "checkpoint_loss": 1.639017855282873,
+            "checkpoint_regret": 0.005040943622589111,
+            "dense_loss": 1.6690949758891724,
+            "dense_regret": 0.011978514255593792,
+            "mean_loss": 1.6485232931251328,
+            "panels": 16,
+            "regret": 0.011734772628794113,
+            "retained": 8.0,
+            "retention": 0.5
+          }
+        }
+      },
+      "checkpoint_loss": 1.703250084576818,
+      "checkpoint_regret": 0.009621902873429159,
+      "dense_loss": 1.7356317285620444,
+      "dense_regret": 0.016836409035866175,
+      "mean_loss": 1.7133202553183462,
+      "panels": 32,
+      "regret": 0.01665774853123973,
+      "retained": 16.0,
+      "retention": 0.5
+    }
+  },
+  "leaders": {
+    "by": {
+      "architecture": {
+        "causal_mixer": {
+          "displaced": 9,
+          "joint_events": 0,
+          "n": 16,
+          "positives": 5,
+          "prevalence": 0.3125
+        },
+        "ema_ssm": {
+          "displaced": 11,
+          "joint_events": 1,
+          "n": 16,
+          "positives": 10,
+          "prevalence": 0.625
+        }
+      },
+      "dataset": {
+        "middle": {
+          "displaced": 11,
+          "joint_events": 0,
+          "n": 16,
+          "positives": 10,
+          "prevalence": 0.625
+        },
+        "moby": {
+          "displaced": 9,
+          "joint_events": 1,
+          "n": 16,
+          "positives": 5,
+          "prevalence": 0.3125
+        }
+      },
+      "passes": {
+        "20": {
+          "displaced": 16,
+          "joint_events": 1,
+          "n": 16,
+          "positives": 13,
+          "prevalence": 0.8125
+        },
+        "5": {
+          "displaced": 4,
+          "joint_events": 0,
+          "n": 16,
+          "positives": 2,
+          "prevalence": 0.125
+        }
+      },
+      "steps": {
+        "2560": {
+          "displaced": 10,
+          "joint_events": 1,
+          "n": 16,
+          "positives": 7,
+          "prevalence": 0.4375
+        },
+        "5120": {
+          "displaced": 10,
+          "joint_events": 0,
+          "n": 16,
+          "positives": 8,
+          "prevalence": 0.5
+        }
+      }
+    },
+    "displaced": 20,
+    "joint_events": 1,
+    "methods": {
+      "reversal": {
+        "accuracy": 0.6875,
+        "ap": 0.9039607614607614,
+        "fn": 0,
+        "fp": 10,
+        "tn": 7,
+        "tp": 15
+      },
+      "reversal_interpolate": {
+        "accuracy": 0.59375,
+        "ap": 0.9049101623014668,
+        "fn": 0,
+        "fp": 13,
+        "tn": 4,
+        "tp": 15
+      },
+      "reversal_metadata": {
+        "accuracy": 0.78125,
+        "ap": 0.728198051948052,
+        "fn": 2,
+        "fp": 5,
+        "tn": 12,
+        "tp": 13
+      },
+      "reversal_neighbors": {
+        "accuracy": 0.75,
+        "ap": 0.8800979412744119,
+        "fn": 1,
+        "fp": 7,
+        "tn": 10,
+        "tp": 14
+      },
+      "reversal_no_reuse": {
+        "accuracy": 0.6875,
+        "ap": 0.7614658489658488,
+        "fn": 3,
+        "fp": 7,
+        "tn": 10,
+        "tp": 12
+      },
+      "reversal_ridge": {
+        "accuracy": 0.71875,
+        "ap": 0.8265324685061527,
+        "fn": 3,
+        "fp": 6,
+        "tn": 11,
+        "tp": 12
+      },
+      "reversal_split": {
+        "accuracy": 0.6875,
+        "ap": 0.844047619047619,
+        "fn": 4,
+        "fp": 6,
+        "tn": 11,
+        "tp": 11
+      },
+      "reversal_validation": {
+        "accuracy": 0.6875,
+        "ap": 0.8837555962555964,
+        "fn": 0,
+        "fp": 10,
+        "tn": 7,
+        "tp": 15
+      }
+    },
+    "n": 32,
+    "positives": 15,
+    "prevalence": 0.46875
+  },
+  "paired": {
+    "k1": {
+      "early": {
+        "checkpoint_ci95": [
+          -0.008701528987148776,
+          0.04962066638981923
+        ],
+        "checkpoint_delta": 0.016515110852196813,
+        "ci95": [
+          -0.04313892903737724,
+          0.036151314788730814
+        ],
+        "delta": -0.00507750827819109,
+        "dense_ci95": [
+          -0.05078911423286121,
+          0.030145478161602183
+        ],
+        "dense_delta": -0.011330525883908864,
+        "losses": 12,
+        "ties": 5,
+        "wins": 15
+      },
+      "exposure": {
+        "checkpoint_ci95": [
+          -0.0024990438949316737,
+          0.0072742922755423935
+        ],
+        "checkpoint_delta": 0.0025869847740978003,
+        "ci95": [
+          -0.0023057438666000962,
+          0.007117794005898755
+        ],
+        "delta": 0.002649792470037937,
+        "dense_ci95": [
+          -0.0029491738623302647,
+          0.006216026962618759
+        ],
+        "dense_delta": 0.0019206576556238947,
+        "losses": 10,
+        "ties": 17,
+        "wins": 5
+      },
+      "fusion75_gap_ratio": {
+        "checkpoint_ci95": [
+          -0.006390177179127932,
+          0.037084995419718325
+        ],
+        "checkpoint_delta": 0.01006510853767395,
+        "ci95": [
+          -0.006188752624439076,
+          0.03650736350682564
+        ],
+        "delta": 0.01000343612395227,
+        "dense_ci95": [
+          -0.007521979441906472,
+          0.03204562818907451
+        ],
+        "dense_delta": 0.007660758674470698,
+        "losses": 7,
+        "ties": 18,
+        "wins": 7
+      },
+      "gap_ratio": {
+        "checkpoint_ci95": [
+          -0.006042093358701095,
+          0.020891698665218415
+        ],
+        "checkpoint_delta": 0.004833582555875182,
+        "ci95": [
+          -0.005910953506827354,
+          0.02032305788015946
+        ],
+        "delta": 0.0047506787814199924,
+        "dense_ci95": [
+          -0.007145937429982742,
+          0.017464206736434867
+        ],
+        "dense_delta": 0.003085009763619001,
+        "losses": 5,
+        "ties": 20,
+        "wins": 7
+      },
+      "llm": {
+        "checkpoint_ci95": [
+          -0.01136611679685302,
+          0.045482881163479746
+        ],
+        "checkpoint_delta": 0.013149807462468743,
+        "ci95": [
+          -0.045428734348388386,
+          0.032410137634724355
+        ],
+        "delta": -0.00807105377316475,
+        "dense_ci95": [
+          -0.05060894908502065,
+          0.027113406759467943
+        ],
+        "dense_delta": -0.012630040275102422,
+        "losses": 12,
+        "ties": 3,
+        "wins": 17
+      },
+      "uniform": {
+        "checkpoint_ci95": [
+          -0.025328692674520425,
+          0.025033259126939805
+        ],
+        "checkpoint_delta": -0.0023289451492018998,
+        "ci95": [
+          -0.04286447422200581,
+          0.015361422978457977
+        ],
+        "delta": -0.01581076020374894,
+        "dense_ci95": [
+          -0.04537333344508239,
+          0.012182452800235758
+        ],
+        "dense_delta": -0.018410580720120834,
+        "losses": 8,
+        "ties": 0,
+        "wins": 24
+      }
+    },
+    "k2": {
+      "early": {
+        "checkpoint_ci95": [
+          -0.008300465642241761,
+          0.014186228904873132
+        ],
+        "checkpoint_delta": 0.0023519827518612146,
+        "ci95": [
+          -0.04169287725235336,
+          0.007256232149666175
+        ],
+        "delta": -0.015526688192039728,
+        "dense_ci95": [
+          -0.04719890053186393,
+          0.0026411893546612244
+        ],
+        "dense_delta": -0.020636728275041503,
+        "losses": 12,
+        "ties": 9,
+        "wins": 11
+      },
+      "exposure": {
+        "checkpoint_ci95": [
+          0.00032026367262005806,
+          0.004423702671192585
+        ],
+        "checkpoint_delta": 0.002049441449344158,
+        "ci95": [
+          0.00032026367262005806,
+          0.004394804750336327
+        ],
+        "delta": 0.002034494886174798,
+        "dense_ci95": [
+          -4.6744118862178385e-05,
+          0.0023080878371084905
+        ],
+        "dense_delta": 0.0009076836282670767,
+        "losses": 7,
+        "ties": 25,
+        "wins": 0
+      },
+      "fusion75_gap_ratio": {
+        "checkpoint_ci95": [
+          -0.0015674922615289688,
+          0.01291005726670846
+        ],
+        "checkpoint_delta": 0.004238033667206764,
+        "ci95": [
+          -0.0011816607613582162,
+          0.012987799721304323
+        ],
+        "delta": 0.0044570432510226965,
+        "dense_ci95": [
+          -0.0018790421385046358,
+          0.00950261996066998
+        ],
+        "dense_delta": 0.00261053463358233,
+        "losses": 10,
+        "ties": 17,
+        "wins": 5
+      },
+      "gap_ratio": {
+        "checkpoint_ci95": [
+          -0.0017203646712005138,
+          0.012436012760736042
+        ],
+        "checkpoint_delta": 0.00391827174462378,
+        "ci95": [
+          -0.0012808774888981131,
+          0.012605253112269564
+        ],
+        "delta": 0.004173459252342582,
+        "dense_ci95": [
+          -0.002014992041182259,
+          0.0092640432191781
+        ],
+        "dense_delta": 0.002357783892577202,
+        "losses": 8,
+        "ties": 20,
+        "wins": 4
+      },
+      "llm": {
+        "checkpoint_ci95": [
+          -0.009775124746374786,
+          0.012953011074569075
+        ],
+        "checkpoint_delta": 0.001008444931358099,
+        "ci95": [
+          -0.047272534185322,
+          0.005185029952554022
+        ],
+        "delta": -0.019285016926005483,
+        "dense_ci95": [
+          -0.05506091485919404,
+          0.00010958047083586394
+        ],
+        "dense_delta": -0.025749662746216553,
+        "losses": 12,
+        "ties": 8,
+        "wins": 12
+      },
+      "uniform": {
+        "checkpoint_ci95": [
+          -0.008606219777721006,
+          0.008453060738005018
+        ],
+        "checkpoint_delta": -0.0010158901956553515,
+        "ci95": [
+          -0.01918025551519046,
+          0.0038839975245839936
+        ],
+        "delta": -0.00799470515145611,
+        "dense_ci95": [
+          -0.021933788351460752,
+          0.00043503494381782565
+        ],
+        "dense_delta": -0.010867456205322257,
+        "losses": 11,
+        "ties": 0,
+        "wins": 21
+      }
+    }
+  },
+  "primary": "reversal",
+  "schema_version": 1
+}

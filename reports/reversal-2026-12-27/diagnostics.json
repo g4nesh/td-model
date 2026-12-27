@@ -1,0 +1,666 @@
+{
+  "by_rate": [
+    {
+      "alerts": 0,
+      "early": 2.1342595536261797,
+      "events": 0,
+      "final": 1.6846775352023542,
+      "lr": 0.00167,
+      "n": 16,
+      "passes": 5,
+      "train_change": -0.5093714683316648
+    },
+    {
+      "alerts": 0,
+      "early": 2.0602476284839213,
+      "events": 0,
+      "final": 1.6254420829936862,
+      "lr": 0.0026,
+      "n": 16,
+      "passes": 5,
+      "train_change": -0.5113660371862352
+    },
+    {
+      "alerts": 0,
+      "early": 2.0005689742974937,
+      "events": 0,
+      "final": 1.602803856600076,
+      "lr": 0.0041,
+      "n": 16,
+      "passes": 5,
+      "train_change": -0.47842732770368457
+    },
+    {
+      "alerts": 0,
+      "early": 1.9687996441498399,
+      "events": 0,
+      "final": 1.6014204188250005,
+      "lr": 0.0064,
+      "n": 16,
+      "passes": 5,
+      "train_change": -0.43901430256664753
+    },
+    {
+      "alerts": 0,
+      "early": 2.180991825647652,
+      "events": 0,
+      "final": 1.8480646470561624,
+      "lr": 0.00167,
+      "n": 16,
+      "passes": 20,
+      "train_change": -0.6207259660586715
+    },
+    {
+      "alerts": 8,
+      "early": 2.1129226349294186,
+      "events": 0,
+      "final": 1.8432461353950202,
+      "lr": 0.0026,
+      "n": 16,
+      "passes": 20,
+      "train_change": -0.6758960587903857
+    },
+    {
+      "alerts": 8,
+      "early": 2.0689420751295984,
+      "events": 2,
+      "final": 1.8563235173933208,
+      "lr": 0.0041,
+      "n": 16,
+      "passes": 20,
+      "train_change": -0.691477436106652
+    },
+    {
+      "alerts": 8,
+      "early": 2.041874438058585,
+      "events": 1,
+      "final": 1.860855061095208,
+      "lr": 0.0064,
+      "n": 16,
+      "passes": 20,
+      "train_change": -0.6546443323604763
+    }
+  ],
+  "conditional_warning_histogram": {},
+  "description": "Exploratory diagnostics. The equivalent alert rule was identified from sealed predictions. Seed comparisons use two training seeds within a recipe pair. A large loss exceeds 0.01 nats per byte over menu minimum.",
+  "fixed_rule_matches": 128,
+  "forecast_alerts": 24,
+  "historical_constant_brier": 0.0244140625,
+  "overlap_leader_event_and_large_loss": 1,
+  "panels": {
+    "R000": {
+      "early": "R000b",
+      "early_regret": 0.0,
+      "improved_over_early": 0.0,
+      "leader_event": false,
+      "pick": "R000b",
+      "regret": 0.0,
+      "winner": "R000b"
+    },
+    "R001": {
+      "early": "R001b",
+      "early_regret": 0.0,
+      "improved_over_early": 0.0,
+      "leader_event": false,
+      "pick": "R001b",
+      "regret": 0.0,
+      "winner": "R001b"
+    },
+    "R010": {
+      "early": "R010a",
+      "early_regret": 0.0008305981755256653,
+      "improved_over_early": -0.1257074773311615,
+      "leader_event": false,
+      "pick": "R010b",
+      "regret": 0.12653807550668716,
+      "winner": "R010c"
+    },
+    "R011": {
+      "early": "R011c",
+      "early_regret": 0.007899299263954163,
+      "improved_over_early": -0.15901974588632584,
+      "leader_event": false,
+      "pick": "R011a",
+      "regret": 0.16691904515028,
+      "winner": "R011b"
+    },
+    "R020": {
+      "early": "R020d",
+      "early_regret": 0.0,
+      "improved_over_early": -0.009166330099105835,
+      "leader_event": false,
+      "pick": "R020b",
+      "regret": 0.009166330099105835,
+      "winner": "R020d"
+    },
+    "R021": {
+      "early": "R021b",
+      "early_regret": 0.0,
+      "improved_over_early": -0.005369633436203003,
+      "leader_event": false,
+      "pick": "R021d",
+      "regret": 0.005369633436203003,
+      "winner": "R021b"
+    },
+    "R030": {
+      "early": "R030c",
+      "early_regret": 0.0036248862743377686,
+      "improved_over_early": 0.0036248862743377686,
+      "leader_event": false,
+      "pick": "R030b",
+      "regret": 0.0,
+      "winner": "R030b"
+    },
+    "R031": {
+      "early": "R031d",
+      "early_regret": 0.017662368714809418,
+      "improved_over_early": 0.017662368714809418,
+      "leader_event": false,
+      "pick": "R031b",
+      "regret": 0.0,
+      "winner": "R031b"
+    },
+    "R040": {
+      "early": "R040d",
+      "early_regret": 0.0,
+      "improved_over_early": 0.0,
+      "leader_event": false,
+      "pick": "R040d",
+      "regret": 0.0,
+      "winner": "R040d"
+    },
+    "R041": {
+      "early": "R041d",
+      "early_regret": 0.0,
+      "improved_over_early": 0.0,
+      "leader_event": false,
+      "pick": "R041d",
+      "regret": 0.0,
+      "winner": "R041d"
+    },
+    "R050": {
+      "early": "R050b",
+      "early_regret": 0.021480947732925415,
+      "improved_over_early": -0.209297813475132,
+      "leader_event": false,
+      "pick": "R050c",
+      "regret": 0.2307787612080574,
+      "winner": "R050a"
+    },
+    "R051": {
+      "early": "R051a",
+      "early_regret": 0.012910015881061554,
+      "improved_over_early": -0.1722215637564659,
+      "leader_event": false,
+      "pick": "R051b",
+      "regret": 0.18513157963752747,
+      "winner": "R051c"
+    },
+    "R060": {
+      "early": "R060b",
+      "early_regret": 0.0,
+      "improved_over_early": -0.03149675577878952,
+      "leader_event": false,
+      "pick": "R060d",
+      "regret": 0.03149675577878952,
+      "winner": "R060b"
+    },
+    "R061": {
+      "early": "R061a",
+      "early_regret": 0.0073691681027412415,
+      "improved_over_early": 0.0073691681027412415,
+      "leader_event": false,
+      "pick": "R061d",
+      "regret": 0.0,
+      "winner": "R061d"
+    },
+    "R070": {
+      "early": "R070d",
+      "early_regret": 0.010486327111721039,
+      "improved_over_early": 0.010486327111721039,
+      "leader_event": false,
+      "pick": "R070c",
+      "regret": 0.0,
+      "winner": "R070c"
+    },
+    "R071": {
+      "early": "R071a",
+      "early_regret": 0.028475306928157806,
+      "improved_over_early": 0.013812154531478882,
+      "leader_event": false,
+      "pick": "R071b",
+      "regret": 0.014663152396678925,
+      "winner": "R071d"
+    },
+    "R080": {
+      "early": "R080a",
+      "early_regret": 0.0030063390731811523,
+      "improved_over_early": 0.00021447986364364624,
+      "leader_event": false,
+      "pick": "R080b",
+      "regret": 0.002791859209537506,
+      "winner": "R080d"
+    },
+    "R081": {
+      "early": "R081a",
+      "early_regret": 0.0,
+      "improved_over_early": -0.025095902383327484,
+      "leader_event": false,
+      "pick": "R081b",
+      "regret": 0.025095902383327484,
+      "winner": "R081a"
+    },
+    "R090": {
+      "early": "R090d",
+      "early_regret": 0.14814811944961548,
+      "improved_over_early": 0.14814811944961548,
+      "leader_event": false,
+      "pick": "R090a",
+      "regret": 0.0,
+      "winner": "R090a"
+    },
+    "R091": {
+      "early": "R091c",
+      "early_regret": 0.1506015658378601,
+      "improved_over_early": 0.1506015658378601,
+      "leader_event": true,
+      "pick": "R091d",
+      "regret": 0.0,
+      "winner": "R091d"
+    },
+    "R100": {
+      "early": "R100b",
+      "early_regret": 0.0,
+      "improved_over_early": -0.027823597192764282,
+      "leader_event": false,
+      "pick": "R100c",
+      "regret": 0.027823597192764282,
+      "winner": "R100b"
+    },
+    "R101": {
+      "early": "R101b",
+      "early_regret": 0.0,
+      "improved_over_early": -0.009414561092853546,
+      "leader_event": false,
+      "pick": "R101c",
+      "regret": 0.009414561092853546,
+      "winner": "R101b"
+    },
+    "R110": {
+      "early": "R110a",
+      "early_regret": 0.07939192652702332,
+      "improved_over_early": 0.07939192652702332,
+      "leader_event": false,
+      "pick": "R110b",
+      "regret": 0.0,
+      "winner": "R110b"
+    },
+    "R111": {
+      "early": "R111d",
+      "early_regret": 0.07938050478696823,
+      "improved_over_early": 0.07938050478696823,
+      "leader_event": false,
+      "pick": "R111b",
+      "regret": 0.0,
+      "winner": "R111b"
+    },
+    "R120": {
+      "early": "R120c",
+      "early_regret": 0.03941462188959122,
+      "improved_over_early": 0.014667071402072906,
+      "leader_event": false,
+      "pick": "R120b",
+      "regret": 0.02474755048751831,
+      "winner": "R120a"
+    },
+    "R121": {
+      "early": "R121b",
+      "early_regret": 0.0,
+      "improved_over_early": 0.0,
+      "leader_event": false,
+      "pick": "R121b",
+      "regret": 0.0,
+      "winner": "R121b"
+    },
+    "R130": {
+      "early": "R130a",
+      "early_regret": 0.14550573378801346,
+      "improved_over_early": 0.14550573378801346,
+      "leader_event": false,
+      "pick": "R130b",
+      "regret": 0.0,
+      "winner": "R130b"
+    },
+    "R131": {
+      "early": "R131c",
+      "early_regret": 0.11080100387334824,
+      "improved_over_early": 0.11080100387334824,
+      "leader_event": false,
+      "pick": "R131a",
+      "regret": 0.0,
+      "winner": "R131a"
+    },
+    "R140": {
+      "early": "R140d",
+      "early_regret": 0.014175429940223694,
+      "improved_over_early": -0.007455512881278992,
+      "leader_event": false,
+      "pick": "R140b",
+      "regret": 0.021630942821502686,
+      "winner": "R140a"
+    },
+    "R141": {
+      "early": "R141a",
+      "early_regret": 0.0,
+      "improved_over_early": -0.010620728135108948,
+      "leader_event": false,
+      "pick": "R141c",
+      "regret": 0.010620728135108948,
+      "winner": "R141a"
+    },
+    "R150": {
+      "early": "R150d",
+      "early_regret": 0.09790533035993576,
+      "improved_over_early": 0.09790533035993576,
+      "leader_event": false,
+      "pick": "R150b",
+      "regret": 0.0,
+      "winner": "R150b"
+    },
+    "R151": {
+      "early": "R151c",
+      "early_regret": 0.07559924572706223,
+      "improved_over_early": 0.07559924572706223,
+      "leader_event": false,
+      "pick": "R151a",
+      "regret": 0.0,
+      "winner": "R151a"
+    }
+  },
+  "qwen": {
+    "argmax_letters": {
+      "A": 115,
+      "C": 1,
+      "D": 12
+    },
+    "four_distinct": 25,
+    "same_letter": 24
+  },
+  "seed_signal": {
+    "discordant": 1,
+    "methods": {
+      "reversal": {
+        "equal": 0,
+        "higher": 0,
+        "lower": 1
+      },
+      "reversal_interpolate": {
+        "equal": 1,
+        "higher": 0,
+        "lower": 0
+      },
+      "reversal_metadata": {
+        "equal": 1,
+        "higher": 0,
+        "lower": 0
+      },
+      "reversal_neighbors": {
+        "equal": 0,
+        "higher": 0,
+        "lower": 1
+      },
+      "reversal_no_reuse": {
+        "equal": 0,
+        "higher": 0,
+        "lower": 1
+      },
+      "reversal_ridge": {
+        "equal": 0,
+        "higher": 0,
+        "lower": 1
+      },
+      "reversal_split": {
+        "equal": 0,
+        "higher": 0,
+        "lower": 1
+      },
+      "reversal_validation": {
+        "equal": 0,
+        "higher": 1,
+        "lower": 0
+      }
+    },
+    "seed_pairs": 64
+  },
+  "sustained_and_final": 0,
+  "switches": {
+    "early": {
+      "changed": 0,
+      "fixed_large_loss": 0,
+      "harmed": 0,
+      "improved": 0,
+      "introduced_large_loss": 0,
+      "picked_largest": 20,
+      "picked_overfit": 1,
+      "same_pair_as_primary": 4,
+      "same_pick_as_primary": 5,
+      "swapped_when_needed": 0
+    },
+    "exposure": {
+      "changed": 18,
+      "fixed_large_loss": 10,
+      "harmed": 5,
+      "improved": 13,
+      "introduced_large_loss": 3,
+      "picked_largest": 8,
+      "picked_overfit": 0,
+      "same_pair_as_primary": 20,
+      "same_pick_as_primary": 17,
+      "swapped_when_needed": 14
+    },
+    "fusion25_reversal": {
+      "changed": 7,
+      "fixed_large_loss": 1,
+      "harmed": 6,
+      "improved": 1,
+      "introduced_large_loss": 3,
+      "picked_largest": 23,
+      "picked_overfit": 1,
+      "same_pair_as_primary": 4,
+      "same_pick_as_primary": 4,
+      "swapped_when_needed": 4
+    },
+    "fusion50_reversal": {
+      "changed": 18,
+      "fixed_large_loss": 6,
+      "harmed": 7,
+      "improved": 11,
+      "introduced_large_loss": 4,
+      "picked_largest": 10,
+      "picked_overfit": 0,
+      "same_pair_as_primary": 9,
+      "same_pick_as_primary": 15,
+      "swapped_when_needed": 12
+    },
+    "fusion75_gap_ratio": {
+      "changed": 18,
+      "fixed_large_loss": 10,
+      "harmed": 7,
+      "improved": 11,
+      "introduced_large_loss": 6,
+      "picked_largest": 12,
+      "picked_overfit": 0,
+      "same_pair_as_primary": 16,
+      "same_pick_as_primary": 18,
+      "swapped_when_needed": 12
+    },
+    "fusion75_reversal": {
+      "changed": 25,
+      "fixed_large_loss": 10,
+      "harmed": 11,
+      "improved": 14,
+      "introduced_large_loss": 7,
+      "picked_largest": 6,
+      "picked_overfit": 0,
+      "same_pair_as_primary": 26,
+      "same_pick_as_primary": 26,
+      "swapped_when_needed": 15
+    },
+    "gap_ratio": {
+      "changed": 22,
+      "fixed_large_loss": 11,
+      "harmed": 10,
+      "improved": 12,
+      "introduced_large_loss": 6,
+      "picked_largest": 8,
+      "picked_overfit": 0,
+      "same_pair_as_primary": 18,
+      "same_pick_as_primary": 20,
+      "swapped_when_needed": 14
+    },
+    "gap_ridge_no_speed": {
+      "changed": 15,
+      "fixed_large_loss": 3,
+      "harmed": 5,
+      "improved": 10,
+      "introduced_large_loss": 3,
+      "picked_largest": 14,
+      "picked_overfit": 0,
+      "same_pair_as_primary": 16,
+      "same_pick_as_primary": 15,
+      "swapped_when_needed": 9
+    },
+    "llm": {
+      "changed": 9,
+      "fixed_large_loss": 1,
+      "harmed": 8,
+      "improved": 1,
+      "introduced_large_loss": 4,
+      "picked_largest": 25,
+      "picked_overfit": 1,
+      "same_pair_as_primary": 3,
+      "same_pick_as_primary": 3,
+      "swapped_when_needed": 4
+    },
+    "penalty15": {
+      "changed": 28,
+      "fixed_large_loss": 10,
+      "harmed": 14,
+      "improved": 14,
+      "introduced_large_loss": 9,
+      "picked_largest": 4,
+      "picked_overfit": 0,
+      "same_pair_as_primary": 28,
+      "same_pick_as_primary": 25,
+      "swapped_when_needed": 15
+    },
+    "penalty5": {
+      "changed": 27,
+      "fixed_large_loss": 10,
+      "harmed": 13,
+      "improved": 14,
+      "introduced_large_loss": 8,
+      "picked_largest": 4,
+      "picked_overfit": 0,
+      "same_pair_as_primary": 30,
+      "same_pick_as_primary": 28,
+      "swapped_when_needed": 15
+    },
+    "reversal": {
+      "changed": 27,
+      "fixed_large_loss": 10,
+      "harmed": 12,
+      "improved": 15,
+      "introduced_large_loss": 6,
+      "picked_largest": 4,
+      "picked_overfit": 0,
+      "same_pair_as_primary": 32,
+      "same_pick_as_primary": 32,
+      "swapped_when_needed": 15
+    },
+    "reversal_interpolate": {
+      "changed": 30,
+      "fixed_large_loss": 10,
+      "harmed": 17,
+      "improved": 13,
+      "introduced_large_loss": 11,
+      "picked_largest": 2,
+      "picked_overfit": 0,
+      "same_pair_as_primary": 25,
+      "same_pick_as_primary": 21,
+      "swapped_when_needed": 15
+    },
+    "reversal_metadata": {
+      "changed": 22,
+      "fixed_large_loss": 10,
+      "harmed": 10,
+      "improved": 12,
+      "introduced_large_loss": 7,
+      "picked_largest": 16,
+      "picked_overfit": 0,
+      "same_pair_as_primary": 20,
+      "same_pick_as_primary": 16,
+      "swapped_when_needed": 14
+    },
+    "reversal_neighbors": {
+      "changed": 24,
+      "fixed_large_loss": 10,
+      "harmed": 11,
+      "improved": 13,
+      "introduced_large_loss": 6,
+      "picked_largest": 4,
+      "picked_overfit": 0,
+      "same_pair_as_primary": 23,
+      "same_pick_as_primary": 21,
+      "swapped_when_needed": 15
+    },
+    "reversal_no_reuse": {
+      "changed": 22,
+      "fixed_large_loss": 11,
+      "harmed": 7,
+      "improved": 15,
+      "introduced_large_loss": 6,
+      "picked_largest": 10,
+      "picked_overfit": 0,
+      "same_pair_as_primary": 21,
+      "same_pick_as_primary": 16,
+      "swapped_when_needed": 13
+    },
+    "reversal_ridge": {
+      "changed": 23,
+      "fixed_large_loss": 11,
+      "harmed": 9,
+      "improved": 14,
+      "introduced_large_loss": 7,
+      "picked_largest": 8,
+      "picked_overfit": 0,
+      "same_pair_as_primary": 21,
+      "same_pick_as_primary": 21,
+      "swapped_when_needed": 13
+    },
+    "reversal_split": {
+      "changed": 18,
+      "fixed_large_loss": 6,
+      "harmed": 5,
+      "improved": 13,
+      "introduced_large_loss": 3,
+      "picked_largest": 12,
+      "picked_overfit": 0,
+      "same_pair_as_primary": 14,
+      "same_pick_as_primary": 13,
+      "swapped_when_needed": 11
+    },
+    "reversal_validation": {
+      "changed": 28,
+      "fixed_large_loss": 9,
+      "harmed": 16,
+      "improved": 12,
+      "introduced_large_loss": 12,
+      "picked_largest": 4,
+      "picked_overfit": 0,
+      "same_pair_as_primary": 29,
+      "same_pick_as_primary": 22,
+      "swapped_when_needed": 15
+    }
+  }
+}

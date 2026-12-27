@@ -1,0 +1,79 @@
+{
+  "archive_bytes": 1119687968,
+  "archive_sha256": "002dbacfeb3041758dae746c8a054d05093f62da75f69af38e5e3ab6078f4f55",
+  "contents": [
+    "data",
+    "runs"
+  ],
+  "file_count": 742,
+  "files_manifest": "reversal-2026-12-27.files.json",
+  "files_manifest_sha256": "2c438ab375ff6819d1a65e329a1d546a75775d186a33582872d5d4beceeec244",
+  "parts": [
+    {
+      "bytes": 100663296,
+      "name": "experiments.tar.zst.part-0000",
+      "sha256": "a6da9f14422dba4915a9770b387e1b17c94e67461fbff7c4bfb381fb05242654"
+    },
+    {
+      "bytes": 100663296,
+      "name": "experiments.tar.zst.part-0001",
+      "sha256": "7fb508d8c72fcb4e2c4158b46cfb06bcf2de23530f0570a040ce9c0037b0653c"
+    },
+    {
+      "bytes": 100663296,
+      "name": "experiments.tar.zst.part-0002",
+      "sha256": "b59b2de7ff2e397fef38787f56c974b151178ba22c0900269634f2785a3a6b3e"
+    },
+    {
+      "bytes": 100663296,
+      "name": "experiments.tar.zst.part-0003",
+      "sha256": "d69076a8783c5a8f67fdeb300195ef6032cab66888ec2792e6e82a8a386b14e6"
+    },
+    {
+      "bytes": 100663296,
+      "name": "experiments.tar.zst.part-0004",
+      "sha256": "fa16ff7661020f44f8e5981fe8c636d2fba914b859f84f64e8f17aeacc03fbd7"
+    },
+    {
+      "bytes": 100663296,
+      "name": "experiments.tar.zst.part-0005",
+      "sha256": "27c47c36516b186fdf3526f437a6e1ce467b91d99efbfdced099736c48c04e16"
+    },
+    {
+      "bytes": 100663296,
+      "name": "experiments.tar.zst.part-0006",
+      "sha256": "ede02cfa23f5e20268fe73684116c88c389fe5dca14daf0a16171a9c14fc373f"
+    },
+    {
+      "bytes": 100663296,
+      "name": "experiments.tar.zst.part-0007",
+      "sha256": "41f4d09e11f735fa2fe52967839e2aa59e5e7e160c25abc3dd533c2a3fc134eb"
+    },
+    {
+      "bytes": 100663296,
+      "name": "experiments.tar.zst.part-0008",
+      "sha256": "e7222c46cbe5cb5855830fd9dfe8f58f27f219da6a17ef4e42555a63f2fe8eb6"
+    },
+    {
+      "bytes": 100663296,
+      "name": "experiments.tar.zst.part-0009",
+      "sha256": "013304f5cc9e4decf4162dd7ef3e7ef6422cf00c3928317082684a9b97dcf625"
+    },
+    {
+      "bytes": 100663296,
+      "name": "experiments.tar.zst.part-0010",
+      "sha256": "747e7fc3854cc3c3d626c963f5c1c6efdf0c49042ed1dfe6e9b7efc53b1fb3f7"
+    },
+    {
+      "bytes": 12391712,
+      "name": "experiments.tar.zst.part-0011",
+      "sha256": "3c31e02819bce4d0d84ad624c52ea36e48cf6bc7967e80d7fff3b14b18967a4a"
+    }
+  ],
+  "publication_status": "prepared; verify release before claiming it is uploaded",
+  "release_url": "https://github.com/g4nesh/td-model/releases/tag/reversal-2026-12-27",
+  "repository": "g4nesh/td-model",
+  "schema_version": 1,
+  "tag": "reversal-2026-12-27",
+  "uncompressed_bytes": 1311650942
+}

@@ -1,0 +1,236 @@
+{
+  "attempts": 88,
+  "audit_seconds": 2.8098977920017205,
+  "bound_collection_checkpoints": 176,
+  "bound_preflight_checkpoints": 3,
+  "collection_worker_elapsed_s": 3814.3259563939064,
+  "development_runs": 16,
+  "forecast_vectors": 1368,
+  "freshness": {
+    "identity": "Study-qualified run IDs; bare t-prefixed IDs can repeat across studies.",
+    "new_lrs": 6,
+    "new_seeds": 12,
+    "prior_plan_profile_rows": 278,
+    "prior_unique_lrs": [
+      0.0003,
+      0.00031,
+      0.000347,
+      0.00038,
+      0.000411,
+      0.00042,
+      0.00049,
+      0.000503,
+      0.00055,
+      0.000601,
+      0.00068,
+      0.000719,
+      0.00073,
+      0.000861,
+      0.0009,
+      0.00092,
+      0.001,
+      0.001031,
+      0.00112,
+      0.001233,
+      0.00135,
+      0.00142,
+      0.001477,
+      0.00158,
+      0.001769,
+      0.00202,
+      0.0021,
+      0.002119,
+      0.002537,
+      0.00265,
+      0.0027
+    ],
+    "prior_unique_seed_count": 106,
+    "rate_collisions": [],
+    "seed_collisions": [],
+    "source_sha256": {
+      "/Users/ganeshtalluri/Documents/ChatGPT/td-model/reports/meta-gru-2026-12-27/plan.json": "9cd11de7ccfe5a8a5a75298afb4672be9c8695ba9a01fb968b96fcc8406fbba0",
+      "/Users/ganeshtalluri/Documents/ChatGPT/td-model/runs/architecture-study-2026-12-26/calibration.json": "22d080e3f61660f5b5b144e665f9f359998647d35559cb3e34967d2913c600cf",
+      "/Users/ganeshtalluri/Documents/ChatGPT/td-model/runs/architecture-study-2026-12-26/plan.json": "9a0fa804f4c5d96dbb9150288766bfcaf7ca0b28eae2f4bbc8db63ae197a3008",
+      "/Users/ganeshtalluri/Documents/ChatGPT/td-model/runs/architecture-study-2026-12-26/profile.json": "bca8e8b946126e904f19d53653fb1319efa073e88f345cc6f2d933ea1388d7be",
+      "/Users/ganeshtalluri/Documents/ChatGPT/td-model/runs/architecture-transfer-2026-12-26/calibration.json": "335dab46845226955425dc8c89b0375f2e70b3be147bc2dba49cef9a1e368393",
+      "/Users/ganeshtalluri/Documents/ChatGPT/td-model/runs/architecture-transfer-2026-12-26/plan.json": "b09873519e9cb01fb1dd07a75dc439f17f83ee3ea9cbdbd8a24f1641dae09d7d",
+      "/Users/ganeshtalluri/Documents/ChatGPT/td-model/runs/architecture-transfer-2026-12-26/profile.json": "7b1cab15faae7b7f7c094acba868967861c146706ffbab0e75473068ccf7be4d",
+      "/Users/ganeshtalluri/Documents/ChatGPT/td-model/runs/transition-gru-2026-12-26/plan.json": "4365c5e9eec5ac4df8dd29ec98a756f16c8adc37cb0ef8ba166ee39eb1aaee28",
+      "/Users/ganeshtalluri/Documents/ChatGPT/td-model/runs/transition-gru-2026-12-26/profile0.json": "b566d0126db1a1f75cf6bfd06df34bdac83073e37522dfaf7958dbf4b32df19c",
+      "/Users/ganeshtalluri/Documents/ChatGPT/td-model/runs/transition-gru-2026-12-26/profile1.json": "5549664a2a26ee5a92350aa98c6d20622fba92d739d9f5f6fd3721b79c677d3e"
+    }
+  },
+  "hashed_bytes": 4092913603,
+  "hashed_files": 581,
+  "legacy_replay": {
+    "absolute_tolerance": 1e-12,
+    "maximum_absolute_error": 4.440892098500626e-16,
+    "runs": 96,
+    "vectors": 288
+  },
+  "limitations": [
+    "Preserved plan/lock copies are checked byte-for-byte; Git history and timestamps are not independently attested.",
+    "CUDA replay and measurement nonmutation are verified from receipts; this CPU audit hashes checkpoints without loading tensors.",
+    "Preflight environments are recorded, but collection rows omit physical device identity, so per-worker hardware placement is not verified.",
+    "Added predictors are refitted only on the 16 GRU donors. Replay uses the bound estimator implementation, not an independent estimator.",
+    "Scored tables and the separate GRU-based challenger selection are outside this artifact and prediction audit.",
+    "Same feature names preserve formulas; TCN core energy refers to convolution/norm blocks and does not itself establish state transfer.",
+    "Worker elapsed time includes logging and checkpoint I/O; four workers do not imply four physical GPUs."
+  ],
+  "methods": [
+    "frozen_20",
+    "hybrid_gated",
+    "hybrid_legacy",
+    "hybrid_loss",
+    "hybrid_primary",
+    "hybrid_primary_loss",
+    "hybrid_shape",
+    "hybrid_shrink",
+    "hybrid_slope",
+    "hybrid_state",
+    "legacy_offset",
+    "legacy_pca_offset",
+    "pca",
+    "persistence",
+    "prefix_power",
+    "recipe_1600",
+    "recipe_800",
+    "reference_decay",
+    "reference_offset"
+  ],
+  "model_locked_utc": "2026-12-27T01:16:40.521397+00:00",
+  "prediction_replay": {
+    "maximum_absolute_error": 1.7763568394002505e-15,
+    "maximum_fraction_of_tolerance": 4.535289457367089e-08,
+    "numeric_values": 21888
+  },
+  "preflight_elapsed_s": 38.59889788902365,
+  "preflight_environments": 1,
+  "preserved_lock_sha256": "703d7e06ea8b17be29180e591178584302d806d406960bee9093e2e3f175d5d9",
+  "preserved_plan_sha256": "43096c08b1ef65e5e7f51085735f45318d8febc2f96720c7a7e265efae69204c",
+  "profiles": [
+    {
+      "architecture": "gru",
+      "checkpoint_sha256": "7d7fec950636d88e5afc0b83f7e36cb72c3b10fae367c5d1e4107e008396288a",
+      "completed_utc": "2026-12-27T01:13:07.547158+00:00",
+      "directory": "/Users/ganeshtalluri/Documents/ChatGPT/td-model/runs/hybrid-transfer-2026-12-27",
+      "elapsed_s": 14.613975537999067,
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "parameters": 1894320,
+      "peak_allocated_cuda_bytes": 133031424,
+      "prefix_s": 2.151893570960965,
+      "state_s": 0.08259504800662398,
+      "suffix_s": 4.111583788995631,
+      "suffix_updates_per_second": 58.37166705500283,
+      "visible_devices": "0"
+    },
+    {
+      "architecture": "lstm",
+      "checkpoint_sha256": "adfcf814b7bc09499ccbf390c395a8c75a021e8607ecb0b4ce2d0160a651ef0c",
+      "completed_utc": "2026-12-27T01:13:21.187399+00:00",
+      "directory": "/Users/ganeshtalluri/Documents/ChatGPT/td-model/runs/hybrid-transfer-2026-12-27",
+      "elapsed_s": 13.583531272015534,
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "parameters": 1895040,
+      "peak_allocated_cuda_bytes": 128735232,
+      "prefix_s": 1.602308772969991,
+      "state_s": 0.08240578800905496,
+      "suffix_s": 4.001104700029828,
+      "suffix_updates_per_second": 59.98343407464714,
+      "visible_devices": "0"
+    },
+    {
+      "architecture": "tcn",
+      "checkpoint_sha256": "a8ce4191fc93d5f18fea782d869a5ce8f361466ad678bc550f46eb5651825450",
+      "completed_utc": "2026-12-27T01:13:31.600688+00:00",
+      "directory": "/Users/ganeshtalluri/Documents/ChatGPT/td-model/runs/hybrid-transfer-2026-12-27",
+      "elapsed_s": 10.401391079009045,
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "parameters": 1892160,
+      "peak_allocated_cuda_bytes": 111287808,
+      "prefix_s": 1.1169030609889887,
+      "state_s": 0.08754613995552063,
+      "suffix_s": 2.739366166992113,
+      "suffix_updates_per_second": 87.61150768811805,
+      "visible_devices": "0"
+    }
+  ],
+  "refit": {
+    "maximum_absolute_error": 6.682154829462661e-15,
+    "maximum_fraction_of_tolerance": 6.396501108003691e-07,
+    "numeric_values": 1378
+  },
+  "root": "/Users/ganeshtalluri/Documents/ChatGPT/td-model/runs/hybrid-transfer-2026-12-27",
+  "seals": 88,
+  "sources": [
+    "scripts/hybrid_preflight.py",
+    "scripts/hybrid_stage.sh",
+    "scripts/transition_recheck.py",
+    "scripts/transition_results.py",
+    "tdmodel/architecture_collect.py",
+    "tdmodel/architecture_models.py",
+    "tdmodel/branching.py",
+    "tdmodel/horizon_collect.py",
+    "tdmodel/horizon_metrics.py",
+    "tdmodel/hybrid_collect.py",
+    "tdmodel/hybrid_engine.py",
+    "tdmodel/hybrid_fit.py",
+    "tdmodel/hybrid_study.py",
+    "tdmodel/meta_methods.py",
+    "tdmodel/trajectory_collect.py",
+    "tdmodel/transition_fit.py",
+    "tdmodel/transition_state.py"
+  ],
+  "stages": {
+    "development": {
+      "architecture_elapsed_s": {
+        "gru": 701.124339264119
+      },
+      "completed_utc": "2026-12-27T01:16:39.681329+00:00",
+      "elapsed_sum_s": 701.124339264119,
+      "runs": 16,
+      "started_utc": "2026-12-27T01:13:44.087121+00:00",
+      "wall_span_s": 175.594208,
+      "worker_elapsed_s": {
+        "0": 175.22613820101833,
+        "1": 175.2948590000742,
+        "2": 175.58956959401257,
+        "3": 175.01377246901393
+      }
+    },
+    "targets": {
+      "architecture_elapsed_s": {
+        "gru": 1057.458932112204,
+        "lstm": 1072.5296669516247,
+        "tcn": 983.2130180659587
+      },
+      "completed_utc": "2026-12-27T01:30:03.187717+00:00",
+      "elapsed_sum_s": 3113.2016171297873,
+      "runs": 72,
+      "started_utc": "2026-12-27T01:17:03.581302+00:00",
+      "wall_span_s": 779.606415,
+      "worker_elapsed_s": {
+        "0": 775.9085081088706,
+        "1": 779.1266836799332,
+        "2": 778.5758427179535,
+        "3": 779.5905826230301
+      }
+    }
+  },
+  "status": "passed",
+  "target_architectures": [
+    "gru",
+    "lstm",
+    "tcn"
+  ],
+  "target_rate_groups": 6,
+  "target_runs": 72,
+  "tolerances": {
+    "absolute": 1e-08,
+    "relative": 1e-08
+  },
+  "warmup_equal_groups": {
+    "development": 8,
+    "targets": 36
+  }
+}

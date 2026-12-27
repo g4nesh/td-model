@@ -115,6 +115,7 @@ cp reports/hybrid-transfer-2026-12-27/{plan,lock,double-plan}.json "$out/"
 .venv/bin/python -m scripts.double_results "$root" "$long" "$out" "$scratch/double"
 cp "$scratch/double/double.json" "$out/"
 .venv/bin/python -m scripts.hybrid_one_reference "$root" "$long" "$out" "$scratch/one"
+.venv/bin/python -m scripts.hybrid_pca_audit "$root" "$long" "$out" "$scratch/pca"
 .venv/bin/python -m scripts.hybrid_figure "$out"
 ```
 
@@ -125,3 +126,4 @@ Keep the analyses separate.
 - Single-reference calibration takes the first seed at rate .001093 in every architecture and schedule. Compare on the 60 other 1,600-step runs and all 24 longer runs. Exclude the other seed at the reference rate too.
 - Two-rate calibration takes both seeds at the lowest and highest rate in each architecture and schedule. Compare on the 48 interior 1,600-step runs and all 24 longer runs. No paired comparisons across unequal evaluation subsets.
 - Both calibration tests are retrospective. They require target-architecture training. The full budget is six or 24 completed 1,600-step references across three architectures and two schedules. Reusing these runs for analysis adds no new GPU training. Any deployment cost analysis must count them.
+- A PCA sensitivity analysis designed after the first panel limits standardized loss inputs or state component scores to ±3, or sets one block to its training mean. These ablations leave the fitted coefficients unchanged.

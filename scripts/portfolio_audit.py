@@ -49,7 +49,10 @@ def verify(root, report, series):
         sources = pr.SOURCES
         fitted = dict(old=read(pr.FROZEN),new=pr.rp.fit())
     else:
-        from scripts import portfolio_transfer as module
+        if series == "E":
+            from scripts import portfolio_grid as module
+        else:
+            from scripts import portfolio_transfer as module
         sources = module.SOURCES
         fitted = module.fit()
     check((plan["panels"],plan["rows"])==module.design(series),"Design drift")

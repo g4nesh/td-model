@@ -51,7 +51,7 @@ def trials(plan, gate, curves):
             for name,order in gate["rankings"].items():
                 check(sorted(order[p])==sorted(ids),"Not a permutation")
                 methods[name] = outcome(ids,order[p][:k],curves,(1+k)/5)
-                if name in (*rp.STATIC,"three_case","reversal_metadata"):
+                if name in (*rp.STATIC,"three_case","reversal_metadata","grid_recipe","traj_recipe","traj_neighbors"):
                     methods["direct_"+name] = outcome(ids,order[p][:k],curves,k/4)
             methods["uniform"] = aggregate([outcome(ids,subset,curves,(1+k)/5)
                                            for subset in combinations(ids,k)])
@@ -72,11 +72,14 @@ def trials(plan, gate, curves):
 
 
 def comparison(details, k, name, base, field="regret"):
-    cells = sorted(set(p[:-1] for p in details))
+    def cell(p):
+        # E crosses both grids with the same matched seeds.
+        return "E"+str(int(p[1:3])//2) if p.startswith("E") else p[:-1]
+    cells = sorted(set(cell(p) for p in details))
     def delta(p):
         m = details[p]["budgets"][str(k)]
         return m[name][field]-m[base][field]
-    d = np.array([mean(delta(p) for p in details if p[:-1]==c) for c in cells])
+    d = np.array([mean(delta(p) for p in details if cell(p)==c) for c in cells])
     draws = np.random.default_rng(20261227).choice(d,size=(10000,len(cells))).mean(axis=1)
     return dict(method=name,baseline=base,finish=k,metric=field,difference=float(d.mean()),
                 cells=len(cells),interval=np.quantile(draws,[.025,.975]).tolist(),
@@ -120,6 +123,8 @@ def substitutions(plan,gate,curves):
             r = rows[ids[0]]
             def matched(q):
                 other = rows[plan["panels"][q][0]]
+                if {rows[i]["lr"] for i in ids} != {rows[i]["lr"] for i in plan["panels"][q]}:
+                    return False
                 return all(other[key]==r[key] for key in ("architecture","width","steps","train_bytes","schedule"))
             others = [q for q in plan["panels"] if matched(q) and q[-1]==p[-1] and q!=p]
             own = gate["rankings"][method][p]

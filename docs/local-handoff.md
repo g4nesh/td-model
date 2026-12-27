@@ -70,6 +70,14 @@ use the small JSON fits on main. For the full audit restore the prior snapshots
 and hybrid transfer supplement. The subsequent time-shift and adaptive
 diagnostics, including all of their predictions, are in the report folder.
 
+The [long-horizon supplement](https://github.com/g4nesh/td-model/releases/tag/sim-transfer-2026-12-27)
+contains 220 files and 2,949,194,618 raw bytes. All 28 parts were downloaded
+again and every member matched the Mac. See the [verification receipt](../catalog/artifact_snapshots/sim-transfer-2026-12-27.verified.json)
+and [results and replay instructions](../reports/sim-transfer-2026-12-27/README.md).
+The simulator example uses committed reports only. To replay the complete
+historical fitting audit, also restore the hybrid transfer supplement. Public
+Qwen3-14B weights are pinned in the report by revision and file hashes.
+
 Use `--skip-install` when the existing environment is already configured. No
 tokens are embedded in code or archive URLs.
 

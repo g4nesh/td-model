@@ -1,0 +1,73 @@
+{
+  "checkpoints": 52,
+  "clock_sha256": "9c0c70195256f84174d243c8e9e4de05aa09e6235fae3006c5fee979396d314b",
+  "created": "2026-12-27T03:26:32.828361+00:00",
+  "evaluator_sha256": "32f6455140a73c95467c331b9957dbaa235325755990233f721d2998a0068ecc",
+  "failed_attempts": 0,
+  "gate_sha256": "0f7785de6472a2e0ae21a31e3f88a51759a36cbca982ffe3a65569925c347fc9",
+  "manifest_sha256": "1cf1ace88832a06eb11ad6aab6da1434232527371740a4158b7353dcf891cb39",
+  "matched_warmups": 12,
+  "pod_bytes": 2948947615,
+  "pod_files": 217,
+  "preflights": [
+    {
+      "cuda": "12.9",
+      "device": "NVIDIA A100-SXM4-80GB",
+      "elapsed_s": 7.123626951128244,
+      "gpu": "0",
+      "parameters": 4675840,
+      "python": "3.12.3",
+      "torch": "2.8.0+cu129"
+    },
+    {
+      "cuda": "12.9",
+      "device": "NVIDIA A100-SXM4-80GB",
+      "elapsed_s": 15.705753336194903,
+      "gpu": "0",
+      "parameters": 4757120,
+      "python": "3.12.3",
+      "torch": "2.8.0+cu129"
+    },
+    {
+      "cuda": "12.9",
+      "device": "NVIDIA A100-SXM4-80GB",
+      "elapsed_s": 7.052074681967497,
+      "gpu": "1",
+      "parameters": 4675840,
+      "python": "3.12.3",
+      "torch": "2.8.0+cu129"
+    },
+    {
+      "cuda": "12.9",
+      "device": "NVIDIA A100-SXM4-80GB",
+      "elapsed_s": 15.534099054057151,
+      "gpu": "1",
+      "parameters": 4757120,
+      "python": "3.12.3",
+      "torch": "2.8.0+cu129"
+    }
+  ],
+  "scope": "File and receipt verification, historical re-fit, exact forecast replay and parsing of saved Qwen answers. No independent timestamp attestation or rerun of LLM generation.",
+  "status": "passed",
+  "targets": 24,
+  "timing": {
+    "bytes_per_update": 512,
+    "final": {
+      "end": "2026-12-27T03:25:57.428296+00:00",
+      "start": "2026-12-27T03:08:37.244304+00:00",
+      "wall_span_s": 1040.183992,
+      "worker_elapsed_sum_s": 7221.282803716138
+    },
+    "first_prefix_to_last_final_s": 1659.448863,
+    "note": "Two GPUs with concurrent workers. Summed worker time is not GPU time. Wall spans include measurement and checkpoint overhead.",
+    "prefix": {
+      "end": "2026-12-27T03:02:45.480053+00:00",
+      "start": "2026-12-27T02:58:17.979433+00:00",
+      "wall_span_s": 267.50062,
+      "worker_elapsed_sum_s": 1878.5472275032662
+    },
+    "qwen_max_order_elapsed_s": 82.12078299373388,
+    "total_updates": 230400
+  },
+  "weights_reverified": true
+}

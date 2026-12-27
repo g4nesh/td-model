@@ -148,3 +148,25 @@ class SimulationReplayTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_optional_followups_are_bound_and_labeled(tmp_path):
+    import json
+    from pathlib import Path
+    from scripts.simulation_replay import run
+    import pytest
+
+    report = Path("reports/sim-transfer-2026-12-27")
+    for name in ("recalibration.json","replay-data.json"):
+        (tmp_path/name).write_bytes((report/name).read_bytes())
+    other = tmp_path/"bad"
+    other.mkdir()
+    (other/"replay-data.json").write_bytes((report/"replay-data.json").read_bytes()+b" ")
+    (other/"recalibration.json").write_bytes((report/"recalibration.json").read_bytes())
+    with pytest.raises(ValueError,match="Different replay inputs"):
+        run(other,followups=True)
+    html = run(tmp_path,followups=True).read_text()
+    data = json.loads(html.split('<script id="data" type="application/json">')[1].split('</script>')[0])
+    assert '50/50 blend · post hoc' in html
+    assert 'post_blend_half' not in data['defaults']
+    assert data['metrics']['policies']['post_blend_half']['macro']['winner_recall']==.25

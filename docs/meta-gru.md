@@ -60,3 +60,7 @@ out=$(mktemp -d)
 .venv/bin/python -m scripts.verify_meta "$root" "$out"
 .venv/bin/python -m scripts.meta_results "$root" "$out" --stage report
 ```
+
+### Single-GPU launch
+
+When only one A100 is available on the designated instance, run the same two profile seeds with CUDA_VISIBLE_DEVICES=0 for each. Record the physical device count. Two successful profile receipts on this host describe two checks on one device. Use `bash scripts/meta_one_gpu.sh "$root" "$EXPECTED"` in place of the two-device launcher. All four workers share GPU 0. The collection module, model, observations and scoring remain unchanged.

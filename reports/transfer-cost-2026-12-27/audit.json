@@ -1,0 +1,414 @@
+{
+  "checkpoints": 66,
+  "elapsed_collection_s": 2033.392051,
+  "excluded": [],
+  "failed_training_runs": [],
+  "files_verified": 298,
+  "final_replays": 31,
+  "gate": "9e88bb3f784380a9e2c3a9299cc4dfd5bbb08473ab0036aef301b4b997d9be12",
+  "historical_replay": {
+    "interpretation": "Max prior endpoint error by schedule. Heuristic under shift, no coverage guarantee.",
+    "max_diff": 0.0,
+    "radius": {
+      "cosine": 0.08988546278213172,
+      "flat": 0.07245596031464796
+    },
+    "reproduced_points": 384
+  },
+  "manifest": "79be8ea12a42aa514f22f0dbf155a389f61fab0f4da3994b7fccb2bb38252e2a",
+  "primary": 24,
+  "qwen_env": {
+    "proposal": [
+      {
+        "gpu": "0",
+        "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+        "seconds": 13.37240765010938,
+        "torch": "2.8.0+cu129",
+        "transformers": "4.57.3",
+        "warmup": {
+          "code": "73608273578bcb134fd0880d55ca1936f25ccf4dbe2765e57d3aa8fe9cb3996f",
+          "created": "2026-12-27T05:30:11.792427+00:00",
+          "gpu_s": 0.5183272510766983,
+          "input_tokens": 21,
+          "model": "Qwen/Qwen3-14B",
+          "output_tokens": 1,
+          "query": {
+            "menu": {
+              "A": 1,
+              "B": 2
+            },
+            "prompt": "Choose a single letter from A or B."
+          },
+          "response": "A",
+          "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18"
+        }
+      },
+      {
+        "gpu": "1",
+        "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+        "seconds": 13.396667500957847,
+        "torch": "2.8.0+cu129",
+        "transformers": "4.57.3",
+        "warmup": {
+          "code": "73608273578bcb134fd0880d55ca1936f25ccf4dbe2765e57d3aa8fe9cb3996f",
+          "created": "2026-12-27T05:30:11.840754+00:00",
+          "gpu_s": 0.5202484522014856,
+          "input_tokens": 21,
+          "model": "Qwen/Qwen3-14B",
+          "output_tokens": 1,
+          "query": {
+            "menu": {
+              "A": 1,
+              "B": 2
+            },
+            "prompt": "Choose a single letter from A or B."
+          },
+          "response": "A",
+          "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18"
+        }
+      }
+    ],
+    "ranking": [
+      {
+        "gpu": "0",
+        "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+        "seconds": 13.265063351020217,
+        "torch": "2.8.0+cu129",
+        "transformers": "4.57.3",
+        "warmup": {
+          "code": "73608273578bcb134fd0880d55ca1936f25ccf4dbe2765e57d3aa8fe9cb3996f",
+          "created": "2026-12-27T05:37:39.893750+00:00",
+          "gpu_s": 0.4741686820052564,
+          "input_tokens": 21,
+          "model": "Qwen/Qwen3-14B",
+          "output_tokens": 1,
+          "query": {
+            "menu": {
+              "A": 1,
+              "B": 2
+            },
+            "prompt": "Choose a single letter from A or B."
+          },
+          "response": "A",
+          "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18"
+        }
+      },
+      {
+        "gpu": "1",
+        "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+        "seconds": 13.264774302951992,
+        "torch": "2.8.0+cu129",
+        "transformers": "4.57.3",
+        "warmup": {
+          "code": "73608273578bcb134fd0880d55ca1936f25ccf4dbe2765e57d3aa8fe9cb3996f",
+          "created": "2026-12-27T05:37:39.866874+00:00",
+          "gpu_s": 0.4701531110331416,
+          "input_tokens": 21,
+          "model": "Qwen/Qwen3-14B",
+          "output_tokens": 1,
+          "query": {
+            "menu": {
+              "A": 1,
+              "B": 2
+            },
+            "prompt": "Choose a single letter from A or B."
+          },
+          "response": "A",
+          "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18"
+        }
+      }
+    ]
+  },
+  "sources": {
+    "scripts/transfer_audit.py": "692be2ad6baaa29574a65b0de35295d87a077fc1b35530fb3bffb91e6d036238",
+    "scripts/transfer_quality.py": "7ae3b5b6d46b4e2cb38b381dd894a65a9069b3b845668c27ffb4a5fe9bd965c3",
+    "scripts/transfer_results.py": "b4bc2690cc54b0f03ee9e838592fa55b035c409261b6bbaa4e353f3e278d283d",
+    "tdmodel/transfer_cost.py": "80be7e65603ef25c05fa752f41419a9993df0679131a3978024e4a07c3ba8354"
+  },
+  "status": "passed",
+  "supplement": 7,
+  "training_tokens": 280166400,
+  "warmup_pairs": [
+    [
+      "A1",
+      "A2"
+    ],
+    [
+      "A3",
+      "A4"
+    ],
+    [
+      "A5",
+      "A6"
+    ],
+    [
+      "B1",
+      "B2"
+    ],
+    [
+      "B3",
+      "B4"
+    ],
+    [
+      "B5",
+      "B6"
+    ],
+    [
+      "C1",
+      "C2"
+    ],
+    [
+      "C3",
+      "C4"
+    ],
+    [
+      "C5",
+      "C6"
+    ],
+    [
+      "D1",
+      "D2"
+    ],
+    [
+      "D3",
+      "D4"
+    ],
+    [
+      "D5",
+      "D6"
+    ]
+  ],
+  "waves": {
+    "audit1": {
+      "codes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "completed": "2026-12-27T05:51:23.941988+00:00",
+      "created": "2026-12-27T05:45:18.395887+00:00",
+      "devices": 2,
+      "digest": "9e88bb3f784380a9e2c3a9299cc4dfd5bbb08473ab0036aef301b4b997d9be12",
+      "seconds": 365.546128786169,
+      "stage": "audit1",
+      "work": [
+        [
+          "A3"
+        ],
+        [
+          "A4"
+        ],
+        [
+          "B1"
+        ],
+        [
+          "B2"
+        ],
+        [
+          "C3"
+        ],
+        [
+          "C4"
+        ],
+        [
+          "D2"
+        ],
+        [
+          "D3"
+        ]
+      ]
+    },
+    "audit2": {
+      "codes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "completed": "2026-12-27T05:57:32.227813+00:00",
+      "created": "2026-12-27T05:51:23.950286+00:00",
+      "devices": 2,
+      "digest": "9e88bb3f784380a9e2c3a9299cc4dfd5bbb08473ab0036aef301b4b997d9be12",
+      "seconds": 368.27756849490106,
+      "stage": "audit2",
+      "work": [
+        [
+          "A5"
+        ],
+        [
+          "A6"
+        ],
+        [
+          "B3"
+        ],
+        [
+          "B4"
+        ],
+        [
+          "C5"
+        ],
+        [
+          "C6"
+        ],
+        [
+          "D4"
+        ],
+        [
+          "D5"
+        ]
+      ]
+    },
+    "live": {
+      "codes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "completed": "2026-12-27T05:45:18.378027+00:00",
+      "created": "2026-12-27T05:38:40.017679+00:00",
+      "devices": 2,
+      "digest": "9e88bb3f784380a9e2c3a9299cc4dfd5bbb08473ab0036aef301b4b997d9be12",
+      "seconds": 398.3603925020434,
+      "stage": "live",
+      "work": [
+        [
+          "A1"
+        ],
+        [
+          "A2"
+        ],
+        [
+          "B5"
+        ],
+        [
+          "B6"
+        ],
+        [
+          "C2"
+        ],
+        [
+          "C1"
+        ],
+        [
+          "D6"
+        ],
+        [
+          "D1"
+        ]
+      ]
+    },
+    "prefix": {
+      "codes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "completed": "2026-12-27T05:37:11.029742+00:00",
+      "created": "2026-12-27T05:32:05.416261+00:00",
+      "devices": 2,
+      "digest": "41ff636216821c417396bce58084f1cd8d88fea85efbfc486197b1b755aa599d",
+      "seconds": 305.6135251149535,
+      "stage": "prefix",
+      "work": [
+        [
+          "A1",
+          "A3",
+          "A5"
+        ],
+        [
+          "A2",
+          "A4",
+          "A6"
+        ],
+        [
+          "B1",
+          "B3",
+          "B5"
+        ],
+        [
+          "B2",
+          "B4",
+          "B6"
+        ],
+        [
+          "C1",
+          "C3",
+          "C5"
+        ],
+        [
+          "C2",
+          "C4",
+          "C6"
+        ],
+        [
+          "D1",
+          "D3",
+          "D5"
+        ],
+        [
+          "D2",
+          "D4",
+          "D6"
+        ]
+      ]
+    },
+    "proposal": {
+      "codes": {
+        "A7": 0,
+        "B7": 0,
+        "B8": 0,
+        "C7": 0,
+        "C8": 0,
+        "D7": 0,
+        "D8": 0
+      },
+      "completed": "2026-12-27T06:05:58.808312+00:00",
+      "created": "2026-12-27T05:57:44.651809+00:00",
+      "devices": 2,
+      "digest": "9e88bb3f784380a9e2c3a9299cc4dfd5bbb08473ab0036aef301b4b997d9be12",
+      "seconds": 494.156556814909,
+      "work": [
+        [
+          "A7"
+        ],
+        [
+          "B7"
+        ],
+        [
+          "B8"
+        ],
+        [
+          "C7"
+        ],
+        [
+          "C8"
+        ],
+        [
+          "D7"
+        ],
+        [
+          "D8"
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,3634 @@
+{
+  "baseline": "full",
+  "definitions": {
+    "aggregation": "Macro gives every disjoint panel equal weight; costs also have summed totals. Macro savings averages panel fractions; total savings compares summed costs. Undefined values are never silently dropped.",
+    "cost": "Caller-provided total costs per policy/panel, including completed finalists, screening and local LLM inference once. gpu_s is summed GPU-device seconds, not wall seconds. No extra token-based dollar charge is applied to local Qwen.",
+    "overflow": "Unrepresentable relative PPL excess is null and flagged; finite NLL quality remains available.",
+    "pareto": "A policy is dominated only if another is no worse on every listed dimension and strictly better on at least one. Exact ties remain on the frontier. Macro frontiers use mean regret and mean costs, not weighted tradeoff scores.",
+    "quality": "Every selected finalist is completed; deployment uses its minimum actual final NLL. First-list-item regret is a separate diagnostic. Exact tied winners all count.",
+    "random": "Exact uniform k-subset sampling without replacement, matched to that policy's finalist count in each panel. Expected PPL excess averages exp(regret)-1, not exp(expected regret)-1.",
+    "scope": "Descriptive evaluation of supplied complete outcomes and costs. Prospective ordering, hardware rate, measured billing and policy generalization are not verified here.",
+    "score": "Same weights as screening, normalized only within the proposal set. Token reference is one proposal.",
+    "tokens": "llm_tokens=input_tokens+output_tokens; combined_tokens=training_tokens+llm_tokens. Different tokenizers/workloads make combined token counts an accounting sum, not FLOP equivalents.",
+    "zero": "Normalization 0/0 is 0 with status both_zero; positive/0 or overflow is null. A positive-weight null component makes the score null; zero-weight components are ignored. Zero-vs-zero cost savings is 0, not 100%."
+  },
+  "dense_deployment": {
+    "bayes": {
+      "macro": {
+        "regret_nats": 0.015562498369574851,
+        "relative_ppl_excess": 0.015847046719115777,
+        "retained_winner": 0.25,
+        "selected_winner": 0.25
+      },
+      "per_panel": {
+        "A": {
+          "chosen": "A7",
+          "loss": 1.540778029905294,
+          "regret_nats": 0.0,
+          "relative_ppl_excess": 0.0,
+          "retained_winner": true,
+          "selected_winner": true
+        },
+        "B": {
+          "chosen": "B2",
+          "loss": 1.2331377708750622,
+          "regret_nats": 0.005411594506592232,
+          "relative_ppl_excess": 0.005426263633328635,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "C": {
+          "chosen": "C7",
+          "loss": 1.2344702636933973,
+          "regret_nats": 0.04572601000141585,
+          "relative_ppl_excess": 0.04678756233918227,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "D": {
+          "chosen": "D7",
+          "loss": 1.5327504400892453,
+          "regret_nats": 0.01111238897029132,
+          "relative_ppl_excess": 0.01117436090395221,
+          "retained_winner": false,
+          "selected_winner": false
+        }
+      }
+    },
+    "design_draw": {
+      "macro": {
+        "regret_nats": 0.017002332179623214,
+        "relative_ppl_excess": 0.017253721793330557,
+        "retained_winner": 0.25,
+        "selected_winner": 0.25
+      },
+      "per_panel": {
+        "A": {
+          "chosen": "A2",
+          "loss": 1.5711075795544183,
+          "regret_nats": 0.030329549649124266,
+          "relative_ppl_excess": 0.030794175844978983,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "B": {
+          "chosen": "B2",
+          "loss": 1.2331377708750622,
+          "regret_nats": 0.005411594506592232,
+          "relative_ppl_excess": 0.005426263633328635,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "C": {
+          "chosen": "C5",
+          "loss": 1.2210124382547578,
+          "regret_nats": 0.03226818456277636,
+          "relative_ppl_excess": 0.032794447695014606,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "D": {
+          "chosen": "D6",
+          "loss": 1.521638051118954,
+          "regret_nats": 0.0,
+          "relative_ppl_excess": 0.0,
+          "retained_winner": true,
+          "selected_winner": true
+        }
+      }
+    },
+    "design_qwen": {
+      "macro": {
+        "regret_nats": 0.008758584855375784,
+        "relative_ppl_excess": 0.008836816654854748,
+        "retained_winner": 0.5,
+        "selected_winner": 0.5
+      },
+      "per_panel": {
+        "A": {
+          "chosen": "A4",
+          "loss": 1.560345104112091,
+          "regret_nats": 0.01956707420679704,
+          "relative_ppl_excess": 0.01975976414408949,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "B": {
+          "chosen": "B4",
+          "loss": 1.22772617636847,
+          "regret_nats": 0.0,
+          "relative_ppl_excess": 0.0,
+          "retained_winner": true,
+          "selected_winner": true
+        },
+        "C": {
+          "chosen": "C4",
+          "loss": 1.1887442536919814,
+          "regret_nats": 0.0,
+          "relative_ppl_excess": 0.0,
+          "retained_winner": true,
+          "selected_winner": true
+        },
+        "D": {
+          "chosen": "D2",
+          "loss": 1.53710531633366,
+          "regret_nats": 0.015467265214706094,
+          "relative_ppl_excess": 0.015587502475329503,
+          "retained_winner": false,
+          "selected_winner": false
+        }
+      }
+    },
+    "full": {
+      "macro": {
+        "regret_nats": 0.0076698657942720905,
+        "relative_ppl_excess": 0.007733531262010425,
+        "retained_winner": 1.0,
+        "selected_winner": 0.5
+      },
+      "per_panel": {
+        "A": {
+          "chosen": "A4",
+          "loss": 1.560345104112091,
+          "regret_nats": 0.01956707420679704,
+          "relative_ppl_excess": 0.01975976414408949,
+          "retained_winner": true,
+          "selected_winner": false
+        },
+        "B": {
+          "chosen": "B4",
+          "loss": 1.22772617636847,
+          "regret_nats": 0.0,
+          "relative_ppl_excess": 0.0,
+          "retained_winner": true,
+          "selected_winner": true
+        },
+        "C": {
+          "chosen": "C4",
+          "loss": 1.1887442536919814,
+          "regret_nats": 0.0,
+          "relative_ppl_excess": 0.0,
+          "retained_winner": true,
+          "selected_winner": true
+        },
+        "D": {
+          "chosen": "D7",
+          "loss": 1.5327504400892453,
+          "regret_nats": 0.01111238897029132,
+          "relative_ppl_excess": 0.01117436090395221,
+          "retained_winner": true,
+          "selected_winner": false
+        }
+      }
+    },
+    "uniform": {
+      "macro": {
+        "regret_nats": 0.01923653663619085,
+        "relative_ppl_excess": 0.019562347701954027,
+        "retained_winner": 0.0,
+        "selected_winner": 0.0
+      },
+      "per_panel": {
+        "A": {
+          "chosen": "A4",
+          "loss": 1.560345104112091,
+          "regret_nats": 0.01956707420679704,
+          "relative_ppl_excess": 0.01975976414408949,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "B": {
+          "chosen": "B8",
+          "loss": 1.2293431532058003,
+          "regret_nats": 0.0016169768373304194,
+          "relative_ppl_excess": 0.0016182848492899895,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "C": {
+          "chosen": "C8",
+          "loss": 1.2343928106327338,
+          "regret_nats": 0.045648556940752316,
+          "relative_ppl_excess": 0.046706488578360565,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "D": {
+          "chosen": "D8",
+          "loss": 1.5317515896788376,
+          "regret_nats": 0.010113538559883617,
+          "relative_ppl_excess": 0.010164853236076063,
+          "retained_winner": false,
+          "selected_winner": false
+        }
+      }
+    }
+  },
+  "dollar_scenario": {
+    "dual_gpu_usd_per_hour": 4.39,
+    "formula": "gpu_s * 2.195 / 3600",
+    "hardware": "dual A100",
+    "illustrative": true,
+    "local_llm_token_charge_usd": 0.0,
+    "rate_verified_by_evaluator": false,
+    "usd_per_gpu_hour": 2.195
+  },
+  "normalization_references": {
+    "gpu_policy": "full",
+    "token_cost_only_reference": true,
+    "token_policy": "design_qwen (proposal only)"
+  },
+  "pareto": {
+    "macro": {
+      "quality_gpu": {
+        "dimensions": [
+          "best_regret_nats",
+          "gpu_s"
+        ],
+        "dominated_by": {
+          "bayes": [
+            "design_qwen",
+            "uniform"
+          ],
+          "design_draw": [
+            "design_qwen"
+          ],
+          "design_qwen": [],
+          "full": [],
+          "uniform": [
+            "design_qwen"
+          ]
+        },
+        "frontier": [
+          "design_qwen",
+          "full"
+        ]
+      },
+      "quality_gpu_llm_tokens": {
+        "dimensions": [
+          "best_regret_nats",
+          "gpu_s",
+          "llm_tokens"
+        ],
+        "dominated_by": {
+          "bayes": [
+            "uniform"
+          ],
+          "design_draw": [
+            "design_qwen"
+          ],
+          "design_qwen": [],
+          "full": [],
+          "uniform": []
+        },
+        "frontier": [
+          "design_qwen",
+          "full",
+          "uniform"
+        ]
+      }
+    },
+    "per_panel": {
+      "A": {
+        "quality_gpu": {
+          "dimensions": [
+            "best_regret_nats",
+            "gpu_s"
+          ],
+          "dominated_by": {
+            "bayes": [
+              "design_qwen",
+              "uniform"
+            ],
+            "design_draw": [],
+            "design_qwen": [
+              "uniform"
+            ],
+            "full": [
+              "design_qwen",
+              "uniform"
+            ],
+            "uniform": []
+          },
+          "frontier": [
+            "design_draw",
+            "uniform"
+          ]
+        },
+        "quality_gpu_llm_tokens": {
+          "dimensions": [
+            "best_regret_nats",
+            "gpu_s",
+            "llm_tokens"
+          ],
+          "dominated_by": {
+            "bayes": [
+              "uniform"
+            ],
+            "design_draw": [],
+            "design_qwen": [
+              "uniform"
+            ],
+            "full": [
+              "design_qwen",
+              "uniform"
+            ],
+            "uniform": []
+          },
+          "frontier": [
+            "design_draw",
+            "uniform"
+          ]
+        }
+      },
+      "B": {
+        "quality_gpu": {
+          "dimensions": [
+            "best_regret_nats",
+            "gpu_s"
+          ],
+          "dominated_by": {
+            "bayes": [
+              "design_draw",
+              "design_qwen"
+            ],
+            "design_draw": [
+              "design_qwen"
+            ],
+            "design_qwen": [],
+            "full": [
+              "design_qwen"
+            ],
+            "uniform": [
+              "design_qwen"
+            ]
+          },
+          "frontier": [
+            "design_qwen"
+          ]
+        },
+        "quality_gpu_llm_tokens": {
+          "dimensions": [
+            "best_regret_nats",
+            "gpu_s",
+            "llm_tokens"
+          ],
+          "dominated_by": {
+            "bayes": [],
+            "design_draw": [
+              "design_qwen"
+            ],
+            "design_qwen": [],
+            "full": [
+              "design_qwen"
+            ],
+            "uniform": []
+          },
+          "frontier": [
+            "bayes",
+            "design_qwen",
+            "uniform"
+          ]
+        }
+      },
+      "C": {
+        "quality_gpu": {
+          "dimensions": [
+            "best_regret_nats",
+            "gpu_s"
+          ],
+          "dominated_by": {
+            "bayes": [
+              "design_draw",
+              "design_qwen",
+              "uniform"
+            ],
+            "design_draw": [
+              "design_qwen"
+            ],
+            "design_qwen": [],
+            "full": [
+              "design_qwen"
+            ],
+            "uniform": [
+              "design_draw",
+              "design_qwen"
+            ]
+          },
+          "frontier": [
+            "design_qwen"
+          ]
+        },
+        "quality_gpu_llm_tokens": {
+          "dimensions": [
+            "best_regret_nats",
+            "gpu_s",
+            "llm_tokens"
+          ],
+          "dominated_by": {
+            "bayes": [
+              "uniform"
+            ],
+            "design_draw": [
+              "design_qwen"
+            ],
+            "design_qwen": [],
+            "full": [
+              "design_qwen"
+            ],
+            "uniform": []
+          },
+          "frontier": [
+            "design_qwen",
+            "uniform"
+          ]
+        }
+      },
+      "D": {
+        "quality_gpu": {
+          "dimensions": [
+            "best_regret_nats",
+            "gpu_s"
+          ],
+          "dominated_by": {
+            "bayes": [],
+            "design_draw": [],
+            "design_qwen": [],
+            "full": [
+              "bayes"
+            ],
+            "uniform": [
+              "bayes"
+            ]
+          },
+          "frontier": [
+            "bayes",
+            "design_draw",
+            "design_qwen"
+          ]
+        },
+        "quality_gpu_llm_tokens": {
+          "dimensions": [
+            "best_regret_nats",
+            "gpu_s",
+            "llm_tokens"
+          ],
+          "dominated_by": {
+            "bayes": [],
+            "design_draw": [],
+            "design_qwen": [],
+            "full": [
+              "bayes"
+            ],
+            "uniform": [
+              "bayes"
+            ]
+          },
+          "frontier": [
+            "bayes",
+            "design_draw",
+            "design_qwen"
+          ]
+        }
+      }
+    }
+  },
+  "policies": {
+    "bayes": {
+      "macro": {
+        "cost": {
+          "combined_tokens": 18022400.0,
+          "gpu_s": 260.2716316503649,
+          "illustrative_gpu_usd": 0.15869339763126414,
+          "input_tokens": 0.0,
+          "llm_tokens": 0.0,
+          "output_tokens": 0.0,
+          "training_tokens": 18022400.0,
+          "updates": 35200.0
+        },
+        "normalized_components": {
+          "gpu_s": 0.43834965527487707,
+          "llm_tokens": 0.0,
+          "regret": 0.5587668351303796
+        },
+        "quality": {
+          "best_regret_nats": 0.01801653951406479,
+          "best_relative_ppl_excess": 0.018354393209926104,
+          "top1_regret_nats": 0.01989886909723282,
+          "top1_relative_ppl_excess": 0.02025973838588042,
+          "top1_winner_hit": 0.25,
+          "winner_fraction": 0.25,
+          "winner_retention": 0.25
+        },
+        "random_same_k": {
+          "best_regret_nats": 0.013365242381890614,
+          "best_relative_ppl_excess": 0.013591221316254945,
+          "top1_regret_nats": 0.027206189557909967,
+          "top1_relative_ppl_excess": 0.027847147568768386,
+          "top1_winner_hit": 0.21250000000000002,
+          "winner_fraction": 0.42500000000000004,
+          "winner_retention": 0.42500000000000004
+        },
+        "savings_vs_full": {
+          "combined_tokens": 0.5750056494892277,
+          "gpu_s": 0.5616503447251229,
+          "illustrative_gpu_usd": 0.561650344725123,
+          "input_tokens": 1.0,
+          "llm_tokens": 1.0,
+          "output_tokens": 1.0,
+          "training_tokens": 0.575,
+          "updates": 0.575
+        },
+        "tradeoff_scores": {
+          "accuracy_first": {
+            "defined_panels": 4,
+            "total_panels": 4,
+            "value": 0.5127659163955353
+          },
+          "cost_first": {
+            "defined_panels": 4,
+            "total_panels": 4,
+            "value": 0.4306398437040401
+          },
+          "no_separate_token_weight": {
+            "defined_panels": 4,
+            "total_panels": 4,
+            "value": 0.5105999631881786
+          },
+          "primary": {
+            "defined_panels": 4,
+            "total_panels": 4,
+            "value": 0.4667649976606909
+          }
+        }
+      },
+      "per_panel": {
+        "A": {
+          "cost": {
+            "combined_tokens": 16384000,
+            "gpu_s": 236.28209616392425,
+            "illustrative_gpu_usd": 0.1440664447443927,
+            "input_tokens": 0,
+            "llm_tokens": 0,
+            "output_tokens": 0,
+            "training_tokens": 16384000,
+            "updates": 32000
+          },
+          "deployed_loss": 1.550780564546585,
+          "deployed_tied_ids": [
+            "A7"
+          ],
+          "k": 2,
+          "normalized_components": {
+            "gpu_s": {
+              "denominator": 445.633194774405,
+              "numerator": 236.28209616392425,
+              "status": "defined",
+              "value": 0.5302165523902196
+            },
+            "llm_tokens": {
+              "denominator": 545,
+              "numerator": 0,
+              "status": "defined",
+              "value": 0.0
+            },
+            "regret": {
+              "denominator": 0.026521019637584686,
+              "numerator": 0.015036046504974365,
+              "status": "defined",
+              "value": 0.5669482814177247
+            }
+          },
+          "oracle_loss": 1.5357445180416107,
+          "oracle_winner_ids": [
+            "A4"
+          ],
+          "ordered_finalists": [
+            "A7",
+            "A2"
+          ],
+          "panel_runs": 4,
+          "quality": {
+            "best_regret_nats": 0.015036046504974365,
+            "best_relative_ppl_excess": 0.015149656553353963,
+            "top1_regret_nats": 0.015036046504974365,
+            "top1_relative_ppl_excess": 0.015149656553353963,
+            "top1_winner_hit": 0.0,
+            "winner_fraction": 0.0,
+            "winner_retention": 0.0
+          },
+          "random_same_k": {
+            "best_regret_nats": 0.01098923881848653,
+            "best_relative_ppl_excess": 0.0111355832978055,
+            "k": 2,
+            "relative_ppl_overflow": false,
+            "top1_regret_nats": 0.026521019637584686,
+            "top1_relative_ppl_excess": 0.02709990267044358,
+            "top1_winner_hit": 0.25,
+            "unordered_subsets": 6,
+            "winner_fraction": 0.5,
+            "winner_retention": 0.5
+          },
+          "relative_ppl_overflow": false,
+          "savings_vs_full": {
+            "combined_tokens": {
+              "fraction": 0.5000083159017283,
+              "status": "defined"
+            },
+            "gpu_s": {
+              "fraction": 0.4697834476097804,
+              "status": "defined"
+            },
+            "illustrative_gpu_usd": {
+              "fraction": 0.4697834476097804,
+              "status": "defined"
+            },
+            "input_tokens": {
+              "fraction": 1.0,
+              "status": "defined"
+            },
+            "llm_tokens": {
+              "fraction": 1.0,
+              "status": "defined"
+            },
+            "output_tokens": {
+              "fraction": 1.0,
+              "status": "defined"
+            },
+            "training_tokens": {
+              "fraction": 0.5,
+              "status": "defined"
+            },
+            "updates": {
+              "fraction": 0.5,
+              "status": "defined"
+            }
+          },
+          "tradeoff_scores": {
+            "accuracy_first": {
+              "undefined_components": [],
+              "value": 0.5330911079927128
+            },
+            "cost_first": {
+              "undefined_components": [],
+              "value": 0.48821441585944914
+            },
+            "no_separate_token_weight": {
+              "undefined_components": [],
+              "value": 0.5522555898067226
+            },
+            "primary": {
+              "undefined_components": [],
+              "value": 0.4992339345677007
+            }
+          }
+        },
+        "B": {
+          "cost": {
+            "combined_tokens": 19660800,
+            "gpu_s": 270.80944615939825,
+            "illustrative_gpu_usd": 0.16511853731107753,
+            "input_tokens": 0,
+            "llm_tokens": 0,
+            "output_tokens": 0,
+            "training_tokens": 19660800,
+            "updates": 38400
+          },
+          "deployed_loss": 1.2204900681972504,
+          "deployed_tied_ids": [
+            "B2"
+          ],
+          "k": 2,
+          "normalized_components": {
+            "gpu_s": {
+              "denominator": 675.5732484825286,
+              "numerator": 270.80944615939825,
+              "status": "defined",
+              "value": 0.40085874739369853
+            },
+            "llm_tokens": {
+              "denominator": 548,
+              "numerator": 0,
+              "status": "defined",
+              "value": 0.0
+            },
+            "regret": {
+              "denominator": 0.021545469760894775,
+              "numerator": 0.008386015892028809,
+              "status": "defined",
+              "value": 0.38922409142591563
+            }
+          },
+          "oracle_loss": 1.2121040523052216,
+          "oracle_winner_ids": [
+            "B4"
+          ],
+          "ordered_finalists": [
+            "B7",
+            "B2"
+          ],
+          "panel_runs": 5,
+          "quality": {
+            "best_regret_nats": 0.008386015892028809,
+            "best_relative_ppl_excess": 0.008421277021175578,
+            "top1_regret_nats": 0.015915334224700928,
+            "top1_relative_ppl_excess": 0.016042657724992835,
+            "top1_winner_hit": 0.0,
+            "winner_fraction": 0.0,
+            "winner_retention": 0.0
+          },
+          "random_same_k": {
+            "best_regret_nats": 0.005491635203361512,
+            "best_relative_ppl_excess": 0.00551967562128429,
+            "k": 2,
+            "relative_ppl_overflow": false,
+            "top1_regret_nats": 0.021545469760894775,
+            "top1_relative_ppl_excess": 0.0221762634389977,
+            "top1_winner_hit": 0.2,
+            "unordered_subsets": 10,
+            "winner_fraction": 0.4,
+            "winner_retention": 0.4
+          },
+          "relative_ppl_overflow": false,
+          "savings_vs_full": {
+            "combined_tokens": {
+              "fraction": 0.6000044595856964,
+              "status": "defined"
+            },
+            "gpu_s": {
+              "fraction": 0.5991412526063015,
+              "status": "defined"
+            },
+            "illustrative_gpu_usd": {
+              "fraction": 0.5991412526063015,
+              "status": "defined"
+            },
+            "input_tokens": {
+              "fraction": 1.0,
+              "status": "defined"
+            },
+            "llm_tokens": {
+              "fraction": 1.0,
+              "status": "defined"
+            },
+            "output_tokens": {
+              "fraction": 1.0,
+              "status": "defined"
+            },
+            "training_tokens": {
+              "fraction": 0.6,
+              "status": "defined"
+            },
+            "updates": {
+              "fraction": 0.6,
+              "status": "defined"
+            }
+          },
+          "tradeoff_scores": {
+            "accuracy_first": {
+              "undefined_components": [],
+              "value": 0.37150808524978735
+            },
+            "cost_first": {
+              "undefined_components": [],
+              "value": 0.35728247586399375
+            },
+            "no_separate_token_weight": {
+              "undefined_components": [],
+              "value": 0.3938779538130288
+            },
+            "primary": {
+              "undefined_components": [],
+              "value": 0.3537920790736589
+            }
+          }
+        },
+        "C": {
+          "cost": {
+            "combined_tokens": 16384000,
+            "gpu_s": 249.6184439149556,
+            "illustrative_gpu_usd": 0.15219791233147986,
+            "input_tokens": 0,
+            "llm_tokens": 0,
+            "output_tokens": 0,
+            "training_tokens": 16384000,
+            "updates": 32000
+          },
+          "deployed_loss": 1.2166143357753754,
+          "deployed_tied_ids": [
+            "C7"
+          ],
+          "k": 2,
+          "normalized_components": {
+            "gpu_s": {
+              "denominator": 597.6494105567614,
+              "numerator": 249.6184439149556,
+              "status": "defined",
+              "value": 0.4176670126427712
+            },
+            "llm_tokens": {
+              "denominator": 550,
+              "numerator": 0,
+              "status": "defined",
+              "value": 0.0
+            },
+            "regret": {
+              "denominator": 0.038036036491394046,
+              "numerator": 0.04864409565925598,
+              "status": "defined",
+              "value": 1.2788949676778782
+            }
+          },
+          "oracle_loss": 1.1679702401161194,
+          "oracle_winner_ids": [
+            "C4"
+          ],
+          "ordered_finalists": [
+            "C7",
+            "C2"
+          ],
+          "panel_runs": 5,
+          "quality": {
+            "best_regret_nats": 0.04864409565925598,
+            "best_relative_ppl_excess": 0.04984663926517488,
+            "top1_regret_nats": 0.04864409565925598,
+            "top1_relative_ppl_excess": 0.04984663926517488,
+            "top1_winner_hit": 0.0,
+            "winner_fraction": 0.0,
+            "winner_retention": 0.0
+          },
+          "random_same_k": {
+            "best_regret_nats": 0.026667627692222595,
+            "best_relative_ppl_excess": 0.02727034513316576,
+            "k": 2,
+            "relative_ppl_overflow": false,
+            "top1_regret_nats": 0.038036036491394046,
+            "top1_relative_ppl_excess": 0.03896248709637595,
+            "top1_winner_hit": 0.2,
+            "unordered_subsets": 10,
+            "winner_fraction": 0.4,
+            "winner_retention": 0.4
+          },
+          "relative_ppl_overflow": false,
+          "savings_vs_full": {
+            "combined_tokens": {
+              "fraction": 0.6000053710216293,
+              "status": "defined"
+            },
+            "gpu_s": {
+              "fraction": 0.5823329873572288,
+              "status": "defined"
+            },
+            "illustrative_gpu_usd": {
+              "fraction": 0.5823329873572289,
+              "status": "defined"
+            },
+            "input_tokens": {
+              "fraction": 1.0,
+              "status": "defined"
+            },
+            "llm_tokens": {
+              "fraction": 1.0,
+              "status": "defined"
+            },
+            "output_tokens": {
+              "fraction": 1.0,
+              "status": "defined"
+            },
+            "training_tokens": {
+              "fraction": 0.6,
+              "status": "defined"
+            },
+            "updates": {
+              "fraction": 0.6,
+              "status": "defined"
+            }
+          },
+          "tradeoff_scores": {
+            "accuracy_first": {
+              "undefined_components": [],
+              "value": 1.0857660260387183
+            },
+            "cost_first": {
+              "undefined_components": [],
+              "value": 0.6342686978890262
+            },
+            "no_separate_token_weight": {
+              "undefined_components": [],
+              "value": 0.9344037856638354
+            },
+            "primary": {
+              "undefined_components": [],
+              "value": 0.8926370843995584
+            }
+          }
+        },
+        "D": {
+          "cost": {
+            "combined_tokens": 19660800,
+            "gpu_s": 284.37654036318145,
+            "illustrative_gpu_usd": 0.17339069613810645,
+            "input_tokens": 0,
+            "llm_tokens": 0,
+            "output_tokens": 0,
+            "training_tokens": 19660800,
+            "updates": 38400
+          },
+          "deployed_loss": 1.478405773639679,
+          "deployed_tied_ids": [
+            "D7"
+          ],
+          "k": 2,
+          "normalized_components": {
+            "gpu_s": {
+              "denominator": 702.7606743507154,
+              "numerator": 284.37654036318145,
+              "status": "defined",
+              "value": 0.40465630867281893
+            },
+            "llm_tokens": {
+              "denominator": 547,
+              "numerator": 0,
+              "status": "defined",
+              "value": 0.0
+            },
+            "regret": {
+              "denominator": 0.02272223234176636,
+              "numerator": 0.0,
+              "status": "defined",
+              "value": 0.0
+            }
+          },
+          "oracle_loss": 1.478405773639679,
+          "oracle_winner_ids": [
+            "D7"
+          ],
+          "ordered_finalists": [
+            "D7",
+            "D2"
+          ],
+          "panel_runs": 5,
+          "quality": {
+            "best_regret_nats": 0.0,
+            "best_relative_ppl_excess": 0.0,
+            "top1_regret_nats": 0.0,
+            "top1_relative_ppl_excess": 0.0,
+            "top1_winner_hit": 1.0,
+            "winner_fraction": 1.0,
+            "winner_retention": 1.0
+          },
+          "random_same_k": {
+            "best_regret_nats": 0.010312467813491821,
+            "best_relative_ppl_excess": 0.01043928121276423,
+            "k": 2,
+            "relative_ppl_overflow": false,
+            "top1_regret_nats": 0.022722232341766357,
+            "top1_relative_ppl_excess": 0.023149937069256308,
+            "top1_winner_hit": 0.2,
+            "unordered_subsets": 10,
+            "winner_fraction": 0.4,
+            "winner_retention": 0.4
+          },
+          "relative_ppl_overflow": false,
+          "savings_vs_full": {
+            "combined_tokens": {
+              "fraction": 0.6000044514478569,
+              "status": "defined"
+            },
+            "gpu_s": {
+              "fraction": 0.595343691327181,
+              "status": "defined"
+            },
+            "illustrative_gpu_usd": {
+              "fraction": 0.5953436913271811,
+              "status": "defined"
+            },
+            "input_tokens": {
+              "fraction": 1.0,
+              "status": "defined"
+            },
+            "llm_tokens": {
+              "fraction": 1.0,
+              "status": "defined"
+            },
+            "output_tokens": {
+              "fraction": 1.0,
+              "status": "defined"
+            },
+            "training_tokens": {
+              "fraction": 0.6,
+              "status": "defined"
+            },
+            "updates": {
+              "fraction": 0.6,
+              "status": "defined"
+            }
+          },
+          "tradeoff_scores": {
+            "accuracy_first": {
+              "undefined_components": [],
+              "value": 0.06069844630092284
+            },
+            "cost_first": {
+              "undefined_components": [],
+              "value": 0.24279378520369135
+            },
+            "no_separate_token_weight": {
+              "undefined_components": [],
+              "value": 0.16186252346912758
+            },
+            "primary": {
+              "undefined_components": [],
+              "value": 0.12139689260184568
+            }
+          }
+        }
+      },
+      "total_savings_vs_full": {
+        "combined_tokens": {
+          "fraction": 0.5809577154401692,
+          "status": "defined"
+        },
+        "gpu_s": {
+          "fraction": 0.5700861327575242,
+          "status": "defined"
+        },
+        "illustrative_gpu_usd": {
+          "fraction": 0.5700861327575242,
+          "status": "defined"
+        },
+        "input_tokens": {
+          "fraction": 1.0,
+          "status": "defined"
+        },
+        "llm_tokens": {
+          "fraction": 1.0,
+          "status": "defined"
+        },
+        "output_tokens": {
+          "fraction": 1.0,
+          "status": "defined"
+        },
+        "training_tokens": {
+          "fraction": 0.5809523809523809,
+          "status": "defined"
+        },
+        "updates": {
+          "fraction": 0.5809523809523809,
+          "status": "defined"
+        }
+      },
+      "totals": {
+        "combined_tokens": 72089600,
+        "gpu_s": 1041.0865266014596,
+        "illustrative_gpu_usd": 0.6347735905250566,
+        "input_tokens": 0,
+        "llm_tokens": 0,
+        "output_tokens": 0,
+        "training_tokens": 72089600,
+        "updates": 140800
+      }
+    },
+    "design_draw": {
+      "macro": {
+        "cost": {
+          "combined_tokens": 18022947.5,
+          "gpu_s": 242.08612527525918,
+          "illustrative_gpu_usd": 0.1476052902719983,
+          "input_tokens": 546.5,
+          "llm_tokens": 547.5,
+          "output_tokens": 1.0,
+          "training_tokens": 18022400.0,
+          "updates": 35200.0
+        },
+        "normalized_components": {
+          "gpu_s": 0.40701087007330916,
+          "llm_tokens": 1.0,
+          "regret": 1.0260716121273568
+        },
+        "quality": {
+          "best_regret_nats": 0.02882344275712967,
+          "best_relative_ppl_excess": 0.029329105931832744,
+          "top1_regret_nats": 0.05056136101484299,
+          "top1_relative_ppl_excess": 0.05202423211032818,
+          "top1_winner_hit": 0.0,
+          "winner_fraction": 0.0,
+          "winner_retention": 0.0
+        },
+        "random_same_k": {
+          "best_regret_nats": 0.013365242381890614,
+          "best_relative_ppl_excess": 0.013591221316254945,
+          "top1_regret_nats": 0.027206189557909967,
+          "top1_relative_ppl_excess": 0.027847147568768386,
+          "top1_winner_hit": 0.21250000000000002,
+          "winner_fraction": 0.42500000000000004,
+          "winner_retention": 0.42500000000000004
+        },
+        "savings_vs_full": {
+          "combined_tokens": 0.5749925652538745,
+          "gpu_s": 0.5929891299266908,
+          "illustrative_gpu_usd": 0.5929891299266908,
+          "input_tokens": 0.0,
+          "llm_tokens": 0.0,
+          "output_tokens": 0.0,
+          "training_tokens": 0.575,
+          "updates": 0.575
+        },
+        "tradeoff_scores": {
+          "accuracy_first": {
+            "defined_panels": 4,
+            "total_panels": 4,
+            "value": 0.9319089202128817
+          },
+          "cost_first": {
+            "defined_panels": 4,
+            "total_panels": 4,
+            "value": 0.6520280056821925
+          },
+          "no_separate_token_weight": {
+            "defined_panels": 4,
+            "total_panels": 4,
+            "value": 0.7784473153057376
+          },
+          "primary": {
+            "defined_panels": 4,
+            "total_panels": 4,
+            "value": 0.8377462282984067
+          }
+        }
+      },
+      "per_panel": {
+        "A": {
+          "cost": {
+            "combined_tokens": 16384545,
+            "gpu_s": 217.57636711123348,
+            "illustrative_gpu_usd": 0.1326611460580993,
+            "input_tokens": 544,
+            "llm_tokens": 545,
+            "output_tokens": 1,
+            "training_tokens": 16384000,
+            "updates": 32000
+          },
+          "deployed_loss": 1.5716078579425812,
+          "deployed_tied_ids": [
+            "A2"
+          ],
+          "k": 2,
+          "normalized_components": {
+            "gpu_s": {
+              "denominator": 445.633194774405,
+              "numerator": 217.57636711123348,
+              "status": "defined",
+              "value": 0.48824093371540284
+            },
+            "llm_tokens": {
+              "denominator": 545,
+              "numerator": 545,
+              "status": "defined",
+              "value": 1.0
+            },
+            "regret": {
+              "denominator": 0.026521019637584686,
+              "numerator": 0.03586333990097046,
+              "status": "defined",
+              "value": 1.3522609760503383
+            }
+          },
+          "oracle_loss": 1.5357445180416107,
+          "oracle_winner_ids": [
+            "A4"
+          ],
+          "ordered_finalists": [
+            "A5",
+            "A2"
+          ],
+          "panel_runs": 4,
+          "quality": {
+            "best_regret_nats": 0.03586333990097046,
+            "best_relative_ppl_excess": 0.03651418668012508,
+            "top1_regret_nats": 0.05518469214439392,
+            "top1_relative_ppl_excess": 0.05673576744829528,
+            "top1_winner_hit": 0.0,
+            "winner_fraction": 0.0,
+            "winner_retention": 0.0
+          },
+          "random_same_k": {
+            "best_regret_nats": 0.01098923881848653,
+            "best_relative_ppl_excess": 0.0111355832978055,
+            "k": 2,
+            "relative_ppl_overflow": false,
+            "top1_regret_nats": 0.026521019637584686,
+            "top1_relative_ppl_excess": 0.02709990267044358,
+            "top1_winner_hit": 0.25,
+            "unordered_subsets": 6,
+            "winner_fraction": 0.5,
+            "winner_retention": 0.5
+          },
+          "relative_ppl_overflow": false,
+          "savings_vs_full": {
+            "combined_tokens": {
+              "fraction": 0.49999168409827166,
+              "status": "defined"
+            },
+            "gpu_s": {
+              "fraction": 0.5117590662845972,
+              "status": "defined"
+            },
+            "illustrative_gpu_usd": {
+              "fraction": 0.5117590662845972,
+              "status": "defined"
+            },
+            "input_tokens": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "llm_tokens": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "output_tokens": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "training_tokens": {
+              "fraction": 0.5,
+              "status": "defined"
+            },
+            "updates": {
+              "fraction": 0.5,
+              "status": "defined"
+            }
+          },
+          "tradeoff_scores": {
+            "accuracy_first": {
+              "undefined_components": [],
+              "value": 1.2050449208975813
+            },
+            "cost_first": {
+              "undefined_components": [],
+              "value": 0.7986228530443432
+            },
+            "no_separate_token_weight": {
+              "undefined_components": [],
+              "value": 1.006652959116364
+            },
+            "primary": {
+              "undefined_components": [],
+              "value": 1.0578288657448238
+            }
+          }
+        },
+        "B": {
+          "cost": {
+            "combined_tokens": 19661348,
+            "gpu_s": 258.8495836196879,
+            "illustrative_gpu_usd": 0.15782634334589304,
+            "input_tokens": 547,
+            "llm_tokens": 548,
+            "output_tokens": 1,
+            "training_tokens": 19660800,
+            "updates": 38400
+          },
+          "deployed_loss": 1.2204900681972504,
+          "deployed_tied_ids": [
+            "B2"
+          ],
+          "k": 2,
+          "normalized_components": {
+            "gpu_s": {
+              "denominator": 675.5732484825286,
+              "numerator": 258.8495836196879,
+              "status": "defined",
+              "value": 0.3831554671549168
+            },
+            "llm_tokens": {
+              "denominator": 548,
+              "numerator": 548,
+              "status": "defined",
+              "value": 1.0
+            },
+            "regret": {
+              "denominator": 0.021545469760894775,
+              "numerator": 0.008386015892028809,
+              "status": "defined",
+              "value": 0.38922409142591563
+            }
+          },
+          "oracle_loss": 1.2121040523052216,
+          "oracle_winner_ids": [
+            "B4"
+          ],
+          "ordered_finalists": [
+            "B5",
+            "B2"
+          ],
+          "panel_runs": 5,
+          "quality": {
+            "best_regret_nats": 0.008386015892028809,
+            "best_relative_ppl_excess": 0.008421277021175578,
+            "top1_regret_nats": 0.07601633667945862,
+            "top1_relative_ppl_excess": 0.07898020096698712,
+            "top1_winner_hit": 0.0,
+            "winner_fraction": 0.0,
+            "winner_retention": 0.0
+          },
+          "random_same_k": {
+            "best_regret_nats": 0.005491635203361512,
+            "best_relative_ppl_excess": 0.00551967562128429,
+            "k": 2,
+            "relative_ppl_overflow": false,
+            "top1_regret_nats": 0.021545469760894775,
+            "top1_relative_ppl_excess": 0.0221762634389977,
+            "top1_winner_hit": 0.2,
+            "unordered_subsets": 10,
+            "winner_fraction": 0.4,
+            "winner_retention": 0.4
+          },
+          "relative_ppl_overflow": false,
+          "savings_vs_full": {
+            "combined_tokens": {
+              "fraction": 0.5999933106214554,
+              "status": "defined"
+            },
+            "gpu_s": {
+              "fraction": 0.6168445328450832,
+              "status": "defined"
+            },
+            "illustrative_gpu_usd": {
+              "fraction": 0.6168445328450832,
+              "status": "defined"
+            },
+            "input_tokens": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "llm_tokens": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "output_tokens": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "training_tokens": {
+              "fraction": 0.6,
+              "status": "defined"
+            },
+            "updates": {
+              "fraction": 0.6,
+              "status": "defined"
+            }
+          },
+          "tradeoff_scores": {
+            "accuracy_first": {
+              "undefined_components": [],
+              "value": 0.41885259321397006
+            },
+            "cost_first": {
+              "undefined_components": [],
+              "value": 0.44666050772072474
+            },
+            "no_separate_token_weight": {
+              "undefined_components": [],
+              "value": 0.38679664171751604
+            },
+            "primary": {
+              "undefined_components": [],
+              "value": 0.4484810950020244
+            }
+          }
+        },
+        "C": {
+          "cost": {
+            "combined_tokens": 16384550,
+            "gpu_s": 226.43004992469383,
+            "illustrative_gpu_usd": 0.13805943321797304,
+            "input_tokens": 549,
+            "llm_tokens": 550,
+            "output_tokens": 1,
+            "training_tokens": 16384000,
+            "updates": 32000
+          },
+          "deployed_loss": 1.2110793590545654,
+          "deployed_tied_ids": [
+            "C5"
+          ],
+          "k": 2,
+          "normalized_components": {
+            "gpu_s": {
+              "denominator": 597.6494105567614,
+              "numerator": 226.43004992469383,
+              "status": "defined",
+              "value": 0.3788676871842891
+            },
+            "llm_tokens": {
+              "denominator": 550,
+              "numerator": 550,
+              "status": "defined",
+              "value": 1.0
+            },
+            "regret": {
+              "denominator": 0.038036036491394046,
+              "numerator": 0.043109118938446045,
+              "status": "defined",
+              "value": 1.133375685665877
+            }
+          },
+          "oracle_loss": 1.1679702401161194,
+          "oracle_winner_ids": [
+            "C4"
+          ],
+          "ordered_finalists": [
+            "C5",
+            "C2"
+          ],
+          "panel_runs": 5,
+          "quality": {
+            "best_regret_nats": 0.043109118938446045,
+            "best_relative_ppl_excess": 0.04405181446078271,
+            "top1_regret_nats": 0.043109118938446045,
+            "top1_relative_ppl_excess": 0.04405181446078271,
+            "top1_winner_hit": 0.0,
+            "winner_fraction": 0.0,
+            "winner_retention": 0.0
+          },
+          "random_same_k": {
+            "best_regret_nats": 0.026667627692222595,
+            "best_relative_ppl_excess": 0.02727034513316576,
+            "k": 2,
+            "relative_ppl_overflow": false,
+            "top1_regret_nats": 0.038036036491394046,
+            "top1_relative_ppl_excess": 0.03896248709637595,
+            "top1_winner_hit": 0.2,
+            "unordered_subsets": 10,
+            "winner_fraction": 0.4,
+            "winner_retention": 0.4
+          },
+          "relative_ppl_overflow": false,
+          "savings_vs_full": {
+            "combined_tokens": {
+              "fraction": 0.599991943467556,
+              "status": "defined"
+            },
+            "gpu_s": {
+              "fraction": 0.6211323128157109,
+              "status": "defined"
+            },
+            "illustrative_gpu_usd": {
+              "fraction": 0.6211323128157109,
+              "status": "defined"
+            },
+            "input_tokens": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "llm_tokens": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "output_tokens": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "training_tokens": {
+              "fraction": 0.6,
+              "status": "defined"
+            },
+            "updates": {
+              "fraction": 0.6,
+              "status": "defined"
+            }
+          },
+          "tradeoff_scores": {
+            "accuracy_first": {
+              "undefined_components": [],
+              "value": 1.013530701610345
+            },
+            "cost_first": {
+              "undefined_components": [],
+              "value": 0.6673333180103366
+            },
+            "no_separate_token_weight": {
+              "undefined_components": [],
+              "value": 0.8315724862732419
+            },
+            "primary": {
+              "undefined_components": [],
+              "value": 0.893685717554813
+            }
+          }
+        },
+        "D": {
+          "cost": {
+            "combined_tokens": 19661347,
+            "gpu_s": 265.4885004454215,
+            "illustrative_gpu_usd": 0.16187423846602783,
+            "input_tokens": 546,
+            "llm_tokens": 547,
+            "output_tokens": 1,
+            "training_tokens": 19660800,
+            "updates": 38400
+          },
+          "deployed_loss": 1.5063410699367523,
+          "deployed_tied_ids": [
+            "D6"
+          ],
+          "k": 2,
+          "normalized_components": {
+            "gpu_s": {
+              "denominator": 702.7606743507154,
+              "numerator": 265.4885004454215,
+              "status": "defined",
+              "value": 0.37777939223862783
+            },
+            "llm_tokens": {
+              "denominator": 547,
+              "numerator": 547,
+              "status": "defined",
+              "value": 1.0
+            },
+            "regret": {
+              "denominator": 0.02272223234176636,
+              "numerator": 0.027935296297073364,
+              "status": "defined",
+              "value": 1.2294256953672957
+            }
+          },
+          "oracle_loss": 1.478405773639679,
+          "oracle_winner_ids": [
+            "D7"
+          ],
+          "ordered_finalists": [
+            "D6",
+            "D2"
+          ],
+          "panel_runs": 5,
+          "quality": {
+            "best_regret_nats": 0.027935296297073364,
+            "best_relative_ppl_excess": 0.028329145565247613,
+            "top1_regret_nats": 0.027935296297073364,
+            "top1_relative_ppl_excess": 0.028329145565247613,
+            "top1_winner_hit": 0.0,
+            "winner_fraction": 0.0,
+            "winner_retention": 0.0
+          },
+          "random_same_k": {
+            "best_regret_nats": 0.010312467813491821,
+            "best_relative_ppl_excess": 0.01043928121276423,
+            "k": 2,
+            "relative_ppl_overflow": false,
+            "top1_regret_nats": 0.022722232341766357,
+            "top1_relative_ppl_excess": 0.023149937069256308,
+            "top1_winner_hit": 0.2,
+            "unordered_subsets": 10,
+            "winner_fraction": 0.4,
+            "winner_retention": 0.4
+          },
+          "relative_ppl_overflow": false,
+          "savings_vs_full": {
+            "combined_tokens": {
+              "fraction": 0.5999933228282148,
+              "status": "defined"
+            },
+            "gpu_s": {
+              "fraction": 0.6222206077613721,
+              "status": "defined"
+            },
+            "illustrative_gpu_usd": {
+              "fraction": 0.6222206077613721,
+              "status": "defined"
+            },
+            "input_tokens": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "llm_tokens": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "output_tokens": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "training_tokens": {
+              "fraction": 0.6,
+              "status": "defined"
+            },
+            "updates": {
+              "fraction": 0.6,
+              "status": "defined"
+            }
+          },
+          "tradeoff_scores": {
+            "accuracy_first": {
+              "undefined_components": [],
+              "value": 1.0902074651296307
+            },
+            "cost_first": {
+              "undefined_components": [],
+              "value": 0.6954953439533654
+            },
+            "no_separate_token_weight": {
+              "undefined_components": [],
+              "value": 0.8887671741158285
+            },
+            "primary": {
+              "undefined_components": [],
+              "value": 0.9509892348919657
+            }
+          }
+        }
+      },
+      "total_savings_vs_full": {
+        "combined_tokens": {
+          "fraction": 0.5809449854124927,
+          "status": "defined"
+        },
+        "gpu_s": {
+          "fraction": 0.6001247555759608,
+          "status": "defined"
+        },
+        "illustrative_gpu_usd": {
+          "fraction": 0.6001247555759608,
+          "status": "defined"
+        },
+        "input_tokens": {
+          "fraction": 0.0,
+          "status": "defined"
+        },
+        "llm_tokens": {
+          "fraction": 0.0,
+          "status": "defined"
+        },
+        "output_tokens": {
+          "fraction": 0.0,
+          "status": "defined"
+        },
+        "training_tokens": {
+          "fraction": 0.5809523809523809,
+          "status": "defined"
+        },
+        "updates": {
+          "fraction": 0.5809523809523809,
+          "status": "defined"
+        }
+      },
+      "totals": {
+        "combined_tokens": 72091790,
+        "gpu_s": 968.3445011010367,
+        "illustrative_gpu_usd": 0.5904211610879933,
+        "input_tokens": 2186,
+        "llm_tokens": 2190,
+        "output_tokens": 4,
+        "training_tokens": 72089600,
+        "updates": 140800
+      }
+    },
+    "design_qwen": {
+      "macro": {
+        "cost": {
+          "combined_tokens": 18022947.5,
+          "gpu_s": 238.75996497972955,
+          "illustrative_gpu_usd": 0.14557725642514063,
+          "input_tokens": 546.5,
+          "llm_tokens": 547.5,
+          "output_tokens": 1.0,
+          "training_tokens": 18022400.0,
+          "updates": 35200.0
+        },
+        "normalized_components": {
+          "gpu_s": 0.4025797522529437,
+          "llm_tokens": 1.0,
+          "regret": 0.3191617451322846
+        },
+        "quality": {
+          "best_regret_nats": 0.00725206732749939,
+          "best_relative_ppl_excess": 0.007358276785354634,
+          "top1_regret_nats": 0.012646414339542389,
+          "top1_relative_ppl_excess": 0.012971740338593137,
+          "top1_winner_hit": 0.75,
+          "winner_fraction": 0.75,
+          "winner_retention": 0.75
+        },
+        "random_same_k": {
+          "best_regret_nats": 0.013365242381890614,
+          "best_relative_ppl_excess": 0.013591221316254945,
+          "top1_regret_nats": 0.027206189557909967,
+          "top1_relative_ppl_excess": 0.027847147568768386,
+          "top1_winner_hit": 0.21250000000000002,
+          "winner_fraction": 0.42500000000000004,
+          "winner_retention": 0.42500000000000004
+        },
+        "savings_vs_full": {
+          "combined_tokens": 0.5749925652538745,
+          "gpu_s": 0.5974202477470564,
+          "illustrative_gpu_usd": 0.5974202477470564,
+          "input_tokens": 0.0,
+          "llm_tokens": 0.0,
+          "output_tokens": 0.0,
+          "training_tokens": 0.575,
+          "updates": 0.575
+        },
+        "tradeoff_scores": {
+          "accuracy_first": {
+            "defined_panels": 4,
+            "total_panels": 4,
+            "value": 0.36571635894376925
+          },
+          "cost_first": {
+            "defined_panels": 4,
+            "total_panels": 4,
+            "value": 0.43729637489145157
+          },
+          "no_separate_token_weight": {
+            "defined_panels": 4,
+            "total_panels": 4,
+            "value": 0.35252894798054824
+          },
+          "primary": {
+            "defined_panels": 4,
+            "total_panels": 4,
+            "value": 0.4122709727552539
+          }
+        }
+      },
+      "per_panel": {
+        "A": {
+          "cost": {
+            "combined_tokens": 16384545,
+            "gpu_s": 219.4813483745331,
+            "illustrative_gpu_usd": 0.13382265546725003,
+            "input_tokens": 544,
+            "llm_tokens": 545,
+            "output_tokens": 1,
+            "training_tokens": 16384000,
+            "updates": 32000
+          },
+          "deployed_loss": 1.5357445180416107,
+          "deployed_tied_ids": [
+            "A4"
+          ],
+          "k": 2,
+          "normalized_components": {
+            "gpu_s": {
+              "denominator": 445.633194774405,
+              "numerator": 219.4813483745331,
+              "status": "defined",
+              "value": 0.49251570786965765
+            },
+            "llm_tokens": {
+              "denominator": 545,
+              "numerator": 545,
+              "status": "defined",
+              "value": 1.0
+            },
+            "regret": {
+              "denominator": 0.026521019637584686,
+              "numerator": 0.0,
+              "status": "defined",
+              "value": 0.0
+            }
+          },
+          "oracle_loss": 1.5357445180416107,
+          "oracle_winner_ids": [
+            "A4"
+          ],
+          "ordered_finalists": [
+            "A4",
+            "A2"
+          ],
+          "panel_runs": 4,
+          "quality": {
+            "best_regret_nats": 0.0,
+            "best_relative_ppl_excess": 0.0,
+            "top1_regret_nats": 0.0,
+            "top1_relative_ppl_excess": 0.0,
+            "top1_winner_hit": 1.0,
+            "winner_fraction": 1.0,
+            "winner_retention": 1.0
+          },
+          "random_same_k": {
+            "best_regret_nats": 0.01098923881848653,
+            "best_relative_ppl_excess": 0.0111355832978055,
+            "k": 2,
+            "relative_ppl_overflow": false,
+            "top1_regret_nats": 0.026521019637584686,
+            "top1_relative_ppl_excess": 0.02709990267044358,
+            "top1_winner_hit": 0.25,
+            "unordered_subsets": 6,
+            "winner_fraction": 0.5,
+            "winner_retention": 0.5
+          },
+          "relative_ppl_overflow": false,
+          "savings_vs_full": {
+            "combined_tokens": {
+              "fraction": 0.49999168409827166,
+              "status": "defined"
+            },
+            "gpu_s": {
+              "fraction": 0.5074842921303424,
+              "status": "defined"
+            },
+            "illustrative_gpu_usd": {
+              "fraction": 0.5074842921303424,
+              "status": "defined"
+            },
+            "input_tokens": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "llm_tokens": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "output_tokens": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "training_tokens": {
+              "fraction": 0.5,
+              "status": "defined"
+            },
+            "updates": {
+              "fraction": 0.5,
+              "status": "defined"
+            }
+          },
+          "tradeoff_scores": {
+            "accuracy_first": {
+              "undefined_components": [],
+              "value": 0.12387735618044865
+            },
+            "cost_first": {
+              "undefined_components": [],
+              "value": 0.3955094247217946
+            },
+            "no_separate_token_weight": {
+              "undefined_components": [],
+              "value": 0.19700628314786306
+            },
+            "primary": {
+              "undefined_components": [],
+              "value": 0.2477547123608973
+            }
+          }
+        },
+        "B": {
+          "cost": {
+            "combined_tokens": 19661348,
+            "gpu_s": 252.7014134848356,
+            "illustrative_gpu_usd": 0.1540776673886706,
+            "input_tokens": 547,
+            "llm_tokens": 548,
+            "output_tokens": 1,
+            "training_tokens": 19660800,
+            "updates": 38400
+          },
+          "deployed_loss": 1.2121040523052216,
+          "deployed_tied_ids": [
+            "B4"
+          ],
+          "k": 2,
+          "normalized_components": {
+            "gpu_s": {
+              "denominator": 675.5732484825286,
+              "numerator": 252.7014134848356,
+              "status": "defined",
+              "value": 0.37405479576412043
+            },
+            "llm_tokens": {
+              "denominator": 548,
+              "numerator": 548,
+              "status": "defined",
+              "value": 1.0
+            },
+            "regret": {
+              "denominator": 0.021545469760894775,
+              "numerator": 0.0,
+              "status": "defined",
+              "value": 0.0
+            }
+          },
+          "oracle_loss": 1.2121040523052216,
+          "oracle_winner_ids": [
+            "B4"
+          ],
+          "ordered_finalists": [
+            "B4",
+            "B2"
+          ],
+          "panel_runs": 5,
+          "quality": {
+            "best_regret_nats": 0.0,
+            "best_relative_ppl_excess": 0.0,
+            "top1_regret_nats": 0.0,
+            "top1_relative_ppl_excess": 0.0,
+            "top1_winner_hit": 1.0,
+            "winner_fraction": 1.0,
+            "winner_retention": 1.0
+          },
+          "random_same_k": {
+            "best_regret_nats": 0.005491635203361512,
+            "best_relative_ppl_excess": 0.00551967562128429,
+            "k": 2,
+            "relative_ppl_overflow": false,
+            "top1_regret_nats": 0.021545469760894775,
+            "top1_relative_ppl_excess": 0.0221762634389977,
+            "top1_winner_hit": 0.2,
+            "unordered_subsets": 10,
+            "winner_fraction": 0.4,
+            "winner_retention": 0.4
+          },
+          "relative_ppl_overflow": false,
+          "savings_vs_full": {
+            "combined_tokens": {
+              "fraction": 0.5999933106214554,
+              "status": "defined"
+            },
+            "gpu_s": {
+              "fraction": 0.6259452042358795,
+              "status": "defined"
+            },
+            "illustrative_gpu_usd": {
+              "fraction": 0.6259452042358795,
+              "status": "defined"
+            },
+            "input_tokens": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "llm_tokens": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "output_tokens": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "training_tokens": {
+              "fraction": 0.6,
+              "status": "defined"
+            },
+            "updates": {
+              "fraction": 0.6,
+              "status": "defined"
+            }
+          },
+          "tradeoff_scores": {
+            "accuracy_first": {
+              "undefined_components": [],
+              "value": 0.10610821936461806
+            },
+            "cost_first": {
+              "undefined_components": [],
+              "value": 0.32443287745847227
+            },
+            "no_separate_token_weight": {
+              "undefined_components": [],
+              "value": 0.14962191830564817
+            },
+            "primary": {
+              "undefined_components": [],
+              "value": 0.21221643872923612
+            }
+          }
+        },
+        "C": {
+          "cost": {
+            "combined_tokens": 16384550,
+            "gpu_s": 226.4120923229373,
+            "illustrative_gpu_usd": 0.13804848406912426,
+            "input_tokens": 549,
+            "llm_tokens": 550,
+            "output_tokens": 1,
+            "training_tokens": 16384000,
+            "updates": 32000
+          },
+          "deployed_loss": 1.1679702401161194,
+          "deployed_tied_ids": [
+            "C4"
+          ],
+          "k": 2,
+          "normalized_components": {
+            "gpu_s": {
+              "denominator": 597.6494105567614,
+              "numerator": 226.4120923229373,
+              "status": "defined",
+              "value": 0.37883764013423044
+            },
+            "llm_tokens": {
+              "denominator": 550,
+              "numerator": 550,
+              "status": "defined",
+              "value": 1.0
+            },
+            "regret": {
+              "denominator": 0.038036036491394046,
+              "numerator": 0.0,
+              "status": "defined",
+              "value": 0.0
+            }
+          },
+          "oracle_loss": 1.1679702401161194,
+          "oracle_winner_ids": [
+            "C4"
+          ],
+          "ordered_finalists": [
+            "C4",
+            "C2"
+          ],
+          "panel_runs": 5,
+          "quality": {
+            "best_regret_nats": 0.0,
+            "best_relative_ppl_excess": 0.0,
+            "top1_regret_nats": 0.0,
+            "top1_relative_ppl_excess": 0.0,
+            "top1_winner_hit": 1.0,
+            "winner_fraction": 1.0,
+            "winner_retention": 1.0
+          },
+          "random_same_k": {
+            "best_regret_nats": 0.026667627692222595,
+            "best_relative_ppl_excess": 0.02727034513316576,
+            "k": 2,
+            "relative_ppl_overflow": false,
+            "top1_regret_nats": 0.038036036491394046,
+            "top1_relative_ppl_excess": 0.03896248709637595,
+            "top1_winner_hit": 0.2,
+            "unordered_subsets": 10,
+            "winner_fraction": 0.4,
+            "winner_retention": 0.4
+          },
+          "relative_ppl_overflow": false,
+          "savings_vs_full": {
+            "combined_tokens": {
+              "fraction": 0.599991943467556,
+              "status": "defined"
+            },
+            "gpu_s": {
+              "fraction": 0.6211623598657696,
+              "status": "defined"
+            },
+            "illustrative_gpu_usd": {
+              "fraction": 0.6211623598657696,
+              "status": "defined"
+            },
+            "input_tokens": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "llm_tokens": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "output_tokens": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "training_tokens": {
+              "fraction": 0.6,
+              "status": "defined"
+            },
+            "updates": {
+              "fraction": 0.6,
+              "status": "defined"
+            }
+          },
+          "tradeoff_scores": {
+            "accuracy_first": {
+              "undefined_components": [],
+              "value": 0.10682564602013456
+            },
+            "cost_first": {
+              "undefined_components": [],
+              "value": 0.32730258408053825
+            },
+            "no_separate_token_weight": {
+              "undefined_components": [],
+              "value": 0.1515350560536922
+            },
+            "primary": {
+              "undefined_components": [],
+              "value": 0.21365129204026911
+            }
+          }
+        },
+        "D": {
+          "cost": {
+            "combined_tokens": 19661347,
+            "gpu_s": 256.44500573661213,
+            "illustrative_gpu_usd": 0.15636021877551767,
+            "input_tokens": 546,
+            "llm_tokens": 547,
+            "output_tokens": 1,
+            "training_tokens": 19660800,
+            "updates": 38400
+          },
+          "deployed_loss": 1.5074140429496765,
+          "deployed_tied_ids": [
+            "D2"
+          ],
+          "k": 2,
+          "normalized_components": {
+            "gpu_s": {
+              "denominator": 702.7606743507154,
+              "numerator": 256.44500573661213,
+              "status": "defined",
+              "value": 0.36491086524376615
+            },
+            "llm_tokens": {
+              "denominator": 547,
+              "numerator": 547,
+              "status": "defined",
+              "value": 1.0
+            },
+            "regret": {
+              "denominator": 0.02272223234176636,
+              "numerator": 0.02900826930999756,
+              "status": "defined",
+              "value": 1.2766469805291385
+            }
+          },
+          "oracle_loss": 1.478405773639679,
+          "oracle_winner_ids": [
+            "D7"
+          ],
+          "ordered_finalists": [
+            "D3",
+            "D2"
+          ],
+          "panel_runs": 5,
+          "quality": {
+            "best_regret_nats": 0.02900826930999756,
+            "best_relative_ppl_excess": 0.029433107141418537,
+            "top1_regret_nats": 0.050585657358169556,
+            "top1_relative_ppl_excess": 0.05188696135437255,
+            "top1_winner_hit": 0.0,
+            "winner_fraction": 0.0,
+            "winner_retention": 0.0
+          },
+          "random_same_k": {
+            "best_regret_nats": 0.010312467813491821,
+            "best_relative_ppl_excess": 0.01043928121276423,
+            "k": 2,
+            "relative_ppl_overflow": false,
+            "top1_regret_nats": 0.022722232341766357,
+            "top1_relative_ppl_excess": 0.023149937069256308,
+            "top1_winner_hit": 0.2,
+            "unordered_subsets": 10,
+            "winner_fraction": 0.4,
+            "winner_retention": 0.4
+          },
+          "relative_ppl_overflow": false,
+          "savings_vs_full": {
+            "combined_tokens": {
+              "fraction": 0.5999933228282148,
+              "status": "defined"
+            },
+            "gpu_s": {
+              "fraction": 0.6350891347562339,
+              "status": "defined"
+            },
+            "illustrative_gpu_usd": {
+              "fraction": 0.6350891347562339,
+              "status": "defined"
+            },
+            "input_tokens": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "llm_tokens": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "output_tokens": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "training_tokens": {
+              "fraction": 0.6,
+              "status": "defined"
+            },
+            "updates": {
+              "fraction": 0.6,
+              "status": "defined"
+            }
+          },
+          "tradeoff_scores": {
+            "accuracy_first": {
+              "undefined_components": [],
+              "value": 1.1260542142098757
+            },
+            "cost_first": {
+              "undefined_components": [],
+              "value": 0.7019406133050012
+            },
+            "no_separate_token_weight": {
+              "undefined_components": [],
+              "value": 0.9119525344149895
+            },
+            "primary": {
+              "undefined_components": [],
+              "value": 0.975461447890613
+            }
+          }
+        }
+      },
+      "total_savings_vs_full": {
+        "combined_tokens": {
+          "fraction": 0.5809449854124927,
+          "status": "defined"
+        },
+        "gpu_s": {
+          "fraction": 0.6056188711914515,
+          "status": "defined"
+        },
+        "illustrative_gpu_usd": {
+          "fraction": 0.6056188711914516,
+          "status": "defined"
+        },
+        "input_tokens": {
+          "fraction": 0.0,
+          "status": "defined"
+        },
+        "llm_tokens": {
+          "fraction": 0.0,
+          "status": "defined"
+        },
+        "output_tokens": {
+          "fraction": 0.0,
+          "status": "defined"
+        },
+        "training_tokens": {
+          "fraction": 0.5809523809523809,
+          "status": "defined"
+        },
+        "updates": {
+          "fraction": 0.5809523809523809,
+          "status": "defined"
+        }
+      },
+      "totals": {
+        "combined_tokens": 72091790,
+        "gpu_s": 955.0398599189182,
+        "illustrative_gpu_usd": 0.5823090257005625,
+        "input_tokens": 2186,
+        "llm_tokens": 2190,
+        "output_tokens": 4,
+        "training_tokens": 72089600,
+        "updates": 140800
+      }
+    },
+    "full": {
+      "macro": {
+        "cost": {
+          "combined_tokens": 43008547.5,
+          "gpu_s": 605.4041320411026,
+          "illustrative_gpu_usd": 0.3691283527306167,
+          "input_tokens": 546.5,
+          "llm_tokens": 547.5,
+          "output_tokens": 1.0,
+          "training_tokens": 43008000.0,
+          "updates": 84000.0
+        },
+        "normalized_components": {
+          "gpu_s": 1.0,
+          "llm_tokens": 1.0,
+          "regret": 0.0
+        },
+        "quality": {
+          "best_regret_nats": 0.0,
+          "best_relative_ppl_excess": 0.0,
+          "top1_regret_nats": 0.031833045184612274,
+          "top1_relative_ppl_excess": 0.03248296706414351,
+          "top1_winner_hit": 0.0,
+          "winner_fraction": 1.0,
+          "winner_retention": 1.0
+        },
+        "random_same_k": {
+          "best_regret_nats": 0.0,
+          "best_relative_ppl_excess": 0.0,
+          "top1_regret_nats": 0.027206189557909967,
+          "top1_relative_ppl_excess": 0.027847147568768386,
+          "top1_winner_hit": 0.21250000000000002,
+          "winner_fraction": 1.0,
+          "winner_retention": 1.0
+        },
+        "savings_vs_full": {
+          "combined_tokens": 0.0,
+          "gpu_s": 0.0,
+          "illustrative_gpu_usd": 0.0,
+          "input_tokens": 0.0,
+          "llm_tokens": 0.0,
+          "output_tokens": 0.0,
+          "training_tokens": 0.0,
+          "updates": 0.0
+        },
+        "tradeoff_scores": {
+          "accuracy_first": {
+            "defined_panels": 4,
+            "total_panels": 4,
+            "value": 0.2
+          },
+          "cost_first": {
+            "defined_panels": 4,
+            "total_panels": 4,
+            "value": 0.7
+          },
+          "no_separate_token_weight": {
+            "defined_panels": 4,
+            "total_panels": 4,
+            "value": 0.4
+          },
+          "primary": {
+            "defined_panels": 4,
+            "total_panels": 4,
+            "value": 0.4
+          }
+        }
+      },
+      "per_panel": {
+        "A": {
+          "cost": {
+            "combined_tokens": 32768545,
+            "gpu_s": 445.633194774405,
+            "illustrative_gpu_usd": 0.2717124618138386,
+            "input_tokens": 544,
+            "llm_tokens": 545,
+            "output_tokens": 1,
+            "training_tokens": 32768000,
+            "updates": 64000
+          },
+          "deployed_loss": 1.5357445180416107,
+          "deployed_tied_ids": [
+            "A4"
+          ],
+          "k": 4,
+          "normalized_components": {
+            "gpu_s": {
+              "denominator": 445.633194774405,
+              "numerator": 445.633194774405,
+              "status": "defined",
+              "value": 1.0
+            },
+            "llm_tokens": {
+              "denominator": 545,
+              "numerator": 545,
+              "status": "defined",
+              "value": 1.0
+            },
+            "regret": {
+              "denominator": 0.026521019637584686,
+              "numerator": 0.0,
+              "status": "defined",
+              "value": 0.0
+            }
+          },
+          "oracle_loss": 1.5357445180416107,
+          "oracle_winner_ids": [
+            "A4"
+          ],
+          "ordered_finalists": [
+            "A2",
+            "A4",
+            "A5",
+            "A7"
+          ],
+          "panel_runs": 4,
+          "quality": {
+            "best_regret_nats": 0.0,
+            "best_relative_ppl_excess": 0.0,
+            "top1_regret_nats": 0.03586333990097046,
+            "top1_relative_ppl_excess": 0.03651418668012508,
+            "top1_winner_hit": 0.0,
+            "winner_fraction": 1.0,
+            "winner_retention": 1.0
+          },
+          "random_same_k": {
+            "best_regret_nats": 0.0,
+            "best_relative_ppl_excess": 0.0,
+            "k": 4,
+            "relative_ppl_overflow": false,
+            "top1_regret_nats": 0.026521019637584686,
+            "top1_relative_ppl_excess": 0.02709990267044358,
+            "top1_winner_hit": 0.25,
+            "unordered_subsets": 1,
+            "winner_fraction": 1.0,
+            "winner_retention": 1.0
+          },
+          "relative_ppl_overflow": false,
+          "savings_vs_full": {
+            "combined_tokens": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "gpu_s": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "illustrative_gpu_usd": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "input_tokens": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "llm_tokens": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "output_tokens": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "training_tokens": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "updates": {
+              "fraction": 0.0,
+              "status": "defined"
+            }
+          },
+          "tradeoff_scores": {
+            "accuracy_first": {
+              "undefined_components": [],
+              "value": 0.2
+            },
+            "cost_first": {
+              "undefined_components": [],
+              "value": 0.7
+            },
+            "no_separate_token_weight": {
+              "undefined_components": [],
+              "value": 0.4
+            },
+            "primary": {
+              "undefined_components": [],
+              "value": 0.4
+            }
+          }
+        },
+        "B": {
+          "cost": {
+            "combined_tokens": 49152548,
+            "gpu_s": 675.5732484825286,
+            "illustrative_gpu_usd": 0.4119120223386528,
+            "input_tokens": 547,
+            "llm_tokens": 548,
+            "output_tokens": 1,
+            "training_tokens": 49152000,
+            "updates": 96000
+          },
+          "deployed_loss": 1.2121040523052216,
+          "deployed_tied_ids": [
+            "B4"
+          ],
+          "k": 5,
+          "normalized_components": {
+            "gpu_s": {
+              "denominator": 675.5732484825286,
+              "numerator": 675.5732484825286,
+              "status": "defined",
+              "value": 1.0
+            },
+            "llm_tokens": {
+              "denominator": 548,
+              "numerator": 548,
+              "status": "defined",
+              "value": 1.0
+            },
+            "regret": {
+              "denominator": 0.021545469760894775,
+              "numerator": 0.0,
+              "status": "defined",
+              "value": 0.0
+            }
+          },
+          "oracle_loss": 1.2121040523052216,
+          "oracle_winner_ids": [
+            "B4"
+          ],
+          "ordered_finalists": [
+            "B2",
+            "B4",
+            "B5",
+            "B7",
+            "B8"
+          ],
+          "panel_runs": 5,
+          "quality": {
+            "best_regret_nats": 0.0,
+            "best_relative_ppl_excess": 0.0,
+            "top1_regret_nats": 0.008386015892028809,
+            "top1_relative_ppl_excess": 0.008421277021175578,
+            "top1_winner_hit": 0.0,
+            "winner_fraction": 1.0,
+            "winner_retention": 1.0
+          },
+          "random_same_k": {
+            "best_regret_nats": 0.0,
+            "best_relative_ppl_excess": 0.0,
+            "k": 5,
+            "relative_ppl_overflow": false,
+            "top1_regret_nats": 0.021545469760894775,
+            "top1_relative_ppl_excess": 0.0221762634389977,
+            "top1_winner_hit": 0.2,
+            "unordered_subsets": 1,
+            "winner_fraction": 1.0,
+            "winner_retention": 1.0
+          },
+          "relative_ppl_overflow": false,
+          "savings_vs_full": {
+            "combined_tokens": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "gpu_s": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "illustrative_gpu_usd": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "input_tokens": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "llm_tokens": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "output_tokens": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "training_tokens": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "updates": {
+              "fraction": 0.0,
+              "status": "defined"
+            }
+          },
+          "tradeoff_scores": {
+            "accuracy_first": {
+              "undefined_components": [],
+              "value": 0.2
+            },
+            "cost_first": {
+              "undefined_components": [],
+              "value": 0.7
+            },
+            "no_separate_token_weight": {
+              "undefined_components": [],
+              "value": 0.4
+            },
+            "primary": {
+              "undefined_components": [],
+              "value": 0.4
+            }
+          }
+        },
+        "C": {
+          "cost": {
+            "combined_tokens": 40960550,
+            "gpu_s": 597.6494105567614,
+            "illustrative_gpu_usd": 0.3644001267144698,
+            "input_tokens": 549,
+            "llm_tokens": 550,
+            "output_tokens": 1,
+            "training_tokens": 40960000,
+            "updates": 80000
+          },
+          "deployed_loss": 1.1679702401161194,
+          "deployed_tied_ids": [
+            "C4"
+          ],
+          "k": 5,
+          "normalized_components": {
+            "gpu_s": {
+              "denominator": 597.6494105567614,
+              "numerator": 597.6494105567614,
+              "status": "defined",
+              "value": 1.0
+            },
+            "llm_tokens": {
+              "denominator": 550,
+              "numerator": 550,
+              "status": "defined",
+              "value": 1.0
+            },
+            "regret": {
+              "denominator": 0.038036036491394046,
+              "numerator": 0.0,
+              "status": "defined",
+              "value": 0.0
+            }
+          },
+          "oracle_loss": 1.1679702401161194,
+          "oracle_winner_ids": [
+            "C4"
+          ],
+          "ordered_finalists": [
+            "C2",
+            "C4",
+            "C5",
+            "C7",
+            "C8"
+          ],
+          "panel_runs": 5,
+          "quality": {
+            "best_regret_nats": 0.0,
+            "best_relative_ppl_excess": 0.0,
+            "top1_regret_nats": 0.05407455563545227,
+            "top1_relative_ppl_excess": 0.05556329741385486,
+            "top1_winner_hit": 0.0,
+            "winner_fraction": 1.0,
+            "winner_retention": 1.0
+          },
+          "random_same_k": {
+            "best_regret_nats": 0.0,
+            "best_relative_ppl_excess": 0.0,
+            "k": 5,
+            "relative_ppl_overflow": false,
+            "top1_regret_nats": 0.038036036491394046,
+            "top1_relative_ppl_excess": 0.03896248709637595,
+            "top1_winner_hit": 0.2,
+            "unordered_subsets": 1,
+            "winner_fraction": 1.0,
+            "winner_retention": 1.0
+          },
+          "relative_ppl_overflow": false,
+          "savings_vs_full": {
+            "combined_tokens": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "gpu_s": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "illustrative_gpu_usd": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "input_tokens": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "llm_tokens": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "output_tokens": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "training_tokens": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "updates": {
+              "fraction": 0.0,
+              "status": "defined"
+            }
+          },
+          "tradeoff_scores": {
+            "accuracy_first": {
+              "undefined_components": [],
+              "value": 0.2
+            },
+            "cost_first": {
+              "undefined_components": [],
+              "value": 0.7
+            },
+            "no_separate_token_weight": {
+              "undefined_components": [],
+              "value": 0.4
+            },
+            "primary": {
+              "undefined_components": [],
+              "value": 0.4
+            }
+          }
+        },
+        "D": {
+          "cost": {
+            "combined_tokens": 49152547,
+            "gpu_s": 702.7606743507154,
+            "illustrative_gpu_usd": 0.4284888000555056,
+            "input_tokens": 546,
+            "llm_tokens": 547,
+            "output_tokens": 1,
+            "training_tokens": 49152000,
+            "updates": 96000
+          },
+          "deployed_loss": 1.478405773639679,
+          "deployed_tied_ids": [
+            "D7"
+          ],
+          "k": 5,
+          "normalized_components": {
+            "gpu_s": {
+              "denominator": 702.7606743507154,
+              "numerator": 702.7606743507154,
+              "status": "defined",
+              "value": 1.0
+            },
+            "llm_tokens": {
+              "denominator": 547,
+              "numerator": 547,
+              "status": "defined",
+              "value": 1.0
+            },
+            "regret": {
+              "denominator": 0.02272223234176636,
+              "numerator": 0.0,
+              "status": "defined",
+              "value": 0.0
+            }
+          },
+          "oracle_loss": 1.478405773639679,
+          "oracle_winner_ids": [
+            "D7"
+          ],
+          "ordered_finalists": [
+            "D2",
+            "D3",
+            "D6",
+            "D7",
+            "D8"
+          ],
+          "panel_runs": 5,
+          "quality": {
+            "best_regret_nats": 0.0,
+            "best_relative_ppl_excess": 0.0,
+            "top1_regret_nats": 0.02900826930999756,
+            "top1_relative_ppl_excess": 0.029433107141418537,
+            "top1_winner_hit": 0.0,
+            "winner_fraction": 1.0,
+            "winner_retention": 1.0
+          },
+          "random_same_k": {
+            "best_regret_nats": 0.0,
+            "best_relative_ppl_excess": 0.0,
+            "k": 5,
+            "relative_ppl_overflow": false,
+            "top1_regret_nats": 0.022722232341766357,
+            "top1_relative_ppl_excess": 0.023149937069256308,
+            "top1_winner_hit": 0.2,
+            "unordered_subsets": 1,
+            "winner_fraction": 1.0,
+            "winner_retention": 1.0
+          },
+          "relative_ppl_overflow": false,
+          "savings_vs_full": {
+            "combined_tokens": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "gpu_s": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "illustrative_gpu_usd": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "input_tokens": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "llm_tokens": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "output_tokens": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "training_tokens": {
+              "fraction": 0.0,
+              "status": "defined"
+            },
+            "updates": {
+              "fraction": 0.0,
+              "status": "defined"
+            }
+          },
+          "tradeoff_scores": {
+            "accuracy_first": {
+              "undefined_components": [],
+              "value": 0.2
+            },
+            "cost_first": {
+              "undefined_components": [],
+              "value": 0.7
+            },
+            "no_separate_token_weight": {
+              "undefined_components": [],
+              "value": 0.4
+            },
+            "primary": {
+              "undefined_components": [],
+              "value": 0.4
+            }
+          }
+        }
+      },
+      "total_savings_vs_full": {
+        "combined_tokens": {
+          "fraction": 0.0,
+          "status": "defined"
+        },
+        "gpu_s": {
+          "fraction": 0.0,
+          "status": "defined"
+        },
+        "illustrative_gpu_usd": {
+          "fraction": 0.0,
+          "status": "defined"
+        },
+        "input_tokens": {
+          "fraction": 0.0,
+          "status": "defined"
+        },
+        "llm_tokens": {
+          "fraction": 0.0,
+          "status": "defined"
+        },
+        "output_tokens": {
+          "fraction": 0.0,
+          "status": "defined"
+        },
+        "training_tokens": {
+          "fraction": 0.0,
+          "status": "defined"
+        },
+        "updates": {
+          "fraction": 0.0,
+          "status": "defined"
+        }
+      },
+      "totals": {
+        "combined_tokens": 172034190,
+        "gpu_s": 2421.6165281644103,
+        "illustrative_gpu_usd": 1.476513410922467,
+        "input_tokens": 2186,
+        "llm_tokens": 2190,
+        "output_tokens": 4,
+        "training_tokens": 172032000,
+        "updates": 336000
+      }
+    },
+    "uniform": {
+      "macro": {
+        "cost": {
+          "combined_tokens": 18022400.0,
+          "gpu_s": 256.5392210347471,
+          "illustrative_gpu_usd": 0.15641766393646384,
+          "input_tokens": 0.0,
+          "llm_tokens": 0.0,
+          "output_tokens": 0.0,
+          "training_tokens": 18022400.0,
+          "updates": 35200.0
+        },
+        "normalized_components": {
+          "gpu_s": 0.42955743144069497,
+          "llm_tokens": 0.0,
+          "regret": 0.4444089296808291
+        },
+        "quality": {
+          "best_regret_nats": 0.014461003243923187,
+          "best_relative_ppl_excess": 0.014722084277285778,
+          "top1_regret_nats": 0.014461003243923187,
+          "top1_relative_ppl_excess": 0.014722084277285778,
+          "top1_winner_hit": 0.25,
+          "winner_fraction": 0.25,
+          "winner_retention": 0.25
+        },
+        "random_same_k": {
+          "best_regret_nats": 0.013365242381890614,
+          "best_relative_ppl_excess": 0.013591221316254945,
+          "top1_regret_nats": 0.027206189557909967,
+          "top1_relative_ppl_excess": 0.027847147568768386,
+          "top1_winner_hit": 0.21250000000000002,
+          "winner_fraction": 0.42500000000000004,
+          "winner_retention": 0.42500000000000004
+        },
+        "savings_vs_full": {
+          "combined_tokens": 0.5750056494892277,
+          "gpu_s": 0.570442568559305,
+          "illustrative_gpu_usd": 0.570442568559305,
+          "input_tokens": 1.0,
+          "llm_tokens": 1.0,
+          "output_tokens": 1.0,
+          "training_tokens": 0.575,
+          "updates": 0.575
+        },
+        "tradeoff_scores": {
+          "accuracy_first": {
+            "defined_panels": 4,
+            "total_panels": 4,
+            "value": 0.4199607584607676
+          },
+          "cost_first": {
+            "defined_panels": 4,
+            "total_panels": 4,
+            "value": 0.3910571377686657
+          },
+          "no_separate_token_weight": {
+            "defined_panels": 4,
+            "total_panels": 4,
+            "value": 0.43846833038477545
+          },
+          "primary": {
+            "defined_panels": 4,
+            "total_panels": 4,
+            "value": 0.3955125872407059
+          }
+        }
+      },
+      "per_panel": {
+        "A": {
+          "cost": {
+            "combined_tokens": 16384000,
+            "gpu_s": 219.33493405827377,
+            "illustrative_gpu_usd": 0.13373338340497526,
+            "input_tokens": 0,
+            "llm_tokens": 0,
+            "output_tokens": 0,
+            "training_tokens": 16384000,
+            "updates": 32000
+          },
+          "deployed_loss": 1.5357445180416107,
+          "deployed_tied_ids": [
+            "A4"
+          ],
+          "k": 2,
+          "normalized_components": {
+            "gpu_s": {
+              "denominator": 445.633194774405,
+              "numerator": 219.33493405827377,
+              "status": "defined",
+              "value": 0.49218715443607997
+            },
+            "llm_tokens": {
+              "denominator": 545,
+              "numerator": 0,
+              "status": "defined",
+              "value": 0.0
+            },
+            "regret": {
+              "denominator": 0.026521019637584686,
+              "numerator": 0.0,
+              "status": "defined",
+              "value": 0.0
+            }
+          },
+          "oracle_loss": 1.5357445180416107,
+          "oracle_winner_ids": [
+            "A4"
+          ],
+          "ordered_finalists": [
+            "A4",
+            "A2"
+          ],
+          "panel_runs": 4,
+          "quality": {
+            "best_regret_nats": 0.0,
+            "best_relative_ppl_excess": 0.0,
+            "top1_regret_nats": 0.0,
+            "top1_relative_ppl_excess": 0.0,
+            "top1_winner_hit": 1.0,
+            "winner_fraction": 1.0,
+            "winner_retention": 1.0
+          },
+          "random_same_k": {
+            "best_regret_nats": 0.01098923881848653,
+            "best_relative_ppl_excess": 0.0111355832978055,
+            "k": 2,
+            "relative_ppl_overflow": false,
+            "top1_regret_nats": 0.026521019637584686,
+            "top1_relative_ppl_excess": 0.02709990267044358,
+            "top1_winner_hit": 0.25,
+            "unordered_subsets": 6,
+            "winner_fraction": 0.5,
+            "winner_retention": 0.5
+          },
+          "relative_ppl_overflow": false,
+          "savings_vs_full": {
+            "combined_tokens": {
+              "fraction": 0.5000083159017283,
+              "status": "defined"
+            },
+            "gpu_s": {
+              "fraction": 0.50781284556392,
+              "status": "defined"
+            },
+            "illustrative_gpu_usd": {
+              "fraction": 0.5078128455639201,
+              "status": "defined"
+            },
+            "input_tokens": {
+              "fraction": 1.0,
+              "status": "defined"
+            },
+            "llm_tokens": {
+              "fraction": 1.0,
+              "status": "defined"
+            },
+            "output_tokens": {
+              "fraction": 1.0,
+              "status": "defined"
+            },
+            "training_tokens": {
+              "fraction": 0.5,
+              "status": "defined"
+            },
+            "updates": {
+              "fraction": 0.5,
+              "status": "defined"
+            }
+          },
+          "tradeoff_scores": {
+            "accuracy_first": {
+              "undefined_components": [],
+              "value": 0.073828073165412
+            },
+            "cost_first": {
+              "undefined_components": [],
+              "value": 0.295312292661648
+            },
+            "no_separate_token_weight": {
+              "undefined_components": [],
+              "value": 0.196874861774432
+            },
+            "primary": {
+              "undefined_components": [],
+              "value": 0.147656146330824
+            }
+          }
+        },
+        "B": {
+          "cost": {
+            "combined_tokens": 19660800,
+            "gpu_s": 272.2782958375545,
+            "illustrative_gpu_usd": 0.16601412760095335,
+            "input_tokens": 0,
+            "llm_tokens": 0,
+            "output_tokens": 0,
+            "training_tokens": 19660800,
+            "updates": 38400
+          },
+          "deployed_loss": 1.219513714313507,
+          "deployed_tied_ids": [
+            "B8"
+          ],
+          "k": 2,
+          "normalized_components": {
+            "gpu_s": {
+              "denominator": 675.5732484825286,
+              "numerator": 272.2782958375545,
+              "status": "defined",
+              "value": 0.4030329745133418
+            },
+            "llm_tokens": {
+              "denominator": 548,
+              "numerator": 0,
+              "status": "defined",
+              "value": 0.0
+            },
+            "regret": {
+              "denominator": 0.021545469760894775,
+              "numerator": 0.0074096620082855225,
+              "status": "defined",
+              "value": 0.3439081203852017
+            }
+          },
+          "oracle_loss": 1.2121040523052216,
+          "oracle_winner_ids": [
+            "B4"
+          ],
+          "ordered_finalists": [
+            "B8",
+            "B2"
+          ],
+          "panel_runs": 5,
+          "quality": {
+            "best_regret_nats": 0.0074096620082855225,
+            "best_relative_ppl_excess": 0.007437181481832969,
+            "top1_regret_nats": 0.0074096620082855225,
+            "top1_relative_ppl_excess": 0.007437181481832969,
+            "top1_winner_hit": 0.0,
+            "winner_fraction": 0.0,
+            "winner_retention": 0.0
+          },
+          "random_same_k": {
+            "best_regret_nats": 0.005491635203361512,
+            "best_relative_ppl_excess": 0.00551967562128429,
+            "k": 2,
+            "relative_ppl_overflow": false,
+            "top1_regret_nats": 0.021545469760894775,
+            "top1_relative_ppl_excess": 0.0221762634389977,
+            "top1_winner_hit": 0.2,
+            "unordered_subsets": 10,
+            "winner_fraction": 0.4,
+            "winner_retention": 0.4
+          },
+          "relative_ppl_overflow": false,
+          "savings_vs_full": {
+            "combined_tokens": {
+              "fraction": 0.6000044595856964,
+              "status": "defined"
+            },
+            "gpu_s": {
+              "fraction": 0.5969670254866581,
+              "status": "defined"
+            },
+            "illustrative_gpu_usd": {
+              "fraction": 0.5969670254866581,
+              "status": "defined"
+            },
+            "input_tokens": {
+              "fraction": 1.0,
+              "status": "defined"
+            },
+            "llm_tokens": {
+              "fraction": 1.0,
+              "status": "defined"
+            },
+            "output_tokens": {
+              "fraction": 1.0,
+              "status": "defined"
+            },
+            "training_tokens": {
+              "fraction": 0.6,
+              "status": "defined"
+            },
+            "updates": {
+              "fraction": 0.6,
+              "status": "defined"
+            }
+          },
+          "tradeoff_scores": {
+            "accuracy_first": {
+              "undefined_components": [],
+              "value": 0.33558144248516264
+            },
+            "cost_first": {
+              "undefined_components": [],
+              "value": 0.34499222082356557
+            },
+            "no_separate_token_weight": {
+              "undefined_components": [],
+              "value": 0.3675580620364577
+            },
+            "primary": {
+              "undefined_components": [],
+              "value": 0.32725476458512354
+            }
+          }
+        },
+        "C": {
+          "cost": {
+            "combined_tokens": 16384000,
+            "gpu_s": 249.2410011886638,
+            "illustrative_gpu_usd": 0.15196777711364362,
+            "input_tokens": 0,
+            "llm_tokens": 0,
+            "output_tokens": 0,
+            "training_tokens": 16384000,
+            "updates": 32000
+          },
+          "deployed_loss": 1.2123226523399353,
+          "deployed_tied_ids": [
+            "C8"
+          ],
+          "k": 2,
+          "normalized_components": {
+            "gpu_s": {
+              "denominator": 597.6494105567614,
+              "numerator": 249.2410011886638,
+              "status": "defined",
+              "value": 0.4170354672590985
+            },
+            "llm_tokens": {
+              "denominator": 550,
+              "numerator": 0,
+              "status": "defined",
+              "value": 0.0
+            },
+            "regret": {
+              "denominator": 0.038036036491394046,
+              "numerator": 0.04435241222381592,
+              "status": "defined",
+              "value": 1.1660629317634346
+            }
+          },
+          "oracle_loss": 1.1679702401161194,
+          "oracle_winner_ids": [
+            "C4"
+          ],
+          "ordered_finalists": [
+            "C8",
+            "C2"
+          ],
+          "panel_runs": 5,
+          "quality": {
+            "best_regret_nats": 0.04435241222381592,
+            "best_relative_ppl_excess": 0.0453506843420673,
+            "top1_regret_nats": 0.04435241222381592,
+            "top1_relative_ppl_excess": 0.0453506843420673,
+            "top1_winner_hit": 0.0,
+            "winner_fraction": 0.0,
+            "winner_retention": 0.0
+          },
+          "random_same_k": {
+            "best_regret_nats": 0.026667627692222595,
+            "best_relative_ppl_excess": 0.02727034513316576,
+            "k": 2,
+            "relative_ppl_overflow": false,
+            "top1_regret_nats": 0.038036036491394046,
+            "top1_relative_ppl_excess": 0.03896248709637595,
+            "top1_winner_hit": 0.2,
+            "unordered_subsets": 10,
+            "winner_fraction": 0.4,
+            "winner_retention": 0.4
+          },
+          "relative_ppl_overflow": false,
+          "savings_vs_full": {
+            "combined_tokens": {
+              "fraction": 0.6000053710216293,
+              "status": "defined"
+            },
+            "gpu_s": {
+              "fraction": 0.5829645327409014,
+              "status": "defined"
+            },
+            "illustrative_gpu_usd": {
+              "fraction": 0.5829645327409014,
+              "status": "defined"
+            },
+            "input_tokens": {
+              "fraction": 1.0,
+              "status": "defined"
+            },
+            "llm_tokens": {
+              "fraction": 1.0,
+              "status": "defined"
+            },
+            "output_tokens": {
+              "fraction": 1.0,
+              "status": "defined"
+            },
+            "training_tokens": {
+              "fraction": 0.6,
+              "status": "defined"
+            },
+            "updates": {
+              "fraction": 0.6,
+              "status": "defined"
+            }
+          },
+          "tradeoff_scores": {
+            "accuracy_first": {
+              "undefined_components": [],
+              "value": 0.9954056654996125
+            },
+            "cost_first": {
+              "undefined_components": [],
+              "value": 0.6000401598844894
+            },
+            "no_separate_token_weight": {
+              "undefined_components": [],
+              "value": 0.8664519459617002
+            },
+            "primary": {
+              "undefined_components": [],
+              "value": 0.8247483992357902
+            }
+          }
+        },
+        "D": {
+          "cost": {
+            "combined_tokens": 19660800,
+            "gpu_s": 285.3026530544962,
+            "illustrative_gpu_usd": 0.1739553676262831,
+            "input_tokens": 0,
+            "llm_tokens": 0,
+            "output_tokens": 0,
+            "training_tokens": 19660800,
+            "updates": 38400
+          },
+          "deployed_loss": 1.4844877123832703,
+          "deployed_tied_ids": [
+            "D8"
+          ],
+          "k": 2,
+          "normalized_components": {
+            "gpu_s": {
+              "denominator": 702.7606743507154,
+              "numerator": 285.3026530544962,
+              "status": "defined",
+              "value": 0.40597412955425966
+            },
+            "llm_tokens": {
+              "denominator": 547,
+              "numerator": 0,
+              "status": "defined",
+              "value": 0.0
+            },
+            "regret": {
+              "denominator": 0.02272223234176636,
+              "numerator": 0.006081938743591309,
+              "status": "defined",
+              "value": 0.26766466657468024
+            }
+          },
+          "oracle_loss": 1.478405773639679,
+          "oracle_winner_ids": [
+            "D7"
+          ],
+          "ordered_finalists": [
+            "D8",
+            "D2"
+          ],
+          "panel_runs": 5,
+          "quality": {
+            "best_regret_nats": 0.006081938743591309,
+            "best_relative_ppl_excess": 0.006100471285242844,
+            "top1_regret_nats": 0.006081938743591309,
+            "top1_relative_ppl_excess": 0.006100471285242844,
+            "top1_winner_hit": 0.0,
+            "winner_fraction": 0.0,
+            "winner_retention": 0.0
+          },
+          "random_same_k": {
+            "best_regret_nats": 0.010312467813491821,
+            "best_relative_ppl_excess": 0.01043928121276423,
+            "k": 2,
+            "relative_ppl_overflow": false,
+            "top1_regret_nats": 0.022722232341766357,
+            "top1_relative_ppl_excess": 0.023149937069256308,
+            "top1_winner_hit": 0.2,
+            "unordered_subsets": 10,
+            "winner_fraction": 0.4,
+            "winner_retention": 0.4
+          },
+          "relative_ppl_overflow": false,
+          "savings_vs_full": {
+            "combined_tokens": {
+              "fraction": 0.6000044514478569,
+              "status": "defined"
+            },
+            "gpu_s": {
+              "fraction": 0.5940258704457404,
+              "status": "defined"
+            },
+            "illustrative_gpu_usd": {
+              "fraction": 0.5940258704457403,
+              "status": "defined"
+            },
+            "input_tokens": {
+              "fraction": 1.0,
+              "status": "defined"
+            },
+            "llm_tokens": {
+              "fraction": 1.0,
+              "status": "defined"
+            },
+            "output_tokens": {
+              "fraction": 1.0,
+              "status": "defined"
+            },
+            "training_tokens": {
+              "fraction": 0.6,
+              "status": "defined"
+            },
+            "updates": {
+              "fraction": 0.6,
+              "status": "defined"
+            }
+          },
+          "tradeoff_scores": {
+            "accuracy_first": {
+              "undefined_components": [],
+              "value": 0.27502785269288316
+            },
+            "cost_first": {
+              "undefined_components": [],
+              "value": 0.32388387770495985
+            },
+            "no_separate_token_weight": {
+              "undefined_components": [],
+              "value": 0.32298845176651203
+            },
+            "primary": {
+              "undefined_components": [],
+              "value": 0.282391038811086
+            }
+          }
+        }
+      },
+      "total_savings_vs_full": {
+        "combined_tokens": {
+          "fraction": 0.5809577154401692,
+          "status": "defined"
+        },
+        "gpu_s": {
+          "fraction": 0.5762512882595755,
+          "status": "defined"
+        },
+        "illustrative_gpu_usd": {
+          "fraction": 0.5762512882595755,
+          "status": "defined"
+        },
+        "input_tokens": {
+          "fraction": 1.0,
+          "status": "defined"
+        },
+        "llm_tokens": {
+          "fraction": 1.0,
+          "status": "defined"
+        },
+        "output_tokens": {
+          "fraction": 1.0,
+          "status": "defined"
+        },
+        "training_tokens": {
+          "fraction": 0.5809523809523809,
+          "status": "defined"
+        },
+        "updates": {
+          "fraction": 0.5809523809523809,
+          "status": "defined"
+        }
+      },
+      "totals": {
+        "combined_tokens": 72089600,
+        "gpu_s": 1026.1568841389883,
+        "illustrative_gpu_usd": 0.6256706557458553,
+        "input_tokens": 0,
+        "llm_tokens": 0,
+        "output_tokens": 0,
+        "training_tokens": 72089600,
+        "updates": 140800
+      }
+    }
+  },
+  "population": {
+    "panels": 4,
+    "policies": 5,
+    "runs": 19
+  },
+  "schema_version": 1,
+  "standalone_suggestion": {
+    "bayes": {
+      "A": {
+        "default": 1.5716078579425812,
+        "dense_gain": 0.030329549649124266,
+        "gain": 0.020827293395996094,
+        "id": "A7",
+        "loss": 1.550780564546585
+      },
+      "B": {
+        "default": 1.2204900681972504,
+        "dense_gain": -0.0029681402731016604,
+        "gain": -0.007529318332672119,
+        "id": "B7",
+        "loss": 1.2280193865299225
+      },
+      "C": {
+        "default": 1.2220447957515717,
+        "dense_gain": -0.0019523828772893825,
+        "gain": 0.005430459976196289,
+        "id": "C7",
+        "loss": 1.2166143357753754
+      },
+      "D": {
+        "default": 1.5074140429496765,
+        "dense_gain": 0.004354876244414774,
+        "gain": 0.02900826930999756,
+        "id": "D7",
+        "loss": 1.478405773639679
+      }
+    },
+    "design_draw": {
+      "A": {
+        "default": 1.5716078579425812,
+        "dense_gain": -0.037618716076342595,
+        "gain": -0.019321352243423462,
+        "id": "A5",
+        "loss": 1.5909292101860046
+      },
+      "B": {
+        "default": 1.2204900681972504,
+        "dense_gain": -0.05055959302790236,
+        "gain": -0.06763032078742981,
+        "id": "B5",
+        "loss": 1.2881203889846802
+      },
+      "C": {
+        "default": 1.2220447957515717,
+        "dense_gain": 0.01150544256135011,
+        "gain": 0.010965436697006226,
+        "id": "C5",
+        "loss": 1.2110793590545654
+      },
+      "D": {
+        "default": 1.5074140429496765,
+        "dense_gain": 0.015467265214706094,
+        "gain": 0.0010729730129241943,
+        "id": "D6",
+        "loss": 1.5063410699367523
+      }
+    },
+    "design_qwen": {
+      "A": {
+        "default": 1.5716078579425812,
+        "dense_gain": 0.010762475442327224,
+        "gain": 0.03586333990097046,
+        "id": "A4",
+        "loss": 1.5357445180416107
+      },
+      "B": {
+        "default": 1.2204900681972504,
+        "dense_gain": 0.005411594506592232,
+        "gain": 0.008386015892028809,
+        "id": "B4",
+        "loss": 1.2121040523052216
+      },
+      "C": {
+        "default": 1.2220447957515717,
+        "dense_gain": 0.04377362712412647,
+        "gain": 0.05407455563545227,
+        "id": "C4",
+        "loss": 1.1679702401161194
+      },
+      "D": {
+        "default": 1.5074140429496765,
+        "dense_gain": 0.0013486346503075453,
+        "gain": -0.021577388048171997,
+        "id": "D3",
+        "loss": 1.5289914309978485
+      }
+    },
+    "uniform": {
+      "A": {
+        "default": 1.5716078579425812,
+        "dense_gain": 0.010762475442327224,
+        "gain": 0.03586333990097046,
+        "id": "A4",
+        "loss": 1.5357445180416107
+      },
+      "B": {
+        "default": 1.2204900681972504,
+        "dense_gain": 0.0037946176692618128,
+        "gain": 0.0009763538837432861,
+        "id": "B8",
+        "loss": 1.219513714313507
+      },
+      "C": {
+        "default": 1.2220447957515717,
+        "dense_gain": -0.0018749298166258477,
+        "gain": 0.009722143411636353,
+        "id": "C8",
+        "loss": 1.2123226523399353
+      },
+      "D": {
+        "default": 1.5074140429496765,
+        "dense_gain": 0.005353726654822477,
+        "gain": 0.02292633056640625,
+        "id": "D8",
+        "loss": 1.4844877123832703
+      }
+    }
+  },
+  "weights": {
+    "accuracy_first": {
+      "gpu_s": 0.15,
+      "llm_tokens": 0.05,
+      "regret": 0.8
+    },
+    "cost_first": {
+      "gpu_s": 0.6,
+      "llm_tokens": 0.1,
+      "regret": 0.3
+    },
+    "no_separate_token_weight": {
+      "gpu_s": 0.4,
+      "llm_tokens": 0.0,
+      "regret": 0.6
+    },
+    "primary": {
+      "gpu_s": 0.3,
+      "llm_tokens": 0.1,
+      "regret": 0.6
+    }
+  }
+}

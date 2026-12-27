@@ -1,0 +1,3764 @@
+{
+  "dense_deployment": {
+    "adaptive_1": {
+      "macro": {
+        "regret_nats": 0.03235497386047376,
+        "relative_ppl_excess": 0.03297351924287142,
+        "retained_winner": 0.0,
+        "selected_winner": 0.0
+      },
+      "per_panel": {
+        "A": {
+          "chosen": "A5",
+          "loss": 1.6087262956307609,
+          "regret_nats": 0.04838119151866982,
+          "relative_ppl_excess": 0.04957066651551046,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "B": {
+          "chosen": "B3",
+          "loss": 1.268511618941793,
+          "regret_nats": 0.04078544257332317,
+          "relative_ppl_excess": 0.041628592417794076,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "C": {
+          "chosen": "C1",
+          "loss": 1.2146216755984733,
+          "regret_nats": 0.025877421906491893,
+          "relative_ppl_excess": 0.026215149266959902,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "D": {
+          "chosen": "D1",
+          "loss": 1.5360138905623641,
+          "regret_nats": 0.014375839443410143,
+          "relative_ppl_excess": 0.014479668771221225,
+          "retained_winner": false,
+          "selected_winner": false
+        }
+      }
+    },
+    "adaptive_2": {
+      "macro": {
+        "regret_nats": 0.027717508801035184,
+        "relative_ppl_excess": 0.028155041721543702,
+        "retained_winner": 0.0,
+        "selected_winner": 0.0
+      },
+      "per_panel": {
+        "A": {
+          "chosen": "A1",
+          "loss": 1.583785672736722,
+          "regret_nats": 0.023440568624631064,
+          "relative_ppl_excess": 0.023717458002144903,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "B": {
+          "chosen": "B3",
+          "loss": 1.268511618941793,
+          "regret_nats": 0.04078544257332317,
+          "relative_ppl_excess": 0.041628592417794076,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "C": {
+          "chosen": "C5",
+          "loss": 1.2210124382547578,
+          "regret_nats": 0.03226818456277636,
+          "relative_ppl_excess": 0.032794447695014606,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "D": {
+          "chosen": "D1",
+          "loss": 1.5360138905623641,
+          "regret_nats": 0.014375839443410143,
+          "relative_ppl_excess": 0.014479668771221225,
+          "retained_winner": false,
+          "selected_winner": false
+        }
+      }
+    },
+    "adaptive_3": {
+      "macro": {
+        "regret_nats": 0.01842045782271201,
+        "relative_ppl_excess": 0.018661867894398852,
+        "retained_winner": 0.25,
+        "selected_winner": 0.25
+      },
+      "per_panel": {
+        "A": {
+          "chosen": "A1",
+          "loss": 1.583785672736722,
+          "regret_nats": 0.023440568624631064,
+          "relative_ppl_excess": 0.023717458002144903,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "B": {
+          "chosen": "B4",
+          "loss": 1.22772617636847,
+          "regret_nats": 0.0,
+          "relative_ppl_excess": 0.0,
+          "retained_winner": true,
+          "selected_winner": true
+        },
+        "C": {
+          "chosen": "C5",
+          "loss": 1.2210124382547578,
+          "regret_nats": 0.03226818456277636,
+          "relative_ppl_excess": 0.032794447695014606,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "D": {
+          "chosen": "D5",
+          "loss": 1.5396111292223946,
+          "regret_nats": 0.01797307810344062,
+          "relative_ppl_excess": 0.018135565880435908,
+          "retained_winner": false,
+          "selected_winner": false
+        }
+      }
+    },
+    "adaptive_schedule_1": {
+      "macro": {
+        "regret_nats": 0.018494388501581638,
+        "relative_ppl_excess": 0.018794777526045792,
+        "retained_winner": 0.25,
+        "selected_winner": 0.25
+      },
+      "per_panel": {
+        "A": {
+          "chosen": "A6",
+          "loss": 1.575081765779585,
+          "regret_nats": 0.014736661667493989,
+          "relative_ppl_excess": 0.014845781628450704,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "B": {
+          "chosen": "B4",
+          "loss": 1.22772617636847,
+          "regret_nats": 0.0,
+          "relative_ppl_excess": 0.0,
+          "retained_winner": true,
+          "selected_winner": true
+        },
+        "C": {
+          "chosen": "C2",
+          "loss": 1.232517880816108,
+          "regret_nats": 0.04377362712412647,
+          "relative_ppl_excess": 0.044745826000402965,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "D": {
+          "chosen": "D2",
+          "loss": 1.53710531633366,
+          "regret_nats": 0.015467265214706094,
+          "relative_ppl_excess": 0.015587502475329503,
+          "retained_winner": false,
+          "selected_winner": false
+        }
+      }
+    },
+    "adaptive_schedule_2": {
+      "macro": {
+        "regret_nats": 0.009593684815378423,
+        "relative_ppl_excess": 0.009699561611376854,
+        "retained_winner": 0.25,
+        "selected_winner": 0.25
+      },
+      "per_panel": {
+        "A": {
+          "chosen": "A2",
+          "loss": 1.5711075795544183,
+          "regret_nats": 0.010762475442327224,
+          "relative_ppl_excess": 0.010820599212551749,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "B": {
+          "chosen": "B4",
+          "loss": 1.22772617636847,
+          "regret_nats": 0.0,
+          "relative_ppl_excess": 0.0,
+          "retained_winner": true,
+          "selected_winner": true
+        },
+        "C": {
+          "chosen": "C6",
+          "loss": 1.2156464594627248,
+          "regret_nats": 0.026902205770743315,
+          "relative_ppl_excess": 0.02726733703361938,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "D": {
+          "chosen": "D4",
+          "loss": 1.5223481091673972,
+          "regret_nats": 0.0007100580484431518,
+          "relative_ppl_excess": 0.00071031019933629,
+          "retained_winner": false,
+          "selected_winner": false
+        }
+      }
+    },
+    "adaptive_schedule_3": {
+      "macro": {
+        "regret_nats": 0.00017751451211078795,
+        "relative_ppl_excess": 0.0001775775498340725,
+        "retained_winner": 1.0,
+        "selected_winner": 0.75
+      },
+      "per_panel": {
+        "A": {
+          "chosen": "A4",
+          "loss": 1.560345104112091,
+          "regret_nats": 0.0,
+          "relative_ppl_excess": 0.0,
+          "retained_winner": true,
+          "selected_winner": true
+        },
+        "B": {
+          "chosen": "B4",
+          "loss": 1.22772617636847,
+          "regret_nats": 0.0,
+          "relative_ppl_excess": 0.0,
+          "retained_winner": true,
+          "selected_winner": true
+        },
+        "C": {
+          "chosen": "C4",
+          "loss": 1.1887442536919814,
+          "regret_nats": 0.0,
+          "relative_ppl_excess": 0.0,
+          "retained_winner": true,
+          "selected_winner": true
+        },
+        "D": {
+          "chosen": "D4",
+          "loss": 1.5223481091673972,
+          "regret_nats": 0.0007100580484431518,
+          "relative_ppl_excess": 0.00071031019933629,
+          "retained_winner": true,
+          "selected_winner": false
+        }
+      }
+    },
+    "blend_half_1": {
+      "macro": {
+        "regret_nats": 0.03079634582081303,
+        "relative_ppl_excess": 0.031507624045340084,
+        "retained_winner": 0.25,
+        "selected_winner": 0.25
+      },
+      "per_panel": {
+        "A": {
+          "chosen": "A1",
+          "loss": 1.583785672736722,
+          "regret_nats": 0.023440568624631064,
+          "relative_ppl_excess": 0.023717458002144903,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "B": {
+          "chosen": "B5",
+          "loss": 1.2836973639029645,
+          "regret_nats": 0.05597118753449459,
+          "relative_ppl_excess": 0.05756721217881246,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "C": {
+          "chosen": "C2",
+          "loss": 1.232517880816108,
+          "regret_nats": 0.04377362712412647,
+          "relative_ppl_excess": 0.044745826000402965,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "D": {
+          "chosen": "D6",
+          "loss": 1.521638051118954,
+          "regret_nats": 0.0,
+          "relative_ppl_excess": 0.0,
+          "retained_winner": true,
+          "selected_winner": true
+        }
+      }
+    },
+    "blend_half_2": {
+      "macro": {
+        "regret_nats": 0.023707473036728433,
+        "relative_ppl_excess": 0.024115880190819332,
+        "retained_winner": 0.25,
+        "selected_winner": 0.0
+      },
+      "per_panel": {
+        "A": {
+          "chosen": "A1",
+          "loss": 1.583785672736722,
+          "regret_nats": 0.023440568624631064,
+          "relative_ppl_excess": 0.023717458002144903,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "B": {
+          "chosen": "B1",
+          "loss": 1.2725280199358175,
+          "regret_nats": 0.04480184356734762,
+          "relative_ppl_excess": 0.04582060329483623,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "C": {
+          "chosen": "C1",
+          "loss": 1.2146216755984733,
+          "regret_nats": 0.025877421906491893,
+          "relative_ppl_excess": 0.026215149266959902,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "D": {
+          "chosen": "D4",
+          "loss": 1.5223481091673972,
+          "regret_nats": 0.0007100580484431518,
+          "relative_ppl_excess": 0.00071031019933629,
+          "retained_winner": true,
+          "selected_winner": false
+        }
+      }
+    },
+    "blend_half_3": {
+      "macro": {
+        "regret_nats": 0.01671874024010167,
+        "relative_ppl_excess": 0.01693330554600358,
+        "retained_winner": 0.25,
+        "selected_winner": 0.0
+      },
+      "per_panel": {
+        "A": {
+          "chosen": "A1",
+          "loss": 1.583785672736722,
+          "regret_nats": 0.023440568624631064,
+          "relative_ppl_excess": 0.023717458002144903,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "B": {
+          "chosen": "B6",
+          "loss": 1.238182326093026,
+          "regret_nats": 0.010456149724556107,
+          "relative_ppl_excess": 0.010511006287518521,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "C": {
+          "chosen": "C5",
+          "loss": 1.2210124382547578,
+          "regret_nats": 0.03226818456277636,
+          "relative_ppl_excess": 0.032794447695014606,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "D": {
+          "chosen": "D4",
+          "loss": 1.5223481091673972,
+          "regret_nats": 0.0007100580484431518,
+          "relative_ppl_excess": 0.00071031019933629,
+          "retained_winner": true,
+          "selected_winner": false
+        }
+      }
+    },
+    "current_1": {
+      "macro": {
+        "regret_nats": 0.018494388501581638,
+        "relative_ppl_excess": 0.018794777526045792,
+        "retained_winner": 0.25,
+        "selected_winner": 0.25
+      },
+      "per_panel": {
+        "A": {
+          "chosen": "A6",
+          "loss": 1.575081765779585,
+          "regret_nats": 0.014736661667493989,
+          "relative_ppl_excess": 0.014845781628450704,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "B": {
+          "chosen": "B4",
+          "loss": 1.22772617636847,
+          "regret_nats": 0.0,
+          "relative_ppl_excess": 0.0,
+          "retained_winner": true,
+          "selected_winner": true
+        },
+        "C": {
+          "chosen": "C2",
+          "loss": 1.232517880816108,
+          "regret_nats": 0.04377362712412647,
+          "relative_ppl_excess": 0.044745826000402965,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "D": {
+          "chosen": "D2",
+          "loss": 1.53710531633366,
+          "regret_nats": 0.015467265214706094,
+          "relative_ppl_excess": 0.015587502475329503,
+          "retained_winner": false,
+          "selected_winner": false
+        }
+      }
+    },
+    "current_2": {
+      "macro": {
+        "regret_nats": 0.010331035405607258,
+        "relative_ppl_excess": 0.010442810273686725,
+        "retained_winner": 0.25,
+        "selected_winner": 0.25
+      },
+      "per_panel": {
+        "A": {
+          "chosen": "A6",
+          "loss": 1.575081765779585,
+          "regret_nats": 0.014736661667493989,
+          "relative_ppl_excess": 0.014845781628450704,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "B": {
+          "chosen": "B4",
+          "loss": 1.22772617636847,
+          "regret_nats": 0.0,
+          "relative_ppl_excess": 0.0,
+          "retained_winner": true,
+          "selected_winner": true
+        },
+        "C": {
+          "chosen": "C1",
+          "loss": 1.2146216755984733,
+          "regret_nats": 0.025877421906491893,
+          "relative_ppl_excess": 0.026215149266959902,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "D": {
+          "chosen": "D4",
+          "loss": 1.5223481091673972,
+          "regret_nats": 0.0007100580484431518,
+          "relative_ppl_excess": 0.00071031019933629,
+          "retained_winner": false,
+          "selected_winner": false
+        }
+      }
+    },
+    "current_3": {
+      "macro": {
+        "regret_nats": 0.01301013016412017,
+        "relative_ppl_excess": 0.013141901254348089,
+        "retained_winner": 0.25,
+        "selected_winner": 0.25
+      },
+      "per_panel": {
+        "A": {
+          "chosen": "A2",
+          "loss": 1.5711075795544183,
+          "regret_nats": 0.010762475442327224,
+          "relative_ppl_excess": 0.010820599212551749,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "B": {
+          "chosen": "B4",
+          "loss": 1.22772617636847,
+          "regret_nats": 0.0,
+          "relative_ppl_excess": 0.0,
+          "retained_winner": true,
+          "selected_winner": true
+        },
+        "C": {
+          "chosen": "C6",
+          "loss": 1.2156464594627248,
+          "regret_nats": 0.026902205770743315,
+          "relative_ppl_excess": 0.02726733703361938,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "D": {
+          "chosen": "D1",
+          "loss": 1.5360138905623641,
+          "regret_nats": 0.014375839443410143,
+          "relative_ppl_excess": 0.014479668771221225,
+          "retained_winner": false,
+          "selected_winner": false
+        }
+      }
+    },
+    "current_cosine_1": {
+      "macro": {
+        "regret_nats": 0.018494388501581638,
+        "relative_ppl_excess": 0.018794777526045792,
+        "retained_winner": 0.25,
+        "selected_winner": 0.25
+      },
+      "per_panel": {
+        "A": {
+          "chosen": "A6",
+          "loss": 1.575081765779585,
+          "regret_nats": 0.014736661667493989,
+          "relative_ppl_excess": 0.014845781628450704,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "B": {
+          "chosen": "B4",
+          "loss": 1.22772617636847,
+          "regret_nats": 0.0,
+          "relative_ppl_excess": 0.0,
+          "retained_winner": true,
+          "selected_winner": true
+        },
+        "C": {
+          "chosen": "C2",
+          "loss": 1.232517880816108,
+          "regret_nats": 0.04377362712412647,
+          "relative_ppl_excess": 0.044745826000402965,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "D": {
+          "chosen": "D2",
+          "loss": 1.53710531633366,
+          "regret_nats": 0.015467265214706094,
+          "relative_ppl_excess": 0.015587502475329503,
+          "retained_winner": false,
+          "selected_winner": false
+        }
+      }
+    },
+    "current_cosine_2": {
+      "macro": {
+        "regret_nats": 0.009593684815378423,
+        "relative_ppl_excess": 0.009699561611376854,
+        "retained_winner": 0.25,
+        "selected_winner": 0.25
+      },
+      "per_panel": {
+        "A": {
+          "chosen": "A2",
+          "loss": 1.5711075795544183,
+          "regret_nats": 0.010762475442327224,
+          "relative_ppl_excess": 0.010820599212551749,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "B": {
+          "chosen": "B4",
+          "loss": 1.22772617636847,
+          "regret_nats": 0.0,
+          "relative_ppl_excess": 0.0,
+          "retained_winner": true,
+          "selected_winner": true
+        },
+        "C": {
+          "chosen": "C6",
+          "loss": 1.2156464594627248,
+          "regret_nats": 0.026902205770743315,
+          "relative_ppl_excess": 0.02726733703361938,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "D": {
+          "chosen": "D4",
+          "loss": 1.5223481091673972,
+          "regret_nats": 0.0007100580484431518,
+          "relative_ppl_excess": 0.00071031019933629,
+          "retained_winner": false,
+          "selected_winner": false
+        }
+      }
+    },
+    "default": {
+      "macro": {
+        "regret_nats": 0.018853740571938005,
+        "relative_ppl_excess": 0.019145047830403213,
+        "retained_winner": 0.0,
+        "selected_winner": 0.0
+      },
+      "per_panel": {
+        "A": {
+          "chosen": "A2",
+          "loss": 1.5711075795544183,
+          "regret_nats": 0.010762475442327224,
+          "relative_ppl_excess": 0.010820599212551749,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "B": {
+          "chosen": "B2",
+          "loss": 1.2331377708750622,
+          "regret_nats": 0.005411594506592232,
+          "relative_ppl_excess": 0.005426263633328635,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "C": {
+          "chosen": "C2",
+          "loss": 1.232517880816108,
+          "regret_nats": 0.04377362712412647,
+          "relative_ppl_excess": 0.044745826000402965,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "D": {
+          "chosen": "D2",
+          "loss": 1.53710531633366,
+          "regret_nats": 0.015467265214706094,
+          "relative_ppl_excess": 0.015587502475329503,
+          "retained_winner": false,
+          "selected_winner": false
+        }
+      }
+    },
+    "full": {
+      "macro": {
+        "regret_nats": 0.004493269525860155,
+        "relative_ppl_excess": 0.004533891470108977,
+        "retained_winner": 1.0,
+        "selected_winner": 0.75
+      },
+      "per_panel": {
+        "A": {
+          "chosen": "A4",
+          "loss": 1.560345104112091,
+          "regret_nats": 0.0,
+          "relative_ppl_excess": 0.0,
+          "retained_winner": true,
+          "selected_winner": true
+        },
+        "B": {
+          "chosen": "B4",
+          "loss": 1.22772617636847,
+          "regret_nats": 0.0,
+          "relative_ppl_excess": 0.0,
+          "retained_winner": true,
+          "selected_winner": true
+        },
+        "C": {
+          "chosen": "C4",
+          "loss": 1.1887442536919814,
+          "regret_nats": 0.0,
+          "relative_ppl_excess": 0.0,
+          "retained_winner": true,
+          "selected_winner": true
+        },
+        "D": {
+          "chosen": "D5",
+          "loss": 1.5396111292223946,
+          "regret_nats": 0.01797307810344062,
+          "relative_ppl_excess": 0.018135565880435908,
+          "retained_winner": true,
+          "selected_winner": false
+        }
+      }
+    },
+    "gain_ridge_1": {
+      "macro": {
+        "regret_nats": 0.03485197418955249,
+        "relative_ppl_excess": 0.03553231812718876,
+        "retained_winner": 0.0,
+        "selected_winner": 0.0
+      },
+      "per_panel": {
+        "A": {
+          "chosen": "A5",
+          "loss": 1.6087262956307609,
+          "regret_nats": 0.04838119151866982,
+          "relative_ppl_excess": 0.04957066651551046,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "B": {
+          "chosen": "B3",
+          "loss": 1.268511618941793,
+          "regret_nats": 0.04078544257332317,
+          "relative_ppl_excess": 0.041628592417794076,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "C": {
+          "chosen": "C5",
+          "loss": 1.2210124382547578,
+          "regret_nats": 0.03226818456277636,
+          "relative_ppl_excess": 0.032794447695014606,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "D": {
+          "chosen": "D5",
+          "loss": 1.5396111292223946,
+          "regret_nats": 0.01797307810344062,
+          "relative_ppl_excess": 0.018135565880435908,
+          "retained_winner": false,
+          "selected_winner": false
+        }
+      }
+    },
+    "gain_ridge_2": {
+      "macro": {
+        "regret_nats": 0.026440841726758535,
+        "relative_ppl_excess": 0.026851096905423824,
+        "retained_winner": 0.0,
+        "selected_winner": 0.0
+      },
+      "per_panel": {
+        "A": {
+          "chosen": "A6",
+          "loss": 1.575081765779585,
+          "regret_nats": 0.014736661667493989,
+          "relative_ppl_excess": 0.014845781628450704,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "B": {
+          "chosen": "B3",
+          "loss": 1.268511618941793,
+          "regret_nats": 0.04078544257332317,
+          "relative_ppl_excess": 0.041628592417794076,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "C": {
+          "chosen": "C5",
+          "loss": 1.2210124382547578,
+          "regret_nats": 0.03226818456277636,
+          "relative_ppl_excess": 0.032794447695014606,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "D": {
+          "chosen": "D5",
+          "loss": 1.5396111292223946,
+          "regret_nats": 0.01797307810344062,
+          "relative_ppl_excess": 0.018135565880435908,
+          "retained_winner": false,
+          "selected_winner": false
+        }
+      }
+    },
+    "gain_ridge_3": {
+      "macro": {
+        "regret_nats": 0.01707896312470375,
+        "relative_ppl_excess": 0.017280090229050048,
+        "retained_winner": 0.25,
+        "selected_winner": 0.25
+      },
+      "per_panel": {
+        "A": {
+          "chosen": "A1",
+          "loss": 1.583785672736722,
+          "regret_nats": 0.023440568624631064,
+          "relative_ppl_excess": 0.023717458002144903,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "B": {
+          "chosen": "B4",
+          "loss": 1.22772617636847,
+          "regret_nats": 0.0,
+          "relative_ppl_excess": 0.0,
+          "retained_winner": true,
+          "selected_winner": true
+        },
+        "C": {
+          "chosen": "C6",
+          "loss": 1.2156464594627248,
+          "regret_nats": 0.026902205770743315,
+          "relative_ppl_excess": 0.02726733703361938,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "D": {
+          "chosen": "D5",
+          "loss": 1.5396111292223946,
+          "regret_nats": 0.01797307810344062,
+          "relative_ppl_excess": 0.018135565880435908,
+          "retained_winner": false,
+          "selected_winner": false
+        }
+      }
+    },
+    "gain_ridge_no_speed_1": {
+      "macro": {
+        "regret_nats": 0.03485197418955249,
+        "relative_ppl_excess": 0.03553231812718876,
+        "retained_winner": 0.0,
+        "selected_winner": 0.0
+      },
+      "per_panel": {
+        "A": {
+          "chosen": "A5",
+          "loss": 1.6087262956307609,
+          "regret_nats": 0.04838119151866982,
+          "relative_ppl_excess": 0.04957066651551046,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "B": {
+          "chosen": "B3",
+          "loss": 1.268511618941793,
+          "regret_nats": 0.04078544257332317,
+          "relative_ppl_excess": 0.041628592417794076,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "C": {
+          "chosen": "C5",
+          "loss": 1.2210124382547578,
+          "regret_nats": 0.03226818456277636,
+          "relative_ppl_excess": 0.032794447695014606,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "D": {
+          "chosen": "D5",
+          "loss": 1.5396111292223946,
+          "regret_nats": 0.01797307810344062,
+          "relative_ppl_excess": 0.018135565880435908,
+          "retained_winner": false,
+          "selected_winner": false
+        }
+      }
+    },
+    "gain_ridge_no_speed_2": {
+      "macro": {
+        "regret_nats": 0.026440841726758535,
+        "relative_ppl_excess": 0.026851096905423824,
+        "retained_winner": 0.0,
+        "selected_winner": 0.0
+      },
+      "per_panel": {
+        "A": {
+          "chosen": "A6",
+          "loss": 1.575081765779585,
+          "regret_nats": 0.014736661667493989,
+          "relative_ppl_excess": 0.014845781628450704,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "B": {
+          "chosen": "B3",
+          "loss": 1.268511618941793,
+          "regret_nats": 0.04078544257332317,
+          "relative_ppl_excess": 0.041628592417794076,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "C": {
+          "chosen": "C5",
+          "loss": 1.2210124382547578,
+          "regret_nats": 0.03226818456277636,
+          "relative_ppl_excess": 0.032794447695014606,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "D": {
+          "chosen": "D5",
+          "loss": 1.5396111292223946,
+          "regret_nats": 0.01797307810344062,
+          "relative_ppl_excess": 0.018135565880435908,
+          "retained_winner": false,
+          "selected_winner": false
+        }
+      }
+    },
+    "gain_ridge_no_speed_3": {
+      "macro": {
+        "regret_nats": 0.01707896312470375,
+        "relative_ppl_excess": 0.017280090229050048,
+        "retained_winner": 0.25,
+        "selected_winner": 0.25
+      },
+      "per_panel": {
+        "A": {
+          "chosen": "A1",
+          "loss": 1.583785672736722,
+          "regret_nats": 0.023440568624631064,
+          "relative_ppl_excess": 0.023717458002144903,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "B": {
+          "chosen": "B4",
+          "loss": 1.22772617636847,
+          "regret_nats": 0.0,
+          "relative_ppl_excess": 0.0,
+          "retained_winner": true,
+          "selected_winner": true
+        },
+        "C": {
+          "chosen": "C6",
+          "loss": 1.2156464594627248,
+          "regret_nats": 0.026902205770743315,
+          "relative_ppl_excess": 0.02726733703361938,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "D": {
+          "chosen": "D5",
+          "loss": 1.5396111292223946,
+          "regret_nats": 0.01797307810344062,
+          "relative_ppl_excess": 0.018135565880435908,
+          "retained_winner": false,
+          "selected_winner": false
+        }
+      }
+    },
+    "overlap": {
+      "macro": {
+        "regret_nats": 0.004493269525860155,
+        "relative_ppl_excess": 0.004533891470108977,
+        "retained_winner": 1.0,
+        "selected_winner": 0.75
+      },
+      "per_panel": {
+        "A": {
+          "chosen": "A4",
+          "loss": 1.560345104112091,
+          "regret_nats": 0.0,
+          "relative_ppl_excess": 0.0,
+          "retained_winner": true,
+          "selected_winner": true
+        },
+        "B": {
+          "chosen": "B4",
+          "loss": 1.22772617636847,
+          "regret_nats": 0.0,
+          "relative_ppl_excess": 0.0,
+          "retained_winner": true,
+          "selected_winner": true
+        },
+        "C": {
+          "chosen": "C4",
+          "loss": 1.1887442536919814,
+          "regret_nats": 0.0,
+          "relative_ppl_excess": 0.0,
+          "retained_winner": true,
+          "selected_winner": true
+        },
+        "D": {
+          "chosen": "D5",
+          "loss": 1.5396111292223946,
+          "regret_nats": 0.01797307810344062,
+          "relative_ppl_excess": 0.018135565880435908,
+          "retained_winner": true,
+          "selected_winner": false
+        }
+      }
+    },
+    "prefix_power_1": {
+      "macro": {
+        "regret_nats": 0.017747342363880814,
+        "relative_ppl_excess": 0.01801546913039357,
+        "retained_winner": 0.25,
+        "selected_winner": 0.25
+      },
+      "per_panel": {
+        "A": {
+          "chosen": "A6",
+          "loss": 1.575081765779585,
+          "regret_nats": 0.014736661667493989,
+          "relative_ppl_excess": 0.014845781628450704,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "B": {
+          "chosen": "B3",
+          "loss": 1.268511618941793,
+          "regret_nats": 0.04078544257332317,
+          "relative_ppl_excess": 0.041628592417794076,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "C": {
+          "chosen": "C4",
+          "loss": 1.1887442536919814,
+          "regret_nats": 0.0,
+          "relative_ppl_excess": 0.0,
+          "retained_winner": true,
+          "selected_winner": true
+        },
+        "D": {
+          "chosen": "D2",
+          "loss": 1.53710531633366,
+          "regret_nats": 0.015467265214706094,
+          "relative_ppl_excess": 0.015587502475329503,
+          "retained_winner": false,
+          "selected_winner": false
+        }
+      }
+    },
+    "prefix_power_2": {
+      "macro": {
+        "regret_nats": 0.003684165416873497,
+        "relative_ppl_excess": 0.003711445407112676,
+        "retained_winner": 0.75,
+        "selected_winner": 0.75
+      },
+      "per_panel": {
+        "A": {
+          "chosen": "A6",
+          "loss": 1.575081765779585,
+          "regret_nats": 0.014736661667493989,
+          "relative_ppl_excess": 0.014845781628450704,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "B": {
+          "chosen": "B4",
+          "loss": 1.22772617636847,
+          "regret_nats": 0.0,
+          "relative_ppl_excess": 0.0,
+          "retained_winner": true,
+          "selected_winner": true
+        },
+        "C": {
+          "chosen": "C4",
+          "loss": 1.1887442536919814,
+          "regret_nats": 0.0,
+          "relative_ppl_excess": 0.0,
+          "retained_winner": true,
+          "selected_winner": true
+        },
+        "D": {
+          "chosen": "D6",
+          "loss": 1.521638051118954,
+          "regret_nats": 0.0,
+          "relative_ppl_excess": 0.0,
+          "retained_winner": true,
+          "selected_winner": true
+        }
+      }
+    },
+    "prefix_power_3": {
+      "macro": {
+        "regret_nats": 0.002868133372692594,
+        "relative_ppl_excess": 0.0028827273529720096,
+        "retained_winner": 0.75,
+        "selected_winner": 0.5
+      },
+      "per_panel": {
+        "A": {
+          "chosen": "A2",
+          "loss": 1.5711075795544183,
+          "regret_nats": 0.010762475442327224,
+          "relative_ppl_excess": 0.010820599212551749,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "B": {
+          "chosen": "B4",
+          "loss": 1.22772617636847,
+          "regret_nats": 0.0,
+          "relative_ppl_excess": 0.0,
+          "retained_winner": true,
+          "selected_winner": true
+        },
+        "C": {
+          "chosen": "C4",
+          "loss": 1.1887442536919814,
+          "regret_nats": 0.0,
+          "relative_ppl_excess": 0.0,
+          "retained_winner": true,
+          "selected_winner": true
+        },
+        "D": {
+          "chosen": "D4",
+          "loss": 1.5223481091673972,
+          "regret_nats": 0.0007100580484431518,
+          "relative_ppl_excess": 0.00071031019933629,
+          "retained_winner": true,
+          "selected_winner": false
+        }
+      }
+    },
+    "qwen_all": {
+      "macro": {
+        "regret_nats": 0.018494388501581638,
+        "relative_ppl_excess": 0.018794777526045792,
+        "retained_winner": 0.25,
+        "selected_winner": 0.25
+      },
+      "per_panel": {
+        "A": {
+          "chosen": "A6",
+          "loss": 1.575081765779585,
+          "regret_nats": 0.014736661667493989,
+          "relative_ppl_excess": 0.014845781628450704,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "B": {
+          "chosen": "B4",
+          "loss": 1.22772617636847,
+          "regret_nats": 0.0,
+          "relative_ppl_excess": 0.0,
+          "retained_winner": true,
+          "selected_winner": true
+        },
+        "C": {
+          "chosen": "C2",
+          "loss": 1.232517880816108,
+          "regret_nats": 0.04377362712412647,
+          "relative_ppl_excess": 0.044745826000402965,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "D": {
+          "chosen": "D2",
+          "loss": 1.53710531633366,
+          "regret_nats": 0.015467265214706094,
+          "relative_ppl_excess": 0.015587502475329503,
+          "retained_winner": false,
+          "selected_winner": false
+        }
+      }
+    },
+    "qwen_all_2": {
+      "macro": {
+        "regret_nats": 0.013747480754349006,
+        "relative_ppl_excess": 0.013885149916657957,
+        "retained_winner": 0.25,
+        "selected_winner": 0.25
+      },
+      "per_panel": {
+        "A": {
+          "chosen": "A6",
+          "loss": 1.575081765779585,
+          "regret_nats": 0.014736661667493989,
+          "relative_ppl_excess": 0.014845781628450704,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "B": {
+          "chosen": "B4",
+          "loss": 1.22772617636847,
+          "regret_nats": 0.0,
+          "relative_ppl_excess": 0.0,
+          "retained_winner": true,
+          "selected_winner": true
+        },
+        "C": {
+          "chosen": "C1",
+          "loss": 1.2146216755984733,
+          "regret_nats": 0.025877421906491893,
+          "relative_ppl_excess": 0.026215149266959902,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "D": {
+          "chosen": "D1",
+          "loss": 1.5360138905623641,
+          "regret_nats": 0.014375839443410143,
+          "relative_ppl_excess": 0.014479668771221225,
+          "retained_winner": false,
+          "selected_winner": false
+        }
+      }
+    },
+    "qwen_all_aided": {
+      "macro": {
+        "regret_nats": 0.03079634582081303,
+        "relative_ppl_excess": 0.031507624045340084,
+        "retained_winner": 0.25,
+        "selected_winner": 0.25
+      },
+      "per_panel": {
+        "A": {
+          "chosen": "A1",
+          "loss": 1.583785672736722,
+          "regret_nats": 0.023440568624631064,
+          "relative_ppl_excess": 0.023717458002144903,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "B": {
+          "chosen": "B5",
+          "loss": 1.2836973639029645,
+          "regret_nats": 0.05597118753449459,
+          "relative_ppl_excess": 0.05756721217881246,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "C": {
+          "chosen": "C2",
+          "loss": 1.232517880816108,
+          "regret_nats": 0.04377362712412647,
+          "relative_ppl_excess": 0.044745826000402965,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "D": {
+          "chosen": "D6",
+          "loss": 1.521638051118954,
+          "regret_nats": 0.0,
+          "relative_ppl_excess": 0.0,
+          "retained_winner": true,
+          "selected_winner": true
+        }
+      }
+    },
+    "qwen_all_aided_2": {
+      "macro": {
+        "regret_nats": 0.023707473036728433,
+        "relative_ppl_excess": 0.024115880190819332,
+        "retained_winner": 0.25,
+        "selected_winner": 0.0
+      },
+      "per_panel": {
+        "A": {
+          "chosen": "A1",
+          "loss": 1.583785672736722,
+          "regret_nats": 0.023440568624631064,
+          "relative_ppl_excess": 0.023717458002144903,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "B": {
+          "chosen": "B1",
+          "loss": 1.2725280199358175,
+          "regret_nats": 0.04480184356734762,
+          "relative_ppl_excess": 0.04582060329483623,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "C": {
+          "chosen": "C1",
+          "loss": 1.2146216755984733,
+          "regret_nats": 0.025877421906491893,
+          "relative_ppl_excess": 0.026215149266959902,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "D": {
+          "chosen": "D4",
+          "loss": 1.5223481091673972,
+          "regret_nats": 0.0007100580484431518,
+          "relative_ppl_excess": 0.00071031019933629,
+          "retained_winner": true,
+          "selected_winner": false
+        }
+      }
+    },
+    "qwen_short": {
+      "macro": {
+        "regret_nats": 0.031220782386089607,
+        "relative_ppl_excess": 0.031903326540747096,
+        "retained_winner": 0.0,
+        "selected_winner": 0.0
+      },
+      "per_panel": {
+        "A": {
+          "chosen": "A2",
+          "loss": 1.5711075795544183,
+          "regret_nats": 0.010762475442327224,
+          "relative_ppl_excess": 0.010820599212551749,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "B": {
+          "chosen": "B5",
+          "loss": 1.2836973639029645,
+          "regret_nats": 0.05597118753449459,
+          "relative_ppl_excess": 0.05756721217881246,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "C": {
+          "chosen": "C2",
+          "loss": 1.232517880816108,
+          "regret_nats": 0.04377362712412647,
+          "relative_ppl_excess": 0.044745826000402965,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "D": {
+          "chosen": "D1",
+          "loss": 1.5360138905623641,
+          "regret_nats": 0.014375839443410143,
+          "relative_ppl_excess": 0.014479668771221225,
+          "retained_winner": false,
+          "selected_winner": false
+        }
+      }
+    },
+    "qwen_short_2": {
+      "macro": {
+        "regret_nats": 0.018537494924772302,
+        "relative_ppl_excess": 0.018730820581961138,
+        "retained_winner": 0.25,
+        "selected_winner": 0.0
+      },
+      "per_panel": {
+        "A": {
+          "chosen": "A1",
+          "loss": 1.583785672736722,
+          "regret_nats": 0.023440568624631064,
+          "relative_ppl_excess": 0.023717458002144903,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "B": {
+          "chosen": "B6",
+          "loss": 1.238182326093026,
+          "regret_nats": 0.010456149724556107,
+          "relative_ppl_excess": 0.010511006287518521,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "C": {
+          "chosen": "C1",
+          "loss": 1.2146216755984733,
+          "regret_nats": 0.025877421906491893,
+          "relative_ppl_excess": 0.026215149266959902,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "D": {
+          "chosen": "D1",
+          "loss": 1.5360138905623641,
+          "regret_nats": 0.014375839443410143,
+          "relative_ppl_excess": 0.014479668771221225,
+          "retained_winner": true,
+          "selected_winner": false
+        }
+      }
+    },
+    "qwen_short_aided": {
+      "macro": {
+        "regret_nats": 0.03079634582081303,
+        "relative_ppl_excess": 0.031507624045340084,
+        "retained_winner": 0.25,
+        "selected_winner": 0.25
+      },
+      "per_panel": {
+        "A": {
+          "chosen": "A1",
+          "loss": 1.583785672736722,
+          "regret_nats": 0.023440568624631064,
+          "relative_ppl_excess": 0.023717458002144903,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "B": {
+          "chosen": "B5",
+          "loss": 1.2836973639029645,
+          "regret_nats": 0.05597118753449459,
+          "relative_ppl_excess": 0.05756721217881246,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "C": {
+          "chosen": "C2",
+          "loss": 1.232517880816108,
+          "regret_nats": 0.04377362712412647,
+          "relative_ppl_excess": 0.044745826000402965,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "D": {
+          "chosen": "D6",
+          "loss": 1.521638051118954,
+          "regret_nats": 0.0,
+          "relative_ppl_excess": 0.0,
+          "retained_winner": true,
+          "selected_winner": true
+        }
+      }
+    },
+    "qwen_short_aided_2": {
+      "macro": {
+        "regret_nats": 0.018537494924772302,
+        "relative_ppl_excess": 0.018730820581961138,
+        "retained_winner": 0.25,
+        "selected_winner": 0.0
+      },
+      "per_panel": {
+        "A": {
+          "chosen": "A1",
+          "loss": 1.583785672736722,
+          "regret_nats": 0.023440568624631064,
+          "relative_ppl_excess": 0.023717458002144903,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "B": {
+          "chosen": "B6",
+          "loss": 1.238182326093026,
+          "regret_nats": 0.010456149724556107,
+          "relative_ppl_excess": 0.010511006287518521,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "C": {
+          "chosen": "C1",
+          "loss": 1.2146216755984733,
+          "regret_nats": 0.025877421906491893,
+          "relative_ppl_excess": 0.026215149266959902,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "D": {
+          "chosen": "D1",
+          "loss": 1.5360138905623641,
+          "regret_nats": 0.014375839443410143,
+          "relative_ppl_excess": 0.014479668771221225,
+          "retained_winner": true,
+          "selected_winner": false
+        }
+      }
+    },
+    "schedule_mean_1": {
+      "macro": {
+        "regret_nats": 0.018494388501581638,
+        "relative_ppl_excess": 0.018794777526045792,
+        "retained_winner": 0.25,
+        "selected_winner": 0.25
+      },
+      "per_panel": {
+        "A": {
+          "chosen": "A6",
+          "loss": 1.575081765779585,
+          "regret_nats": 0.014736661667493989,
+          "relative_ppl_excess": 0.014845781628450704,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "B": {
+          "chosen": "B4",
+          "loss": 1.22772617636847,
+          "regret_nats": 0.0,
+          "relative_ppl_excess": 0.0,
+          "retained_winner": true,
+          "selected_winner": true
+        },
+        "C": {
+          "chosen": "C2",
+          "loss": 1.232517880816108,
+          "regret_nats": 0.04377362712412647,
+          "relative_ppl_excess": 0.044745826000402965,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "D": {
+          "chosen": "D2",
+          "loss": 1.53710531633366,
+          "regret_nats": 0.015467265214706094,
+          "relative_ppl_excess": 0.015587502475329503,
+          "retained_winner": false,
+          "selected_winner": false
+        }
+      }
+    },
+    "schedule_mean_2": {
+      "macro": {
+        "regret_nats": 0.009593684815378423,
+        "relative_ppl_excess": 0.009699561611376854,
+        "retained_winner": 0.25,
+        "selected_winner": 0.25
+      },
+      "per_panel": {
+        "A": {
+          "chosen": "A2",
+          "loss": 1.5711075795544183,
+          "regret_nats": 0.010762475442327224,
+          "relative_ppl_excess": 0.010820599212551749,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "B": {
+          "chosen": "B4",
+          "loss": 1.22772617636847,
+          "regret_nats": 0.0,
+          "relative_ppl_excess": 0.0,
+          "retained_winner": true,
+          "selected_winner": true
+        },
+        "C": {
+          "chosen": "C6",
+          "loss": 1.2156464594627248,
+          "regret_nats": 0.026902205770743315,
+          "relative_ppl_excess": 0.02726733703361938,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "D": {
+          "chosen": "D4",
+          "loss": 1.5223481091673972,
+          "regret_nats": 0.0007100580484431518,
+          "relative_ppl_excess": 0.00071031019933629,
+          "retained_winner": false,
+          "selected_winner": false
+        }
+      }
+    },
+    "schedule_mean_3": {
+      "macro": {
+        "regret_nats": 0.002868133372692594,
+        "relative_ppl_excess": 0.0028827273529720096,
+        "retained_winner": 0.75,
+        "selected_winner": 0.5
+      },
+      "per_panel": {
+        "A": {
+          "chosen": "A2",
+          "loss": 1.5711075795544183,
+          "regret_nats": 0.010762475442327224,
+          "relative_ppl_excess": 0.010820599212551749,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "B": {
+          "chosen": "B4",
+          "loss": 1.22772617636847,
+          "regret_nats": 0.0,
+          "relative_ppl_excess": 0.0,
+          "retained_winner": true,
+          "selected_winner": true
+        },
+        "C": {
+          "chosen": "C4",
+          "loss": 1.1887442536919814,
+          "regret_nats": 0.0,
+          "relative_ppl_excess": 0.0,
+          "retained_winner": true,
+          "selected_winner": true
+        },
+        "D": {
+          "chosen": "D4",
+          "loss": 1.5223481091673972,
+          "regret_nats": 0.0007100580484431518,
+          "relative_ppl_excess": 0.00071031019933629,
+          "retained_winner": true,
+          "selected_winner": false
+        }
+      }
+    },
+    "speed_area_1": {
+      "macro": {
+        "regret_nats": 0.03079634582081303,
+        "relative_ppl_excess": 0.031507624045340084,
+        "retained_winner": 0.25,
+        "selected_winner": 0.25
+      },
+      "per_panel": {
+        "A": {
+          "chosen": "A1",
+          "loss": 1.583785672736722,
+          "regret_nats": 0.023440568624631064,
+          "relative_ppl_excess": 0.023717458002144903,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "B": {
+          "chosen": "B5",
+          "loss": 1.2836973639029645,
+          "regret_nats": 0.05597118753449459,
+          "relative_ppl_excess": 0.05756721217881246,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "C": {
+          "chosen": "C2",
+          "loss": 1.232517880816108,
+          "regret_nats": 0.04377362712412647,
+          "relative_ppl_excess": 0.044745826000402965,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "D": {
+          "chosen": "D6",
+          "loss": 1.521638051118954,
+          "regret_nats": 0.0,
+          "relative_ppl_excess": 0.0,
+          "retained_winner": true,
+          "selected_winner": true
+        }
+      }
+    },
+    "speed_area_2": {
+      "macro": {
+        "regret_nats": 0.023963669002791288,
+        "relative_ppl_excess": 0.024378927132484202,
+        "retained_winner": 0.25,
+        "selected_winner": 0.0
+      },
+      "per_panel": {
+        "A": {
+          "chosen": "A1",
+          "loss": 1.583785672736722,
+          "regret_nats": 0.023440568624631064,
+          "relative_ppl_excess": 0.023717458002144903,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "B": {
+          "chosen": "B1",
+          "loss": 1.2725280199358175,
+          "regret_nats": 0.04480184356734762,
+          "relative_ppl_excess": 0.04582060329483623,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "C": {
+          "chosen": "C6",
+          "loss": 1.2156464594627248,
+          "regret_nats": 0.026902205770743315,
+          "relative_ppl_excess": 0.02726733703361938,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "D": {
+          "chosen": "D4",
+          "loss": 1.5223481091673972,
+          "regret_nats": 0.0007100580484431518,
+          "relative_ppl_excess": 0.00071031019933629,
+          "retained_winner": true,
+          "selected_winner": false
+        }
+      }
+    },
+    "speed_area_3": {
+      "macro": {
+        "regret_nats": 0.01537724554209341,
+        "relative_ppl_excess": 0.015551527880654774,
+        "retained_winner": 0.25,
+        "selected_winner": 0.0
+      },
+      "per_panel": {
+        "A": {
+          "chosen": "A1",
+          "loss": 1.583785672736722,
+          "regret_nats": 0.023440568624631064,
+          "relative_ppl_excess": 0.023717458002144903,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "B": {
+          "chosen": "B6",
+          "loss": 1.238182326093026,
+          "regret_nats": 0.010456149724556107,
+          "relative_ppl_excess": 0.010511006287518521,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "C": {
+          "chosen": "C6",
+          "loss": 1.2156464594627248,
+          "regret_nats": 0.026902205770743315,
+          "relative_ppl_excess": 0.02726733703361938,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "D": {
+          "chosen": "D4",
+          "loss": 1.5223481091673972,
+          "regret_nats": 0.0007100580484431518,
+          "relative_ppl_excess": 0.00071031019933629,
+          "retained_winner": true,
+          "selected_winner": false
+        }
+      }
+    },
+    "staged_current": {
+      "macro": {
+        "regret_nats": 0.017500841945289947,
+        "relative_ppl_excess": 0.017788481922071053,
+        "retained_winner": 0.25,
+        "selected_winner": 0.25
+      },
+      "per_panel": {
+        "A": {
+          "chosen": "A2",
+          "loss": 1.5711075795544183,
+          "regret_nats": 0.010762475442327224,
+          "relative_ppl_excess": 0.010820599212551749,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "B": {
+          "chosen": "B4",
+          "loss": 1.22772617636847,
+          "regret_nats": 0.0,
+          "relative_ppl_excess": 0.0,
+          "retained_winner": true,
+          "selected_winner": true
+        },
+        "C": {
+          "chosen": "C2",
+          "loss": 1.232517880816108,
+          "regret_nats": 0.04377362712412647,
+          "relative_ppl_excess": 0.044745826000402965,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "D": {
+          "chosen": "D2",
+          "loss": 1.53710531633366,
+          "regret_nats": 0.015467265214706094,
+          "relative_ppl_excess": 0.015587502475329503,
+          "retained_winner": false,
+          "selected_winner": false
+        }
+      }
+    },
+    "staged_hybrid": {
+      "macro": {
+        "regret_nats": 0.023284402672004934,
+        "relative_ppl_excess": 0.023640448191348973,
+        "retained_winner": 0.0,
+        "selected_winner": 0.0
+      },
+      "per_panel": {
+        "A": {
+          "chosen": "A1",
+          "loss": 1.583785672736722,
+          "regret_nats": 0.023440568624631064,
+          "relative_ppl_excess": 0.023717458002144903,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "B": {
+          "chosen": "B6",
+          "loss": 1.238182326093026,
+          "regret_nats": 0.010456149724556107,
+          "relative_ppl_excess": 0.010511006287518521,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "C": {
+          "chosen": "C2",
+          "loss": 1.232517880816108,
+          "regret_nats": 0.04377362712412647,
+          "relative_ppl_excess": 0.044745826000402965,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "D": {
+          "chosen": "D2",
+          "loss": 1.53710531633366,
+          "regret_nats": 0.015467265214706094,
+          "relative_ppl_excess": 0.015587502475329503,
+          "retained_winner": false,
+          "selected_winner": false
+        }
+      }
+    },
+    "uncertain2": {
+      "macro": {
+        "regret_nats": 0.018537494924772302,
+        "relative_ppl_excess": 0.018730820581961138,
+        "retained_winner": 0.25,
+        "selected_winner": 0.0
+      },
+      "per_panel": {
+        "A": {
+          "chosen": "A1",
+          "loss": 1.583785672736722,
+          "regret_nats": 0.023440568624631064,
+          "relative_ppl_excess": 0.023717458002144903,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "B": {
+          "chosen": "B6",
+          "loss": 1.238182326093026,
+          "regret_nats": 0.010456149724556107,
+          "relative_ppl_excess": 0.010511006287518521,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "C": {
+          "chosen": "C1",
+          "loss": 1.2146216755984733,
+          "regret_nats": 0.025877421906491893,
+          "relative_ppl_excess": 0.026215149266959902,
+          "retained_winner": false,
+          "selected_winner": false
+        },
+        "D": {
+          "chosen": "D1",
+          "loss": 1.5360138905623641,
+          "regret_nats": 0.014375839443410143,
+          "relative_ppl_excess": 0.014479668771221225,
+          "retained_winner": true,
+          "selected_winner": false
+        }
+      }
+    }
+  },
+  "given_pool": {
+    "adaptive_1": {
+      "combined_tokens": 72089600,
+      "gpu_s": 995.3444706906009,
+      "gpu_saved": 0.6538648901705244,
+      "illustrative_gpu_usd": 0.6068836425460747,
+      "input_tokens": 0,
+      "llm_tokens": 0,
+      "output_tokens": 0,
+      "random_k_regret": 0.03158724059661229,
+      "regret": 0.04264780133962631,
+      "relative_ppl": 0.04377695787952018,
+      "scores": {
+        "accuracy_first": 1.0572748329939936,
+        "cost_first": 0.5846170323384973,
+        "no_separate_token_weight": 0.8924319019687651,
+        "primary": 0.8578316316302365
+      },
+      "training_tokens": 72089600,
+      "updates": 140800,
+      "winners": 0.0
+    },
+    "adaptive_2": {
+      "combined_tokens": 100925440,
+      "gpu_s": 1366.133037836745,
+      "gpu_saved": 0.5249216497227263,
+      "illustrative_gpu_usd": 0.8329616716810153,
+      "input_tokens": 0,
+      "llm_tokens": 0,
+      "output_tokens": 0,
+      "random_k_regret": 0.018420398732026416,
+      "regret": 0.03420780599117279,
+      "relative_ppl": 0.03496815797992141,
+      "scores": {
+        "accuracy_first": 0.8776156672319381,
+        "cost_first": 0.5875509747207086,
+        "no_separate_token_weight": 0.7948608834975359,
+        "primary": 0.7473307502545506
+      },
+      "training_tokens": 100925440,
+      "updates": 197120,
+      "winners": 0.0
+    },
+    "adaptive_3": {
+      "combined_tokens": 129761280,
+      "gpu_s": 1743.2568745322492,
+      "gpu_saved": 0.3937752933830545,
+      "illustrative_gpu_usd": 1.0629024554439686,
+      "input_tokens": 0,
+      "llm_tokens": 0,
+      "output_tokens": 0,
+      "random_k_regret": 0.011267291381955147,
+      "regret": 0.01786104589700699,
+      "relative_ppl": 0.018198033914103913,
+      "scores": {
+        "accuracy_first": 0.4814522618905638,
+        "cost_first": 0.5103503539877873,
+        "no_separate_token_weight": 0.535469251197532,
+        "primary": 0.4748153191002766
+      },
+      "training_tokens": 129761280,
+      "updates": 253440,
+      "winners": 2.0
+    },
+    "adaptive_schedule_1": {
+      "combined_tokens": 72089600,
+      "gpu_s": 985.1421839306463,
+      "gpu_saved": 0.6574127771103278,
+      "illustrative_gpu_usd": 0.6006630815910468,
+      "input_tokens": 0,
+      "llm_tokens": 0,
+      "output_tokens": 0,
+      "random_k_regret": 0.03158724059661229,
+      "regret": 0.029708795249462128,
+      "relative_ppl": 0.030371288354316687,
+      "scores": {
+        "accuracy_first": 0.8150625440635414,
+        "cost_first": 0.49207539459990435,
+        "no_separate_token_weight": 0.7098674743292597,
+        "primary": 0.6755820599704411
+      },
+      "training_tokens": 72089600,
+      "updates": 140800,
+      "winners": 1.0
+    },
+    "adaptive_schedule_2": {
+      "combined_tokens": 100925440,
+      "gpu_s": 1358.7186699197994,
+      "gpu_saved": 0.5275000264845598,
+      "illustrative_gpu_usd": 0.8284409667983221,
+      "input_tokens": 0,
+      "llm_tokens": 0,
+      "output_tokens": 0,
+      "random_k_regret": 0.018420398732026416,
+      "regret": 0.02081829309463501,
+      "relative_ppl": 0.021126739221918173,
+      "scores": {
+        "accuracy_first": 0.633697543568578,
+        "cost_first": 0.4948197659241315,
+        "no_separate_token_weight": 0.6112550726873769,
+        "primary": 0.5639570152922662
+      },
+      "training_tokens": 100925440,
+      "updates": 197120,
+      "winners": 1.0
+    },
+    "adaptive_schedule_3": {
+      "combined_tokens": 129761280,
+      "gpu_s": 1742.0581763502744,
+      "gpu_saved": 0.3941921455775339,
+      "illustrative_gpu_usd": 1.0621715825246811,
+      "input_tokens": 0,
+      "llm_tokens": 0,
+      "output_tokens": 0,
+      "random_k_regret": 0.011267291381955147,
+      "regret": 0.004921227693557739,
+      "relative_ppl": 0.004969984053624134,
+      "scores": {
+        "accuracy_first": 0.2945985433209546,
+        "cost_first": 0.43992541070611585,
+        "no_separate_token_weight": 0.39514136749295575,
+        "primary": 0.3345526857530462
+      },
+      "training_tokens": 129761280,
+      "updates": 253440,
+      "winners": 3.0
+    },
+    "blend_half_1": {
+      "combined_tokens": 72089600,
+      "gpu_s": 1009.3401239615197,
+      "gpu_saved": 0.6489978445147591,
+      "illustrative_gpu_usd": 0.615417103359871,
+      "input_tokens": 0,
+      "llm_tokens": 0,
+      "output_tokens": 0,
+      "random_k_regret": 0.03158724059661229,
+      "regret": 0.04495709389448166,
+      "relative_ppl": 0.046229228168963035,
+      "scores": {
+        "accuracy_first": 1.1589754850946976,
+        "cost_first": 0.625516864843739,
+        "no_separate_token_weight": 0.9701678053719249,
+        "primary": 0.9350595648324809
+      },
+      "training_tokens": 72089600,
+      "updates": 140800,
+      "winners": 0.0
+    },
+    "blend_half_2": {
+      "combined_tokens": 100925440,
+      "gpu_s": 1382.9647354336785,
+      "gpu_saved": 0.5190683580554819,
+      "illustrative_gpu_usd": 0.84322433174359,
+      "input_tokens": 0,
+      "llm_tokens": 0,
+      "output_tokens": 0,
+      "random_k_regret": 0.018420398732026416,
+      "regret": 0.039679765701293945,
+      "relative_ppl": 0.040617564149057026,
+      "scores": {
+        "accuracy_first": 1.051687919021306,
+        "cost_first": 0.6559957352074868,
+        "no_separate_token_weight": 0.9270899302593918,
+        "primary": 0.878977237739944
+      },
+      "training_tokens": 100925440,
+      "updates": 197120,
+      "winners": 0.0
+    },
+    "blend_half_3": {
+      "combined_tokens": 129761280,
+      "gpu_s": 1755.6601884302167,
+      "gpu_saved": 0.3894619902556019,
+      "illustrative_gpu_usd": 1.0704650315567572,
+      "input_tokens": 0,
+      "llm_tokens": 0,
+      "output_tokens": 0,
+      "random_k_regret": 0.011267291381955147,
+      "regret": 0.024183161556720734,
+      "relative_ppl": 0.02457283824961877,
+      "scores": {
+        "accuracy_first": 0.718144925427194,
+        "cost_first": 0.6013118231534427,
+        "no_separate_token_weight": 0.7141528768455595,
+        "primary": 0.6530940306628937
+      },
+      "training_tokens": 129761280,
+      "updates": 253440,
+      "winners": 0.0
+    },
+    "current_1": {
+      "combined_tokens": 72089600,
+      "gpu_s": 985.1421839306463,
+      "gpu_saved": 0.6574127771103278,
+      "illustrative_gpu_usd": 0.6006630815910468,
+      "input_tokens": 0,
+      "llm_tokens": 0,
+      "output_tokens": 0,
+      "random_k_regret": 0.03158724059661229,
+      "regret": 0.029708795249462128,
+      "relative_ppl": 0.030371288354316687,
+      "scores": {
+        "accuracy_first": 0.8150625440635414,
+        "cost_first": 0.49207539459990435,
+        "no_separate_token_weight": 0.7098674743292597,
+        "primary": 0.6755820599704411
+      },
+      "training_tokens": 72089600,
+      "updates": 140800,
+      "winners": 1.0
+    },
+    "current_2": {
+      "combined_tokens": 100925440,
+      "gpu_s": 1361.034062639609,
+      "gpu_saved": 0.5266948391981789,
+      "illustrative_gpu_usd": 0.8298527131927615,
+      "input_tokens": 0,
+      "llm_tokens": 0,
+      "output_tokens": 0,
+      "random_k_regret": 0.018420398732026416,
+      "regret": 0.02799740433692932,
+      "relative_ppl": 0.028590873472082372,
+      "scores": {
+        "accuracy_first": 0.7853765804969889,
+        "cost_first": 0.5520561139160174,
+        "no_separate_token_weight": 0.7252029552183019,
+        "primary": 0.6778392961415853
+      },
+      "training_tokens": 100925440,
+      "updates": 197120,
+      "winners": 1.0
+    },
+    "current_3": {
+      "combined_tokens": 129761280,
+      "gpu_s": 1742.4899531790675,
+      "gpu_saved": 0.39404199341970614,
+      "illustrative_gpu_usd": 1.062434846452237,
+      "input_tokens": 0,
+      "llm_tokens": 0,
+      "output_tokens": 0,
+      "random_k_regret": 0.011267291381955147,
+      "regret": 0.017982013523578644,
+      "relative_ppl": 0.018250421527384108,
+      "scores": {
+        "accuracy_first": 0.536278376332913,
+        "cost_first": 0.5307490627254005,
+        "no_separate_token_weight": 0.5765036660844625,
+        "primary": 0.5158793586636702
+      },
+      "training_tokens": 129761280,
+      "updates": 253440,
+      "winners": 1.0
+    },
+    "current_cosine_1": {
+      "combined_tokens": 72089600,
+      "gpu_s": 985.1421839306463,
+      "gpu_saved": 0.6574127771103278,
+      "illustrative_gpu_usd": 0.6006630815910468,
+      "input_tokens": 0,
+      "llm_tokens": 0,
+      "output_tokens": 0,
+      "random_k_regret": 0.03158724059661229,
+      "regret": 0.029708795249462128,
+      "relative_ppl": 0.030371288354316687,
+      "scores": {
+        "accuracy_first": 0.8150625440635414,
+        "cost_first": 0.49207539459990435,
+        "no_separate_token_weight": 0.7098674743292597,
+        "primary": 0.6755820599704411
+      },
+      "training_tokens": 72089600,
+      "updates": 140800,
+      "winners": 1.0
+    },
+    "current_cosine_2": {
+      "combined_tokens": 100925440,
+      "gpu_s": 1358.7186699197994,
+      "gpu_saved": 0.5275000264845598,
+      "illustrative_gpu_usd": 0.8284409667983221,
+      "input_tokens": 0,
+      "llm_tokens": 0,
+      "output_tokens": 0,
+      "random_k_regret": 0.018420398732026416,
+      "regret": 0.02081829309463501,
+      "relative_ppl": 0.021126739221918173,
+      "scores": {
+        "accuracy_first": 0.633697543568578,
+        "cost_first": 0.4948197659241315,
+        "no_separate_token_weight": 0.6112550726873769,
+        "primary": 0.5639570152922662
+      },
+      "training_tokens": 100925440,
+      "updates": 197120,
+      "winners": 1.0
+    },
+    "default": {
+      "combined_tokens": 36044800,
+      "gpu_s": 487.6473699227248,
+      "gpu_saved": 0.8304186330294836,
+      "illustrative_gpu_usd": 0.2973294380501058,
+      "input_tokens": 0,
+      "llm_tokens": 0,
+      "output_tokens": 0,
+      "random_k_regret": 0.03158724059661229,
+      "regret": 0.030199825763702393,
+      "relative_ppl": 0.030807156812812476,
+      "scores": {
+        "accuracy_first": 0.7983108906516023,
+        "cost_first": 0.39186921803427177,
+        "no_separate_token_weight": 0.647642606676476,
+        "primary": 0.6306306280024675
+      },
+      "training_tokens": 36044800,
+      "updates": 70400,
+      "winners": 0.0
+    },
+    "full": {
+      "combined_tokens": 216268800,
+      "gpu_s": 2875.595229796134,
+      "gpu_saved": 0.0,
+      "illustrative_gpu_usd": 1.7533143137229206,
+      "input_tokens": 0,
+      "llm_tokens": 0,
+      "output_tokens": 0,
+      "random_k_regret": 0.0,
+      "regret": 0.0,
+      "relative_ppl": 0.0,
+      "scores": {
+        "accuracy_first": 0.15,
+        "cost_first": 0.6,
+        "no_separate_token_weight": 0.4,
+        "primary": 0.3
+      },
+      "training_tokens": 216268800,
+      "updates": 422400,
+      "winners": 4.0
+    },
+    "gain_ridge_1": {
+      "combined_tokens": 72089600,
+      "gpu_s": 980.4292173591792,
+      "gpu_saved": 0.6590517305077437,
+      "illustrative_gpu_usd": 0.5977894811398329,
+      "input_tokens": 0,
+      "llm_tokens": 0,
+      "output_tokens": 0,
+      "random_k_regret": 0.03158724059661229,
+      "regret": 0.03883526474237442,
+      "relative_ppl": 0.03987335318399693,
+      "scores": {
+        "accuracy_first": 0.9353924744925428,
+        "cost_first": 0.536125591788344,
+        "no_separate_token_weight": 0.7995473103207572,
+        "primary": 0.7654593261637659
+      },
+      "training_tokens": 72089600,
+      "updates": 140800,
+      "winners": 1.0
+    },
+    "gain_ridge_2": {
+      "combined_tokens": 100925440,
+      "gpu_s": 1351.185405871512,
+      "gpu_saved": 0.5301197498622556,
+      "illustrative_gpu_usd": 0.8238477683022136,
+      "input_tokens": 0,
+      "llm_tokens": 0,
+      "output_tokens": 0,
+      "random_k_regret": 0.018420398732026416,
+      "regret": 0.03561040014028549,
+      "relative_ppl": 0.03648740878875248,
+      "scores": {
+        "accuracy_first": 0.8758606572605631,
+        "cost_first": 0.5840461763710901,
+        "no_separate_token_weight": 0.792039490362956,
+        "primary": 0.7450328825655529
+      },
+      "training_tokens": 100925440,
+      "updates": 197120,
+      "winners": 1.0
+    },
+    "gain_ridge_3": {
+      "combined_tokens": 129761280,
+      "gpu_s": 1734.0113455288097,
+      "gpu_saved": 0.39699046390067116,
+      "illustrative_gpu_usd": 1.0572652509543716,
+      "input_tokens": 0,
+      "llm_tokens": 0,
+      "output_tokens": 0,
+      "random_k_regret": 0.011267291381955147,
+      "regret": 0.014014996588230133,
+      "relative_ppl": 0.014213288797171002,
+      "scores": {
+        "accuracy_first": 0.40344502028101414,
+        "cost_first": 0.47921931830386194,
+        "no_separate_token_weight": 0.4759706852352451,
+        "primary": 0.41566219131368526
+      },
+      "training_tokens": 129761280,
+      "updates": 253440,
+      "winners": 2.0
+    },
+    "gain_ridge_no_speed_1": {
+      "combined_tokens": 72089600,
+      "gpu_s": 980.4292173591792,
+      "gpu_saved": 0.6590517305077437,
+      "illustrative_gpu_usd": 0.5977894811398329,
+      "input_tokens": 0,
+      "llm_tokens": 0,
+      "output_tokens": 0,
+      "random_k_regret": 0.03158724059661229,
+      "regret": 0.03883526474237442,
+      "relative_ppl": 0.03987335318399693,
+      "scores": {
+        "accuracy_first": 0.9353924744925428,
+        "cost_first": 0.536125591788344,
+        "no_separate_token_weight": 0.7995473103207572,
+        "primary": 0.7654593261637659
+      },
+      "training_tokens": 72089600,
+      "updates": 140800,
+      "winners": 1.0
+    },
+    "gain_ridge_no_speed_2": {
+      "combined_tokens": 100925440,
+      "gpu_s": 1351.185405871512,
+      "gpu_saved": 0.5301197498622556,
+      "illustrative_gpu_usd": 0.8238477683022136,
+      "input_tokens": 0,
+      "llm_tokens": 0,
+      "output_tokens": 0,
+      "random_k_regret": 0.018420398732026416,
+      "regret": 0.03561040014028549,
+      "relative_ppl": 0.03648740878875248,
+      "scores": {
+        "accuracy_first": 0.8758606572605631,
+        "cost_first": 0.5840461763710901,
+        "no_separate_token_weight": 0.792039490362956,
+        "primary": 0.7450328825655529
+      },
+      "training_tokens": 100925440,
+      "updates": 197120,
+      "winners": 1.0
+    },
+    "gain_ridge_no_speed_3": {
+      "combined_tokens": 129761280,
+      "gpu_s": 1734.0113455288097,
+      "gpu_saved": 0.39699046390067116,
+      "illustrative_gpu_usd": 1.0572652509543716,
+      "input_tokens": 0,
+      "llm_tokens": 0,
+      "output_tokens": 0,
+      "random_k_regret": 0.011267291381955147,
+      "regret": 0.014014996588230133,
+      "relative_ppl": 0.014213288797171002,
+      "scores": {
+        "accuracy_first": 0.40344502028101414,
+        "cost_first": 0.47921931830386194,
+        "no_separate_token_weight": 0.4759706852352451,
+        "primary": 0.41566219131368526
+      },
+      "training_tokens": 129761280,
+      "updates": 253440,
+      "winners": 2.0
+    },
+    "overlap": {
+      "combined_tokens": 216268800,
+      "gpu_s": 2875.595229796134,
+      "gpu_saved": 0.0,
+      "illustrative_gpu_usd": 1.7533143137229206,
+      "input_tokens": 0,
+      "llm_tokens": 0,
+      "output_tokens": 0,
+      "random_k_regret": 0.0,
+      "regret": 0.0,
+      "relative_ppl": 0.0,
+      "scores": {
+        "accuracy_first": 0.15,
+        "cost_first": 0.6,
+        "no_separate_token_weight": 0.4,
+        "primary": 0.3
+      },
+      "training_tokens": 216268800,
+      "updates": 422400,
+      "winners": 4.0
+    },
+    "prefix_power_1": {
+      "combined_tokens": 72089600,
+      "gpu_s": 977.7505194514147,
+      "gpu_saved": 0.6599832586588577,
+      "illustrative_gpu_usd": 0.5961562194988487,
+      "input_tokens": 0,
+      "llm_tokens": 0,
+      "output_tokens": 0,
+      "random_k_regret": 0.03158724059661229,
+      "regret": 0.03045196831226349,
+      "relative_ppl": 0.0311569217075804,
+      "scores": {
+        "accuracy_first": 0.8718182259514258,
+        "cost_first": 0.5118477549605854,
+        "no_separate_token_weight": 0.7516353054466134,
+        "primary": 0.7176277798872936
+      },
+      "training_tokens": 72089600,
+      "updates": 140800,
+      "winners": 1.0
+    },
+    "prefix_power_2": {
+      "combined_tokens": 100925440,
+      "gpu_s": 1354.3788104694647,
+      "gpu_saved": 0.5290092303548981,
+      "illustrative_gpu_usd": 0.825794858050132,
+      "input_tokens": 0,
+      "llm_tokens": 0,
+      "output_tokens": 0,
+      "random_k_regret": 0.018420398732026416,
+      "regret": 0.01592191308736801,
+      "relative_ppl": 0.016206270741673683,
+      "scores": {
+        "accuracy_first": 0.5507742478345055,
+        "cost_first": 0.46251404754388653,
+        "no_separate_token_weight": 0.5484231044031614,
+        "primary": 0.5013474805675849
+      },
+      "training_tokens": 100925440,
+      "updates": 197120,
+      "winners": 2.0
+    },
+    "prefix_power_3": {
+      "combined_tokens": 129761280,
+      "gpu_s": 1727.609159257192,
+      "gpu_saved": 0.3992168503563447,
+      "illustrative_gpu_usd": 1.0533616957137601,
+      "input_tokens": 0,
+      "llm_tokens": 0,
+      "output_tokens": 0,
+      "random_k_regret": 0.011267291381955147,
+      "regret": 0.013887062668800354,
+      "relative_ppl": 0.014098530723655404,
+      "scores": {
+        "accuracy_first": 0.5132175418267282,
+        "cost_first": 0.519125271914912,
+        "no_separate_token_weight": 0.5576345346640104,
+        "primary": 0.49755753351828363
+      },
+      "training_tokens": 129761280,
+      "updates": 253440,
+      "winners": 2.0
+    },
+    "qwen_all": {
+      "combined_tokens": 72094510,
+      "gpu_s": 1004.9082688032981,
+      "gpu_saved": 0.6505390402687024,
+      "illustrative_gpu_usd": 0.6127149027842331,
+      "input_tokens": 4566,
+      "llm_tokens": 4910,
+      "output_tokens": 344,
+      "random_k_regret": 0.03158724059661229,
+      "regret": 0.029708795249462128,
+      "relative_ppl": 0.030371288354316687,
+      "scores": {
+        "accuracy_first": 0.8661017702757534,
+        "cost_first": 0.5962322994487522,
+        "no_separate_token_weight": 0.7126387442284916,
+        "primary": 0.777660512394865
+      },
+      "training_tokens": 72089600,
+      "updates": 140800,
+      "winners": 1.0
+    },
+    "qwen_all_2": {
+      "combined_tokens": 100930350,
+      "gpu_s": 1395.0931907047857,
+      "gpu_saved": 0.5148506381394675,
+      "illustrative_gpu_usd": 0.8506193204436123,
+      "input_tokens": 4566,
+      "llm_tokens": 4910,
+      "output_tokens": 344,
+      "random_k_regret": 0.018420398732026416,
+      "regret": 0.025161124765872955,
+      "relative_ppl": 0.025714555777548307,
+      "scores": {
+        "accuracy_first": 0.7196923894044187,
+        "cost_first": 0.6149253152896659,
+        "no_separate_token_weight": 0.6417448183303072,
+        "primary": 0.6932315917991791
+      },
+      "training_tokens": 100925440,
+      "updates": 197120,
+      "winners": 1.0
+    },
+    "qwen_all_aided": {
+      "combined_tokens": 72095692,
+      "gpu_s": 1029.1466843535454,
+      "gpu_saved": 0.6421100321457596,
+      "illustrative_gpu_usd": 0.6274936033766756,
+      "input_tokens": 5748,
+      "llm_tokens": 6092,
+      "output_tokens": 344,
+      "random_k_regret": 0.03158724059661229,
+      "regret": 0.04495709389448166,
+      "relative_ppl": 0.046229228168963035,
+      "scores": {
+        "accuracy_first": 1.2220540052135884,
+        "cost_first": 0.7537569559899151,
+        "no_separate_token_weight": 0.9729452065831172,
+        "primary": 1.0612166050702625
+      },
+      "training_tokens": 72089600,
+      "updates": 140800,
+      "winners": 0.0
+    },
+    "qwen_all_aided_2": {
+      "combined_tokens": 100931532,
+      "gpu_s": 1402.7712958257043,
+      "gpu_saved": 0.5121805456864824,
+      "illustrative_gpu_usd": 0.8553008317603947,
+      "input_tokens": 5748,
+      "llm_tokens": 6092,
+      "output_tokens": 344,
+      "random_k_regret": 0.018420398732026416,
+      "regret": 0.039679765701293945,
+      "relative_ppl": 0.040617564149057026,
+      "scores": {
+        "accuracy_first": 1.114766439140197,
+        "cost_first": 0.7842358263536628,
+        "no_separate_token_weight": 0.929867331470584,
+        "primary": 1.0051342779777257
+      },
+      "training_tokens": 100925440,
+      "updates": 197120,
+      "winners": 0.0
+    },
+    "qwen_short": {
+      "combined_tokens": 72092270,
+      "gpu_s": 1018.2564536243095,
+      "gpu_saved": 0.6458971544140102,
+      "illustrative_gpu_usd": 0.6208535876959331,
+      "input_tokens": 2550,
+      "llm_tokens": 2670,
+      "output_tokens": 120,
+      "random_k_regret": 0.03158724059661229,
+      "regret": 0.04357350617647171,
+      "relative_ppl": 0.044858087624331834,
+      "scores": {
+        "accuracy_first": 1.097499060312013,
+        "cost_first": 0.6483284405068442,
+        "no_separate_token_weight": 0.9045577043044646,
+        "primary": 0.9235192872837228
+      },
+      "training_tokens": 72089600,
+      "updates": 140800,
+      "winners": 0.0
+    },
+    "qwen_short_2": {
+      "combined_tokens": 100928110,
+      "gpu_s": 1414.8374918405898,
+      "gpu_saved": 0.5079844766814087,
+      "illustrative_gpu_usd": 0.8626578596083596,
+      "input_tokens": 2550,
+      "llm_tokens": 2670,
+      "output_tokens": 120,
+      "random_k_regret": 0.018420398732026416,
+      "regret": 0.023074470460414886,
+      "relative_ppl": 0.023506458891517888,
+      "scores": {
+        "accuracy_first": 0.6449613973647413,
+        "cost_first": 0.5536292959713556,
+        "no_separate_token_weight": 0.6048109402803092,
+        "primary": 0.6099789638904203
+      },
+      "training_tokens": 100925440,
+      "updates": 197120,
+      "winners": 0.0
+    },
+    "qwen_short_aided": {
+      "combined_tokens": 72092756,
+      "gpu_s": 1016.195073762283,
+      "gpu_saved": 0.6466140076903917,
+      "illustrative_gpu_usd": 0.6195967185856142,
+      "input_tokens": 3036,
+      "llm_tokens": 3156,
+      "output_tokens": 120,
+      "random_k_regret": 0.03158724059661229,
+      "regret": 0.04495709389448166,
+      "relative_ppl": 0.046229228168963035,
+      "scores": {
+        "accuracy_first": 1.1914748608657761,
+        "cost_first": 0.691236396854498,
+        "no_separate_token_weight": 0.9711288459967269,
+        "primary": 1.0000583163746382
+      },
+      "training_tokens": 72089600,
+      "updates": 140800,
+      "winners": 0.0
+    },
+    "qwen_short_aided_2": {
+      "combined_tokens": 100928596,
+      "gpu_s": 1414.802785034757,
+      "gpu_saved": 0.5079965461150595,
+      "illustrative_gpu_usd": 0.862636698097581,
+      "input_tokens": 3036,
+      "llm_tokens": 3156,
+      "output_tokens": 120,
+      "random_k_regret": 0.018420398732026416,
+      "regret": 0.023074470460414886,
+      "relative_ppl": 0.023506458891517888,
+      "scores": {
+        "accuracy_first": 0.649908824955688,
+        "cost_first": 0.5635202193159154,
+        "no_separate_token_weight": 0.6048056978305313,
+        "primary": 0.6198738190723138
+      },
+      "training_tokens": 100925440,
+      "updates": 197120,
+      "winners": 0.0
+    },
+    "schedule_mean_1": {
+      "combined_tokens": 72089600,
+      "gpu_s": 985.1421839306463,
+      "gpu_saved": 0.6574127771103278,
+      "illustrative_gpu_usd": 0.6006630815910468,
+      "input_tokens": 0,
+      "llm_tokens": 0,
+      "output_tokens": 0,
+      "random_k_regret": 0.03158724059661229,
+      "regret": 0.029708795249462128,
+      "relative_ppl": 0.030371288354316687,
+      "scores": {
+        "accuracy_first": 0.8150625440635414,
+        "cost_first": 0.49207539459990435,
+        "no_separate_token_weight": 0.7098674743292597,
+        "primary": 0.6755820599704411
+      },
+      "training_tokens": 72089600,
+      "updates": 140800,
+      "winners": 1.0
+    },
+    "schedule_mean_2": {
+      "combined_tokens": 100925440,
+      "gpu_s": 1358.7186699197994,
+      "gpu_saved": 0.5275000264845598,
+      "illustrative_gpu_usd": 0.8284409667983221,
+      "input_tokens": 0,
+      "llm_tokens": 0,
+      "output_tokens": 0,
+      "random_k_regret": 0.018420398732026416,
+      "regret": 0.02081829309463501,
+      "relative_ppl": 0.021126739221918173,
+      "scores": {
+        "accuracy_first": 0.633697543568578,
+        "cost_first": 0.4948197659241315,
+        "no_separate_token_weight": 0.6112550726873769,
+        "primary": 0.5639570152922662
+      },
+      "training_tokens": 100925440,
+      "updates": 197120,
+      "winners": 1.0
+    },
+    "schedule_mean_3": {
+      "combined_tokens": 129761280,
+      "gpu_s": 1740.0982609243433,
+      "gpu_saved": 0.3948737141813564,
+      "illustrative_gpu_usd": 1.0609765785358147,
+      "input_tokens": 0,
+      "llm_tokens": 0,
+      "output_tokens": 0,
+      "random_k_regret": 0.011267291381955147,
+      "regret": 0.013887062668800354,
+      "relative_ppl": 0.014098530723655404,
+      "scores": {
+        "accuracy_first": 0.5138711526336323,
+        "cost_first": 0.5217397151425285,
+        "no_separate_token_weight": 0.5593774968157548,
+        "primary": 0.4988647551320919
+      },
+      "training_tokens": 129761280,
+      "updates": 253440,
+      "winners": 2.0
+    },
+    "speed_area_1": {
+      "combined_tokens": 72089600,
+      "gpu_s": 1009.3401239615197,
+      "gpu_saved": 0.6489978445147591,
+      "illustrative_gpu_usd": 0.615417103359871,
+      "input_tokens": 0,
+      "llm_tokens": 0,
+      "output_tokens": 0,
+      "random_k_regret": 0.03158724059661229,
+      "regret": 0.04495709389448166,
+      "relative_ppl": 0.046229228168963035,
+      "scores": {
+        "accuracy_first": 1.1589754850946976,
+        "cost_first": 0.625516864843739,
+        "no_separate_token_weight": 0.9701678053719249,
+        "primary": 0.9350595648324809
+      },
+      "training_tokens": 72089600,
+      "updates": 140800,
+      "winners": 0.0
+    },
+    "speed_area_2": {
+      "combined_tokens": 100925440,
+      "gpu_s": 1382.5704727492468,
+      "gpu_saved": 0.5192054645162058,
+      "illustrative_gpu_usd": 0.842983941023499,
+      "input_tokens": 0,
+      "llm_tokens": 0,
+      "output_tokens": 0,
+      "random_k_regret": 0.018420398732026416,
+      "regret": 0.03410612791776657,
+      "relative_ppl": 0.034822880695690936,
+      "scores": {
+        "accuracy_first": 0.9393872718782779,
+        "cost_first": 0.6138662740115236,
+        "no_separate_token_weight": 0.8428556052262921,
+        "primary": 0.7947459873766978
+      },
+      "training_tokens": 100925440,
+      "updates": 197120,
+      "winners": 0.0
+    },
+    "speed_area_3": {
+      "combined_tokens": 129761280,
+      "gpu_s": 1756.1995016588623,
+      "gpu_saved": 0.3892744418749893,
+      "illustrative_gpu_usd": 1.0707938628170008,
+      "input_tokens": 0,
+      "llm_tokens": 0,
+      "output_tokens": 0,
+      "random_k_regret": 0.011267291381955147,
+      "regret": 0.020337112247943878,
+      "relative_ppl": 0.02058809313268586,
+      "scores": {
+        "accuracy_first": 0.6407022334156001,
+        "cost_first": 0.5724389858613403,
+        "no_separate_token_weight": 0.6561597764778213,
+        "primary": 0.5950700020722139
+      },
+      "training_tokens": 129761280,
+      "updates": 253440,
+      "winners": 0.0
+    },
+    "staged_current": {
+      "combined_tokens": 93716480,
+      "gpu_s": 1274.0152861173974,
+      "gpu_saved": 0.5569559745695785,
+      "illustrative_gpu_usd": 0.7767954313965798,
+      "input_tokens": 0,
+      "llm_tokens": 0,
+      "output_tokens": 0,
+      "random_k_regret": 0.03158724059661229,
+      "regret": 0.02810332179069519,
+      "relative_ppl": 0.02870183755751858,
+      "scores": {
+        "accuracy_first": 0.7908764817142885,
+        "cost_first": 0.5377378175485001,
+        "no_separate_token_weight": 0.7206667899944466,
+        "primary": 0.6763156843566274
+      },
+      "training_tokens": 93716480,
+      "updates": 183040,
+      "winners": 1.0
+    },
+    "staged_hybrid": {
+      "combined_tokens": 93716480,
+      "gpu_s": 1282.6309816805365,
+      "gpu_saved": 0.5539598312063312,
+      "illustrative_gpu_usd": 0.7820486124413271,
+      "input_tokens": 0,
+      "llm_tokens": 0,
+      "output_tokens": 0,
+      "random_k_regret": 0.03158724059661229,
+      "regret": 0.02762214094400406,
+      "relative_ppl": 0.02816319146828627,
+      "scores": {
+        "accuracy_first": 0.7776143864635209,
+        "cost_first": 0.5342898970945505,
+        "no_separate_token_weight": 0.7115267335241187,
+        "primary": 0.6668951009409959
+      },
+      "training_tokens": 93716480,
+      "updates": 183040,
+      "winners": 0.0
+    },
+    "uncertain2": {
+      "combined_tokens": 100925440,
+      "gpu_s": 1407.9478352339938,
+      "gpu_saved": 0.5103803829394269,
+      "illustrative_gpu_usd": 0.8584570828718379,
+      "input_tokens": 0,
+      "llm_tokens": 0,
+      "output_tokens": 0,
+      "random_k_regret": 0.018420398732026416,
+      "regret": 0.023074470460414886,
+      "relative_ppl": 0.023506458891517888,
+      "scores": {
+        "accuracy_first": 0.6174094491846094,
+        "cost_first": 0.49780068730515664,
+        "no_separate_token_weight": 0.6038446572057293,
+        "primary": 0.5548750675301564
+      },
+      "training_tokens": 100925440,
+      "updates": 197120,
+      "winners": 0.0
+    }
+  },
+  "primary": {
+    "adaptive_1": {
+      "combined_tokens": 72091790,
+      "gpu_s": 995.8587717396583,
+      "gpu_saved": 0.6537479671551281,
+      "illustrative_gpu_usd": 0.6071972233245972,
+      "input_tokens": 2186,
+      "llm_tokens": 2190,
+      "output_tokens": 4,
+      "random_k_regret": 0.03158724059661229,
+      "regret": 0.04264780133962631,
+      "relative_ppl": 0.04377695787952018,
+      "scores": {
+        "accuracy_first": 1.0727152085168028,
+        "cost_first": 0.6155331813143968,
+        "no_separate_token_weight": 0.8924790992091401,
+        "primary": 0.8887123826758547
+      },
+      "training_tokens": 72089600,
+      "updates": 140800,
+      "winners": 0.0
+    },
+    "adaptive_2": {
+      "combined_tokens": 100927630,
+      "gpu_s": 1366.6473388858024,
+      "gpu_saved": 0.5248277841198242,
+      "illustrative_gpu_usd": 0.8332752524595378,
+      "input_tokens": 2186,
+      "llm_tokens": 2190,
+      "output_tokens": 4,
+      "random_k_regret": 0.018420398732026416,
+      "regret": 0.03420780599117279,
+      "relative_ppl": 0.03496815797992141,
+      "scores": {
+        "accuracy_first": 0.8930525272378673,
+        "cost_first": 0.6184530616290889,
+        "no_separate_token_weight": 0.7948987060262314,
+        "primary": 0.7782044702664093
+      },
+      "training_tokens": 100925440,
+      "updates": 197120,
+      "winners": 0.0
+    },
+    "adaptive_3": {
+      "combined_tokens": 129763470,
+      "gpu_s": 1743.7711755813066,
+      "gpu_saved": 0.39370487915010965,
+      "illustrative_gpu_usd": 1.063216036222491,
+      "input_tokens": 2186,
+      "llm_tokens": 2190,
+      "output_tokens": 4,
+      "random_k_regret": 0.011267291381955147,
+      "regret": 0.01786104589700699,
+      "relative_ppl": 0.018198033914103913,
+      "scores": {
+        "accuracy_first": 0.49688559005593247,
+        "cost_first": 0.541238313533925,
+        "no_separate_token_weight": 0.5354976554847325,
+        "primary": 0.5056819754310139
+      },
+      "training_tokens": 129761280,
+      "updates": 253440,
+      "winners": 2.0
+    },
+    "adaptive_schedule_1": {
+      "combined_tokens": 72091790,
+      "gpu_s": 985.6564849797037,
+      "gpu_saved": 0.6572952196677806,
+      "illustrative_gpu_usd": 0.6009766623695694,
+      "input_tokens": 2186,
+      "llm_tokens": 2190,
+      "output_tokens": 4,
+      "random_k_regret": 0.03158724059661229,
+      "regret": 0.029708795249462128,
+      "relative_ppl": 0.030371288354316687,
+      "scores": {
+        "accuracy_first": 0.8305029877604847,
+        "cost_first": 0.5229918162723407,
+        "no_separate_token_weight": 0.709914853367326,
+        "primary": 0.7064629473643277
+      },
+      "training_tokens": 72089600,
+      "updates": 140800,
+      "winners": 1.0
+    },
+    "adaptive_schedule_2": {
+      "combined_tokens": 100927630,
+      "gpu_s": 1359.2329709688568,
+      "gpu_saved": 0.5274056998206795,
+      "illustrative_gpu_usd": 0.8287545475768446,
+      "input_tokens": 2186,
+      "llm_tokens": 2190,
+      "output_tokens": 4,
+      "random_k_regret": 0.018420398732026416,
+      "regret": 0.02081829309463501,
+      "relative_ppl": 0.021126739221918173,
+      "scores": {
+        "accuracy_first": 0.6491344504475456,
+        "cost_first": 0.525722040324665,
+        "no_separate_token_weight": 0.6112930202108413,
+        "primary": 0.5948308290502013
+      },
+      "training_tokens": 100925440,
+      "updates": 197120,
+      "winners": 1.0
+    },
+    "adaptive_schedule_3": {
+      "combined_tokens": 129763470,
+      "gpu_s": 1742.5724773993318,
+      "gpu_saved": 0.39412165680378364,
+      "illustrative_gpu_usd": 1.0624851633032035,
+      "input_tokens": 2186,
+      "llm_tokens": 2190,
+      "output_tokens": 4,
+      "random_k_regret": 0.011267291381955147,
+      "regret": 0.004921227693557739,
+      "relative_ppl": 0.004969984053624134,
+      "scores": {
+        "accuracy_first": 0.31003186356172713,
+        "cost_first": 0.4708133385538691,
+        "no_separate_token_weight": 0.39516975064789994,
+        "primary": 0.36541932623459134
+      },
+      "training_tokens": 129761280,
+      "updates": 253440,
+      "winners": 3.0
+    },
+    "blend_half_1": {
+      "combined_tokens": 72091790,
+      "gpu_s": 1009.8544250105771,
+      "gpu_saved": 0.6488817918162473,
+      "illustrative_gpu_usd": 0.6157306841383935,
+      "input_tokens": 2186,
+      "llm_tokens": 2190,
+      "output_tokens": 4,
+      "random_k_regret": 0.03158724059661229,
+      "regret": 0.04495709389448166,
+      "relative_ppl": 0.046229228168963035,
+      "scores": {
+        "accuracy_first": 1.1744156964483818,
+        "cost_first": 0.6564323571431396,
+        "no_separate_token_weight": 0.9702145648279673,
+        "primary": 0.9659399875398496
+      },
+      "training_tokens": 72089600,
+      "updates": 140800,
+      "winners": 0.0
+    },
+    "blend_half_2": {
+      "combined_tokens": 100927630,
+      "gpu_s": 1383.4790364827359,
+      "gpu_saved": 0.5189755391283105,
+      "illustrative_gpu_usd": 0.8435379125221125,
+      "input_tokens": 2186,
+      "llm_tokens": 2190,
+      "output_tokens": 4,
+      "random_k_regret": 0.018420398732026416,
+      "regret": 0.039679765701293945,
+      "relative_ppl": 0.040617564149057026,
+      "scores": {
+        "accuracy_first": 1.067124632145336,
+        "cost_first": 0.68689723458827,
+        "no_separate_token_weight": 0.9271273611030226,
+        "primary": 0.9098506639880041
+      },
+      "training_tokens": 100925440,
+      "updates": 197120,
+      "winners": 0.0
+    },
+    "blend_half_3": {
+      "combined_tokens": 129763470,
+      "gpu_s": 1756.1744894792741,
+      "gpu_saved": 0.38939234732023786,
+      "illustrative_gpu_usd": 1.0707786123352796,
+      "input_tokens": 2186,
+      "llm_tokens": 2190,
+      "output_tokens": 4,
+      "random_k_regret": 0.011267291381955147,
+      "regret": 0.024183161556720734,
+      "relative_ppl": 0.02457283824961877,
+      "scores": {
+        "accuracy_first": 0.7335781349087431,
+        "cost_first": 0.6321993079643025,
+        "no_separate_token_weight": 0.7141809646425746,
+        "primary": 0.6839604496259921
+      },
+      "training_tokens": 129761280,
+      "updates": 253440,
+      "winners": 0.0
+    },
+    "current_1": {
+      "combined_tokens": 72091790,
+      "gpu_s": 985.6564849797037,
+      "gpu_saved": 0.6572952196677806,
+      "illustrative_gpu_usd": 0.6009766623695694,
+      "input_tokens": 2186,
+      "llm_tokens": 2190,
+      "output_tokens": 4,
+      "random_k_regret": 0.03158724059661229,
+      "regret": 0.029708795249462128,
+      "relative_ppl": 0.030371288354316687,
+      "scores": {
+        "accuracy_first": 0.8305029877604847,
+        "cost_first": 0.5229918162723407,
+        "no_separate_token_weight": 0.709914853367326,
+        "primary": 0.7064629473643277
+      },
+      "training_tokens": 72089600,
+      "updates": 140800,
+      "winners": 1.0
+    },
+    "current_2": {
+      "combined_tokens": 100927630,
+      "gpu_s": 1361.5483636886663,
+      "gpu_saved": 0.5266006565165293,
+      "illustrative_gpu_usd": 0.830166293971284,
+      "input_tokens": 2186,
+      "llm_tokens": 2190,
+      "output_tokens": 4,
+      "random_k_regret": 0.018420398732026416,
+      "regret": 0.02799740433692932,
+      "relative_ppl": 0.028590873472082372,
+      "scores": {
+        "accuracy_first": 0.8008135047703235,
+        "cost_first": 0.5829584578940188,
+        "no_separate_token_weight": 0.7252409491267449,
+        "primary": 0.7087131446882544
+      },
+      "training_tokens": 100925440,
+      "updates": 197120,
+      "winners": 1.0
+    },
+    "current_3": {
+      "combined_tokens": 129763470,
+      "gpu_s": 1743.0042542281249,
+      "gpu_saved": 0.39397153149591113,
+      "illustrative_gpu_usd": 1.0627484272307595,
+      "input_tokens": 2186,
+      "llm_tokens": 2190,
+      "output_tokens": 4,
+      "random_k_regret": 0.011267291381955147,
+      "regret": 0.017982013523578644,
+      "relative_ppl": 0.018250421527384108,
+      "scores": {
+        "accuracy_first": 0.5517117090484545,
+        "cost_first": 0.5616370404722297,
+        "no_separate_token_weight": 0.5765320825054574,
+        "primary": 0.5467460240947534
+      },
+      "training_tokens": 129761280,
+      "updates": 253440,
+      "winners": 1.0
+    },
+    "current_cosine_1": {
+      "combined_tokens": 72091790,
+      "gpu_s": 985.6564849797037,
+      "gpu_saved": 0.6572952196677806,
+      "illustrative_gpu_usd": 0.6009766623695694,
+      "input_tokens": 2186,
+      "llm_tokens": 2190,
+      "output_tokens": 4,
+      "random_k_regret": 0.03158724059661229,
+      "regret": 0.029708795249462128,
+      "relative_ppl": 0.030371288354316687,
+      "scores": {
+        "accuracy_first": 0.8305029877604847,
+        "cost_first": 0.5229918162723407,
+        "no_separate_token_weight": 0.709914853367326,
+        "primary": 0.7064629473643277
+      },
+      "training_tokens": 72089600,
+      "updates": 140800,
+      "winners": 1.0
+    },
+    "current_cosine_2": {
+      "combined_tokens": 100927630,
+      "gpu_s": 1359.2329709688568,
+      "gpu_saved": 0.5274056998206795,
+      "illustrative_gpu_usd": 0.8287545475768446,
+      "input_tokens": 2186,
+      "llm_tokens": 2190,
+      "output_tokens": 4,
+      "random_k_regret": 0.018420398732026416,
+      "regret": 0.02081829309463501,
+      "relative_ppl": 0.021126739221918173,
+      "scores": {
+        "accuracy_first": 0.6491344504475456,
+        "cost_first": 0.525722040324665,
+        "no_separate_token_weight": 0.6112930202108413,
+        "primary": 0.5948308290502013
+      },
+      "training_tokens": 100925440,
+      "updates": 197120,
+      "winners": 1.0
+    },
+    "default": {
+      "combined_tokens": 36044800,
+      "gpu_s": 487.6473699227248,
+      "gpu_saved": 0.8304489572831317,
+      "illustrative_gpu_usd": 0.2973294380501058,
+      "input_tokens": 0,
+      "llm_tokens": 0,
+      "output_tokens": 0,
+      "random_k_regret": 0.03158724059661229,
+      "regret": 0.030199825763702393,
+      "relative_ppl": 0.030807156812812476,
+      "scores": {
+        "accuracy_first": 0.79830628333816,
+        "cost_first": 0.39185078878050267,
+        "no_separate_token_weight": 0.6476303205072966,
+        "primary": 0.630621413375583
+      },
+      "training_tokens": 36044800,
+      "updates": 70400,
+      "winners": 0.0
+    },
+    "full": {
+      "combined_tokens": 216270990,
+      "gpu_s": 2876.1095308451913,
+      "gpu_saved": 0.0,
+      "illustrative_gpu_usd": 1.753627894501443,
+      "input_tokens": 2186,
+      "llm_tokens": 2190,
+      "output_tokens": 4,
+      "random_k_regret": 0.0,
+      "regret": 0.0,
+      "relative_ppl": 0.0,
+      "scores": {
+        "accuracy_first": 0.16542267655766846,
+        "cost_first": 0.6308453531153368,
+        "no_separate_token_weight": 0.4,
+        "primary": 0.3308453531153369
+      },
+      "training_tokens": 216268800,
+      "updates": 422400,
+      "winners": 4.0
+    },
+    "gain_ridge_1": {
+      "combined_tokens": 72091790,
+      "gpu_s": 980.9435184082366,
+      "gpu_saved": 0.6589338799903179,
+      "illustrative_gpu_usd": 0.5981030619183554,
+      "input_tokens": 2186,
+      "llm_tokens": 2190,
+      "output_tokens": 4,
+      "random_k_regret": 0.03158724059661229,
+      "regret": 0.03883526474237442,
+      "relative_ppl": 0.03987335318399693,
+      "scores": {
+        "accuracy_first": 0.9508329662402076,
+        "cost_first": 0.567042205663666,
+        "no_separate_token_weight": 0.7995948174940806,
+        "primary": 0.7963403096590954
+      },
+      "training_tokens": 72089600,
+      "updates": 140800,
+      "winners": 1.0
+    },
+    "gain_ridge_2": {
+      "combined_tokens": 100927630,
+      "gpu_s": 1351.6997069205695,
+      "gpu_saved": 0.5300249547438651,
+      "illustrative_gpu_usd": 0.8241613490807361,
+      "input_tokens": 2186,
+      "llm_tokens": 2190,
+      "output_tokens": 4,
+      "random_k_regret": 0.018420398732026416,
+      "regret": 0.03561040014028549,
+      "relative_ppl": 0.03648740878875248,
+      "scores": {
+        "accuracy_first": 0.8912976671016953,
+        "cost_first": 0.6149488626202827,
+        "no_separate_token_weight": 0.792077712452193,
+        "primary": 0.7759069022478177
+      },
+      "training_tokens": 100925440,
+      "updates": 197120,
+      "winners": 1.0
+    },
+    "gain_ridge_3": {
+      "combined_tokens": 129763470,
+      "gpu_s": 1734.525646577867,
+      "gpu_saved": 0.39691947473636424,
+      "illustrative_gpu_usd": 1.057578831732894,
+      "input_tokens": 2186,
+      "llm_tokens": 2190,
+      "output_tokens": 4,
+      "random_k_regret": 0.011267291381955147,
+      "regret": 0.014014996588230133,
+      "relative_ppl": 0.014213288797171002,
+      "scores": {
+        "accuracy_first": 0.4188784278332373,
+        "cost_first": 0.5101075953974179,
+        "no_separate_token_weight": 0.4759993012207244,
+        "primary": 0.4465290064181317
+      },
+      "training_tokens": 129761280,
+      "updates": 253440,
+      "winners": 2.0
+    },
+    "gain_ridge_no_speed_1": {
+      "combined_tokens": 72091790,
+      "gpu_s": 980.9435184082366,
+      "gpu_saved": 0.6589338799903179,
+      "illustrative_gpu_usd": 0.5981030619183554,
+      "input_tokens": 2186,
+      "llm_tokens": 2190,
+      "output_tokens": 4,
+      "random_k_regret": 0.03158724059661229,
+      "regret": 0.03883526474237442,
+      "relative_ppl": 0.03987335318399693,
+      "scores": {
+        "accuracy_first": 0.9508329662402076,
+        "cost_first": 0.567042205663666,
+        "no_separate_token_weight": 0.7995948174940806,
+        "primary": 0.7963403096590954
+      },
+      "training_tokens": 72089600,
+      "updates": 140800,
+      "winners": 1.0
+    },
+    "gain_ridge_no_speed_2": {
+      "combined_tokens": 100927630,
+      "gpu_s": 1351.6997069205695,
+      "gpu_saved": 0.5300249547438651,
+      "illustrative_gpu_usd": 0.8241613490807361,
+      "input_tokens": 2186,
+      "llm_tokens": 2190,
+      "output_tokens": 4,
+      "random_k_regret": 0.018420398732026416,
+      "regret": 0.03561040014028549,
+      "relative_ppl": 0.03648740878875248,
+      "scores": {
+        "accuracy_first": 0.8912976671016953,
+        "cost_first": 0.6149488626202827,
+        "no_separate_token_weight": 0.792077712452193,
+        "primary": 0.7759069022478177
+      },
+      "training_tokens": 100925440,
+      "updates": 197120,
+      "winners": 1.0
+    },
+    "gain_ridge_no_speed_3": {
+      "combined_tokens": 129763470,
+      "gpu_s": 1734.525646577867,
+      "gpu_saved": 0.39691947473636424,
+      "illustrative_gpu_usd": 1.057578831732894,
+      "input_tokens": 2186,
+      "llm_tokens": 2190,
+      "output_tokens": 4,
+      "random_k_regret": 0.011267291381955147,
+      "regret": 0.014014996588230133,
+      "relative_ppl": 0.014213288797171002,
+      "scores": {
+        "accuracy_first": 0.4188784278332373,
+        "cost_first": 0.5101075953974179,
+        "no_separate_token_weight": 0.4759993012207244,
+        "primary": 0.4465290064181317
+      },
+      "training_tokens": 129761280,
+      "updates": 253440,
+      "winners": 2.0
+    },
+    "overlap": {
+      "combined_tokens": 216270990,
+      "gpu_s": 2876.1095308451913,
+      "gpu_saved": 0.0,
+      "illustrative_gpu_usd": 1.753627894501443,
+      "input_tokens": 2186,
+      "llm_tokens": 2190,
+      "output_tokens": 4,
+      "random_k_regret": 0.0,
+      "regret": 0.0,
+      "relative_ppl": 0.0,
+      "scores": {
+        "accuracy_first": 0.16542267655766846,
+        "cost_first": 0.6308453531153368,
+        "no_separate_token_weight": 0.4,
+        "primary": 0.3308453531153369
+      },
+      "training_tokens": 216268800,
+      "updates": 422400,
+      "winners": 4.0
+    },
+    "prefix_power_1": {
+      "combined_tokens": 72091790,
+      "gpu_s": 978.2648205004721,
+      "gpu_saved": 0.6598652415671411,
+      "illustrative_gpu_usd": 0.5964698002773712,
+      "input_tokens": 2186,
+      "llm_tokens": 2190,
+      "output_tokens": 4,
+      "random_k_regret": 0.03158724059661229,
+      "regret": 0.03045196831226349,
+      "relative_ppl": 0.0311569217075804,
+      "scores": {
+        "accuracy_first": 0.8872587328457127,
+        "cost_first": 0.542764429422396,
+        "no_separate_token_weight": 0.7516828530109291,
+        "primary": 0.7485087936758674
+      },
+      "training_tokens": 72089600,
+      "updates": 140800,
+      "winners": 1.0
+    },
+    "prefix_power_2": {
+      "combined_tokens": 100927630,
+      "gpu_s": 1354.8931115185221,
+      "gpu_saved": 0.5289146338177306,
+      "illustrative_gpu_usd": 0.8261084388286545,
+      "input_tokens": 2186,
+      "llm_tokens": 2190,
+      "output_tokens": 4,
+      "random_k_regret": 0.018420398732026416,
+      "regret": 0.01592191308736801,
+      "relative_ppl": 0.016206270741673683,
+      "scores": {
+        "accuracy_first": 0.5662112396209396,
+        "cost_first": 0.49341666157428593,
+        "no_separate_token_weight": 0.5484612783465364,
+        "primary": 0.5322214641404531
+      },
+      "training_tokens": 100925440,
+      "updates": 197120,
+      "winners": 2.0
+    },
+    "prefix_power_3": {
+      "combined_tokens": 129763470,
+      "gpu_s": 1728.1234603062494,
+      "gpu_saved": 0.39914546307337173,
+      "illustrative_gpu_usd": 1.0536752764922825,
+      "input_tokens": 2186,
+      "llm_tokens": 2190,
+      "output_tokens": 4,
+      "random_k_regret": 0.011267291381955147,
+      "regret": 0.013887062668800354,
+      "relative_ppl": 0.014098530723655404,
+      "scores": {
+        "accuracy_first": 0.5286510000308069,
+        "cost_first": 0.55001375161589,
+        "no_separate_token_weight": 0.5576632857211044,
+        "primary": 0.5284244499264411
+      },
+      "training_tokens": 129761280,
+      "updates": 253440,
+      "winners": 2.0
+    },
+    "qwen_all": {
+      "combined_tokens": 72096700,
+      "gpu_s": 1005.4225698523555,
+      "gpu_saved": 0.6504227119761687,
+      "illustrative_gpu_usd": 0.6130284835627556,
+      "input_tokens": 6752,
+      "llm_tokens": 7100,
+      "output_tokens": 348,
+      "random_k_regret": 0.03158724059661229,
+      "regret": 0.029708795249462128,
+      "relative_ppl": 0.030371288354316687,
+      "scores": {
+        "accuracy_first": 0.8661193486862235,
+        "cost_first": 0.5963026130906326,
+        "no_separate_token_weight": 0.7126856199897451,
+        "primary": 0.7776956692158052
+      },
+      "training_tokens": 72089600,
+      "updates": 140800,
+      "winners": 1.0
+    },
+    "qwen_all_2": {
+      "combined_tokens": 100932540,
+      "gpu_s": 1395.607491753843,
+      "gpu_saved": 0.5147585734178486,
+      "illustrative_gpu_usd": 0.8509329012221348,
+      "input_tokens": 6752,
+      "llm_tokens": 7100,
+      "output_tokens": 348,
+      "random_k_regret": 0.018420398732026416,
+      "regret": 0.025161124765872955,
+      "relative_ppl": 0.025714555777548307,
+      "scores": {
+        "accuracy_first": 0.7197063336980691,
+        "cost_first": 0.6149810924642674,
+        "no_separate_token_weight": 0.6417820031133749,
+        "primary": 0.6932594803864799
+      },
+      "training_tokens": 100925440,
+      "updates": 197120,
+      "winners": 1.0
+    },
+    "qwen_all_aided": {
+      "combined_tokens": 72097882,
+      "gpu_s": 1029.6609854026028,
+      "gpu_saved": 0.6419952111142233,
+      "illustrative_gpu_usd": 0.6278071841551982,
+      "input_tokens": 7934,
+      "llm_tokens": 8282,
+      "output_tokens": 348,
+      "random_k_regret": 0.03158724059661229,
+      "regret": 0.04495709389448166,
+      "relative_ppl": 0.046229228168963035,
+      "scores": {
+        "accuracy_first": 1.2183584359885653,
+        "cost_first": 0.7464005089429948,
+        "no_separate_token_weight": 0.9729914617872852,
+        "primary": 1.0538254666202163
+      },
+      "training_tokens": 72089600,
+      "updates": 140800,
+      "winners": 0.0
+    },
+    "qwen_all_aided_2": {
+      "combined_tokens": 100933722,
+      "gpu_s": 1403.2855968747617,
+      "gpu_saved": 0.5120889584262865,
+      "illustrative_gpu_usd": 0.8556144125389171,
+      "input_tokens": 7934,
+      "llm_tokens": 8282,
+      "output_tokens": 348,
+      "random_k_regret": 0.018420398732026416,
+      "regret": 0.039679765701293945,
+      "relative_ppl": 0.040617564149057026,
+      "scores": {
+        "accuracy_first": 1.1110673716855195,
+        "cost_first": 0.7768653863881253,
+        "no_separate_token_weight": 0.9299042580623404,
+        "primary": 0.9977361430683709
+      },
+      "training_tokens": 100925440,
+      "updates": 197120,
+      "winners": 0.0
+    },
+    "qwen_short": {
+      "combined_tokens": 72094460,
+      "gpu_s": 1018.7707546733669,
+      "gpu_saved": 0.6457816561756656,
+      "illustrative_gpu_usd": 0.6211671684744556,
+      "input_tokens": 4736,
+      "llm_tokens": 4860,
+      "output_tokens": 124,
+      "random_k_regret": 0.03158724059661229,
+      "regret": 0.04357350617647171,
+      "relative_ppl": 0.044858087624331834,
+      "scores": {
+        "accuracy_first": 1.1045523563550088,
+        "cost_first": 0.6624699352214003,
+        "no_separate_token_weight": 0.9046042411425504,
+        "primary": 0.9376258793697145
+      },
+      "training_tokens": 72089600,
+      "updates": 140800,
+      "winners": 0.0
+    },
+    "qwen_short_2": {
+      "combined_tokens": 100930300,
+      "gpu_s": 1415.3517928896472,
+      "gpu_saved": 0.5078936397551859,
+      "illustrative_gpu_usd": 0.862971440386882,
+      "input_tokens": 4736,
+      "llm_tokens": 4860,
+      "output_tokens": 124,
+      "random_k_regret": 0.018420398732026416,
+      "regret": 0.023074470460414886,
+      "relative_ppl": 0.023506458891517888,
+      "scores": {
+        "accuracy_first": 0.6520109658345306,
+        "cost_first": 0.5677558803930853,
+        "no_separate_token_weight": 0.6048475369231776,
+        "primary": 0.6240781008299988
+      },
+      "training_tokens": 100925440,
+      "updates": 197120,
+      "winners": 0.0
+    },
+    "qwen_short_aided": {
+      "combined_tokens": 72094946,
+      "gpu_s": 1016.7093748113404,
+      "gpu_saved": 0.6464983812655549,
+      "illustrative_gpu_usd": 0.6199102993641367,
+      "input_tokens": 5222,
+      "llm_tokens": 5346,
+      "output_tokens": 124,
+      "random_k_regret": 0.03158724059661229,
+      "regret": 0.04495709389448166,
+      "relative_ppl": 0.046229228168963035,
+      "scores": {
+        "accuracy_first": 1.197001444546399,
+        "cost_first": 0.7023245029886883,
+        "no_separate_token_weight": 0.9711754310273197,
+        "primary": 1.011111483735884
+      },
+      "training_tokens": 72089600,
+      "updates": 140800,
+      "winners": 0.0
+    },
+    "qwen_short_aided_2": {
+      "combined_tokens": 100930786,
+      "gpu_s": 1415.3170860838145,
+      "gpu_saved": 0.507905707030601,
+      "illustrative_gpu_usd": 0.8629502788761035,
+      "input_tokens": 5222,
+      "llm_tokens": 5346,
+      "output_tokens": 124,
+      "random_k_regret": 0.018420398732026416,
+      "regret": 0.023074470460414886,
+      "relative_ppl": 0.023506458891517888,
+      "scores": {
+        "accuracy_first": 0.6554316634590586,
+        "cost_first": 0.5745933447410961,
+        "no_separate_token_weight": 0.6048422957217843,
+        "primary": 0.6309194960790546
+      },
+      "training_tokens": 100925440,
+      "updates": 197120,
+      "winners": 0.0
+    },
+    "schedule_mean_1": {
+      "combined_tokens": 72091790,
+      "gpu_s": 985.6564849797037,
+      "gpu_saved": 0.6572952196677806,
+      "illustrative_gpu_usd": 0.6009766623695694,
+      "input_tokens": 2186,
+      "llm_tokens": 2190,
+      "output_tokens": 4,
+      "random_k_regret": 0.03158724059661229,
+      "regret": 0.029708795249462128,
+      "relative_ppl": 0.030371288354316687,
+      "scores": {
+        "accuracy_first": 0.8305029877604847,
+        "cost_first": 0.5229918162723407,
+        "no_separate_token_weight": 0.709914853367326,
+        "primary": 0.7064629473643277
+      },
+      "training_tokens": 72089600,
+      "updates": 140800,
+      "winners": 1.0
+    },
+    "schedule_mean_2": {
+      "combined_tokens": 100927630,
+      "gpu_s": 1359.2329709688568,
+      "gpu_saved": 0.5274056998206795,
+      "illustrative_gpu_usd": 0.8287545475768446,
+      "input_tokens": 2186,
+      "llm_tokens": 2190,
+      "output_tokens": 4,
+      "random_k_regret": 0.018420398732026416,
+      "regret": 0.02081829309463501,
+      "relative_ppl": 0.021126739221918173,
+      "scores": {
+        "accuracy_first": 0.6491344504475456,
+        "cost_first": 0.525722040324665,
+        "no_separate_token_weight": 0.6112930202108413,
+        "primary": 0.5948308290502013
+      },
+      "training_tokens": 100925440,
+      "updates": 197120,
+      "winners": 1.0
+    },
+    "schedule_mean_3": {
+      "combined_tokens": 129763470,
+      "gpu_s": 1740.6125619734007,
+      "gpu_saved": 0.3948031035306595,
+      "illustrative_gpu_usd": 1.0612901593143373,
+      "input_tokens": 2186,
+      "llm_tokens": 2190,
+      "output_tokens": 4,
+      "random_k_regret": 0.011267291381955147,
+      "regret": 0.013887062668800354,
+      "relative_ppl": 0.014098530723655404,
+      "scores": {
+        "accuracy_first": 0.5293044987172754,
+        "cost_first": 0.5526277463617639,
+        "no_separate_token_weight": 0.5594059488850204,
+        "primary": 0.529731447299378
+      },
+      "training_tokens": 129761280,
+      "updates": 253440,
+      "winners": 2.0
+    },
+    "speed_area_1": {
+      "combined_tokens": 72091790,
+      "gpu_s": 1009.8544250105771,
+      "gpu_saved": 0.6488817918162473,
+      "illustrative_gpu_usd": 0.6157306841383935,
+      "input_tokens": 2186,
+      "llm_tokens": 2190,
+      "output_tokens": 4,
+      "random_k_regret": 0.03158724059661229,
+      "regret": 0.04495709389448166,
+      "relative_ppl": 0.046229228168963035,
+      "scores": {
+        "accuracy_first": 1.1744156964483818,
+        "cost_first": 0.6564323571431396,
+        "no_separate_token_weight": 0.9702145648279673,
+        "primary": 0.9659399875398496
+      },
+      "training_tokens": 72089600,
+      "updates": 140800,
+      "winners": 0.0
+    },
+    "speed_area_2": {
+      "combined_tokens": 100927630,
+      "gpu_s": 1383.0847737983042,
+      "gpu_saved": 0.5191126210718886,
+      "illustrative_gpu_usd": 0.8432975218020216,
+      "input_tokens": 2186,
+      "llm_tokens": 2190,
+      "output_tokens": 4,
+      "random_k_regret": 0.018420398732026416,
+      "regret": 0.03410612791776657,
+      "relative_ppl": 0.034822880695690936,
+      "scores": {
+        "accuracy_first": 0.9548239496496067,
+        "cost_first": 0.6447676319815027,
+        "no_separate_token_weight": 0.8428929417960536,
+        "primary": 0.8256193429193557
+      },
+      "training_tokens": 100925440,
+      "updates": 197120,
+      "winners": 0.0
+    },
+    "speed_area_3": {
+      "combined_tokens": 129763470,
+      "gpu_s": 1756.7138027079197,
+      "gpu_saved": 0.38920483247671,
+      "illustrative_gpu_usd": 1.0711074435955232,
+      "input_tokens": 2186,
+      "llm_tokens": 2190,
+      "output_tokens": 4,
+      "random_k_regret": 0.011267291381955147,
+      "regret": 0.020337112247943878,
+      "relative_ppl": 0.02058809313268586,
+      "scores": {
+        "accuracy_first": 0.6561354024464172,
+        "cost_first": 0.6033263088692722,
+        "no_separate_token_weight": 0.656187756406218,
+        "primary": 0.6259363401338484
+      },
+      "training_tokens": 129761280,
+      "updates": 253440,
+      "winners": 0.0
+    },
+    "staged_current": {
+      "combined_tokens": 93718670,
+      "gpu_s": 1274.5295871664548,
+      "gpu_saved": 0.5568563806428075,
+      "illustrative_gpu_usd": 0.7771090121751023,
+      "input_tokens": 2186,
+      "llm_tokens": 2190,
+      "output_tokens": 4,
+      "random_k_regret": 0.03158724059661229,
+      "regret": 0.02810332179069519,
+      "relative_ppl": 0.02870183755751858,
+      "scores": {
+        "accuracy_first": 0.8063141946092889,
+        "cost_first": 0.5686433160131651,
+        "no_separate_token_weight": 0.7207068868939986,
+        "primary": 0.7071911101466283
+      },
+      "training_tokens": 93716480,
+      "updates": 183040,
+      "winners": 1.0
+    },
+    "staged_hybrid": {
+      "combined_tokens": 93718670,
+      "gpu_s": 1283.1452827295939,
+      "gpu_saved": 0.5538607730448566,
+      "illustrative_gpu_usd": 0.7823621932198496,
+      "input_tokens": 2186,
+      "llm_tokens": 2190,
+      "output_tokens": 4,
+      "random_k_regret": 0.03158724059661229,
+      "regret": 0.02762214094400406,
+      "relative_ppl": 0.02816319146828627,
+      "scores": {
+        "accuracy_first": 0.7930520200726481,
+        "cost_first": 0.565195078415722,
+        "no_separate_token_weight": 0.7115666189946751,
+        "primary": 0.6977703681592501
+      },
+      "training_tokens": 93716480,
+      "updates": 183040,
+      "winners": 0.0
+    },
+    "uncertain2": {
+      "combined_tokens": 100927630,
+      "gpu_s": 1408.4621362830512,
+      "gpu_saved": 0.5102891175812934,
+      "illustrative_gpu_usd": 0.8587706636503604,
+      "input_tokens": 2186,
+      "llm_tokens": 2190,
+      "output_tokens": 4,
+      "random_k_regret": 0.018420398732026416,
+      "regret": 0.023074470460414886,
+      "relative_ppl": 0.023506458891517888,
+      "scores": {
+        "accuracy_first": 0.6328459153610413,
+        "cost_first": 0.5287011988955473,
+        "no_separate_token_weight": 0.6038814295224318,
+        "primary": 0.5857479998830202
+      },
+      "training_tokens": 100925440,
+      "updates": 197120,
+      "winners": 0.0
+    }
+  },
+  "proposal": {
+    "calls": 4,
+    "gpu_s": 0.5143010490573943,
+    "input_tokens": 2186,
+    "llm_tokens": 2190,
+    "output_tokens": 4
+  },
+  "proposal_only": {
+    "bayes": {
+      "combined_tokens": 72089600,
+      "gpu_s": 1041.0865266014596,
+      "gpu_saved": 0.5700861327575242,
+      "illustrative_gpu_usd": 0.6347735905250566,
+      "input_tokens": 0,
+      "llm_tokens": 0,
+      "output_tokens": 0,
+      "random_k_regret": 0.013365242381890614,
+      "regret": 0.01801653951406479,
+      "relative_ppl": 0.018354393209926104,
+      "scores": {
+        "accuracy_first": 0.5127659163955353,
+        "cost_first": 0.4306398437040401,
+        "no_separate_token_weight": 0.5105999631881786,
+        "primary": 0.4667649976606909
+      },
+      "training_tokens": 72089600,
+      "updates": 140800,
+      "winners": 1.0
+    },
+    "design_draw": {
+      "combined_tokens": 72091790,
+      "gpu_s": 968.3445011010367,
+      "gpu_saved": 0.6001247555759608,
+      "illustrative_gpu_usd": 0.5904211610879933,
+      "input_tokens": 2186,
+      "llm_tokens": 2190,
+      "output_tokens": 4,
+      "random_k_regret": 0.013365242381890614,
+      "regret": 0.02882344275712967,
+      "relative_ppl": 0.029329105931832744,
+      "scores": {
+        "accuracy_first": 0.9319089202128817,
+        "cost_first": 0.6520280056821925,
+        "no_separate_token_weight": 0.7784473153057376,
+        "primary": 0.8377462282984067
+      },
+      "training_tokens": 72089600,
+      "updates": 140800,
+      "winners": 0.0
+    },
+    "design_qwen": {
+      "combined_tokens": 72091790,
+      "gpu_s": 955.0398599189182,
+      "gpu_saved": 0.6056188711914515,
+      "illustrative_gpu_usd": 0.5823090257005625,
+      "input_tokens": 2186,
+      "llm_tokens": 2190,
+      "output_tokens": 4,
+      "random_k_regret": 0.013365242381890614,
+      "regret": 0.00725206732749939,
+      "relative_ppl": 0.007358276785354634,
+      "scores": {
+        "accuracy_first": 0.36571635894376925,
+        "cost_first": 0.43729637489145157,
+        "no_separate_token_weight": 0.35252894798054824,
+        "primary": 0.4122709727552539
+      },
+      "training_tokens": 72089600,
+      "updates": 140800,
+      "winners": 3.0
+    },
+    "full": {
+      "combined_tokens": 172034190,
+      "gpu_s": 2421.6165281644103,
+      "gpu_saved": 0.0,
+      "illustrative_gpu_usd": 1.476513410922467,
+      "input_tokens": 2186,
+      "llm_tokens": 2190,
+      "output_tokens": 4,
+      "random_k_regret": 0.0,
+      "regret": 0.0,
+      "relative_ppl": 0.0,
+      "scores": {
+        "accuracy_first": 0.2,
+        "cost_first": 0.7,
+        "no_separate_token_weight": 0.4,
+        "primary": 0.4
+      },
+      "training_tokens": 172032000,
+      "updates": 336000,
+      "winners": 4.0
+    },
+    "uniform": {
+      "combined_tokens": 72089600,
+      "gpu_s": 1026.1568841389883,
+      "gpu_saved": 0.5762512882595755,
+      "illustrative_gpu_usd": 0.6256706557458553,
+      "input_tokens": 0,
+      "llm_tokens": 0,
+      "output_tokens": 0,
+      "random_k_regret": 0.013365242381890614,
+      "regret": 0.014461003243923187,
+      "relative_ppl": 0.014722084277285778,
+      "scores": {
+        "accuracy_first": 0.4199607584607676,
+        "cost_first": 0.3910571377686657,
+        "no_separate_token_weight": 0.43846833038477545,
+        "primary": 0.3955125872407059
+      },
+      "training_tokens": 72089600,
+      "updates": 140800,
+      "winners": 1.0
+    }
+  },
+  "ranking": {
+    "qwen_all": {
+      "calls": 8,
+      "gpu_s": 19.766084872651845,
+      "input_tokens": 4566,
+      "llm_tokens": 4910,
+      "output_tokens": 344
+    },
+    "qwen_all_aided": {
+      "calls": 8,
+      "gpu_s": 19.806560392025858,
+      "input_tokens": 5748,
+      "llm_tokens": 6092,
+      "output_tokens": 344
+    },
+    "qwen_short": {
+      "calls": 8,
+      "gpu_s": 6.889656606595963,
+      "input_tokens": 2550,
+      "llm_tokens": 2670,
+      "output_tokens": 120
+    },
+    "qwen_short_aided": {
+      "calls": 8,
+      "gpu_s": 6.854949800763279,
+      "input_tokens": 3036,
+      "llm_tokens": 3156,
+      "output_tokens": 120
+    }
+  }
+}

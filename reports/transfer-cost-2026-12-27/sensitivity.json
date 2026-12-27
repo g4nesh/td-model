@@ -1,0 +1,149 @@
+{
+  "accuracy_first": {
+    "all": {
+      "policies": [
+        "full",
+        "overlap"
+      ],
+      "score": 0.16542267655766846
+    },
+    "omit": {
+      "A": {
+        "policies": [
+          "full",
+          "overlap"
+        ],
+        "score": 0.16544042529554143
+      },
+      "B": {
+        "policies": [
+          "full",
+          "overlap"
+        ],
+        "score": 0.16539180581415064
+      },
+      "C": {
+        "policies": [
+          "full",
+          "overlap"
+        ],
+        "score": 0.16543105661216564
+      },
+      "D": {
+        "policies": [
+          "adaptive_schedule_3"
+        ],
+        "score": 0.10635172547071625
+      }
+    }
+  },
+  "cost_first": {
+    "all": {
+      "policies": [
+        "default"
+      ],
+      "score": 0.39185078878050267
+    },
+    "omit": {
+      "A": {
+        "policies": [
+          "default"
+        ],
+        "score": 0.377513724841721
+      },
+      "B": {
+        "policies": [
+          "default"
+        ],
+        "score": 0.46536538485215295
+      },
+      "C": {
+        "policies": [
+          "default"
+        ],
+        "score": 0.3510229190738062
+      },
+      "D": {
+        "policies": [
+          "default"
+        ],
+        "score": 0.3735011263543304
+      }
+    }
+  },
+  "no_separate_token_weight": {
+    "all": {
+      "policies": [
+        "adaptive_schedule_3"
+      ],
+      "score": 0.39516975064789994
+    },
+    "omit": {
+      "A": {
+        "policies": [
+          "gain_ridge_3",
+          "gain_ridge_no_speed_3"
+        ],
+        "score": 0.38067650716696716
+      },
+      "B": {
+        "policies": [
+          "full",
+          "overlap"
+        ],
+        "score": 0.4
+      },
+      "C": {
+        "policies": [
+          "full",
+          "overlap"
+        ],
+        "score": 0.4
+      },
+      "D": {
+        "policies": [
+          "adaptive_schedule_3"
+        ],
+        "score": 0.24246481856506688
+      }
+    }
+  },
+  "primary": {
+    "all": {
+      "policies": [
+        "full",
+        "overlap"
+      ],
+      "score": 0.3308453531153369
+    },
+    "omit": {
+      "A": {
+        "policies": [
+          "full",
+          "overlap"
+        ],
+        "score": 0.33088085059108285
+      },
+      "B": {
+        "policies": [
+          "full",
+          "overlap"
+        ],
+        "score": 0.3307836116283013
+      },
+      "C": {
+        "policies": [
+          "full",
+          "overlap"
+        ],
+        "score": 0.3308621132243313
+      },
+      "D": {
+        "policies": [
+          "adaptive_schedule_3"
+        ],
+        "score": 0.2127034509414325
+      }
+    }
+  }
+}

@@ -78,6 +78,16 @@ The simulator example uses committed reports only. To replay the complete
 historical fitting audit, also restore the hybrid transfer supplement. Public
 Qwen3-14B weights are pinned in the report by revision and file hashes.
 
+The [frozen hybrid and search cost supplement](https://github.com/g4nesh/td-model/releases/tag/transfer-cost-2026-12-27)
+contains 311 files (4,047,663,223 raw bytes) including 66 complete checkpoints,
+24 primary runs, seven additional proposals and two pinned corpus splits.
+All 37 archive parts were downloaded again and all 311 files matched the Mac.
+See the [verification receipt](../catalog/artifact_snapshots/transfer-cost-2026-12-27.verified.json)
+and [results and replay instructions](../reports/transfer-cost-2026-12-27/README.md).
+For a single supplement, use `python3 scripts/local_handoff.py --tag transfer-cost-2026-12-27`
+on a clean checkout. The earlier fits used by the numerical predictor remain
+in the committed reports. The offline explorer runs without restoring model weights.
+
 Use `--skip-install` when the existing environment is already configured. No
 tokens are embedded in code or archive URLs.
 

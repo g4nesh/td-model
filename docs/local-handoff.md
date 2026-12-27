@@ -78,6 +78,18 @@ The simulator example uses committed reports only. To replay the complete
 historical fitting audit, also restore the hybrid transfer supplement. Public
 Qwen3-14B weights are pinned in the report by revision and file hashes.
 
+The [matched-budget gap supplement](https://github.com/g4nesh/td-model/releases/tag/gap-match-2026-12-27)
+covers both the [main experiment](../reports/gap-match-2026-12-27/README.md)
+and the [high-reuse challenge](../reports/gap-reuse-2026-12-27/README.md).
+Restore both with `python3 scripts/local_handoff.py --tag gap-match-2026-12-27`.
+It adds 1,132 files (2,593,405,159 raw bytes), including both corpus manifests,
+392 full-state checkpoints for 192 training runs and eight preflight profiles,
+672 local Qwen receipts plus warmups, fixed forecasts, logs and dense replays.
+Qwen itself is referenced by immutable weight hashes. The 23 downloaded parts
+matched the Mac archive byte for byte, and every restored member matched its
+original file. See the [verification receipt](../catalog/artifact_snapshots/gap-match-2026-12-27.verified.json).
+The two-A100 experiment pod was stopped after both GPU audits and transfer verification.
+
 The [frozen hybrid and search cost supplement](https://github.com/g4nesh/td-model/releases/tag/transfer-cost-2026-12-27)
 contains 311 files (4,047,663,223 raw bytes) including 66 complete checkpoints,
 24 primary runs, seven additional proposals and two pinned corpus splits.

@@ -85,6 +85,10 @@ Two NVIDIA A100-SXM4-80GB devices ran provider PyTorch 2.8.0+cu129 with CUDA 12.
 
 The [plan](plan.json) was frozen in f2d707d, inference in 6849db4 and all rankings in 0ec1a99 before any continuation. A [receipt source correction](inference.md) distinguished the numerical and letter decoders. No prompts or responses were rerun. Every metric and the HTML explorer reproduced byte for byte in a second scoring pass.
 
+The [private release](https://github.com/g4nesh/td-model/releases/tag/gap-match-2026-12-27) covers both studies. GitHub verified 25 assets. All 23 compressed parts were downloaded, compared byte for byte, and checked against their hashes. Restore verified all 1,132 local members totaling 2,593,405,159 bytes. The two GPU audits were complete and the local files verified before RunPod confirmed the stop of `gscion_trajectory_run` at approximately 07:14 UTC on December 27. The earlier four-GPU job was outside this task.
+
+The Mac passed the two source-map JSON checks and structural protocol validators. Pytest passed 851 tests, skipped 70 and reported a CPU-count warning. Unittest discovery passed 187 overlapping tests. The offline explorers passed phone and desktop checks over all menus, policies and forecasts. The [post hoc opposite-book baseline](book-control.json) is separate from the prespecified analysis.
+
 With the verified [private supplement](../../catalog/artifact_snapshots/gap-match-2026-12-27.verified.json) restored, run from the repository root. The same commands work with the separate challenge tag `gap-reuse-2026-12-27`. Both studies depend on the original profile files. Use the pinned source version if later code changes.
 
 ```sh
@@ -92,11 +96,12 @@ tag=gap-match-2026-12-27
 out=$(mktemp -d)
 git archive HEAD "reports/$tag" | tar -xf - -C "$out"
 report="$out/reports/$tag"
-mkdir "$out/replay"
-cp -R "$report/qwen" "$out/replay/"
-for f in corpora fitted weights plan prefix-wave issued gate; do cp "$report/$f.json" "$out/replay/"; done
-if test -f "$report/historical.json"; then cp "$report/historical.json" "$out/replay/"; fi
-cp "$report/pod-files.sha256" "$out/replay/"
-.venv/bin/python -m scripts.gap_results "runs/$tag" "$out/replay"
-.venv/bin/python -m scripts.gap_diagnostics "$out/replay"
+mkdir -p "$out/replay/$tag"
+cp -R "$report/qwen" "$out/replay/$tag/"
+for f in corpora fitted weights plan prefix-wave issued gate; do cp "$report/$f.json" "$out/replay/$tag/"; done
+if test -f "$report/historical.json"; then cp "$report/historical.json" "$out/replay/$tag/"; fi
+cp "$report/pod-files.sha256" "$out/replay/$tag/"
+.venv/bin/python -m scripts.gap_results "runs/$tag" "$out/replay/$tag"
+.venv/bin/python -m scripts.gap_diagnostics "$out/replay/$tag"
+.venv/bin/python -m scripts.gap_book_control "$out/replay/$tag"
 ```

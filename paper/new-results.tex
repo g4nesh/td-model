@@ -1,3 +1,80 @@
-% Insert the subsequent sealed studies here, beginning with a section heading.
-% End this file with \clearpage when its results are present. The pilot stays
-% separate because its outcomes informed the choice of later methods.
+\section{Can a ranking transfer to a new training job?}\label{sec:transfer}
+\Pending
+The pilot produced two contenders. We froze the split predictor as the primary policy. As a challenge, we wrote down a rule that used no losses and retained all 32 pilot winners. Below ten nominal passes, take the highest two rates in descending order. Otherwise, take the lowest two for the EMA model and the middle two for every other architecture, in ascending order. This three-case rule also retained 13 of 16 winners on an earlier development grid. Both grids informed its construction.
+
+\begin{table}[ht]
+\centering
+\caption{Transfer design. Each setting combines a text, architecture, horizon and pass count. Each of two fresh seeds gives a separate four-rate comparison. C reuses the texts from A and B. The series change several factors together, so they cannot isolate the effects of scale, architecture or domain.}
+\label{tab:design}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llllrr@{}}
+\toprule
+ & Texts & Models & Width & Updates & Passes \\
+\midrule
+A & Two novels & Mixer, EMA & 128 & 2,560 / 5,120 & 5 / 20 \\
+B & Darwin, CPython & Mixer, EMA & 192 & 2,560 / 5,120 & 5 / 20 \\
+C & All four above & Attention, convolution & 128 & 3,200 & 5 / 20 \\
+D & Cervantes, Smith & Mixer, EMA & 192 & 10,240 & 10 / 40 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Decision and audit.}
+We keep the pilot grid, optimizer, context length and paired batches. We lock every ranking at 20\% before resuming any run in that series. We complete the split predictor's top two first, then the complementary two for evaluation. For each policy, let $a$ be the validation winner among its finishers and $b$ the validation winner among all four. On a separate test partition with loss $L$, report $D_k=L_a-L_b$. Negative values are possible because the validation winner can lose on test. We require the split predictor to beat both the three-case rule and early validation on mean $\regret_2$ and to attain mean $D_2\leq0.005$ nats per byte. We apply these criteria separately to each series.
+
+\subsection{Retrieving comparable four-rate experiments}
+
+Our alternative asks a relative question. In past experiments with similar early behavior, which rates finished well? For historical comparison $h$ and position $j$ in increasing rate order, let $y_{hj}$ be final validation loss minus its mean over the four rates. We rank positions by increasing
+\begin{equation}
+ \widehat y_j(z) = \frac{\sum_h w_h(z)y_{hj}}{\sum_h w_h(z)},\qquad
+ w_h(z)=\exp\!\left(-\tfrac12\|z-z_h\|_2^2\right).
+ \label{eq:kernel}
+\end{equation}
+We use 48 historical comparisons with matched cosine schedules. The recipe vector includes log model size, duration and exposure. Retrieval adds the level and growth of the mean gap, high versus low rate differences in gap and validation loss, and recent improvement at both extremes. These contrasts remove a common additive offset in the two losses. Recipe retrieval omits all measured losses. Appendix~\ref{app:transfer} gives the scales. The method assumes that the same rate positions remain comparable.
+
+\paragraph{Exploratory alternatives.}
+The rank vote sums the ranks from the three-case rule twice, plus one vote each from the split predictor, early validation and ridge regression on within-comparison loss differences. Lower sums win. After A and B we chose retrieval at one finisher and the vote at two for follow-up. Both policies had been computed before any suffix in A or B. Their selection among many candidates makes A and B development evidence for those choices.
+\clearpage
+
+\section{Screening performance across training jobs}
+
+\begin{table}[ht]
+\centering
+\caption{Validation regret $\regret_k$ and signed test excess $D_k$ in nats per byte. Lower is better. Cost is the share of exhaustive training targets. Static methods start the chosen rates directly. The best race uses the lowest validation regret over three matched schedules in each column and budget. Its corresponding test result uses the same schedule. This hindsight baseline favors racing.}
+\label{tab:transfer}
+\footnotesize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rlrrrrrrrrr@{}}
+\toprule
+& & & \multicolumn{4}{c}{Mean validation regret} & \multicolumn{4}{c}{Mean test excess} \\
+\cmidrule(lr){4-7}\cmidrule(l){8-11}
+$k$ & Policy & Cost & A & B & C & D & A & B & C & D \\
+\midrule
+\inputrows generated/portfolio-decisions.tex
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{A cheaper control changes the verdict.}
+The split predictor beat early validation in \WinsEarly{} of \SeriesCount{} series and the best matched race in \WinsBestRace{} at two finishers. It passed the complete decision criterion in \PassCount{} of \SeriesCount{}. The rule missed one winner out of 32 on the novels in A, at little cost. In B the same rule missed 14, and its mean test excess reached 0.01254. The split predictor kept 24 winners on each series. Its payoff depended on the cost of the mistakes the rule made.
+
+\begin{table}[ht]
+\centering
+\caption{Primary test per series. Intervals give the 2.5th and 97.5th percentiles of 10,000 paired resamples of settings for the difference in mean $\regret_2$, split minus control. We average both seeds first. The pass criterion uses the two point differences and mean $D_2$, with no significance threshold.}
+\label{tab:gates}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Series & Against three-case rule & Against early validation & Criterion \\
+\midrule
+\inputrows generated/portfolio-paired.tex
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{When the observed losses matter.}
+One-finisher retrieval improved on recipe retrieval in \WinsRecipe{} of \SeriesCount{} series. At two finishers in A, the same pair transferred between books every time. In B, replacing the recipient's pair with the pair selected on the other corpus increased regret from 0.00232 to 0.02137, even though both policies kept 22 winners. Correctly identifying the costly mistakes can matter more than winning additional close races.
+
+\paragraph{Combining rankings.}
+The vote reduced two-finisher regret against the three-case rule in \WinsVote{} of \SeriesCount{} series. We chose this vote and retrieval for follow-up based on their mean A/B regrets of 0.00087 and 0.00342 at their respective budgets. \ChallengeResult{}
+\clearpage

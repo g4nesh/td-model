@@ -1,21 +1,30 @@
-\section{The cost of a decision}
+\section{When is a prefix worth its cost?}
 
-A simpler competitor to the pilot shortlist emerged after we read the results. At five passes, keep the two highest rates. At 20 passes, keep the middle two for the mixer and the lowest two for the EMA model. This three-case rule retained all 32 pilot winners. It retained 13 of 16 winners when mapped back to the lower and higher exposures of the historical four-rate study. Both grids informed its construction. We treat both observations as development evidence.
+\paragraph{The price of information.}
+Let $C$ be the cost of four complete runs and $\lambda$ the value assigned to reducing mean test loss by one nat per byte. Choosing two after screening instead of starting two directly is worthwhile when
+\[
+  \lambda\,\mathbb{E}[D_2^{\rm direct}-D_2^{\rm screen}]
+      > 0.10C + \Delta C_{\rm inference} + \Delta C_{\rm history}/J .
+\]
+This model assumes linear cost per target and amortizes additional development costs over $J$ decisions. In B, the split predictor improved test loss by 0.01030 over the direct three-case rule, yet lost to direct recipe retrieval by 0.00248. Treating the rule as the only alternative would overstate the value of screening.
 
-\paragraph{Operating cost versus development cost.}
-The pilot used 251.66 million training targets, including every suffix. Replaying a two-finisher decision on these comparisons spends 150.99 million targets. Directly choosing two spends 125.83 million. The additional 25.17 million buy the possibility of revising a choice with early evidence. If the 192 historical runs had to be collected solely for screening, their 576.72 million targets would exceed the nominal savings from five such grids relative to exhaustive search. This arithmetic assumes identical target cost. It omits differences in model size and any quality penalty.
+\paragraph{A low-cost fix can explain most of a gain.}
+In B, mean $\regret_2$ on CPython fell from 0.03012 for the rule to 0.00084 for recipe retrieval. Adding curves brought it to 0.00062. On Darwin the same sequence gave 0.00351, 0.00381 and 0.00403. Each text supplied 16 comparisons. \CheaperResult{}
+
+\paragraph{What we actually spent.}
+The \SeriesCount{} transfer series in Table~\ref{tab:timing} used \TotalTargets{} million training targets across \TransferRuns{} runs. Prefixes plus the split pair took \ScreenSeconds{} of \TotalSeconds{} training-stage seconds (\TimingShare{}). We paid for all four rates to observe errors. These times describe our staged schedule. They exclude the cost of creating historical records. For example, the pilot split predictor alone used 192 prior runs totaling 576.72 million targets.
 
 \paragraph{What the language model added.}
-Combining the gap ratio score with Qwen lowered mean single-choice regret from 0.02313 for the ratio alone and 0.03595 for Qwen alone to 0.01788. The hybrid reused the same 128 queries as Qwen alone. Qwen preferred option A in 115 queries even though we rotated the candidates. Our result concerns this one forced-choice prompt. It leaves open what a different model, prompt or inference budget would contribute.
+In the pilot, the 75/25 hybrid reduced mean single-choice regret to 0.01788 from 0.02313 for the gap ratio alone and 0.03595 for Qwen alone. Qwen preferred option A in 115 of 128 queries despite rotated candidates. The later numerical series use no language model. We have no direct comparison on those series with stronger prompts or frontier models.
 
 \section{Related work}
 
-\citet{jamieson2016} treat hyperparameter optimization as best-arm identification. Hyperband allocates resources over several initial breadths and budgets \citep{li2018}. Our four-candidate design fixes the starting breadth and isolates the decision at one observation budget. \citet{wistuba2020} directly rank partial curves using information from other datasets. Our comparison asks how much of a ranking remains useful when the observed curves belong to a different run. \citet{lin2025} study the cost of historical curves for predictive successive halving. That cost motivates our distinction between reusable records and a new collection.
+\citet{jamieson2016} study best-arm identification for hyperparameter optimization. Hyperband varies initial breadth and budget \citep{li2018}. Our matched races fix both. Retrieving earlier datasets by partial learning curves has precedents in classifier selection \citep{leite2005}. Related methods initialize search from similar tasks \citep{feurer2015} or learn to rank partial curves directly \citep{wistuba2020}. Here we retrieve entire four-rate experiments and remove the measured curve features to price their incremental value.
 
-Learning-rate schedules can support loss forecasts across training horizons \citep{luo2025}. Data reuse adds another source of variation. \citet{muennighoff2023} study diminishing returns from repeated data, and \citet{lovelace2026} model an additive penalty for repetition. Our short byte-model runs examine selection under different nominal exposures. We cannot isolate the causal effect of repetition because the amount and content of training data change jointly.
+LC-PFN learns a predictive distribution from synthetic curves \citep{adriaensen2023}. \citet{lin2025} study the cost of history for predictive successive halving. Learning-rate schedules can support loss forecasts across horizons \citep{luo2025}. Studies of repeated data quantify diminishing returns and penalties for reuse \citep{muennighoff2023,lovelace2026}. Our nested training subsets change data content and exposure together, so they cannot isolate the effect of repetition.
 
-\section{Proposed next test}
+\section{Conclusion and proposed deployment test}
 
-The practical question is whether a team should pay for prefixes on a new training job. Compare a direct recipe selector, a ranking borrowed from a previous job, early validation, successive halving and a fitted predictor. Keep a fresh domain split, a fixed candidate set and a common budget for training and inference. Time all methods end to end, including restarts. Evaluate the selected checkpoint once on held-out text and report both operating costs and costs with historical training charged.
+The results justify testing an assistant for repeated learning-rate sweeps where historical runs are already available. The strongest practical challenge is a direct choice from those same records. The small byte models, shared texts and fixed observation budget leave the accuracy of a general training simulator unresolved.
 
-A useful deployment target would be at least 20\% lower mean regret than the strongest equal-cost control, improvements on six of eight new corpora and lower GPU cost than exhaustive search within 0.005 nats per byte of its test loss. These are proposed thresholds. A negative result would favor a cheaper direct selection tool. Even a positive result would establish a use for ranking configurations, leaving accurate simulation of entire training runs an open question.
+We propose freezing one selector and its strongest direct competitor before collecting eight independent corpora at a larger model scale. Compare both with matched racing, including restarts, inference and history. Require 20\% lower mean regret than the best equal-cost control, improvement on six corpora, and lower measured cost than exhaustive training within 0.005 nats per byte of its test loss. These are proposed thresholds for a future trial.

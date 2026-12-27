@@ -1,0 +1,39 @@
+\section{How much of the future can we forecast?}\label{sec:trajectory}
+
+Ranking four runs lets a shared prediction error cancel. Forecasting the full validation curve exposes that error. We take a single prefix per run and forecast 16 values $\widehat V(u)$ from 25\% to 100\% at five-point intervals. A and B are retrospective replays from the recorded prefixes. In C and D the full paths are part of the prediction lock before any continuation.
+
+\paragraph{Forecasts.}
+The reference predictor is a pointwise median of five estimates of the change in validation loss. Two ridge regressions use early validation and gap features with and without exposure. Two kernel smoothers transfer historical changes using curve shape alone or shape and recipe. The fifth fits a local linear correction. All use the same 320 development runs. We compare carrying forward $V(c)$, fitting $a+b u^{-d}$ on the four positive prefix times with $a,b\geq0$, and a recipe-only ridge fit of absolute levels. After inspecting A we also nominated the gain from the four nearest historical recipes, including all ties, added to $V(c)$.
+
+\begin{figure}[ht]
+\centering
+\input{generated/portfolio-chart}
+\caption{Mean absolute error in nats per byte for the median forecast at each fraction of training. Panels scale independently. All 16 forecasts use the same 20\% prefix, without updates from intervening observations.}
+\label{fig:trajectory}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\caption{Path MAE weights all future points equally. Last carries the 20\% value forward. Near transfers the gain from neighboring recipes. For the median, End MAE measures final loss error. End and All count runs within 5\% of byte perplexity at the final check or every check, respectively. Kept counts winners retained by the two lowest predicted endpoints in each four-rate comparison.}
+\label{tab:path}
+\small
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrr@{}}
+\toprule
+& & \multicolumn{5}{c}{Path MAE} & \multicolumn{4}{c}{Median forecast} \\
+\cmidrule(lr){3-7}\cmidrule(l){8-11}
+ & Runs & Last & Power & Recipe & Near & Median & End MAE & End & All & Kept \\
+\midrule
+\inputrows generated/portfolio-paths.tex
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{What counts as a close forecast?}
+We require $0.95\leq\exp(\widehat V(u)-V(u))\leq1.05$ at each relevant time. In B the median forecast retained 26 of 32 winners using only the predicted endpoints. The very same forecast tracked all 16 points to this tolerance in just 10 of 128 replays.
+
+\paragraph{Prospective forecasts.}
+\IssuedDetail{} Runs in the same comparison share training batches, and forecast errors at adjacent times can move together. We therefore count full paths separately.
+
+\input{trajectory-note}
+\clearpage

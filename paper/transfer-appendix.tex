@@ -1,0 +1,48 @@
+\section{Transfer protocol and computation}\label{app:transfer}
+
+\paragraph{Data and scale.}
+A uses \href{https://www.gutenberg.org/ebooks/1184}{\emph{The Count of Monte Cristo}} and \href{https://www.gutenberg.org/ebooks/766}{\emph{David Copperfield}}. B uses \href{https://www.gutenberg.org/ebooks/1228}{\emph{On the Origin of Species}} and a \href{https://github.com/python/cpython/tree/v3.12.8/Lib}{CPython 3.12.8 standard library} subset. D uses \href{https://www.gutenberg.org/ebooks/2000}{\emph{Don Quijote}} in Spanish and \href{https://www.gutenberg.org/ebooks/3300}{\emph{The Wealth of Nations}} in English. The larger mixer and EMA have 708,608 and 914,304 parameters. C uses grouped-query attention with a linear distance penalty, eight query heads and two key/value heads (412,800 parameters), or eight-tap depthwise temporal convolutions at dilations 1 and 8 (415,616 parameters). All use a context of 64 bytes.
+
+\paragraph{Retrieval.}
+Denote the nominal passes, parameter count and updates by $p,N,H$. Let $g=G(c)$, $\gamma=g-G(0.1)$, $v=V(c)$ and $s=V(0.1)-v$. Subscripts 1 and 4 indicate the smallest and largest rates. Bars average the four candidates. The recipe and additional curve coordinates of $z$ in Equation~\eqref{eq:kernel} are
+\[
+\begin{aligned}
+ z_R&=\left(\frac{\log(p/10)}{0.55},\frac{\log(N/400000)}{0.18},\frac{\log(H/3200)}{0.55}\right),\\[3pt]
+ z_C&=\left(\frac{\bar g}{0.07},\frac{\bar\gamma}{0.07},\frac{g_4-g_1}{0.04},\frac{v_1-v_4}{0.12},\frac{s_1}{0.12},\frac{s_4}{0.12}\right).
+\end{aligned}
+\]
+The retrieval bank includes the 32 pilot comparisons and 16 earlier matched comparisons. The vote's ridge component additionally uses 32 mixed-schedule comparisons. It centers losses and features within each comparison. No A--D outcome enters the fits.
+
+\begin{table}[ht]
+\centering
+\caption{Winners retained at two finishers in $n$ comparisons. Policy columns follow Table~\ref{tab:transfer}. The last columns give the promotion times in percent for the lowest-regret race at each budget. A race ranks by current validation, keeps $k+1$ rates at its first cut and $k$ at the second. We compare cuts of 5/50, 10/40 and 15/30 for one finisher, and 5/35, 10/30 and 15/25 for two.}
+\label{tab:retained}
+\footnotesize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrrr@{}}
+\toprule
+& & \multicolumn{8}{c}{Winner kept with two finishers} & \multicolumn{2}{c}{Race cuts} \\
+\cmidrule(lr){3-10}\cmidrule(l){11-12}
+ & $n$ & Rule & Recipe & Early & Race & Gap & Split & Retrieval & Vote & $k{=}1$ & $k{=}2$ \\
+\midrule
+\inputrows generated/portfolio-kept.tex
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Stage times in seconds on two A100 GPUs. Ranks gives the number of sealed policies. Targets are millions of training bytes across all runs. Screen combines prefix collection and completion of the split pair. Full adds training the audit pair. Share is screen divided by full. Query includes issuing all ranks. Query and dense test are timed separately from training.}
+\label{tab:timing}
+\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+ & Runs & Ranks & Targets & Screen & Full & Share & Query & Test \\
+\midrule
+\inputrows generated/portfolio-timing.tex
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The \repo{tree/main/reports/portfolio-2026-12-27}{series records} preserve input hashes, forecasts, rankings, losses, timings and audits. We include every candidate in each reported series. Training stages include worker startup, probes and checkpointing. Other selectors use the same traces for replay. Their end-to-end times remain unknown. Provisioning, idle time and fitting costs are outside the stage measurements.

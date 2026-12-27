@@ -22,17 +22,17 @@
 \title{What Is an Early Learning Curve Worth?\\Choosing Learning Rates Under Data Reuse}
 \author{Ganesh Talluri\\TD Model}
 
+\input{generated/portfolio-meta}
 \begin{document}
 \maketitle
 \begin{abstract}
-How much should a training team pay to watch four learning rates compete before selecting two?
-In a pilot with 128 small language models, we recorded the rankings of 19 policies at 20\% of training and finished every run to audit the decisions.
-Three of five controls beat the primary predictor on mean regret.
-Of 15 early leaders that fell materially behind, only one showed our prespecified signature of overfitting.
-An exploratory model that predicted final training loss and the generalization gap separately retained 31 of 32 winners.
-Transferring its rankings from a different book retained just as many.
-This result motivates a stricter comparison for learning-curve prediction.
-Can the current run's measurements justify their cost over a decision made from the recipe alone?
+Can the first fifth of training tell us which learning rates to keep?
+In a pilot of 128 byte-level language models, 15 early leaders later fell materially behind. Only one showed our overfitting signature of rising validation loss and falling training loss.
+Forecasting training loss and the generalization gap separately kept 31 of 32 winners when retaining two of four rates.
+We froze it for \TransferMenus{} fresh comparisons.
+It beat early validation on mean regret in \WinsEarly{} of \SeriesCount{} series. Adding a recipe-only control and a held-out loss criterion reduced the pass count to \PassCount{}.
+\IssuedPrecision{}
+Early curves show more promise for choosing rates than for simulating training.
 \end{abstract}
 
 \section{Introduction}
@@ -46,7 +46,7 @@ A fast start can be misleading in two ways. A model can fit its training example
 \label{fig:cases}
 \end{figure}
 
-We study a single choice after the first fifth of training. Our main comparison asks which predictor picks the best final model. Two diagnostics ask why a predictor might work. First, we separate errors in forecasting absolute performance from errors in choosing among alternatives. Second, we transfer decisions across matched runs to test how much the answer depends on the particular curve that was observed.
+We separate the ability to forecast absolute performance from the ability to pick the best final model. To test how much a decision depends on the observed curve, we transfer rankings across matched runs and compare them with choices made before training begins.
 
 \clearpage
 \input{pilot-design}
@@ -56,11 +56,15 @@ We study a single choice after the first fifth of training. Our main comparison 
 \input{pilot-controls}
 \clearpage
 \input{new-results}
+\input{trajectory}
+\input{grid}
 \input{discussion}
 \clearpage
 \bibliographystyle{plainnat}
-\bibliography{references}
+{\raggedright\bibliography{references}}
 \clearpage
 \appendix
 \input{appendix}
+\clearpage
+\input{transfer-appendix}
 \end{document}

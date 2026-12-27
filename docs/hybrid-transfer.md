@@ -56,3 +56,72 @@ out=$(mktemp -d)
 .venv/bin/python -m scripts.verify_hybrid "$root" "$out"
 .venv/bin/python -m scripts.hybrid_results "$root" "$out" --stage report
 ```
+
+## Run the saved predictor on one prefix
+
+The [inference bundle](../reports/hybrid-transfer-2026-12-27/) on main includes the two fitted JSON models. No checkpoints, training dataset or GPU are needed for inference. Run from the project root.
+
+```sh
+report=reports/hybrid-transfer-2026-12-27
+.venv/bin/python -m scripts.forecast_hybrid "$report/example-prefix.json"
+.venv/bin/python -m scripts.forecast_hybrid "$report/example-prefix.json" --method pca
+```
+
+The example is the first flat GRU **development** prefix, provided to exercise the API. Supply a single object with exactly these fields.
+
+| Field | Meaning |
+|---|---|
+| steps | 1600 or 3200, planned updates |
+| architecture | gru, lstm or tcn, as defined in the study |
+| schedule | flat or cosine with 5% warmup |
+| lr | Peak learning rate inside the source interval .00031–.00265 |
+| loss | Five validation NLLs in nats per byte, from initialization through 20% in increments of 5% |
+| state | Four twelve-field snapshots for the nonzero observations, using the same measurement implementation as training |
+
+The common input interface requires state even when selecting a loss-only control. Use the exact [measurement procedure](../tdmodel/transition_state.py) and [architecture mapping](../tdmodel/hybrid_engine.py). The CLI checks the model and code hashes, rejects extra future observations and returns predicted validation NLL and byte perplexity together. There is no predictive interval or KL estimate.
+
+## Additional tests
+
+The [3,200-step plan](../reports/hybrid-transfer-2026-12-27/double-plan.json) was recorded while the 1,600-step targets were still running. The second panel uses only the same frozen GRU fit, with no access to first-panel outcomes during live prediction. It crosses four new rates with flat and cosine schedules and all three architectures. There is one matched seed per rate. Inherit the three passed CUDA preflights only in the same runtime on the same GPU. Archive the printed plan digest off the pod before starting. Copy the plan with the code and the frozen parent directory. Run in a new directory for each fresh collection.
+
+```sh
+long="${root}-double"
+.venv/bin/python -m tdmodel.double_collect "$root" "$long" prepare
+mkdir "$long/logs"
+bash scripts/double_stage.sh "$root" "$long" "$DOUBLE_PLAN_SHA256"
+```
+
+All 29 methods issue one forecast after step 640 for updates 800 to 3,200 every 160 steps. Late error covers the ten queries strictly past 1,600. The original 19 methods keep their fractional time grid. Six additional variants compare matching the prefix to an effective learning rate, an earlier or later point on the same trajectory, or both. Four more compare absolute step alignment with a flat or log-time tail, a clock based on accumulated learning rate, and a blend. A fractional curve with a decaying offset remains a simple control. See [progress matching](../scripts/hybrid_progress.py) and [long-horizon rules](../tdmodel/double_horizon.py). Index shifts and extrapolated slopes are heuristics. Disagreement between the two panels can reflect their different rates, seeds and warmup lengths.
+
+## Reproduce secondary analyses
+
+Follow the main selection and audit order above. For a clean replay copy both original plans and the lock from the reports directory into the new output folder. Generate the six 1,600-step offline progress forecasts before scoring the main panel. The original experiment also saved their digest before selecting the GRU challenger. A fresh replay has its own timestamps and receipts.
+
+```sh
+set -e
+root=runs/hybrid-transfer-2026-12-27
+long="${root}-double"
+scratch=$(mktemp -d)
+out="$scratch/report"
+mkdir "$out"
+cp reports/hybrid-transfer-2026-12-27/{plan,lock,double-plan}.json "$out/"
+.venv/bin/python -m scripts.hybrid_progress "$root" "$scratch/progress"
+.venv/bin/python -m scripts.hybrid_results "$root" "$out" --stage select
+.venv/bin/python -m scripts.verify_hybrid "$root" "$out"
+.venv/bin/python -m scripts.hybrid_results "$root" "$out" --stage report
+.venv/bin/python -m scripts.hybrid_progress "$root" "$scratch/progress" --report "$out"
+.venv/bin/python -m scripts.hybrid_diagnostics "$root" "$scratch/diagnostic" --report "$out"
+.venv/bin/python -m scripts.hybrid_calibration "$root" "$scratch/calibration"
+.venv/bin/python -m scripts.double_results "$root" "$long" "$out" "$scratch/double"
+cp "$scratch/double/double.json" "$out/"
+.venv/bin/python -m scripts.hybrid_one_reference "$root" "$long" "$out" "$scratch/one"
+.venv/bin/python -m scripts.hybrid_figure "$out"
+```
+
+Keep the analyses separate.
+
+- Progress replay uses the same 72 saved prefixes without target labels. These six extra 1,600-step forecasts were computed offline. They were sealed live for the 3,200-step panel.
+- State diagnostics measure how much of each proposed correction passed the gates, its contribution to absolute error and how often the model ranked two seeds correctly within a recipe.
+- Single-reference calibration takes the first seed at rate .001093 in every architecture and schedule. Compare on the 60 other 1,600-step runs and all 24 longer runs. Exclude the other seed at the reference rate too.
+- Two-rate calibration takes both seeds at the lowest and highest rate in each architecture and schedule. Compare on the 48 interior 1,600-step runs and all 24 longer runs. No paired comparisons across unequal evaluation subsets.
+- Both calibration tests are retrospective. They require target-architecture training. The full budget is six or 24 completed 1,600-step references across three architectures and two schedules. Reusing these runs for analysis adds no new GPU training. Any deployment cost analysis must count them.

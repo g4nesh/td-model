@@ -1,0 +1,61 @@
+# Which learning rates should I finish?
+
+Run the selector from the repository root with the project Python environment. It uses NumPy and the committed historical reports. It runs on CPU, makes no network calls and leaves training jobs alone.
+
+```sh
+.venv/bin/python -m scripts.shortlist --demo
+.venv/bin/python -m scripts.shortlist --example > panel.json
+.venv/bin/python -m scripts.shortlist panel.json --policy rp_local --finish 2
+```
+
+The example contains only the [R000 inputs](../reports/reversal-2026-12-27/issued.json) through 20% of training. Its four runs contributed to fitting. Use it to check formatting and execution. It cannot measure generalization.
+
+## Supply a new panel
+
+Replace all four entries in `panel.json`. Use one JSON object keyed by four distinct run names. Each name maps to an object with exactly seven fields.
+
+| Field | Expected value |
+|---|---|
+| `steps` | Planned total updates, a positive multiple of 20 |
+| `parameters` | Model parameter count |
+| `train_bytes` | Number of bytes in the training subset, excluding validation and test text |
+| `lr` | Positive peak learning rate, different for each candidate |
+| `schedule` | `"cosine"` or `"flat"` |
+| `train`, `validation` | Two lists of five mean negative log losses in nats per byte at 0%, 5%, 10%, 15% and 20% of the planned updates |
+
+Keep the model, initialization, training stream, schedule, horizon and loss probes matched across rates. Evaluate the same fixed training and validation windows with dropout off. Save resumable checkpoints at 20%. The models assume **512 next-byte targets per update**. A different batch size, tokenizer or measurement cadence changes the task.
+
+## Read the decision
+
+The default `rp_local` ranks candidates by retrieving similar historical four-rate panels using recipe, gap and learning speed. The separate `traj_blend` model predicts the remaining 16 validation losses for each run. Those individual endpoint forecasts can disagree with the panel ranking. Use `--policy traj_blend` to select directly by forecasted final loss.
+
+```sh
+.venv/bin/python -m scripts.shortlist --list-policies
+.venv/bin/python -m scripts.shortlist panel.json --policy early --finish 1
+.venv/bin/python -m scripts.shortlist panel.json --policy rp_local_recipe --finish 2
+.venv/bin/python -m scripts.shortlist panel.json --policy traj_blend --finish 2 --json
+```
+
+Compare against `early` (lowest validation loss at 20%) and `rp_local_recipe` (retrieval without curves). A fixed pair such as `rp_fixed_13` chooses the first and third smallest rates. The historical four-rate grid used 0.00167, 0.00260, 0.00410 and 0.00640 under cosine decay. The default policy transfers by **rate order**, so changing this grid can change the meaning of the recommendation. Fix your policy before inspecting outcomes.
+
+The JSON output includes `recommended`, `ranking` and per-run `forecasts`. Each `future`, `lower` and `upper` array lines up with `future_percent` from 25 through 100. The bands add and subtract the historical 90th percentile of absolute errors at each horizon, estimated by leaving one book out at a time. Coverage on a new domain and simultaneous coverage over the full path are unknown. Treat the shortlist as a hypothesis. Compare the finalists at the planned horizon and keep test data separate.
+
+## Account for training work
+
+With four prefixes already measured and exact resume, completing one run costs 40% of exhaustive training targets in total. Completing two costs 60%. The budget lists prefix work already spent, remaining work and their sum. A static rule chosen before starting could instead run only the finalists. Add `--usd-per-million-targets 0.01` to see a projection using an **illustrative** price, replacing 0.01 with your own measured rate. Validation, checkpoint I/O, fitting, inference and idle time are extra. No measured GPU saving follows from the target counts alone.
+
+## Reuse a fitted bundle
+
+```python
+import json
+from pathlib import Path
+from scripts import shortlist
+
+model = shortlist.fit()  # Fit once and reuse for multiple panels.
+panel = json.loads(Path("panel.json").read_text())
+decision = shortlist.predict(model, panel, policy="rp_local", finish=2)
+for run in decision["recommended"]:
+    print(run, decision["forecasts"][run]["final"])
+```
+
+Both the fitted bundle and the decision are JSON-serializable. The [ranking model](../tdmodel/rate_portfolio.py) and [trajectory model](../tdmodel/portfolio_trajectory.py) record historical hashes. Preserve the corresponding code revision with each bundle.

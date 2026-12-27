@@ -58,7 +58,8 @@ def verify(root, report, series):
     check(plan["frozen"]==pr.SHA==file_sha(pr.FROZEN) and plan["fit"]==files["fit.json"]
           and close(model,fitted),"Check fitted model")
     check(gate["plan"]==files["plan.json"] and gate["issued"]==files["issued.json"],"Gate drift")
-    check(all(pr.text.audit_dataset(k)==v for k,v in plan["corpora"].items()),"Corpus drift")
+    text = pr.text if series in ("A","B") else module.corpus(series)
+    check(all(text.audit_dataset(k)==v for k,v in plan["corpora"].items()),"Corpus drift")
     cache = {}
     waves = {}
     responses = {}
@@ -80,7 +81,7 @@ def verify(root, report, series):
                 name = row["dataset"]
                 k = (name,row["train_bytes"])
                 if k not in cache:
-                    cache[k] = portable(pr.text.load_subset(row)[1])
+                    cache[k] = portable(text.load_subset(row)[1])
                 if stage=="test":
                     t = load("test/"+i)
                     final = load("final/"+i)

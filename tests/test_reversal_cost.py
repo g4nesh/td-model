@@ -6,7 +6,7 @@ class MatchedCost(unittest.TestCase):
     def test_direct_and_shared_inference(self):
         ids = list("abcd")
         plan = dict(rows={i:dict(steps=100) for i in ids}, panels={"p":ids})
-        methods = ["exposure","reversal","llm","fusion75_gap_ratio"]
+        methods = ["exposure","reversal_metadata","reversal","llm","fusion75_gap_ratio"]
         gate = dict(rankings={m:{"p":ids} for m in methods},
                     usage={"p":dict(input_tokens=310,output_tokens=4,gpu_s=7.)})
         waves = dict(prefix=dict(seconds=10.),finish=dict(seconds=40.))
@@ -15,6 +15,8 @@ class MatchedCost(unittest.TestCase):
             out = evaluate(plan,gate,truth,waves,k)
             self.assertEqual(out["exhaustive"]["training_targets"],400*512)
             self.assertEqual(out["direct_exposure"]["training_targets"],k*100*512)
+            self.assertEqual(out["direct_exposure"],out["direct_metadata"])
+            self.assertEqual(out["direct_uniform"]["regret"],out["uniform"]["regret"])
             self.assertEqual(out["llm"]["training_targets"],(k+1)*80*512)
             self.assertEqual(out["llm"]["gpu_s"],out["reversal"]["gpu_s"]+7)
             self.assertEqual(out["llm"],out["fusion75_gap_ratio"])

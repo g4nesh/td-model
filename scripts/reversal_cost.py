@@ -17,21 +17,22 @@ def evaluate(plan, gate, curves, waves, k):
     full = sum(row["steps"] for row in rows.values())
     pre, post = (2*waves[s]["seconds"] for s in ("prefix","finish"))
     output = {}
-    for method in [*gate["rankings"],"uniform","exhaustive","direct_exposure"]:
+    direct = {"direct_exposure":"exposure","direct_metadata":"reversal_metadata","direct_uniform":"uniform"}
+    for method in [*gate["rankings"],"uniform","exhaustive",*direct]:
+        name = direct.get(method,method)
         raw = method == "llm" or method.startswith("fusion")
         n = 4 if method == "exhaustive" else k
-        pre_count = n if method == "direct_exposure" else 4
+        pre_count = n if method in direct else 4
         values, winners = [], []
         for p, ids in panels.items():
             y = {i:curves[i]["validation"][-1] for i in ids}
             base = min(y.values())
             scale = mean(v-base for v in y.values())
-            if method == "uniform":
+            if name == "uniform":
                 choices = list(combinations(ids, n))
             elif method == "exhaustive":
                 choices = [ids]
             else:
-                name = "exposure" if method == "direct_exposure" else method
                 choices = [gate["rankings"][name][p][:n]]
             regrets = [min(y[i] for i in option)-base for option in choices]
             share = sum(rows[i]["steps"] for i in ids)/full
@@ -77,12 +78,14 @@ def report(root, dest):
               for m in ("gap_ratio", "gap_ridge_no_speed")}
     history = {study:sum(r["steps"]*512 for r in read(dest.parent/study/"plan.json")["rows"].values())
                for study in ("gap-match-2026-12-27","gap-reuse-2026-12-27")}
+    gap_history = read(reversal_gate.gf.HISTORY/"plan.json")["rows"]
     return dict(**results, gap_endpoint_mae=errors, prior_training_targets=history, hourly_pair_usd=PAIR_HOURLY,
+                gap_prior_targets=sum(row["steps"]*512 for row in gap_history.values()),
                 plan=audit["plan"], gate=audit["gate"], matched_replay=True,
                 definitions=[
                     "Mean regret and exp(regret)-1 across menus. Uniform is the exact expectation.",
                     "Matched training time assigns measured wave GPU seconds proportional to steps, then charges "
-                    "all prefixes and the selected fraction of continuation time. Direct exposure skips unused starts.",
+                    "all prefixes and the selected fraction of continuation time. Direct rules skip unused starts.",
                     "Add measured warm Qwen query seconds once to Qwen and all fusions. Tokens sum across panels.",
                     "Score is mean 0.6 times regret / expected uniform-one regret (zero when tied), plus 0.3 times "
                     "GPU fraction of exhaustive per menu, plus 0.1 times raw Qwen token fraction. Lower is better.",

@@ -1,0 +1,28 @@
+{
+  "datasets": [
+    {
+      "body_bytes": 3339796,
+      "dataset": "war",
+      "manifest_sha256": "58754e84180f53c69dff8e8d6a5675614f3f4277898f2baef6ef2cf6a8abb6dd",
+      "source_sha256": "2d5bb2ad5f422765e714617e21fa31bbaf8958aa79682c86fca6660fcc5d1b2b",
+      "split_bytes": {
+        "test": 333980,
+        "train": 2671836,
+        "validation": 333980
+      },
+      "status": "passed"
+    },
+    {
+      "body_bytes": 3349411,
+      "dataset": "lesmis",
+      "manifest_sha256": "478bab189e51c8357b09d1bd35b5daf3fd73ace8c6d146ec6778398afc15cf2c",
+      "source_sha256": "6cf3b9d6fc5e6f733737425267d3af296d7f99f9b9fd1d255a3ab7689a6346ab",
+      "split_bytes": {
+        "test": 334942,
+        "train": 2679528,
+        "validation": 334941
+      },
+      "status": "passed"
+    }
+  ]
+}

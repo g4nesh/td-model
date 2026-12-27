@@ -1,0 +1,71 @@
+{
+  "architecture": "gru",
+  "loss": [
+    5.550285577774048,
+    3.177188813686371,
+    3.148909270763397,
+    3.1205607652664185,
+    2.780327618122101
+  ],
+  "lr": 0.00031,
+  "schedule": "flat",
+  "state": [
+    {
+      "adam_m_grad_cosine": 0.46909461480974,
+      "adam_m_rms": 0.000140916714874214,
+      "adam_update_grad_cosine": 0.05406554925503634,
+      "adam_update_rms": 0.286956203613597,
+      "adam_update_to_parameter_norm": 1.481108466474135,
+      "adam_v_mean": 3.291824022557494e-07,
+      "grad_abs_mean": 5.2954284542357166e-05,
+      "grad_parameter_cosine": 1.4309486535148554e-05,
+      "grad_preclip_global_norm": 0.8917973637580872,
+      "grad_recurrent_energy_fraction": 0.013614508398095115,
+      "grad_rms": 0.0006479470326167404,
+      "grad_to_parameter_norm": 0.003344342529453417
+    },
+    {
+      "adam_m_grad_cosine": 0.4120016974026825,
+      "adam_m_rms": 0.00011157481766526427,
+      "adam_update_grad_cosine": 0.07050581182642696,
+      "adam_update_rms": 0.12435552955986826,
+      "adam_update_to_parameter_norm": 0.6426263746745551,
+      "adam_v_mean": 2.616771521007162e-07,
+      "grad_abs_mean": 3.979774381131177e-05,
+      "grad_parameter_cosine": 0.00047745230070292687,
+      "grad_preclip_global_norm": 0.6802533268928528,
+      "grad_recurrent_energy_fraction": 0.011607322378031519,
+      "grad_rms": 0.0004942469673800666,
+      "grad_to_parameter_norm": 0.0025540974170226655
+    },
+    {
+      "adam_m_grad_cosine": 0.5868432233375124,
+      "adam_m_rms": 0.00011644498566879837,
+      "adam_update_grad_cosine": 0.04029442866328281,
+      "adam_update_rms": 0.3245315482127855,
+      "adam_update_to_parameter_norm": 1.679298012327081,
+      "adam_v_mean": 2.758242946469678e-07,
+      "grad_abs_mean": 3.40162508914372e-05,
+      "grad_parameter_cosine": -0.000571343096429603,
+      "grad_preclip_global_norm": 0.5793379545211792,
+      "grad_recurrent_energy_fraction": 0.02180180816229889,
+      "grad_rms": 0.0004209255911469262,
+      "grad_to_parameter_norm": 0.002178091814011156
+    },
+    {
+      "adam_m_grad_cosine": 0.5281260853629101,
+      "adam_m_rms": 0.00015966379487413138,
+      "adam_update_grad_cosine": 0.09526334132661192,
+      "adam_update_rms": 0.41576570126796514,
+      "adam_update_to_parameter_norm": 2.1527072370954383,
+      "adam_v_mean": 2.9472609307911045e-07,
+      "grad_abs_mean": 9.498487753343409e-05,
+      "grad_parameter_cosine": -0.001238724141869728,
+      "grad_preclip_global_norm": 0.7039754390716553,
+      "grad_recurrent_energy_fraction": 0.12374982444722081,
+      "grad_rms": 0.0005114825767041923,
+      "grad_to_parameter_norm": 0.0026482998505201016
+    }
+  ],
+  "steps": 1600
+}

@@ -1,0 +1,469 @@
+{
+  "collection": {
+    "attempts": [
+      {
+        "bytes_received": 0,
+        "curl_exit_code": 6,
+        "dataset": "grant",
+        "http_status": null,
+        "outcome": "DNS resolution failed in sandbox",
+        "sha256": null
+      },
+      {
+        "bytes_received": 1669276,
+        "curl_exit_code": 0,
+        "dataset": "grant",
+        "http_status": 200,
+        "outcome": "verified",
+        "sha256": "9c3691e53fd0542db6f1e1eebd22fb34b03e624d9d063684c5b0d8136e8a8085"
+      },
+      {
+        "bytes_received": 1586344,
+        "curl_exit_code": 0,
+        "dataset": "ulysses",
+        "http_status": 200,
+        "outcome": "verified",
+        "sha256": "e03094626f9528cf3fc287a49d6edbdbf47cd40483cb13ceb301e74e15ebbf9e"
+      },
+      {
+        "bytes_received": 1076977,
+        "curl_exit_code": 0,
+        "dataset": "germinal",
+        "http_status": 200,
+        "outcome": "verified",
+        "sha256": "7bbd0d116a119b0626b88d7f8e7e5196831e348395249df6d0ec61abc30e583b"
+      },
+      {
+        "bytes_received": 2663455,
+        "curl_exit_code": 0,
+        "dataset": "honglou",
+        "http_status": 200,
+        "outcome": "verified",
+        "sha256": "ff1526996bf4b81807651921a85e5c1c0f1d1d123c9fa4553057ba6a3ec72011"
+      },
+      {
+        "bytes_received": 1472619,
+        "curl_exit_code": 0,
+        "dataset": "sposi",
+        "http_status": 200,
+        "outcome": "verified",
+        "sha256": "52b68a6f19094ef58c048e6a069beef27836adc71d722558491c9746736cc951"
+      },
+      {
+        "bytes_received": 1278432,
+        "curl_exit_code": 0,
+        "dataset": "kant",
+        "http_status": 200,
+        "outcome": "verified",
+        "sha256": "06f5eabded1db9add2628aa20166a621547188f08aa9814c9f3804c4f6c91204"
+      },
+      {
+        "bytes_received": 1186849,
+        "curl_exit_code": 0,
+        "dataset": "federalist",
+        "http_status": 200,
+        "outcome": "verified",
+        "sha256": "0b92fadc9d7afd767eefd27805a20e44417ff26d1fb2f964229f39dcc7b2a65d"
+      },
+      {
+        "bytes_received": 1360239,
+        "curl_exit_code": 0,
+        "dataset": "maias",
+        "http_status": 200,
+        "outcome": "verified",
+        "sha256": "843d9f5f2fdf6fb855338ad98dcfec535dd5426c26de9cf83ef9252696f71d72"
+      }
+    ],
+    "excluded_works": [],
+    "format": "UTF-8 originals downloaded via HTTPS, no normalization. Slices exclude Gutenberg header and footer markers.",
+    "provider": "Project Gutenberg",
+    "rights_check": "Each linked edition page lists public domain in the USA. Preserve the full original, LICENSE.txt and ATTRIBUTION.txt in each dataset folder.",
+    "verification": "python -m scripts.agent_text --verify-only"
+  },
+  "datasets": [
+    {
+      "dataset": "grant",
+      "manifest_sha256": "82a97be2a1d68beda1123e7a4ca1a9f1dc398c26a46b736d4ef859fce3a49652",
+      "source": {
+        "author": "Ulysses S. Grant",
+        "bytes": 1669276,
+        "ebook": 4367,
+        "language": "English",
+        "revision": "2026-06-10",
+        "rights_url": "https://www.gutenberg.org/ebooks/4367",
+        "sha256": "9c3691e53fd0542db6f1e1eebd22fb34b03e624d9d063684c5b0d8136e8a8085",
+        "title": "Personal Memoirs of U. S. Grant, Complete",
+        "url": "https://www.gutenberg.org/cache/epub/4367/pg4367.txt"
+      },
+      "split_files": {
+        "test": {
+          "bytes": 164943,
+          "sha256": "702f89f4403e823582273b4be8625c67a0d19945ce0ba24d13366226295f9980",
+          "source_end": 1650348,
+          "source_start": 1485405
+        },
+        "train": {
+          "bytes": 1319542,
+          "sha256": "7c1e8cc35ffc7ad283e9783f0c9c1a893546ecc8f4916dfa0e77734df827f8b1",
+          "source_end": 1320462,
+          "source_start": 920
+        },
+        "validation": {
+          "bytes": 164943,
+          "sha256": "baa3823c4d2f9b2d50fd08dac7f9d7fb189b50085347368decda32d0ca69cfb8",
+          "source_end": 1485405,
+          "source_start": 1320462
+        }
+      }
+    },
+    {
+      "dataset": "ulysses",
+      "manifest_sha256": "d541efad3655e3dc34e2c16b6ed5b6c22c525105658f169438921a98f18b51e6",
+      "source": {
+        "author": "James Joyce",
+        "bytes": 1586344,
+        "ebook": 4300,
+        "language": "English",
+        "revision": "2025-11-27",
+        "rights_url": "https://www.gutenberg.org/ebooks/4300",
+        "sha256": "e03094626f9528cf3fc287a49d6edbdbf47cd40483cb13ceb301e74e15ebbf9e",
+        "title": "Ulysses",
+        "url": "https://www.gutenberg.org/cache/epub/4300/pg4300.txt"
+      },
+      "split_files": {
+        "test": {
+          "bytes": 156662,
+          "sha256": "bb7c8e0ef583b6d963639676d65632dc5de15f4b8ebaedd4fdbc88d9800e120d",
+          "source_end": 1567450,
+          "source_start": 1410788
+        },
+        "train": {
+          "bytes": 1253293,
+          "sha256": "18d2f94fce89315e96740024c7584541cd4ea2334cb685655f4ea0b5e61cdd9c",
+          "source_end": 1254126,
+          "source_start": 833
+        },
+        "validation": {
+          "bytes": 156662,
+          "sha256": "5deabeff451bcaa995432c55f94cd0a6a1bdd6e2d719707678c046e1daeba26a",
+          "source_end": 1410788,
+          "source_start": 1254126
+        }
+      }
+    },
+    {
+      "dataset": "germinal",
+      "manifest_sha256": "4e83b37641a7dc77249c4465b7b856d211982282c70d4c54b388da6394a01692",
+      "source": {
+        "author": "\u00c9mile Zola",
+        "bytes": 1076977,
+        "ebook": 5711,
+        "language": "French",
+        "revision": "2020-12-29",
+        "rights_url": "https://www.gutenberg.org/ebooks/5711",
+        "sha256": "7bbd0d116a119b0626b88d7f8e7e5196831e348395249df6d0ec61abc30e583b",
+        "title": "Germinal",
+        "url": "https://www.gutenberg.org/cache/epub/5711/pg5711.txt"
+      },
+      "split_files": {
+        "test": {
+          "bytes": 105724,
+          "sha256": "67720f2f826ee5baff8a089e0dd96d2477852254230864eb0ed100090a449b67",
+          "source_end": 1058082,
+          "source_start": 952358
+        },
+        "train": {
+          "bytes": 845788,
+          "sha256": "6ae5d9cd36e1e25ff94dd8f7fa14fd509a409790bb559aa538a97dd85dbd9061",
+          "source_end": 846635,
+          "source_start": 847
+        },
+        "validation": {
+          "bytes": 105723,
+          "sha256": "14a3162a79eb963823c9c90ed7f22db339b66bde9458d093448e9bd0605750d8",
+          "source_end": 952358,
+          "source_start": 846635
+        }
+      }
+    },
+    {
+      "dataset": "honglou",
+      "manifest_sha256": "386835928d480baba153f9b99e0fb563fed13b2c95057e1f47705e619cafb7ac",
+      "source": {
+        "author": "Xueqin Cao",
+        "bytes": 2663455,
+        "ebook": 24264,
+        "language": "Chinese",
+        "revision": "2021-12-22",
+        "rights_url": "https://www.gutenberg.org/ebooks/24264",
+        "sha256": "ff1526996bf4b81807651921a85e5c1c0f1d1d123c9fa4553057ba6a3ec72011",
+        "title": "\u7d05\u6a13\u5922",
+        "url": "https://www.gutenberg.org/cache/epub/24264/pg24264.txt"
+      },
+      "split_files": {
+        "test": {
+          "bytes": 264374,
+          "sha256": "c2eef040a4b921427163b8b502c70561c7ae96aa4af1c23633ce3175f71a275c",
+          "source_end": 2644559,
+          "source_start": 2380185
+        },
+        "train": {
+          "bytes": 2114986,
+          "sha256": "1981ffcb8b8d861c9da5a68b4fb20ffcd3459b2bf88cdca0f3853a2c8e92086a",
+          "source_end": 2115812,
+          "source_start": 826
+        },
+        "validation": {
+          "bytes": 264373,
+          "sha256": "627ea422cec377e86d554800482835859ff4561714c6ebe6b4f126a20fc40596",
+          "source_end": 2380185,
+          "source_start": 2115812
+        }
+      }
+    },
+    {
+      "dataset": "sposi",
+      "manifest_sha256": "67c87399d5bedaf7727fc6d5eea4ed4414a3275210518aff0e78728f9f9eaa01",
+      "source": {
+        "author": "Alessandro Manzoni",
+        "bytes": 1472619,
+        "ebook": 45334,
+        "language": "Italian",
+        "revision": "2024-10-24",
+        "rights_url": "https://www.gutenberg.org/ebooks/45334",
+        "sha256": "52b68a6f19094ef58c048e6a069beef27836adc71d722558491c9746736cc951",
+        "title": "I promessi sposi.",
+        "url": "https://www.gutenberg.org/cache/epub/45334/pg45334.txt"
+      },
+      "split_files": {
+        "test": {
+          "bytes": 145256,
+          "sha256": "a870df6e981d0f6bc2ddecc2bdb1a350fd859ffcad08a4b741de995b144f08ba",
+          "source_end": 1453656,
+          "source_start": 1308400
+        },
+        "train": {
+          "bytes": 1162041,
+          "sha256": "0a8442ac69303f8990504d35ce63f7c1094923b39136707dd799cd47a43623c6",
+          "source_end": 1163145,
+          "source_start": 1104
+        },
+        "validation": {
+          "bytes": 145255,
+          "sha256": "590fee59996955f5fe2a25a2467aff94c1e02d36e17baee6478ba004e776c285",
+          "source_end": 1308400,
+          "source_start": 1163145
+        }
+      }
+    },
+    {
+      "dataset": "kant",
+      "manifest_sha256": "70ef865253fe76fd891374919b45ab92ec93901c89bf48fa6173a4963c0147bb",
+      "source": {
+        "author": "Immanuel Kant",
+        "bytes": 1278432,
+        "ebook": 6342,
+        "language": "German",
+        "revision": "2020-12-29",
+        "rights_url": "https://www.gutenberg.org/ebooks/6342",
+        "sha256": "06f5eabded1db9add2628aa20166a621547188f08aa9814c9f3804c4f6c91204",
+        "title": "Kritik der reinen Vernunft",
+        "url": "https://www.gutenberg.org/cache/epub/6342/pg6342.txt"
+      },
+      "split_files": {
+        "test": {
+          "bytes": 125856,
+          "sha256": "b2bdcdafe14c05f3c489d0d2d2cdacbccaf1211ed1bf742f1f0947bac254a4f7",
+          "source_end": 1259519,
+          "source_start": 1133663
+        },
+        "train": {
+          "bytes": 1006847,
+          "sha256": "36f128d993c62e8cf98bc2e6377de1040730d63fca2f077e11ba8316d6607f24",
+          "source_end": 1007807,
+          "source_start": 960
+        },
+        "validation": {
+          "bytes": 125856,
+          "sha256": "06ab6f24cad846e927a8fcb6122c0f4db2d58c5e3f00ade833270a05fea2cfd0",
+          "source_end": 1133663,
+          "source_start": 1007807
+        }
+      }
+    },
+    {
+      "dataset": "federalist",
+      "manifest_sha256": "e2720290f2088301c315a0f7b1a92b0a652e72d0e945b8aa938fa134cfb98445",
+      "source": {
+        "author": "Alexander Hamilton, John Jay and James Madison",
+        "bytes": 1186849,
+        "ebook": 1404,
+        "language": "English",
+        "revision": "2024-10-29",
+        "rights_url": "https://www.gutenberg.org/ebooks/1404",
+        "sha256": "0b92fadc9d7afd767eefd27805a20e44417ff26d1fb2f964229f39dcc7b2a65d",
+        "title": "The Federalist Papers",
+        "url": "https://www.gutenberg.org/cache/epub/1404/pg1404.txt"
+      },
+      "split_files": {
+        "test": {
+          "bytes": 116699,
+          "sha256": "2b97440d0fdbe690bebcea21188cec3cee14c9b2a938bf9d30881e7ec5b81b7b",
+          "source_end": 1167941,
+          "source_start": 1051242
+        },
+        "train": {
+          "bytes": 933587,
+          "sha256": "b0513234da2c8ef0c38361c2b0c1b6c0e46be12bfa1fcaa0862cbddaf2658465",
+          "source_end": 934544,
+          "source_start": 957
+        },
+        "validation": {
+          "bytes": 116698,
+          "sha256": "05af8f2b33b48710e9aa6c61962d786a57f7c018ad00f1cd365e5ec53ab7c34b",
+          "source_end": 1051242,
+          "source_start": 934544
+        }
+      }
+    },
+    {
+      "dataset": "maias",
+      "manifest_sha256": "430cb0fe5e51ccfe91f62071a649923616f39b276b66fa19046fccca0d91031d",
+      "source": {
+        "author": "E\u00e7a de Queir\u00f3s",
+        "bytes": 1360239,
+        "ebook": 40409,
+        "language": "Portuguese",
+        "revision": "2024-10-23",
+        "rights_url": "https://www.gutenberg.org/ebooks/40409",
+        "sha256": "843d9f5f2fdf6fb855338ad98dcfec535dd5426c26de9cf83ef9252696f71d72",
+        "title": "Os Maias: episodios da vida romantica",
+        "url": "https://www.gutenberg.org/cache/epub/40409/pg40409.txt"
+      },
+      "split_files": {
+        "test": {
+          "bytes": 134002,
+          "sha256": "e3b872f6ddc3f5e4b6f4eb295a3ff74955638520f720de551222a51ddf50f2a1",
+          "source_end": 1341315,
+          "source_start": 1207313
+        },
+        "train": {
+          "bytes": 1072016,
+          "sha256": "3d62ca1b5aef0baaaca7263d66635d7eb8a6caae9a72ae8e98d2e1f0a92af4a9",
+          "source_end": 1073311,
+          "source_start": 1295
+        },
+        "validation": {
+          "bytes": 134002,
+          "sha256": "8c5fa7c084f3da983bda1c308329140e377071cae752fea81cc46b0617ba3640",
+          "source_end": 1207313,
+          "source_start": 1073311
+        }
+      }
+    }
+  ],
+  "overlap_audit": {
+    "interpretation": "All seven exact matches are within Grant or Honglou beyond training offset 1,127,141. Training prefixes of up to 800,000 bytes per work avoid these spans. No cross-work or old-new exact match of at least 128 bytes was detected.",
+    "limits": "Shorter strings, edits, paraphrases, repetitions within a split and potential pretraining exposure of the search model are outside this audit.",
+    "maximal_exact_matches": [
+      {
+        "first": "data/agent-text-20261228/grant/test.txt",
+        "first_offset": 50006,
+        "length": 185,
+        "second": "data/agent-text-20261228/grant/train.txt",
+        "second_offset": 1210407
+      },
+      {
+        "first": "data/agent-text-20261228/grant/test.txt",
+        "first_offset": 82497,
+        "length": 217,
+        "second": "data/agent-text-20261228/grant/train.txt",
+        "second_offset": 1296844
+      },
+      {
+        "first": "data/agent-text-20261228/grant/test.txt",
+        "first_offset": 86785,
+        "length": 136,
+        "second": "data/agent-text-20261228/grant/train.txt",
+        "second_offset": 1304234
+      },
+      {
+        "first": "data/agent-text-20261228/grant/test.txt",
+        "first_offset": 88509,
+        "length": 151,
+        "second": "data/agent-text-20261228/grant/train.txt",
+        "second_offset": 1314575
+      },
+      {
+        "first": "data/agent-text-20261228/grant/train.txt",
+        "first_offset": 1127142,
+        "length": 142,
+        "second": "data/agent-text-20261228/grant/validation.txt",
+        "second_offset": 148667
+      },
+      {
+        "first": "data/agent-text-20261228/honglou/test.txt",
+        "first_offset": 251729,
+        "length": 804,
+        "second": "data/agent-text-20261228/honglou/train.txt",
+        "second_offset": 1180168
+      },
+      {
+        "first": "data/agent-text-20261228/honglou/test.txt",
+        "first_offset": 252531,
+        "length": 1729,
+        "second": "data/agent-text-20261228/honglou/train.txt",
+        "second_offset": 1181077
+      }
+    ],
+    "method": "Index every 64-byte block starting at an offset divisible by 64 in new splits. Scan all 64-byte windows in both new and previous splits at stride 1. Extend each equal anchor in both directions until mismatch or boundary. Deduplicate maximal matches by filenames, offsets and length, keeping lengths >= 128. Every repeated span of 128 bytes or more includes at least one full aligned block.",
+    "minimum_span_bytes": 128,
+    "offsets": "Zero-based byte positions relative to the indicated split file.",
+    "previous_split_sha256": {
+      "data/gpu-poc-text-20261120/test.txt": "7952b062817620ac99b47296dc945942b55068d0e85baf1f95f300c7ad1480ef",
+      "data/gpu-poc-text-20261120/train.txt": "57f3eb280cfe78d8cebe3aa76d7416607845416e22464dd9709ccb487f8d7b92",
+      "data/gpu-poc-text-20261120/validation.txt": "fbf387067edf87fc0f11e8cc1708be8ff6c944f6eeb98c1e34140c8a95629a00",
+      "data/holdout-text-20261227/lesmis/test.txt": "2620bab7d7a2495ff847655f6e37db44dda160a85f1ec6ef6ef74b0875cd2892",
+      "data/holdout-text-20261227/lesmis/train.txt": "06f5d72eaf34e665a90c3e422eb9c4023d086d698e9fc13ae22884b30ee2ffcc",
+      "data/holdout-text-20261227/lesmis/validation.txt": "a521517fc2c656dea99f436336e3cb3f7c4f424561dfe51c30a613f845497f21",
+      "data/holdout-text-20261227/war/test.txt": "f010121cf2795537bc84568ad2c845fd98b3a99c64a333eddba745d6cc586ac2",
+      "data/holdout-text-20261227/war/train.txt": "ed5d8fd93ce85c5515af68880cecde84511eda8888b8fcced67d038f71cd0e5d",
+      "data/holdout-text-20261227/war/validation.txt": "6434e49748590f84d6b7b43361d467ef49ac65bc95cc0ff88aef4033168acbf9",
+      "data/long-text-20261227/quijote/test.txt": "9a367d714cf5cb8207d064da2e2737183a2cd99d114388505e9a248bf31107b2",
+      "data/long-text-20261227/quijote/train.txt": "6c7b2d8a9f73f4458e550923caf254f34b808b67e8351f229ae077aa6ea7589f",
+      "data/long-text-20261227/quijote/validation.txt": "20abc49c3634417941a91679ec4d27a1abf94d9cd5fd8a400c72c3ccc336b865",
+      "data/long-text-20261227/wealth/test.txt": "d11aaeb740837fc5f62441d727ac849e6e9e1506e224c5b3cd49d6b3211fa658",
+      "data/long-text-20261227/wealth/train.txt": "3a0554a1d3005496fe7e4c1935df24a867ce6c44071f614bed1b8a4c0f08e14c",
+      "data/long-text-20261227/wealth/validation.txt": "feb9d99cca15be703c0ca60cba0f73e65d6a7050f14533a7082e58b3823919c7",
+      "data/portfolio-text-20261227/darwin/test.txt": "86740a161fc6e27b12b944f2ca88888dea5c27273b8f0785a24e0ed6be8252f7",
+      "data/portfolio-text-20261227/darwin/train.txt": "7caf46cd0f6d87c1525a671308f2338a4fe6cb322827beb0275b92e1f1f5bbe1",
+      "data/portfolio-text-20261227/darwin/validation.txt": "cff53f96a61836f49510bd1a9a0b1c57e08533c052b5fd5ef103c513799d430a",
+      "data/portfolio-text-20261227/david/test.txt": "a79fc8b246080f5185bb7ad8e17d129d439c6fc1efbce57fad5823c06ddc1308",
+      "data/portfolio-text-20261227/david/train.txt": "01f7c91b040dc7bcca8e4784449261d5c1e69bb62272851d9196698edd86557a",
+      "data/portfolio-text-20261227/david/validation.txt": "e87e37fbf326f5f629513e6f1064234d83134bcaba06dee12c5777803f109594",
+      "data/portfolio-text-20261227/monte/test.txt": "c6ddd2c3137fea6f5beb94d797697caf81121797754faf4c4402fc37e0eb8d1c",
+      "data/portfolio-text-20261227/monte/train.txt": "ef1ad46a3c6911ecfe37875c630aea0ead27e63ac60c7493179850db1910b6d1",
+      "data/portfolio-text-20261227/monte/validation.txt": "76d96f26a97b61a3bda234ed11fc4efddf9ce262fdbfb492ba8d2bac8c09c598",
+      "data/portfolio-text-20261227/python/test.txt": "be40a34a6fdb72a801c14bafaa2ac006c30b32f94e2ef4f6daafa0b658d93571",
+      "data/portfolio-text-20261227/python/train.txt": "682030c4f9f9ca4b59622a565c90a99201325f65f5adfcaed4e52508805cb3b8",
+      "data/portfolio-text-20261227/python/validation.txt": "815b8852e025d41e51392988294d7d35797b2ddf9f8dd84655c842db58c1d1a4",
+      "data/reversal-text-20261227/middle/test.txt": "43c722eea1e1fdf2dc297d8dc434bd88a59da386c17746d28f1341e43139848b",
+      "data/reversal-text-20261227/middle/train.txt": "cf33ffdbb8ae2b0c2998ddf3854c8b31fcff092df5243ab340828c1c7fe8f173",
+      "data/reversal-text-20261227/middle/validation.txt": "f15124afdb4146b71ce75828d4e0d2a426a4759e9949cd0bbe9b361a692df85f",
+      "data/reversal-text-20261227/moby/test.txt": "f2a5ee912811e734d44dfcde2eef3ac4ffcc55318813675ca572b79dc460cdf6",
+      "data/reversal-text-20261227/moby/train.txt": "ee3d81e1ed2975cce69f0a66987c8fc532066a3926d111bed99b079251ae7af3",
+      "data/reversal-text-20261227/moby/validation.txt": "6602072714af6d928cf01210fc9f6cd376900b9c96824e3cb7b750c10db61b3b",
+      "data/transfer-text-20261227/prose/test.txt": "876301446fa0e6c0c4f6dc67786ba83446ab9529bc1ebbc0ff735c7724e7057a",
+      "data/transfer-text-20261227/prose/train.txt": "b3e934450c41892103f24854d76ec9b30be7b6ee78ee15f71c898c14d356b79a",
+      "data/transfer-text-20261227/prose/validation.txt": "d704b2bdac6a91067a340d3fee20bf58a472d6529124fe7fda1131a09b48e875",
+      "data/transfer-text-20261227/shakespeare/test.txt": "c54f3753a4e6e3c3d1759212815a7caf826e68a33021b25312984400bed40a1f",
+      "data/transfer-text-20261227/shakespeare/train.txt": "8564bb90b6305620187b212d62ee40694e1b3639401878b3fdc4ec395016ec4a",
+      "data/transfer-text-20261227/shakespeare/validation.txt": "ef3b6eb3897a96dde32bc0b42686ea22f84dbf93746e611936b431d2a9524fac"
+    },
+    "scope": "Every pair among the 24 new split files, and each new split against 39 split files from earlier experiments. Compares full files before applying shorter training prefixes."
+  },
+  "root": "data/agent-text-20261228",
+  "schema": "td-agent-corpora-collection-v1",
+  "scope": "Eight distinct works, held out from the previous TD byte experiments. Each work uses disjoint ordered byte positions for 80% training, 10% validation and 10% test, rounded down at the two cuts. The three splits share a work. A byte may begin or end a multibyte code point.",
+  "verified_utc": "2026-12-28T01:39:37+00:00"
+}

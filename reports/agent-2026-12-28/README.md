@@ -1,10 +1,10 @@
 # Can a training forecast improve Qwen’s experimental search?
 
-**28 December 2026 · Matched-budget pilot** · [Interactive comparison](explorer.html) · [All strategies at a glance](comparison-600.svg) · [Per-work results](decisions.csv) · [Frozen plan](../../docs/agent-search.md)
+**28 December 2026 · Matched-budget pilot** · [Three-page paper](../../paper/main.pdf) · [Interactive comparison](explorer.html) · [All strategies at a glance](comparison-600.svg) · [Per-work results](decisions.csv) · [Frozen plan](../../docs/agent-search.md)
 
 **Keep the fixed grid as the default for this search space.** It needed zero model calls, cost the least and finished within 0.0015 nats/byte of the best observed strategy. If Qwen already proposes experiments, finishing all four proposals was the strongest model-only option. The clearest use for an early forecast is to protect slower learners when the same small training set is reused many times.
 
-The preselected predictor **failed** the [proposal’s decision rule](../../paper/main.tex). The lowest mean came from a different, exploratory rule that predicts training loss and the generalization gap separately. Its lead over finishing every Qwen proposal was small enough to reverse when leaving out one book.
+The preselected predictor **failed** the [proposal’s decision rule](../../paper/proposal.tex). The lowest mean came from a different, exploratory rule that predicts training loss and the generalization gap separately. Its lead over finishing every Qwen proposal was small enough to reverse when leaving out one book.
 
 ## What we ran
 

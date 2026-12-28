@@ -1,18 +1,20 @@
 # Compute-Efficient Experimental Search for AI Research Agents
 
-[Three-page proposal](main.pdf) · [Editable source](main.tex) · [Detailed technical report](technical-report.pdf) · [Data and methods](../reports/portfolio-2026-12-27/README.md)
+[Three-page preprint](main.pdf) · [Editable source](main.tex) · [Overleaf ZIP](td-model-overleaf.zip) · [Study results](../reports/agent-2026-12-28/README.md) · [Interactive comparison](../reports/agent-2026-12-28/explorer.html)
 
-The proposal asks whether a frontier model can use a numerical selector to explore more configurations under a fixed budget. The 640-run study measured selection on predefined grids. The proposed agent trial has no results yet. The earlier Qwen pilot measured ranking only. Both documents use the NeurIPS preprint layout.
+The paper follows Qwen3-32B as it proposes learning rates under a fixed training budget. It reports what the agent tried, what each strategy cost in replay and how the chosen rate performed after retraining. The [proposal](proposal.pdf) and [original source](proposal.tex) preserve the decision rule written before the eight-book experiment. The experiment used an open-weight model and restricted the agent to a menu of learning rates.
 
-## Edit the short paper
+## Edit and check the short paper
 
-Edit [main.tex](main.tex) directly. It contains all text, the figure, table and references. For Overleaf, upload only that file and [neurips_2025.sty](neurips_2025.sty) at the project root. Locally, run `tectonic main.tex` in this directory. After the first build, `tectonic -C main.tex` uses the cached TeX dependencies.
+Upload the [source bundle](td-model-overleaf.zip) to Overleaf as a new project. It contains [main.tex](main.tex) and [neurips_2025.sty](neurips_2025.sty) at the root. Both figures use TikZ. The table and references are editable in the same TeX file. Locally run `tectonic main.tex` from this directory, or `tectonic -C main.tex` with cached dependencies. The NeurIPS preprint style implies no conference submission or acceptance.
 
-Figure 1 illustrates the cost of search alone. Table 1 adds one full training run on another seed for each strategy. The table summarizes the `ABCDEF` records in [reuse.json](../reports/portfolio-2026-12-27/reuse.json) and [anchors.json](../reports/portfolio-2026-12-27/anchors.json). The [holdout](../reports/portfolio-2026-12-27/F/tables.md) and [earlier ranking pilot](../reports/reversal-2026-12-27/README.md) use different searches and track winner retention. The eight-corpus proposal evaluates the full agent by test loss at equal cost. Its thresholds are prospective design choices.
+From the repository root run `.venv/bin/python -m unittest paper.test_agent` to check the study values. The table has one policy identifier in a TeX comment per row. The checks match the reported decisions to the locked choices, recompute per-strategy cost and training budgets, and compare all displayed rows and the paired plot with the [decision ledger](../reports/agent-2026-12-28/decisions.csv). They also check the [round-three example](../reports/agent-2026-12-28/rounds.csv) against [the measured curves](../reports/agent-2026-12-28/curves.json) and resample the paired book differences for the uncertainty intervals. No training, inference or private snapshot download is needed for these checks.
+
+The primary rule and plan-only comparison used 48 historical groups from the reuse and reversal studies. The exploratory split forecast used 192 historical runs from the gap comparison and reuse studies. The [frozen design](../reports/agent-2026-12-28/freeze.json) preserves the original text. The [study report](../reports/agent-2026-12-28/README.md) covers all 21 strategies, the two retrospective budget cutoffs and the full replay procedure.
 
 ## Rebuild the detailed report
 
-The original 16-page study, *What Is an Early Learning Curve Worth?*, is preserved as [technical-report.tex](technical-report.tex) and [technical-report.pdf](technical-report.pdf). Run `tectonic technical-report.tex` here with the other sources and generated fragments in place. This document records the earlier research question and its proposed follow-up. The commands below check its supporting material and do not rewrite the short proposal.
+The original 16-page study, *What Is an Early Learning Curve Worth?*, is preserved as [technical-report.tex](technical-report.tex) and [technical-report.pdf](technical-report.pdf). Run `tectonic technical-report.tex` here with the other sources and generated fragments in place. This document records the earlier research question and its proposed follow-up. The commands below check its supporting material and do not rewrite the short paper.
 
 * [technical-report.tex](technical-report.tex) contains the title, author, abstract and introduction.
 * [pilot-design.tex](pilot-design.tex), [pilot-results.tex](pilot-results.tex) and [pilot-controls.tex](pilot-controls.tex) cover the first study, primary failure and retrospective controls.

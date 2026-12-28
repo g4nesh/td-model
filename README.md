@@ -2,7 +2,7 @@
 
 The current research question is how to spend a fixed training budget across experiments proposed by a frontier model. We study whether early learning curves help choose which runs to finish. Accurate long-horizon forecasting across training conditions remains a longer-term goal.
 
-**Research proposal** · [Compute-Efficient Experimental Search for AI Research Agents](paper/main.pdf) asks whether a frontier model can find a better training configuration by using a numerical predictor to choose which experiments to finish. The [three-page LaTeX source](paper/main.tex) includes the proposed fixed-budget trial.
+**Research preprint** · [Compute-Efficient Experimental Search for AI Research Agents](paper/main.pdf) reports what happened when Qwen3-32B had to decide which experiments to finish under a fixed training budget. [Editable LaTeX](paper/main.tex) · [Overleaf ZIP](paper/td-model-overleaf.zip) · [Original proposal](paper/proposal.pdf)
 
 **Latest experiment** · [Can a training forecast improve Qwen’s experimental search?](reports/agent-2026-12-28/README.md) We ran Qwen3-32B on eight new works and compared 21 strategies at the same training budget. The preselected predictor kept all eight initial winners but failed the final search criterion. Forecasting training loss and the generalization gap separately had the lowest exploratory mean test loss (1.6517 nats/byte). A fixed grid came close (1.6532) at the lowest cost. [Compare policies](reports/agent-2026-12-28/explorer.html) · [Decision ledger](reports/agent-2026-12-28/decisions.csv)
 

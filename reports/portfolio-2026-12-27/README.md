@@ -1,6 +1,6 @@
 # What is an early learning curve worth?
 
-[Short proposal](../../paper/main.pdf) · [Detailed report](../../paper/technical-report.pdf) · [Editable sources](../../paper/README.md) · [Offline explorer](explorer.html) · [Selector CLI](../../docs/shortlist.md) · [Reproduce](../../docs/portfolio-replay.md) · [Raw archive](https://github.com/g4nesh/td-model/releases/tag/portfolio-2026-12-27)
+[Short proposal](../../paper/proposal.pdf) · [Detailed report](../../paper/technical-report.pdf) · [Editable sources](../../paper/README.md) · [Offline explorer](explorer.html) · [Selector CLI](../../docs/shortlist.md) · [Reproduce](../../docs/portfolio-replay.md) · [Raw archive](https://github.com/g4nesh/td-model/releases/tag/portfolio-2026-12-27)
 
 **Recommendation.** Test the predictor as an assistant for teams that repeat learning-rate sweeps. Keep the largest of four rates and use similar historical curves to propose a second finalist. Compare with the cheaper variant that picks its second candidate before training. This recommendation comes from a retrospective replay. The evidence for precise simulation or automatic stopping is weak.
 

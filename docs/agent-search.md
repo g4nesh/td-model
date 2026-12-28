@@ -1,6 +1,6 @@
 # Budgeted learning-rate search with an open research agent
 
-This is an exploratory implementation of the last page of the [proposal](../paper/main.tex).
+This is an exploratory implementation of the last page of the [proposal](../paper/proposal.tex).
 The autonomous part is restricted to selecting learning rates for a fixed training
 program. Qwen3-32B proposes four new peak rates at a time from a 24-rate menu.
 No proprietary API, agent-written code, or general training simulator is involved.

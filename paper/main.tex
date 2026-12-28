@@ -1,5 +1,5 @@
-% Short project proposal. This file and neurips_2025.sty are sufficient to build it.
-% The earlier, longer study remains available as technical-report.tex.
+% Short preprint. Upload this file and neurips_2025.sty to Overleaf.
+% Original study proposal preserved separately in proposal.tex.
 \documentclass{article}
 \usepackage[T1]{fontenc}
 \PassOptionsToPackage{numbers,sort&compress}{natbib}
@@ -10,118 +10,159 @@
 \definecolor{rust}{HTML}{9B481E}
 \usepackage[colorlinks=true,linkcolor=ocean,citecolor=ocean,urlcolor=ocean]{hyperref}
 \hypersetup{pdftitle={Compute-Efficient Experimental Search for AI Research Agents},
-  pdfauthor={Ganesh Talluri},pdfsubject={A proposal for allocating training compute across experiments proposed by a frontier model}}
+  pdfauthor={Ganesh Talluri},pdfsubject={A matched-budget study of training forecasts and Qwen3-32B proposals}}
 \title{Compute-Efficient Experimental Search\\for AI Research Agents}
 \author{Ganesh Talluri\\TD Model}
+
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Could an AI research agent find a better model by finishing fewer of the experiments it proposes? We propose pairing a frontier model that designs experiments with a predictor that allocates training compute. We tested the allocation step on 640 small language-model runs. In a retrospective replay, the best rule matched exhaustive search's learning rate in 64 of 80 cases using 68\% of the training targets. A cheaper rule matched 62 using 60\%. We propose a fixed-budget trial to test whether spending the remaining compute on new ideas improves the agent's final result.
+Can an AI research agent train a better model by stopping some experiments early? On eight books, screening at 20\% of training let Qwen3-32B try 20 learning rates instead of 12 for the same training budget. On every book, the preselected predictor kept the eventual winner of the first four proposals. After retraining, it beat both Qwen's ranking and a rule based on the training plan on just one book. Among 21 strategies, forecasting training loss and the generalization gap separately gave the lowest mean test loss (1.6517 nats per byte). Its advantage over a fixed grid (1.6532) remains uncertain.
 \end{abstract}
 
-\section{How many ideas can the agent test?}
+\section{Which experiments should an agent finish?}
 
-Suppose an agent proposes four learning rates for a new training job. Finishing every run gives the agent four final losses to learn from. Picking two rates up front doubles the number of rounds it can afford, but risks discarding the best rate before training starts.
+A research agent proposes four learning rates. One learns quickly, but its training loss keeps falling after validation loss starts to rise. A slower candidate might finish ahead. The agent has to decide whether another measurement is worth more than trying a new candidate.
 
-We propose a third option. Train all four candidates for a fifth of their schedules. A numerical predictor compares the early losses with similar past runs and selects two candidates to finish. The agent receives the measured losses, sees which runs are incomplete and proposes the next four rates.
-
-For example, if the highest proposed rate beats the other finalist, the agent could explore beyond the original range. If it starts fast but finishes poorly, the agent could instead sample more densely between the two middle rates. The value of screening depends on what the agent does with the extra rounds.
+We use a language model to propose experiments and a numerical model to decide which ones continue. This separates candidate generation, as studied in LLAMBO \citep{llambo}, from resource allocation \citep{hb} and ranking partial learning curves \citep{rank}. Our question is whether a better first decision still helps once later proposals depend on the results of earlier rounds.
 
 \begin{figure}[ht]
 \centering
-\begin{tikzpicture}[x=.655cm,y=.63cm,font=\small]
-\node[anchor=west,font=\footnotesize\bfseries] at (-4.9,3.03) {Allocation rule};
-\node[font=\footnotesize\bfseries] at (6,3.03) {Budget of 12 full training runs};
-\node[font=\footnotesize\bfseries] at (13.55,3.03) {Rounds};
-\foreach \y/\n/\labeltext/\price/\paint in
-  {2.18/3/Finish all four/4.0/ink,1.22/5/Screen four/2.4/ocean,0.26/6/Pick two up front/2.0/rust}{%
-  \node[anchor=west] at (-4.9,\y) {\labeltext};
+\begin{tikzpicture}[x=.63cm,y=.60cm,font=\small]
+\node[anchor=west,font=\footnotesize\bfseries] at (-5,3.05) {Rule per round};
+\node[font=\footnotesize\bfseries] at (5.45,3.05) {Search budget in full runs};
+\node[font=\footnotesize\bfseries] at (12.4,3.05) {Tried};
+\node[font=\footnotesize\bfseries] at (15,3.05) {Finished};
+\foreach \y/\n/\labeltext/\price/\paint/\tried/\done in
+  {2.18/3/Finish all four/4.0/ink/12/12,1.22/5/Screen at 20\%/2.4/ocean/20/10,0.26/6/Pick two up front/2.0/rust/12/12}{%
+  \node[anchor=west] at (-5,\y) {\labeltext};
   \foreach \j in {1,...,\n} {
-    \fill[\paint] ({12*(\j-1)/\n+.035},\y-.36) rectangle ({12*\j/\n-.035},\y+.36);
-    \node[white,font=\footnotesize\bfseries] at ({12*(\j-.5)/\n},\y) {\price};
+    \fill[\paint] ({10.9*(\j-1)/\n+.04},\y-.35) rectangle ({10.9*\j/\n-.04},\y+.35);
+    \node[white,font=\footnotesize\bfseries] at ({10.9*(\j-.5)/\n},\y) {\price};
   }
-  \node[font=\bfseries] at (13.55,\y) {\n};
+  \node at (12.4,\y) {\tried};
+  \node at (15,\y) {\done};
 }
 \end{tikzpicture}
-\caption{Illustrative search capacity. Each block is one round, labeled by its cost in full runs. Screening costs $4(0.2)+2(0.8)=2.4$ runs with exact resumption. This example assumes equally expensive runs and excludes retraining, inference and scheduling overhead.}
+\caption{Each block represents four proposals. Screening costs $4(0.2)+2(0.8)=2.4$ full runs in training targets per round. It buys two more rounds than finishing all four, but one fewer than picking two up front. Counts exclude the final retraining run.}
 \label{fig:rounds}
 \end{figure}
 
-\textbf{The harder comparison is five rounds against six.} Early measurements must improve the shortlist enough to justify giving up a whole round of proposals. We use a cheaper rule that sees only the training plan to measure what the curves add.
+\paragraph{The search loop.}
+The open-weight model Qwen3-32B \citep{qwen} chose from 24 peak AdamW rates between 0.00024 and 0.0064. On each book, every agent strategy started with the same four proposals. After each round, we returned measured losses and the fraction completed for each run. Qwen used this history and the remaining budget to propose four unused rates. We restricted greedy, non-thinking decoding to menu letters.
+
+\paragraph{The outcome.}
+Each strategy chose the completed run with the lowest final validation loss. We trained a fresh model at its rate on a new seed and scored it on held-out text. This tests the full sequence of decisions, including the later proposals that screening changes.
 
 \clearpage
-\section{What the training runs show}
+\section{A matched-budget test on eight books}
 
-Our \href{https://github.com/g4nesh/td-model/tree/c48b0b5/reports/portfolio-2026-12-27}{six experiments} covered four byte-level language-model architectures and six texts. Models had 0.35 to 0.91 million parameters and trained for 2,560 to 10,240 updates. Each of 160 searches compared four predefined rates with matched initialization and batches. We finished all 640 runs to audit every decision. No frontier model proposed these rates.
+We used eight Project Gutenberg works in six languages, each new to our experiments. We split each work in order into 80\% training, 10\% validation and 10\% test, using 60,000 to 800,000 bytes from the training portion. Each 1.83M-parameter causal byte mixer trained for 6,400 updates of 512 targets with a cosine schedule. Within each book, all search rates shared initialization and minibatch order. The fixed grid used every other rate in the sorted menu.
 
-\paragraph{Choosing two finalists.}
-On a holdout of eight settings with two seeds each, keeping the two rates with lowest validation loss at 20\% preserved the eventual winner in 9 of 16 searches. A predictor frozen before this test used recent training progress to forecast remaining improvement. It kept 13 winners at the same training budget. Simply training the lowest and highest rates kept 12, used fewer targets and achieved slightly lower mean test loss.
-
-\subsection{Would we choose the same rate for a new run?}
-
-We used the first seed to search, chose the finalist with the lowest final validation loss, and evaluated that rate on the second seed's test data. We used each seed pair in one direction only. The resulting 80 comparisons span 72 base settings because eight used two rate grids.
-
-Earlier selectors often discarded the highest rate too soon. We tried reserving one place for it. To fill the other, we compared the new search with 48 historical sweeps. The plan-only rule matches sweeps by model size, planned updates and data reuse. The curve rule also considers learning speed and the gap between training and validation loss. Each rule chooses the remaining rate whose position in the grid performed best on average, weighting similar sweeps more heavily.
+\paragraph{Two controls and a preselected predictor.}
+For \textbf{Qwen ranking}, we gave Qwen training and validation losses at 0, 5, 10, 15 and 20\% of training. We averaged its choice probabilities across four orderings and kept the top two. The \textbf{plan-only} rule chose two before training. It kept the highest rate and scored the other three by their position in ascending rate order. It averaged centered final validation losses at each position across 48 past groups, weighting groups by similarity in model size, training length and data reuse. The \textbf{primary predictor} also kept the highest rate but used the first 20\% to match groups on loss changes and train--validation gaps as well.
 
 \begin{table}[ht]
+\caption{Eleven of 21 strategies, all using Qwen proposals except the grid. Lower mean test loss (nats per byte) is better. Qwen token counts and estimated costs cover all eight books. The primary rule was specified in advance. The lowest mean, in bold, is exploratory.}
+\label{tab:main}
 \centering
-\caption{Second-seed replay. A match means choosing the same rate as exhaustive search. A large miss means test loss on the new seed exceeded that choice's loss by more than 0.01 nats per byte. The last column averages the signed difference across all 80 comparisons. Lower is better for loss and misses.}
-\label{tab:replay}
 \small
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
 \toprule
-Selection rule & Targets & Matches & Large misses & Mean difference\\
+Strategy & Rounds/book & Test loss & Input tokens & Output tokens & USD \\
 \midrule
-Exhaustive search & 100\% & 80 & 0 & 0.00000 \\
-Lowest two early losses & 68\% & 49 & 24 & $+0.03143$ \\
-Highest rate + lowest other early loss & 68\% & 44 & 26 & $+0.02987$ \\
-Curve retrieval alone & 68\% & 59 & 10 & $+0.00907$ \\
-Lowest and highest rates & 60\% & 48 & 16 & $+0.00251$ \\
-Highest rate + plan only & 60\% & 62 & 6 & $+0.00079$ \\
-Highest rate + curves & 68\% & \textbf{64} & \textbf{3} & $\mathbf{+0.00002}$ \\
+Fixed grid, no agent & 3 & 1.65317 & 0 & 0 & 2.4373 \\ % grid
+Qwen, finish all four & 3 & 1.65497 & 14,039 & 168 & 2.4429 \\ % all
+Qwen, first two proposals & 6 & 1.68300 & 30,466 & 336 & 2.4433 \\ % qwen_direct
+Qwen ranking & 5 & 1.74894 & 133,408 & 440 & 2.4871 \\ % qwen
+\midrule
+Early validation (20\%) & 5 & 1.74894 & 27,479 & 280 & 2.4634 \\ % early
+Successive halving & 5 & 1.73950 & 27,447 & 280 & 2.4654 \\ % halving
+Lowest and highest rates & 6 & 1.65484 & 30,480 & 336 & 2.4485 \\ % extremes
+Plan only & 6 & 1.65547 & 30,490 & 336 & 2.4503 \\ % high_recipe
+\textbf{Primary predictor} & 5 & 1.65562 & 27,459 & 280 & 2.4600 \\ % high_rp_local
+Gap ratio + Qwen (75/25) & 5 & 1.65498 & 133,553 & 440 & 2.4842 \\ % fusion75_gap_ratio
+Split forecast & 5 & \textbf{1.65167} & 27,486 & 280 & 2.4619 \\ % reversal_split
 \bottomrule
 \end{tabular*}
 \end{table}
 
-\paragraph{Why 68\%?}
-Here every policy pays for one more full run on the second seed. Screening therefore costs $(2.4+1)/(4+1)=68\%$ of exhaustive training targets. Choosing two up front costs $3/5=60\%$. We count next-byte training targets in replay. These figures exclude inference and other costs. We paid to complete all four rates.
+\paragraph{The primary predictor fell short.}
+We required lower mean test loss than each control, wins on at least six books against each and no loss increase above 0.01 on any book. The primary predictor kept the eventual validation winner of the first four on all eight books, versus six for each control. On final test loss it beat Qwen ranking on three books and plan-only on one. It trailed Qwen ranking by 0.0112 on \emph{Ulysses} and plan-only by 0.0139 on \emph{The Federalist Papers}. Its mean loss was 0.00015 higher than that of plan-only. Each rule found the best validation rate in the full menu on seven of eight books.
 
-\paragraph{What the average hides.}
-With the highest rate reserved, adding curves improved test loss in nine comparisons, tied in 68 and hurt in three. Against exhaustive search, the largest loss increase was 0.02270 nats per byte. We chose this rule after inspecting the results. Its advantage needs a fresh test, especially when the agent can change the grid between rounds.
+\paragraph{How we charged for search.}
+Every strategy used 39,321,600 training targets per book plus 3,276,800 for the final fit. We capped search at 600 single-A100 seconds and reserved 75 more for retraining and testing. We priced measured training, evaluation, inference and selection time plus profiled checkpoint overhead at \$4.39 per 7,200 GPU-seconds. The estimates assume loaded models and exclude shared setup and prior data collection.
+
+\paragraph{What ran on hardware.}
+We trained all 192 search candidates to completion for auditing. We replayed their curves, revealing only the measurements each strategy paid for. Qwen made 742 distinct calls. We charged each strategy for every call and run it used, even when we reused a result. The main budget required 35 distinct fresh fits. Replaying at 300 and 450 seconds added ten fits without new queries. From first training to last test, the two A100s ran for 81.6 minutes, about \$5.97 including the audit.
 
 \clearpage
-\section{Testing the frontier model and predictor together}
+\section{When an early lead disappears}
 
-LLAMBO uses language models to propose candidates for Bayesian optimization \citep{llambo}. AlphaEvolve gives a model feedback from automated evaluation \citep{alpha}. For training experiments, Hyperband allocates resources across candidates \citep{hb}, and prior work learns to rank partial curves across datasets \citep{rank}. Our question is whether an agent can use the extra rounds to find a better configuration for the same total cost.
+In round three on \emph{Dream of the Red Chamber}, Qwen considered rates 0.00062 and 0.00032. At 20\%, the larger rate led on validation loss, 2.362 to 2.481. Qwen dropped the smaller rate. In the audit, the larger rate's training loss fell from 2.200 to 0.877 while its validation loss climbed to 2.798. The smaller rate finished at 2.152. Ranking by early validation alone made the same final choice as Qwen ranking on every book.
 
-\paragraph{What we know about the language model.}
-In a \href{https://github.com/g4nesh/td-model/tree/c48b0b5/reports/reversal-2026-12-27}{separate pilot}, Qwen3-14B ranked four predefined rates in 32 searches. With two finalists, Qwen kept 18 winners. A predictor based on the training--validation gap kept 22. Combining their scores with 75\% weight on the predictor kept 23. Qwen favored the first answer position in 115 of 128 rotated queries. This pilot gives little evidence that asking a model to rank candidates helps. Its ability to propose new ones remains untested here.
+\paragraph{Forecast the gap separately.}
+Let $T$ and $V$ denote final training and validation losses. From the first 20\% of training ($x$), the split rule selects the two lowest forecasts of $V$
+\[
+  \widehat V(x) = \widehat T(x) + \widehat G(x), \qquad G = V-T.
+\]
+We fit two ridge regressions on 192 earlier runs. Both use the training plan and early losses. The gap fit also uses gap growth and interactions with learning rate and loss level. These different inputs matter. With identical features and penalties, the sum would equal a single ridge fit to $V$. In their own searches, split and plan-only both selected 0.00032 from different sets of proposals. On a fresh seed it scored 2.112, versus 2.727 for 0.00062.
 
-\subsection{A fixed-budget trial}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=.45cm,font=\small]
+\node[anchor=west,font=\bfseries] at (0,8.85) {Work};
+\node[anchor=east,font=\bfseries] at (5.28,8.85) {Finish all};
+\node[anchor=east,font=\bfseries] at (6.82,8.85) {Split};
+\node[anchor=east,text=ocean,font=\bfseries] at (10.92,8.85) {Split better};
+\node[anchor=west,text=rust,font=\bfseries] at (11.12,8.85) {Finish all better};
+\draw[ink!35] (0,8.24) -- (13.73,8.24);
+\draw[ink!50] (11.02,.45) -- (11.02,8.18);
+\foreach \y/\book/\allloss/\splitloss/\diff in {
+8/Os Maias/2.00502/1.97463/-0.03039,
+7/Dream of the Red Chamber/2.11955/2.11231/-0.00724,
+6/The Federalist Papers/1.27135/1.26773/-0.00362,
+5/Germinal/1.38045/1.38045/0,
+4/Grant's memoirs/1.55425/1.55425/0,
+3/I promessi sposi/1.49180/1.49180/0,
+2/Critique of Pure Reason/1.43730/1.43730/0,
+1/Ulysses/1.98001/1.99492/0.01491}{
+  \node[anchor=west,inner sep=0pt] at (.04,\y-.24) {\book};
+  \node[anchor=east] at (5.28,\y-.24) {\allloss};
+  \node[anchor=east] at (6.82,\y-.24) {\splitloss};
+  \ifdim\diff pt<0pt
+    \fill[ocean] (11.02,\y-.48) rectangle ({11.02+88*\diff},\y);
+    \node[anchor=east,ocean] at ({11.02+88*\diff},\y-.24) {$\diff$};
+  \else\ifdim\diff pt>0pt
+    \fill[rust] (11.02,\y-.48) rectangle ({11.02+88*\diff},\y);
+    \node[anchor=west,rust] at ({11.02+88*\diff},\y-.24) {$+\diff$};
+  \else
+    \fill[ink] (11.02,\y-.24) circle (1.65pt);
+    \node[anchor=west,ink] at (11.09,\y-.24) {Tie};
+  \fi\fi
+}
+\end{tikzpicture}
+\caption{Fresh-seed test loss with Qwen proposals. Bars show split minus finish-all in nats per byte, computed before rounding. The two strategies chose the same rate on four books. Removing \emph{Os Maias} reverses the mean difference.}
+\label{fig:paired}
+\end{figure}
 
-\paragraph{First, isolate selection.}
-Ask one fixed frontier model to propose four rates per task. Give the same proposals, past results and 20\% measurements to the model and the numerical selector separately. Each chooses two finalists. Freeze the last two rules in Table~\ref{tab:replay} before collecting new runs. Include a baseline that keeps the two lowest early validation losses. Finish every candidate in an audit run to measure which winners each rule discarded. Report the audit cost separately.
+\paragraph{The comparison changes the conclusion.}
+Split used 79.3\% fewer Qwen tokens than Qwen ranking, saving only 1.0\% in estimated cost. Against finishing all proposals it used 95.4\% more tokens and cost 0.8\% more. Its mean loss difference was $-0.00329$ (95\% interval $[-0.01230,+0.00423]$). Against the fixed grid the difference was $-0.00149$ (95\% interval $[-0.00711,+0.00450]$). We bootstrapped paired books 20,000 times. These intervals are descriptive given eight books, one seed pair per book and selection among 21 strategies.
 
-\paragraph{Then, let the searches diverge.}
-Start each strategy from the same first proposals on eight new corpora with larger models. Compare model-only selection, model proposals with numerical screening, the cheaper plan-only rule, and successive halving. Include exhaustive evaluation as a reference. Hold the frontier model, starting history and prompt format fixed. Each agent sees only the observations its strategy paid for. Return validation results and the remaining budget after each round. Keep test data hidden until the agent commits to its final choice.
-
-\paragraph{Measure what the budget buys.}
-Give every strategy the same dollar limit, reserving enough for one fresh-seed run of its final choice. Charge for GPU time including failed jobs, model calls and any new historical data collection. Record input and output tokens, elapsed time and completed rounds separately. Compare final test loss within each corpus, averaging paired seeds before comparing corpora. Report the worst loss increase as well as the mean.
-
-\textbf{Decision rule.} We would advance the predictor if it beats both the model alone and the plan-only rule on mean test loss at equal cost, wins against both on at least six of eight corpora, and trails neither by more than 0.01 nats per byte on any corpus. If the cheaper rule wins, use the difference to explore more ideas. A positive result would justify a separate test on choices such as learning-rate schedules and batch sizes.
+\paragraph{What to test next.}
+Together, the two books with 60,000 training bytes each accounted for 98.5\% of the split forecast's aggregate gain over Qwen ranking. This post hoc comparison mixes data reuse with book and language. We would keep the fixed grid for this small menu and test whether the agent should reserve one slot for a slower rate under heavy reuse. Vary the training set size within each new book, repeat across seeds and compare that safeguard against the frozen split forecast, grid and finish-all under the same budget.
 
 \begingroup
 \small
 \begin{thebibliography}{4}
 \bibitem{llambo} T. Liu, N. Astorga, N. Seedat and M. van der Schaar.
-\href{https://openreview.net/forum?id=OOxotBmGol}{Large Language Models to Enhance Bayesian Optimization}. ICLR, 2024.
-\bibitem{alpha} A. Novikov et al.
-\href{https://arxiv.org/abs/2506.13131}{AlphaEvolve: A coding agent for scientific and algorithmic discovery}. 2025.
-\bibitem{hb} L. Li et al.
+\href{https://arxiv.org/abs/2402.03921}{Large Language Models to Enhance Bayesian Optimization}. 2024.
+\bibitem{hb} L. Li, K. Jamieson, G. DeSalvo, A. Rostamizadeh and A. Talwalkar.
 \href{https://jmlr.org/papers/v18/16-558.html}{Hyperband: A Novel Bandit-Based Approach to Hyperparameter Optimization}. JMLR, 2018.
 \bibitem{rank} M. Wistuba and T. Pedapati.
 \href{https://proceedings.mlr.press/v119/wistuba20a.html}{Learning to Rank Learning Curves}. ICML, 2020.
+\bibitem{qwen} A. Yang et al. \href{https://arxiv.org/abs/2505.09388}{Qwen3 Technical Report}. 2025.
 \end{thebibliography}
 \endgroup
 \end{document}

@@ -12,7 +12,7 @@ This model assumes linear cost per target and amortizes additional development c
 In B, mean $\regret_2$ on CPython fell from 0.03012 for the rule to 0.00084 for recipe retrieval. Adding curves brought it to 0.00062. On Darwin the same sequence gave 0.00351, 0.00381 and 0.00403. Each text supplied 16 comparisons. \CheaperResult{}
 
 \paragraph{What we actually spent.}
-The \SeriesCount{} transfer series in Table~\ref{tab:timing} used \TotalTargets{} million training targets across \TransferRuns{} runs. Prefixes plus the split pair took \ScreenSeconds{} of \TotalSeconds{} training-stage seconds (\TimingShare{}). We paid for all four rates to observe errors. These times describe our staged schedule. They exclude the cost of creating historical records. For example, the pilot split predictor alone used 192 prior runs totaling 576.72 million targets.
+Across A--F we trained 640 models on 1,478.49 million byte targets. Prefixes and completion of the original split pair used 4,275 of 7,106 training-stage seconds on two A100s (60.2\%). We paid for all four rates to audit the choices. Creating the historical records also costs compute. The pilot split predictor used 192 prior runs totaling 576.72 million targets.
 
 \paragraph{What the language model added.}
 In the pilot, the 75/25 hybrid reduced mean single-choice regret to 0.01788 from 0.02313 for the gap ratio alone and 0.03595 for Qwen alone. Qwen preferred option A in 115 of 128 queries despite rotated candidates. The later numerical series use no language model. We have no direct comparison on those series with stronger prompts or frontier models.
@@ -25,6 +25,6 @@ LC-PFN learns a predictive distribution from synthetic curves \citep{adriaensen2
 
 \section{Conclusion and proposed deployment test}
 
-The results justify testing an assistant for repeated learning-rate sweeps where historical runs are already available. The strongest practical challenge is a direct choice from those same records. The small byte models, shared texts and fixed observation budget leave the accuracy of a general training simulator unresolved.
+Repeated learning-rate sweeps with existing histories are the most promising use case. The small models, shared texts and poor path accuracy leave general training simulation unresolved.
 
-We propose freezing one selector and its strongest direct competitor before collecting eight independent corpora at a larger model scale. Compare both with matched racing, including restarts, inference and history. Require 20\% lower mean regret than the best equal-cost control, improvement on six corpora, and lower measured cost than exhaustive training within 0.005 nats per byte of its test loss. These are proposed thresholds for a future trial.
+We would freeze the two largest-rate policies in Figure~\ref{fig:reuse} and test on eight independent corpora with larger models. Compare both with matched racing, including restarts, inference and history. Require 20\% lower mean regret than the best equal-cost control, improvement on six corpora, and lower measured cost than exhaustive training within 0.005 nats per byte of its test loss. These are proposed thresholds for a future trial.

@@ -1,0 +1,42 @@
+\section{Failure analysis across the six series}
+
+\paragraph{Overfitting and rank changes.}
+We applied the pilot's reversal probability to the first 20\% of every new run. The model issued its scores before continuation. We kept the threshold at 0.5. The distinction between deterioration and losing the lead matters in the larger sample too. Of 78 leaders that later lost by more than .01 nats per byte, 33 met our overfitting definition. Predicting the event perfectly would still leave 45 of these changes unexplained by that definition.
+
+\begin{table}[ht]
+\centering
+\caption{Reversal diagnostics. Events, true positives (TP) and false positives (FP) count individual runs. The final four columns count four-rate searches. Lost counts material reversals of the lead. Both requires that the losing leader also met the event definition. Winner counts alerts on the final validation winner. All four counts searches with no unflagged option.}
+\label{tab:alerts}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+Series & Runs & Events & TP & FP & Lost & Both & Winner & All four\\
+\midrule
+\inputrows generated/transfer-alerts.tex
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The model issued no alerts in B or D despite 58 events. In F it correctly identified 24 of 32 events and raised one false alarm, yet it flagged seven of 16 eventual winners. The best candidate can deteriorate less than its peers and still win. Removing flagged runs would have eliminated every option twice in E. We would use these alerts for inspection only.
+
+\begin{table}[ht]
+\centering
+\caption{All six F comparisons where either the progress or direct pair missed the winner. Rate positions increase with learning rate. Direct always takes positions 1 and 4. The last column compares the resulting deployments on test, progress minus direct. Negative values favor progress.}
+\label{tab:misses}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+ID & Winner & Progress pair & Progress regret & Direct regret & Test difference\\
+\midrule
+F000 & 3 & 3, 1 & .00000 & .00096 & $-.00003$ \\
+F001 & 2 & 2, 3 & .00000 & .00547 & $-.00004$ \\
+F021 & 2 & 4, 2 & .00000 & .00231 & $+.01392$ \\
+F041 & 2 & 4, 3 & .00119 & .00604 & $-.00226$ \\
+F060 & 1 & 4, 3 & .00582 & .00000 & $+.00906$ \\
+F061 & 1 & 4, 3 & .00245 & .00000 & $-.00307$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Why the holdout verdict depends on the objective.}
+All six discrepancies occurred at ten nominal passes. Both pairs kept all eight winners at forty. In F021 the progress predictor kept the validation winner and the direct pair excluded it, yet the progress choice incurred the largest test penalty in the table. The validation probe selects the model and can favor a different rate than the test partition. The latter stayed unavailable until evaluation.

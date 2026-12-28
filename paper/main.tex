@@ -29,10 +29,7 @@
 Can the first fifth of training tell us which learning rates to keep?
 In a pilot of 128 byte-level language models, 15 early leaders later fell materially behind. Only one showed our overfitting signature of rising validation loss and falling training loss.
 Forecasting training loss and the generalization gap separately kept 31 of 32 winners when retaining two of four rates.
-We froze it for \TransferMenus{} fresh comparisons.
-It beat early validation on mean regret in \WinsEarly{} of \SeriesCount{} series. Adding a recipe-only control and a held-out loss criterion reduced the pass count to \PassCount{}.
-\IssuedPrecision{}
-Early curves show more promise for choosing rates than for simulating training.
+We ran 640 more models in 160 comparisons. The frozen rule passed two of four initial transfer tests. On a final holdout, a progress forecast kept 13 of 16 winners. Directly training the two extreme rates kept 12, used fewer targets and gave slightly better test loss. A median forecast tracked byte perplexity within 5\% at all 16 future checks in 79 of 384 prospective runs. We find stronger evidence for choosing rates than for simulating training.
 \end{abstract}
 
 \section{Introduction}
@@ -58,6 +55,7 @@ We separate the ability to forecast absolute performance from the ability to pic
 \input{new-results}
 \input{trajectory}
 \input{grid}
+\input{reuse}
 \input{discussion}
 \clearpage
 \bibliographystyle{plainnat}
@@ -67,4 +65,6 @@ We separate the ability to forecast absolute performance from the ability to pic
 \input{appendix}
 \clearpage
 \input{transfer-appendix}
+\clearpage
+\input{alerts}
 \end{document}

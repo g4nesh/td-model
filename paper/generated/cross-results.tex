@@ -1,0 +1,22 @@
+\begin{table}[ht]
+\centering
+\caption{Joint transfer on F. Sixteen comparisons, two rates completed. The last three combinations are exploratory. The vote sums ranks, breaking ties by progress. Sequential pairs keep the progress leader and the first distinct candidate from the second ranking.}
+\label{tab:joint}
+\small
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Choice & Targets & Kept & $\regret_2$ & $D_2$\\
+\midrule
+Direct extremes & 50\% & 12 & 0.00092 & $ -0.00107$ \\
+Early validation & 60\% & 9 & 0.05160 & $ +0.04761$ \\
+Gap ratio & 60\% & 12 & 0.00134 & $ +0.00013$ \\
+Original split & 60\% & 6 & 0.04536 & $ +0.03448$ \\
+Progress (primary) & 60\% & 13 & 0.00059 & $ +0.00003$ \\
+Split path (secondary) & 60\% & 11 & 0.00304 & $ +0.00085$ \\
+Progress and original split vote & 60\% & 12 & 0.00126 & $ +0.00022$ \\
+Progress then original split & 60\% & 13 & 0.00199 & $ -0.00107$ \\
+Progress then retrieval & 60\% & 13 & 0.00199 & $ -0.00107$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+The progress predictor met its joint criterion. The split path forecast missed its separate criterion. Both decisions cover only two texts and two architectures.

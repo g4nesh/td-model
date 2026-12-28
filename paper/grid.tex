@@ -1,1 +1,40 @@
-% Optional extension on shifted rate grids. End with a clear page when populated.
+\section{Does the ranking survive a change of learning rates?}\label{sec:grid}
+
+The two best rankings on A and B behaved differently outside that sample. We tested a possible reason. Equation~\ref{eq:kernel} transfers a response by its position in the grid. The fourth rate in a new menu may be closer to the old third rate than to the old fourth. A forecaster that uses the numerical rates could account for this shift.
+
+\paragraph{Series E.}
+We repeated the 2,560-update design from A, with two new paired seeds per setting, multiplying the four rates by 0.60 or 1.30. This added 128 runs. Both grids use the same seeds in each of eight base settings. The texts overlap A. For each historical menu we linearly interpolated its four centered losses in log learning rate, extending the two outer segments at either boundary. We then applied the original weights. A second variant combined the new ranking twice with one vote each for the earlier rank vote, the split forecast and a relative-loss regression.
+
+\begin{table}[ht]
+\centering
+\caption{Changing the learning-rate range. Each column group covers 16 comparisons. Lower $\regret_k$ and lower signed test difference $D_k$ favor the method. Kept counts the final validation winners among the $k$ selected rates. The last two costs apply to the full batch. Both use 52.5\% on the lower grid and 47.5\% on the upper grid.}
+\label{tab:shift}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+& & \multicolumn{3}{c}{Lower grid ($0.60\times$)} & \multicolumn{3}{c}{Upper grid ($1.30\times$)}\\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+Policy & Cost & Kept & $\regret_k$ & $D_k$ & Kept & $\regret_k$ & $D_k$\\
+\midrule
+Positional retrieval & 40\% & 5 & .01857 & +.01388 & 11 & .00209 & $-.00018$\\
+Log-rate interpolation & 40\% & 13 & .00288 & +.00138 & 12 & .00310 & +.00048\\
+Early validation & 60\% & 12 & .01672 & +.01870 & 8 & .02915 & +.02378\\
+Original rank vote & 60\% & 16 & .00000 & .00000 & 16 & .00000 & .00000\\
+Adjusted rank vote & 60\% & 16 & .00000 & .00000 & 16 & .00000 & .00000\\
+\midrule
+Hash allocation & 50\% & 11 & .00868 & +.00822 & 12 & .00175 & $-.00032$\\
+Vote allocation & 50\% & 15 & .00015 & +.00083 & 15 & .00040 & $-.00051$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Why the pooled improvement is incomplete.}
+Interpolation reduced one-finisher regret from .01033 to .00299 when averaged over the two grids. It increased regret on the upper grid despite retaining one additional winner. The adjusted vote tied the original. Neither met the requirement of strictly lower regret on both grids with $D_k\leq .005$.
+
+\paragraph{Spending the same amount on different runs.}
+Before C outcomes, we froze a rule for a batch of equal-duration searches. Count how many of seven rankings agree with retrieval's first choice. The half with the most support finish one run by retrieval. The rest finish two by rank vote. A control assigns the same slots by a hash of the menu identifier, also used to break vote ties. Both use 50\% of training targets across a batch. Table~\ref{tab:shift} shows subgroup results within this common allocation.
+
+The vote allocation kept 30 of 32 winners in E versus 23 by hash. It kept only 23 of 32 in C and 4 of 16 in D, tying the control on counts in both. Across C--E its mean regret was .01565 versus .01898 by hash. Simply training the smallest and largest rates gave .00508 at the same cost. We identified that strong direct baseline after seeing the results, motivating one further test.
+
+\clearpage
+\input{cross}

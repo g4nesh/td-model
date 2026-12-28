@@ -8,8 +8,8 @@ From this directory, run `tectonic main.tex`. The first build can fetch standard
 
 * [main.tex](main.tex) contains the title, author, abstract and introduction.
 * [pilot-design.tex](pilot-design.tex), [pilot-results.tex](pilot-results.tex) and [pilot-controls.tex](pilot-controls.tex) cover the first study, primary failure and retrospective controls.
-* [new-results.tex](new-results.tex) describes the A–D transfer experiments, their primary comparison and exploratory rankers. [trajectory.tex](trajectory.tex) separates replayed forecasts from prospective ones. [trajectory-note.tex](trajectory-note.tex) is the insertion point for additional diagnostics.
-* [grid.tex](grid.tex) follows the A–D results. It can carry subsequent budget and shifted-grid studies on their own page.
+* [new-results.tex](new-results.tex) describes the A–D transfer experiments, their primary comparison and exploratory rankers. [trajectory.tex](trajectory.tex) separates replayed forecasts from prospective ones. [trajectory-note.tex](trajectory-note.tex) examines a failure on long runs.
+* [grid.tex](grid.tex) reports the shifted grids. [cross.tex](cross.tex) covers the final holdout. [reuse.tex](reuse.tex) tests the selected rate on the second seed in replay.
 * [discussion.tex](discussion.tex) covers costs, related research and the proposal. [appendix.tex](appendix.tex), [transfer-appendix.tex](transfer-appendix.tex) and [references.bib](references.bib) supply the protocol, timing, controls and bibliography.
 
 The unmodified [NeurIPS 2025 style](neurips_2025.sty) comes from the [official archive](https://media.neurips.cc/Conferences/NeurIPS2025/Styles.zip) linked by the [conference](https://neurips.cc/Conferences/2025/CallForPapers). Its SHA256 is `67a960f35da6fecb5a0ce0202fa400459f4c8bb6c294f1a3fdd82fbbd39244c2`.
@@ -39,3 +39,11 @@ From the repository root, use the tracked [A–D records](../reports/portfolio-2
 To refresh the tables, figure and numeric macros, run `.venv/bin/python -m paper.portfolio --write` and rebuild the paper. The generator requires all four series by default. During collection only, append `--panels A B` or `--panels A B C` to produce an explicitly interim draft. Each requested series needs completed audit, selection and path reports. Follow the [replication guide](../docs/portfolio-replay.md) for the upstream commands.
 
 The generator checks file bindings, timing arithmetic and training counts. It recomputes selection metrics from the rankings, paired intervals from the settings, and curve errors from the saved forecasts. It uses replayed trajectories in A and B and original issued trajectories in C and D. The figure and path table use the pointwise median predictor. The best racing control is chosen separately for each series and budget by validation regret. The same schedule supplies the corresponding test loss. Generated files use the prefix `generated/portfolio-`. The source reports are read-only.
+
+## Shifted grids and joint holdout
+
+The E comparison is in `grid.tex`. Its direct inputs are the lower and upper subgroups of `series.E.grid` in [followup.json](../reports/portfolio-2026-12-27/followup.json). The `cross.tex` section covers the independent F choices and separate telemetry analysis. Use `.venv/bin/python -m paper.cross --write` from the project root to regenerate the F table after the [portfolio replay](../docs/portfolio-replay.md). Omit `--write` to verify it. Rebuilding the A–D fragments leaves these later tests intact. The source bundle contains the style, bibliography and all TeX files required for editing. Training artifacts are separate.
+
+## Repeated runs and alert failures
+
+[Seed transfer](reuse.tex) is an exploratory replay using the first seed for selection and the second for evaluation. Run the two post hoc commands at the end of the [local replay](../docs/portfolio-replay.md) before using `python -m paper.reuse`. [Alert failures](alerts.tex) compares the original alert rule with material rank reversals. Run `python -m paper.alerts` for its count table. The generators check the existing fragments by default. Append `--write` to update them. The six individual F failures use the progress and direct pairs in F/gate.json and their observed losses in F/trajectories.json.

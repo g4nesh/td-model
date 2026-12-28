@@ -1,0 +1,31 @@
+\section{Can we reuse a chosen rate on a new seed?}\label{sec:reuse}
+
+A team may care less about the winner of a particular sweep than about the rate to use in a subsequent run. We therefore replayed a different decision after inspecting the six series. For each setting, we searched on the first seed, chose the finalist with lowest validation loss, and scored that rate on the second seed's test text. We matched rates by value because candidate order was randomized. We never reversed the seed roles. This gives 80 transfers in 72 base settings, including eight settings with paired grids.
+
+\paragraph{Protect one slot.}
+The original predictor missed high-rate winners in D. To limit that failure, we reserved one slot for the largest rate and filled the other from a ranking, skipping duplicates. We evaluated the symmetric rule reserving the lowest rate as well. After inspecting these results, we added the same constraint to retrieval using only the recipe and checked all six fixed pairs. These comparisons are exploratory.
+
+\begin{table}[ht]
+\centering
+\caption{Search followed by one new run. Cost divides training targets by five full runs. Same counts matches with exhaustive search on seed one. $\Delta$ is the mean signed difference from using that search's rate on seed two, in nats per byte. Large counts differences above $+.01$. Oracle gap uses the best seed-two test loss in hindsight. Each row uses all 80 transfers.}
+\label{tab:reuse}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Policy & Cost & Same & Large & $\Delta$ & Oracle gap \\
+\midrule
+\inputrows generated/reuse-rows.tex
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\input{generated/reuse-chart}
+\caption{Mean test difference in thousandths of a nat per byte. Both policies keep the largest rate. \textcolor{copper}{Circles} choose the other rate by recipe and \textcolor{ocean}{squares} add the first fifth of each curve. Left is better. Counts denote paired transfers. CPython is the exception to the direction of the comparison.}
+\label{fig:reuse}
+\end{figure}
+
+\paragraph{What do the curves buy?}
+With the largest rate protected, adding curves improved test loss in nine transfers, tied in 68 and hurt in three. The average advantage was .00077 nats per byte for an extra 8\% of the five-run budget. The largest loss against exhaustive selection was .02270 on the upper Dickens grid. Near-zero mean loss can conceal costly mistakes. With six source texts and a policy chosen on these results, the most useful next test is a fresh comparison of these two rules.
+\clearpage

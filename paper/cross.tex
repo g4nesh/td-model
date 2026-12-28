@@ -1,0 +1,23 @@
+\section{Do improvements survive a joint shift?}\label{sec:cross}
+
+\paragraph{Decision before the holdout.}
+In D, the best two-finisher screened policy by validation regret retained 14 of 16 winners. That result was selected from 77 issued rankings. The same policy retained just 14 of 32 in C. It scales the remaining loss change by the magnitude of the recent training improvement. Write $T$ for the training probe, $V$ for the validation probe and $c=0.2$. For each future time $u$ the regression learns a normalized target
+\[
+ s=\max\{0.08, |T(0.1)-T(c)|\}, \qquad
+ z(u)=\frac{V(u)-V(c)}{s}, \qquad \widehat V(u)=V(c)+s\,\widehat z(u).
+\]
+We froze this progress forecast for F without refitting. We required lower mean regret than early validation, the original split predictor and starting just the two extreme rates, with $D_2\leq .005$. F pairs C's two architectures with D's two texts and reuse levels for 8,000 updates at width 128. Each of eight settings has two new paired seeds, yielding 64 runs.
+
+\paragraph{Secondary test.}
+We also selected the best 60\% ranking by mean regret over the 80 C--E comparisons. This second choice was locked while F prefixes were being collected. The split path predictor learns changes in training loss and gap separately at each horizon. Its discovery regret was .00455 versus .00508 for the direct extremes. The direct pair had a smaller test penalty (.00309 versus .00355). We required lower regret than both the extreme pair and early validation, with no greater test penalty than the pair.
+
+\input{generated/cross-results}
+
+Against the extremes, progress won four comparisons, tied ten and lost two on validation regret. Its mean advantage was .00033, with a descriptive 95\% bootstrap interval of $[-.00115,.00165]$ across eight settings. It used 20\% more targets than the direct pair and lost .00110 on test.
+
+\paragraph{A correct choice with a poor forecast.}
+In F051, progress kept the winning convolutional model at rate .0064, but predicted a final loss of 1.719 against 2.611 observed. Its path MAE in F was .1818, worse than the median's .1576. The median tracked all 16 checks within 5\% of perplexity in 35 of 128 runs in E and 15 of 64 in F.
+
+\paragraph{Can internal measurements help?}
+A separate replay fit ridge models on A and B, with 16 specifications locked before reading C--E outcomes. The primary contrast adds gradient norm, weight norm and minibatch training loss summaries to matched recipe and loss-curve features. At the same penalty of eight, adding these signals changed endpoint MAE by $+.02204$, $+.01296$ and $-.00043$ in C, D and E respectively. Two-finisher regret rose by .00338, .01501 and .00132. These four snapshots did not earn their place in this predictor. The experiment leaves open the value of richer optimizer-state measurements.
+\clearpage

@@ -3,6 +3,18 @@ import pytest
 from scripts import portfolio_followup as f
 
 
+def test_joint_replay_binds_missing_import_only_during_scoring(tmp_path, monkeypatch):
+    from scripts import portfolio_cross as cross
+    from tdmodel import portfolio_trajectory
+
+    calls = []
+    monkeypatch.delattr(cross, "pt", raising=False)
+    monkeypatch.setattr(cross, "score_paths", lambda path: calls.append((path, cross.pt)))
+    f.score_joint_paths(tmp_path)
+    assert calls == [(tmp_path / "F", portfolio_trajectory)]
+    assert not hasattr(cross, "pt")
+
+
 def fixture(n=8):
     plan = dict(rows={},panels={})
     gate = {"rankings":{m:{} for m in ("rp_local", *f.VOTES)}}

@@ -148,5 +148,20 @@ def rollup(root):
     return report
 
 
+def score_joint_paths(root):
+    """Supply the missing import without altering F's hashed collection source."""
+    from unittest.mock import patch
+    from scripts import portfolio_cross
+    from tdmodel import portfolio_trajectory
+
+    with patch.object(portfolio_cross, "pt", portfolio_trajectory, create=True):
+        portfolio_cross.score_paths(root / "F")
+
+
 if __name__=="__main__":
-    print(rollup(Path(sys.argv[1]))["accounting"])
+    if len(sys.argv) == 3 and sys.argv[1] == "--score-paths":
+        score_joint_paths(Path(sys.argv[2]))
+    elif len(sys.argv) == 2:
+        print(rollup(Path(sys.argv[1]))["accounting"])
+    else:
+        raise SystemExit("Expected [--score-paths] REPORT_ROOT")

@@ -14,7 +14,7 @@ D=reports/portfolio-2026-12-27
 .venv/bin/python -m scripts.portfolio_audit "$R" "$D" A B C D E F
 .venv/bin/python -m scripts.portfolio_paths "$D" A B C D
 .venv/bin/python -m scripts.portfolio_grid --score-paths "$D"
-.venv/bin/python -m scripts.portfolio_cross --score-paths "$D"
+.venv/bin/python -m scripts.portfolio_followup --score-paths "$D"
 .venv/bin/python -m scripts.portfolio_followup "$D"
 .venv/bin/python -m scripts.portfolio_explorer "$D"
 ```

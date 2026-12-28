@@ -1,6 +1,6 @@
 # Reproduce the portfolio experiment
 
-Start at the repository root. See the [GPU prerequisites](gpu-poc-runbook.md), [shortlist CLI](shortlist.md) and [snapshot procedure](local-handoff.md). Review [A and B](../scripts/portfolio.md), [C and D](../scripts/portfolio_transfer.md), the [locked follow-up](../scripts/portfolio_followup.md), [E](../scripts/portfolio_grid.md) and [F](../scripts/portfolio_cross.md). The six letters identify distinct tests. Within a test the four learning rates share starting weights and batches. One seed contributes one menu. Paired seeds do not count as independent settings.
+Start at the repository root. See the [GPU prerequisites](gpu-poc-runbook.md), [shortlist CLI](shortlist.md) and [snapshot procedure](local-handoff.md). Review [A and B](../scripts/portfolio.md), [C and D](../scripts/portfolio_transfer.md), the [locked follow-up](../scripts/portfolio_followup.md), [E](../scripts/portfolio_grid.md) and [F](../scripts/portfolio_cross.md). The six letters identify distinct tests. Within a test the four learning rates share starting weights and batches. One seed contributes one menu per grid. E reuses each seed across two grids. Paired seeds do not count as independent settings.
 
 ## Replay without GPUs
 
@@ -17,7 +17,11 @@ D=reports/portfolio-2026-12-27
 .venv/bin/python -m scripts.portfolio_followup --score-paths "$D"
 .venv/bin/python -m scripts.portfolio_followup "$D"
 .venv/bin/python -m scripts.portfolio_explorer "$D"
+.venv/bin/python -m scripts.portfolio_reuse "$D"
+.venv/bin/python -m scripts.portfolio_anchors "$D"
 ```
+
+The original F collection script omitted the trajectory import in its optional local scoring function. The follow-up command supplies that binding while scoring. This reproduces the saved F path file without altering the sealed training source, issuing new predictions or refitting on outcomes. The last two commands reproduce the exploratory [second-seed comparison](../scripts/portfolio_reuse.md) and the subsequent direct-pair controls.
 
 From just the checked-in reports, skip corpus verification and the raw audit. The tables, paths, budget replay and local HTML explorer can be reproduced using the tracked files. To recompute individual tables use `python -m scripts.portfolio_analysis "$D"/{A,B,C,D,E,F}` in Bash. See [paper instructions](../paper/README.md) for typesetting.
 

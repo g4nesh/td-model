@@ -1,0 +1,114 @@
+{
+  "archive_bytes": 4993845428,
+  "archive_sha256": "531e348b5fa7d56b01475c3584e51df5aa61ffb41d3844ecff66e5ab836480a3",
+  "contents": [
+    "data",
+    "runs"
+  ],
+  "file_count": 1844,
+  "files_manifest": "agent-2026-12-28.files.json",
+  "files_manifest_sha256": "7d7676e21755f94fa4bc14664322deb79bf7882b54ef24d90786f8fdadefa3ca",
+  "parts": [
+    {
+      "bytes": 268435456,
+      "name": "experiments.tar.zst.part-0000",
+      "sha256": "27aa6f29948da3f1dc66c616cc8f1e2390d3d22ef6e50f9d7e0842b147b557ce"
+    },
+    {
+      "bytes": 268435456,
+      "name": "experiments.tar.zst.part-0001",
+      "sha256": "d2f9f726fa4f8674becf9bf41dacee9487257f52fdba263e6786e1647b2131ef"
+    },
+    {
+      "bytes": 268435456,
+      "name": "experiments.tar.zst.part-0002",
+      "sha256": "bd8530117c782238a56f4401990822781aef39f51668a3cc8b8c7ed06e05e7ae"
+    },
+    {
+      "bytes": 268435456,
+      "name": "experiments.tar.zst.part-0003",
+      "sha256": "c55bac2bee4fa82de7986914bcf2372c9ffefbb90404068eba7003e3ea9650be"
+    },
+    {
+      "bytes": 268435456,
+      "name": "experiments.tar.zst.part-0004",
+      "sha256": "a155bece4bc09cfe37dd61184fdd1bf839f65171cea13b9967706c7115fe2b02"
+    },
+    {
+      "bytes": 268435456,
+      "name": "experiments.tar.zst.part-0005",
+      "sha256": "cd30bc33c3a3464f516294778d3d281c7a47c81c47eef98328202a00cd1c4a74"
+    },
+    {
+      "bytes": 268435456,
+      "name": "experiments.tar.zst.part-0006",
+      "sha256": "9251a1b8ba8223a90eebae345c97f64c514d2c95fea4e8b2f0084dfb18bbd0ac"
+    },
+    {
+      "bytes": 268435456,
+      "name": "experiments.tar.zst.part-0007",
+      "sha256": "47e36b796b8d6130720c9e0d753c5184c6822cd7f24a46658e7ec56cd919bcca"
+    },
+    {
+      "bytes": 268435456,
+      "name": "experiments.tar.zst.part-0008",
+      "sha256": "131619e0f2453639e2e654efec23c97eafa4c1d2289e9d336d3a39ca121248c0"
+    },
+    {
+      "bytes": 268435456,
+      "name": "experiments.tar.zst.part-0009",
+      "sha256": "e8a74f75a47fa13b3322f99981d79433a9aca45eeb30cf630e85e91f8d7f993c"
+    },
+    {
+      "bytes": 268435456,
+      "name": "experiments.tar.zst.part-0010",
+      "sha256": "87beb1fbdd8c4f25d79d572c7c49bfe1d12dcd39d3c771eaf4180b3f14a76d36"
+    },
+    {
+      "bytes": 268435456,
+      "name": "experiments.tar.zst.part-0011",
+      "sha256": "bf5c332d537c1f3ed6d998dc3d8b7a75517eca573cae5cb093a6e43279fd60d4"
+    },
+    {
+      "bytes": 268435456,
+      "name": "experiments.tar.zst.part-0012",
+      "sha256": "bf9cc630f1ba6e66d029c87cd1a245b93d7250ba307b78d9632635f9b38747f2"
+    },
+    {
+      "bytes": 268435456,
+      "name": "experiments.tar.zst.part-0013",
+      "sha256": "7bc131be34246b1f3c2a5f18301dab21b4d47868061f6aa5c589bdd367073aad"
+    },
+    {
+      "bytes": 268435456,
+      "name": "experiments.tar.zst.part-0014",
+      "sha256": "23a9a238e38ea7fd61f588a18bd8ea3a52e3fc4e19c76319ccd88c0a8e718d31"
+    },
+    {
+      "bytes": 268435456,
+      "name": "experiments.tar.zst.part-0015",
+      "sha256": "bdd8a60bdbfe9b840e32b5d8503ce5e0f4c0f80125158344896efa545ea363d6"
+    },
+    {
+      "bytes": 268435456,
+      "name": "experiments.tar.zst.part-0016",
+      "sha256": "c620f4b725c6c1387fa0fedc2970dd7b8953b8d45a0dd77fe354376e42dfcfb9"
+    },
+    {
+      "bytes": 268435456,
+      "name": "experiments.tar.zst.part-0017",
+      "sha256": "129ac2fcb0ce57984af8cd0a341b0a7533b9d7dc4b3cf7d4d4c94b464fecae49"
+    },
+    {
+      "bytes": 162007220,
+      "name": "experiments.tar.zst.part-0018",
+      "sha256": "cafe38c6d58e140dee25423c2a1d484b06b05c61491a67bffa4db8067c0e99a4"
+    }
+  ],
+  "publication_status": "prepared; verify release before claiming it is uploaded",
+  "release_url": "https://github.com/g4nesh/td-model/releases/tag/agent-2026-12-28",
+  "repository": "g4nesh/td-model",
+  "schema_version": 1,
+  "tag": "agent-2026-12-28",
+  "uncompressed_bytes": 5550226882
+}

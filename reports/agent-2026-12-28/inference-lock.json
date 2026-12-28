@@ -1,0 +1,54 @@
+{
+  "created": "2026-12-28T01:57:36.734227+00:00",
+  "inputs": {
+    "caps": [
+      300,
+      450,
+      600
+    ],
+    "files": {
+      "freeze.json": "f2ce50b45a18d70e321d8b6491671bef2424390810d9680afcf9d97156a1cba2",
+      "history.json": "986a90e3601a77193d4acb14dcc79075a10342ffe94ae5a074d497df86b53261",
+      "profile0/profile.json": "bbb2ff8ba791d5a5718f7e117cb998f83466776eb3ad859f2691dba8a9030b1e",
+      "profile0/profile/final/fixture.json": "cf330bae6035b5747cfabbd5597f87f624fed551a22c4565321c896c618da52e",
+      "profile0/profile/prefix/fixture.json": "3df5cef03d1aac6a54922d409e1c6bb42e328e369f42cd29dca0a32ad1193c14",
+      "profile0/verify.json": "3c6f3b4b7815ac1b9623dbcd2e45d3a1dc1882940a5cb922cca0f16777cc0b71",
+      "profile1/profile.json": "54c612006de529e5ba9285e526e02d53471cc1cf2ae3222aa4f26861ed16eb73",
+      "profile1/profile/final/fixture.json": "099c44eda85d3cf837a078616d6ae2d09b3cab5af6834ff24ed94bdb55997140",
+      "profile1/profile/prefix/fixture.json": "93c8f409b57deffb1085887a9a9b3fe225521cd3cb2deeba15d7dc539c0cd866",
+      "profile1/verify.json": "b32a922e9a70e631a72ef65c8b1eeaf6d8dda874a4fe24af7f18aab3ce85b0e9",
+      "weights.json": "d25ac502e6ac4a04bfd03c11120daf9be53c2c31190993e40fb735bafd66ecce"
+    },
+    "model": "Qwen/Qwen3-32B",
+    "policies": [
+      "qwen",
+      "qwen_direct",
+      "high_recipe",
+      "extremes",
+      "all",
+      "halving",
+      "high_rp_local",
+      "early",
+      "gap_ratio",
+      "reversal_split",
+      "traj_progress",
+      "traj_blend",
+      "rp_local",
+      "rp_local_hedge",
+      "rp_paired",
+      "rp_vote",
+      "rp_local_curves",
+      "fusion75_gap_ratio",
+      "fusion75_traj_progress",
+      "rank50_rp_local",
+      "grid"
+    ],
+    "primary": "high_rp_local",
+    "reserve": 75,
+    "revision": "9216db5781bf21249d130ec9da846c4624c16137",
+    "sources": {
+      "scripts/agent_qwen.py": "06f09a7a59cdb43eb8d5a5bd3e8fc601ea500c5c691a78c24353e1d801d879e0",
+      "scripts/agent_search.py": "3e5d29e543b9a1b38a7b560900d858019b0093966164a8478948c059909732a9"
+    }
+  }
+}

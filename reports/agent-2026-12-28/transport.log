@@ -1,0 +1,31 @@
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+2026-12-28T01:57:36.735717+00:00 Inference locked d86ea24057e170c4fdf76b7648a1fa512a3efae426d64e6776a121e3c9c5d251
+2026-12-28T02:50:26.971911+00:00 start agent 1
+2026-12-28T02:50:46.965609+00:00 start agent 0
+2026-12-28T02:54:05.672010+00:00 complete agent 1
+2026-12-28T02:54:13.758397+00:00 complete agent 0
+Choices verified 87a6397ea5f68bbd13b1a496fbc12ecd20672c1bcf5012261189b840b0571ca9 742 unique calls 45 deployment runs
+2026-12-28T02:54:19.292027+00:002026-12-28T02:54:19.292101+00:00  startstart  deploydeploy  01
+
+2026-12-28T03:08:09.456033+00:00 complete deploy 1
+2026-12-28T03:11:00.457572+00:00 complete deploy 0
+2026-12-28T03:11:00.466569+00:00 Deployment complete {'choices': '87a6397ea5f68bbd13b1a496fbc12ecd20672c1bcf5012261189b840b0571ca9', 'deployments': 45, 'max_s': 43.13300838181749, 'over_reserve': {}}
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+Export directory [temporary export directory]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/td-agent-1228/scripts/agent_snapshot.py", line 330, in <module>
+    main()
+  File "/workspace/td-agent-1228/scripts/agent_snapshot.py", line 321, in main
+    result = pack(root, args.output_parent)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/td-agent-1228/scripts/agent_snapshot.py", line 184, in pack
+    check(rows == manifest["files"], "Staged contents changed")
+  File "/workspace/td-agent-1228/scripts/agent_snapshot.py", line 48, in check
+    raise ValueError(reason)
+ValueError: Staged contents changed
+Checking originals and scanning for secrets
+Staging 1844 files
+Packing compressed stream
+Failed during export (ValueError). Retry in a fresh directory.

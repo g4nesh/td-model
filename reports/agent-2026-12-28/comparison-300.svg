@@ -1,0 +1,492 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 966" width="1300" height="966">
+<title>Paired test loss versus Qwen3-32B screening across eight texts</title>
+<rect width="1300" height="966" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="30" y="39" fill="#152c42" font-size="28" font-weight="700" text-anchor="start">Which searches beat Qwen’s own 20% screen?</text>
+<text x="30" y="70" fill="#466074" font-size="17" font-weight="400" text-anchor="start">Fresh-seed test loss by book   /   Difference in thousandths of a nat per byte   /   Lower is better</text>
+<rect x="30" y="90" width="18" height="15" fill="#087266"><title></title></rect>
+<text x="55" y="103" fill="#466074" font-size="14" font-weight="400" text-anchor="start">Lower loss</text>
+<rect x="165" y="90" width="18" height="15" fill="#e8eef1"><title></title></rect>
+<text x="190" y="103" fill="#466074" font-size="14" font-weight="400" text-anchor="start">Tie</text>
+<rect x="253" y="90" width="18" height="15" fill="#b9462e"><title></title></rect>
+<text x="278" y="103" fill="#466074" font-size="14" font-weight="400" text-anchor="start">Higher loss</text>
+<text x="1267" y="103" fill="#466074" font-size="14" font-weight="400" text-anchor="end">Each search has up to 300 GPU seconds plus 75 for retraining and test</text>
+<text x="30" y="140" fill="#466074" font-size="15" font-weight="700" text-anchor="start">Strategy</text>
+<text x="314" y="140" fill="#466074" font-size="13" font-weight="700" text-anchor="middle">Grant</text>
+<text x="391" y="140" fill="#466074" font-size="13" font-weight="700" text-anchor="middle">Ulysses</text>
+<text x="468" y="140" fill="#466074" font-size="13" font-weight="700" text-anchor="middle">Germinal</text>
+<text x="545" y="140" fill="#466074" font-size="13" font-weight="700" text-anchor="middle">Honglou</text>
+<text x="622" y="140" fill="#466074" font-size="13" font-weight="700" text-anchor="middle">Sposi</text>
+<text x="699" y="140" fill="#466074" font-size="13" font-weight="700" text-anchor="middle">Kant</text>
+<text x="776" y="140" fill="#466074" font-size="13" font-weight="700" text-anchor="middle">Federalist</text>
+<text x="853" y="140" fill="#466074" font-size="13" font-weight="700" text-anchor="middle">Maias</text>
+<text x="939" y="140" fill="#466074" font-size="14" font-weight="700" text-anchor="end">Mean Δ</text>
+<text x="1034" y="140" fill="#466074" font-size="14" font-weight="700" text-anchor="end">Test loss</text>
+<text x="1134" y="140" fill="#466074" font-size="14" font-weight="700" text-anchor="end">Cost ($)</text>
+<text x="1265" y="140" fill="#466074" font-size="14" font-weight="700" text-anchor="end">LM tokens</text>
+<rect x="22" y="151" width="1256" height="33" fill="#e0eaf2"><title></title></rect>
+<text x="30" y="173" fill="#152c42" font-size="15" font-weight="700" text-anchor="start">Local match + highest rate *</text>
+<rect x="276" y="152" width="75" height="31" fill="#e8eef1"><title>Local match + highest rate on Grant • test 1.554247 • peak LR 0.0057</title></rect>
+<text x="314" y="173" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="353" y="152" width="75" height="31" fill="#8ec3bb"><title>Local match + highest rate on Ulysses • test 1.980014 • peak LR 0.00088</title></rect>
+<text x="391" y="173" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">-3.8</text>
+<rect x="430" y="152" width="75" height="31" fill="#e8eef1"><title>Local match + highest rate on Germinal • test 1.380446 • peak LR 0.0064</title></rect>
+<text x="468" y="173" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="507" y="152" width="75" height="31" fill="#087266"><title>Local match + highest rate on Honglou • test 2.112309 • peak LR 0.00032</title></rect>
+<text x="545" y="173" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">-614</text>
+<rect x="584" y="152" width="75" height="31" fill="#e8eef1"><title>Local match + highest rate on Sposi • test 1.491801 • peak LR 0.0057</title></rect>
+<text x="622" y="173" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="661" y="152" width="75" height="31" fill="#218176"><title>Local match + highest rate on Kant • test 1.437302 • peak LR 0.0013</title></rect>
+<text x="699" y="173" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">-8.8</text>
+<rect x="738" y="152" width="75" height="31" fill="#e8eef1"><title>Local match + highest rate on Federalist • test 1.271349 • peak LR 0.005</title></rect>
+<text x="776" y="173" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="815" y="152" width="75" height="31" fill="#087266"><title>Local match + highest rate on Maias • test 2.005018 • peak LR 0.001</title></rect>
+<text x="853" y="173" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">-146</text>
+<text x="939" y="173" fill="#152c42" font-size="15" font-weight="700" text-anchor="end">-96.64</text>
+<text x="1034" y="173" fill="#152c42" font-size="15" font-weight="700" text-anchor="end">1.65406</text>
+<text x="1134" y="173" fill="#152c42" font-size="15" font-weight="700" text-anchor="end">0.1946</text>
+<text x="1265" y="173" fill="#152c42" font-size="15" font-weight="700" text-anchor="end">1,770</text>
+<rect x="22" y="185" width="1256" height="33" fill="#ffffff"><title></title></rect>
+<text x="30" y="207" fill="#152c42" font-size="15" font-weight="400" text-anchor="start">Lowest + highest rate</text>
+<rect x="276" y="186" width="75" height="31" fill="#72b2aa"><title>Lowest + highest rate on Grant • test 1.549193 • peak LR 0.005</title></rect>
+<text x="314" y="207" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">-5.1</text>
+<rect x="353" y="186" width="75" height="31" fill="#8ec3bb"><title>Lowest + highest rate on Ulysses • test 1.980014 • peak LR 0.00088</title></rect>
+<text x="391" y="207" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">-3.8</text>
+<rect x="430" y="186" width="75" height="31" fill="#e8eef1"><title>Lowest + highest rate on Germinal • test 1.380446 • peak LR 0.0064</title></rect>
+<text x="468" y="207" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="507" y="186" width="75" height="31" fill="#087266"><title>Lowest + highest rate on Honglou • test 2.119552 • peak LR 0.00024</title></rect>
+<text x="545" y="207" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">-607</text>
+<rect x="584" y="186" width="75" height="31" fill="#e8eef1"><title>Lowest + highest rate on Sposi • test 1.491801 • peak LR 0.0057</title></rect>
+<text x="622" y="207" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="661" y="186" width="75" height="31" fill="#218176"><title>Lowest + highest rate on Kant • test 1.437302 • peak LR 0.0013</title></rect>
+<text x="699" y="207" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">-8.8</text>
+<rect x="738" y="186" width="75" height="31" fill="#f4d5ca"><title>Lowest + highest rate on Federalist • test 1.272495 • peak LR 0.0057</title></rect>
+<text x="776" y="207" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">+1.1</text>
+<rect x="815" y="186" width="75" height="31" fill="#087266"><title>Lowest + highest rate on Maias • test 2.005018 • peak LR 0.001</title></rect>
+<text x="853" y="207" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">-146</text>
+<text x="939" y="207" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">-96.22</text>
+<text x="1034" y="207" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">1.65448</text>
+<text x="1134" y="207" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">0.1655</text>
+<text x="1265" y="207" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">1,646</text>
+<rect x="22" y="219" width="1256" height="33" fill="#f5f8fa"><title></title></rect>
+<text x="30" y="241" fill="#152c42" font-size="15" font-weight="400" text-anchor="start">Local match</text>
+<rect x="276" y="220" width="75" height="31" fill="#e8eef1"><title>Local match on Grant • test 1.554247 • peak LR 0.0057</title></rect>
+<text x="314" y="241" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="353" y="220" width="75" height="31" fill="#8ec3bb"><title>Local match on Ulysses • test 1.980014 • peak LR 0.00088</title></rect>
+<text x="391" y="241" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">-3.8</text>
+<rect x="430" y="220" width="75" height="31" fill="#e8eef1"><title>Local match on Germinal • test 1.380446 • peak LR 0.0064</title></rect>
+<text x="468" y="241" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="507" y="220" width="75" height="31" fill="#087266"><title>Local match on Honglou • test 2.112309 • peak LR 0.00032</title></rect>
+<text x="545" y="241" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">-614</text>
+<rect x="584" y="220" width="75" height="31" fill="#e8eef1"><title>Local match on Sposi • test 1.491801 • peak LR 0.0057</title></rect>
+<text x="622" y="241" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="661" y="220" width="75" height="31" fill="#e8eef1"><title>Local match on Kant • test 1.446112 • peak LR 0.0016</title></rect>
+<text x="699" y="241" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="738" y="220" width="75" height="31" fill="#e8eef1"><title>Local match on Federalist • test 1.271349 • peak LR 0.005</title></rect>
+<text x="776" y="241" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="815" y="220" width="75" height="31" fill="#087266"><title>Local match on Maias • test 2.005018 • peak LR 0.001</title></rect>
+<text x="853" y="241" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">-146</text>
+<text x="939" y="241" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">-95.54</text>
+<text x="1034" y="241" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">1.65516</text>
+<text x="1134" y="241" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">0.1944</text>
+<text x="1265" y="241" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">1,770</text>
+<rect x="22" y="253" width="1256" height="33" fill="#ffffff"><title></title></rect>
+<text x="30" y="275" fill="#152c42" font-size="15" font-weight="400" text-anchor="start">Local match · hedge</text>
+<rect x="276" y="254" width="75" height="31" fill="#e8eef1"><title>Local match · hedge on Grant • test 1.554247 • peak LR 0.0057</title></rect>
+<text x="314" y="275" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="353" y="254" width="75" height="31" fill="#8ec3bb"><title>Local match · hedge on Ulysses • test 1.980014 • peak LR 0.00088</title></rect>
+<text x="391" y="275" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">-3.8</text>
+<rect x="430" y="254" width="75" height="31" fill="#e8eef1"><title>Local match · hedge on Germinal • test 1.380446 • peak LR 0.0064</title></rect>
+<text x="468" y="275" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="507" y="254" width="75" height="31" fill="#087266"><title>Local match · hedge on Honglou • test 2.119552 • peak LR 0.00024</title></rect>
+<text x="545" y="275" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">-607</text>
+<rect x="584" y="254" width="75" height="31" fill="#e8eef1"><title>Local match · hedge on Sposi • test 1.491801 • peak LR 0.0057</title></rect>
+<text x="622" y="275" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="661" y="254" width="75" height="31" fill="#e8eef1"><title>Local match · hedge on Kant • test 1.446112 • peak LR 0.0016</title></rect>
+<text x="699" y="275" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="738" y="254" width="75" height="31" fill="#e8eef1"><title>Local match · hedge on Federalist • test 1.271349 • peak LR 0.005</title></rect>
+<text x="776" y="275" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="815" y="254" width="75" height="31" fill="#087266"><title>Local match · hedge on Maias • test 2.005018 • peak LR 0.001</title></rect>
+<text x="853" y="275" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">-146</text>
+<text x="939" y="275" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">-94.63</text>
+<text x="1034" y="275" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">1.65607</text>
+<text x="1134" y="275" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">0.1943</text>
+<text x="1265" y="275" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">1,770</text>
+<rect x="22" y="287" width="1256" height="33" fill="#f5f8fa"><title></title></rect>
+<text x="30" y="309" fill="#152c42" font-size="15" font-weight="400" text-anchor="start">Plan only + highest rate</text>
+<rect x="276" y="288" width="75" height="31" fill="#e8eef1"><title>Plan only + highest rate on Grant • test 1.554247 • peak LR 0.0057</title></rect>
+<text x="314" y="309" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="353" y="288" width="75" height="31" fill="#8ec3bb"><title>Plan only + highest rate on Ulysses • test 1.980014 • peak LR 0.00088</title></rect>
+<text x="391" y="309" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">-3.8</text>
+<rect x="430" y="288" width="75" height="31" fill="#e8eef1"><title>Plan only + highest rate on Germinal • test 1.380446 • peak LR 0.0064</title></rect>
+<text x="468" y="309" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="507" y="288" width="75" height="31" fill="#087266"><title>Plan only + highest rate on Honglou • test 2.119552 • peak LR 0.00024</title></rect>
+<text x="545" y="309" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">-607</text>
+<rect x="584" y="288" width="75" height="31" fill="#bf553e"><title>Plan only + highest rate on Sposi • test 1.500870 • peak LR 0.0045</title></rect>
+<text x="622" y="309" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">+9.1</text>
+<rect x="661" y="288" width="75" height="31" fill="#218176"><title>Plan only + highest rate on Kant • test 1.437302 • peak LR 0.0013</title></rect>
+<text x="699" y="309" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">-8.8</text>
+<rect x="738" y="288" width="75" height="31" fill="#f4d5ca"><title>Plan only + highest rate on Federalist • test 1.272495 • peak LR 0.0057</title></rect>
+<text x="776" y="309" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">+1.1</text>
+<rect x="815" y="288" width="75" height="31" fill="#087266"><title>Plan only + highest rate on Maias • test 2.005018 • peak LR 0.001</title></rect>
+<text x="853" y="309" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">-146</text>
+<text x="939" y="309" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">-94.46</text>
+<text x="1034" y="309" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">1.65624</text>
+<text x="1134" y="309" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">0.1658</text>
+<text x="1265" y="309" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">1,647</text>
+<rect x="22" y="321" width="1256" height="33" fill="#ffffff"><title></title></rect>
+<text x="30" y="343" fill="#152c42" font-size="15" font-weight="400" text-anchor="start">Paired regression</text>
+<rect x="276" y="322" width="75" height="31" fill="#72b2aa"><title>Paired regression on Grant • test 1.549193 • peak LR 0.005</title></rect>
+<text x="314" y="343" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">-5.1</text>
+<rect x="353" y="322" width="75" height="31" fill="#8ec3bb"><title>Paired regression on Ulysses • test 1.980014 • peak LR 0.00088</title></rect>
+<text x="391" y="343" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">-3.8</text>
+<rect x="430" y="322" width="75" height="31" fill="#b9462e"><title>Paired regression on Germinal • test 1.398495 • peak LR 0.0035</title></rect>
+<text x="468" y="343" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">+18.0</text>
+<rect x="507" y="322" width="75" height="31" fill="#087266"><title>Paired regression on Honglou • test 2.112309 • peak LR 0.00032</title></rect>
+<text x="545" y="343" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">-614</text>
+<rect x="584" y="322" width="75" height="31" fill="#e8eef1"><title>Paired regression on Sposi • test 1.491801 • peak LR 0.0057</title></rect>
+<text x="622" y="343" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="661" y="322" width="75" height="31" fill="#218176"><title>Paired regression on Kant • test 1.437302 • peak LR 0.0013</title></rect>
+<text x="699" y="343" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">-8.8</text>
+<rect x="738" y="322" width="75" height="31" fill="#ca705c"><title>Paired regression on Federalist • test 1.278751 • peak LR 0.004</title></rect>
+<text x="776" y="343" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">+7.4</text>
+<rect x="815" y="322" width="75" height="31" fill="#087266"><title>Paired regression on Maias • test 2.005018 • peak LR 0.001</title></rect>
+<text x="853" y="343" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">-146</text>
+<text x="939" y="343" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">-94.09</text>
+<text x="1034" y="343" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">1.65661</text>
+<text x="1134" y="343" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">0.1941</text>
+<text x="1265" y="343" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">1,770</text>
+<rect x="22" y="355" width="1256" height="33" fill="#f5f8fa"><title></title></rect>
+<text x="30" y="377" fill="#152c42" font-size="15" font-weight="400" text-anchor="start">Rank vote</text>
+<rect x="276" y="356" width="75" height="31" fill="#72b2aa"><title>Rank vote on Grant • test 1.549193 • peak LR 0.005</title></rect>
+<text x="314" y="377" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">-5.1</text>
+<rect x="353" y="356" width="75" height="31" fill="#8ec3bb"><title>Rank vote on Ulysses • test 1.980014 • peak LR 0.00088</title></rect>
+<text x="391" y="377" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">-3.8</text>
+<rect x="430" y="356" width="75" height="31" fill="#b9462e"><title>Rank vote on Germinal • test 1.398495 • peak LR 0.0035</title></rect>
+<text x="468" y="377" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">+18.0</text>
+<rect x="507" y="356" width="75" height="31" fill="#087266"><title>Rank vote on Honglou • test 2.119552 • peak LR 0.00024</title></rect>
+<text x="545" y="377" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">-607</text>
+<rect x="584" y="356" width="75" height="31" fill="#e8eef1"><title>Rank vote on Sposi • test 1.491801 • peak LR 0.0057</title></rect>
+<text x="622" y="377" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="661" y="356" width="75" height="31" fill="#218176"><title>Rank vote on Kant • test 1.437302 • peak LR 0.0013</title></rect>
+<text x="699" y="377" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">-8.8</text>
+<rect x="738" y="356" width="75" height="31" fill="#ca705c"><title>Rank vote on Federalist • test 1.278751 • peak LR 0.004</title></rect>
+<text x="776" y="377" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">+7.4</text>
+<rect x="815" y="356" width="75" height="31" fill="#087266"><title>Rank vote on Maias • test 2.005018 • peak LR 0.001</title></rect>
+<text x="853" y="377" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">-146</text>
+<text x="939" y="377" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">-93.19</text>
+<text x="1034" y="377" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">1.65752</text>
+<text x="1134" y="377" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">0.1946</text>
+<text x="1265" y="377" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">1,770</text>
+<rect x="22" y="389" width="1256" height="33" fill="#ffffff"><title></title></rect>
+<text x="30" y="411" fill="#152c42" font-size="15" font-weight="400" text-anchor="start">Gap ratio + Qwen · 75/25</text>
+<rect x="276" y="390" width="75" height="31" fill="#e8eef1"><title>Gap ratio + Qwen · 75/25 on Grant • test 1.554247 • peak LR 0.0057</title></rect>
+<text x="314" y="411" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="353" y="390" width="75" height="31" fill="#8ec3bb"><title>Gap ratio + Qwen · 75/25 on Ulysses • test 1.980014 • peak LR 0.00088</title></rect>
+<text x="391" y="411" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">-3.8</text>
+<rect x="430" y="390" width="75" height="31" fill="#e8eef1"><title>Gap ratio + Qwen · 75/25 on Germinal • test 1.380446 • peak LR 0.0064</title></rect>
+<text x="468" y="411" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="507" y="390" width="75" height="31" fill="#087266"><title>Gap ratio + Qwen · 75/25 on Honglou • test 2.119552 • peak LR 0.00024</title></rect>
+<text x="545" y="411" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">-607</text>
+<rect x="584" y="390" width="75" height="31" fill="#e8eef1"><title>Gap ratio + Qwen · 75/25 on Sposi • test 1.491801 • peak LR 0.0057</title></rect>
+<text x="622" y="411" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="661" y="390" width="75" height="31" fill="#e8eef1"><title>Gap ratio + Qwen · 75/25 on Kant • test 1.446112 • peak LR 0.0016</title></rect>
+<text x="699" y="411" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="738" y="390" width="75" height="31" fill="#f4d5ca"><title>Gap ratio + Qwen · 75/25 on Federalist • test 1.272495 • peak LR 0.0057</title></rect>
+<text x="776" y="411" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">+1.1</text>
+<rect x="815" y="390" width="75" height="31" fill="#087266"><title>Gap ratio + Qwen · 75/25 on Maias • test 2.040947 • peak LR 0.00062</title></rect>
+<text x="853" y="411" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">-110</text>
+<text x="939" y="411" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">-90.00</text>
+<text x="1034" y="411" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">1.66070</text>
+<text x="1134" y="411" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">0.1965</text>
+<text x="1265" y="411" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">9,372</text>
+<rect x="22" y="423" width="1256" height="33" fill="#f5f8fa"><title></title></rect>
+<text x="30" y="445" fill="#152c42" font-size="15" font-weight="400" text-anchor="start">Fixed grid · no agent</text>
+<rect x="276" y="424" width="75" height="31" fill="#e8eef1"><title>Fixed grid · no agent on Grant • test 1.554247 • peak LR 0.0057</title></rect>
+<text x="314" y="445" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="353" y="424" width="75" height="31" fill="#ecc2b5"><title>Fixed grid · no agent on Ulysses • test 1.986122 • peak LR 0.00115</title></rect>
+<text x="391" y="445" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">+2.3</text>
+<rect x="430" y="424" width="75" height="31" fill="#b9462e"><title>Fixed grid · no agent on Germinal • test 1.390444 • peak LR 0.0057</title></rect>
+<text x="468" y="445" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">+10.0</text>
+<rect x="507" y="424" width="75" height="31" fill="#087266"><title>Fixed grid · no agent on Honglou • test 2.119552 • peak LR 0.00024</title></rect>
+<text x="545" y="445" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">-607</text>
+<rect x="584" y="424" width="75" height="31" fill="#e8eef1"><title>Fixed grid · no agent on Sposi • test 1.491801 • peak LR 0.0057</title></rect>
+<text x="622" y="445" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="661" y="424" width="75" height="31" fill="#087266"><title>Fixed grid · no agent on Kant • test 1.433057 • peak LR 0.00115</title></rect>
+<text x="699" y="445" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">-13.1</text>
+<rect x="738" y="424" width="75" height="31" fill="#f4d5ca"><title>Fixed grid · no agent on Federalist • test 1.272495 • peak LR 0.0057</title></rect>
+<text x="776" y="445" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">+1.1</text>
+<rect x="815" y="424" width="75" height="31" fill="#087266"><title>Fixed grid · no agent on Maias • test 2.048546 • peak LR 0.00115</title></rect>
+<text x="853" y="445" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">-103</text>
+<text x="939" y="445" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">-88.67</text>
+<text x="1034" y="445" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">1.66203</text>
+<text x="1134" y="445" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">0.1292</text>
+<text x="1265" y="445" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">0</text>
+<rect x="22" y="457" width="1256" height="33" fill="#ffffff"><title></title></rect>
+<text x="30" y="479" fill="#152c42" font-size="15" font-weight="400" text-anchor="start">Training progress</text>
+<rect x="276" y="458" width="75" height="31" fill="#b9462e"><title>Training progress on Grant • test 1.589379 • peak LR 0.0018</title></rect>
+<text x="314" y="479" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">+35.1</text>
+<rect x="353" y="458" width="75" height="31" fill="#8ec3bb"><title>Training progress on Ulysses • test 1.980014 • peak LR 0.00088</title></rect>
+<text x="391" y="479" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">-3.8</text>
+<rect x="430" y="458" width="75" height="31" fill="#b9462e"><title>Training progress on Germinal • test 1.414347 • peak LR 0.0028</title></rect>
+<text x="468" y="479" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">+33.9</text>
+<rect x="507" y="458" width="75" height="31" fill="#087266"><title>Training progress on Honglou • test 2.112309 • peak LR 0.00032</title></rect>
+<text x="545" y="479" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">-614</text>
+<rect x="584" y="458" width="75" height="31" fill="#e8eef1"><title>Training progress on Sposi • test 1.491801 • peak LR 0.0057</title></rect>
+<text x="622" y="479" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="661" y="458" width="75" height="31" fill="#218176"><title>Training progress on Kant • test 1.437302 • peak LR 0.0013</title></rect>
+<text x="699" y="479" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">-8.8</text>
+<rect x="738" y="458" width="75" height="31" fill="#f4d5ca"><title>Training progress on Federalist • test 1.272495 • peak LR 0.0057</title></rect>
+<text x="776" y="479" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">+1.1</text>
+<rect x="815" y="458" width="75" height="31" fill="#087266"><title>Training progress on Maias • test 2.005018 • peak LR 0.001</title></rect>
+<text x="853" y="479" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">-146</text>
+<text x="939" y="479" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">-87.87</text>
+<text x="1034" y="479" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">1.66283</text>
+<text x="1134" y="479" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">0.1938</text>
+<text x="1265" y="479" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">1,771</text>
+<rect x="22" y="491" width="1256" height="33" fill="#f5f8fa"><title></title></rect>
+<text x="30" y="513" fill="#152c42" font-size="15" font-weight="400" text-anchor="start">Gap ratio</text>
+<rect x="276" y="492" width="75" height="31" fill="#e8eef1"><title>Gap ratio on Grant • test 1.554247 • peak LR 0.0057</title></rect>
+<text x="314" y="513" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="353" y="492" width="75" height="31" fill="#8ec3bb"><title>Gap ratio on Ulysses • test 1.980014 • peak LR 0.00088</title></rect>
+<text x="391" y="513" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">-3.8</text>
+<rect x="430" y="492" width="75" height="31" fill="#e8eef1"><title>Gap ratio on Germinal • test 1.380446 • peak LR 0.0064</title></rect>
+<text x="468" y="513" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="507" y="492" width="75" height="31" fill="#087266"><title>Gap ratio on Honglou • test 2.119552 • peak LR 0.00024</title></rect>
+<text x="545" y="513" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">-607</text>
+<rect x="584" y="492" width="75" height="31" fill="#e8eef1"><title>Gap ratio on Sposi • test 1.491801 • peak LR 0.0057</title></rect>
+<text x="622" y="513" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="661" y="492" width="75" height="31" fill="#b9462e"><title>Gap ratio on Kant • test 1.464362 • peak LR 0.002</title></rect>
+<text x="699" y="513" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">+18.2</text>
+<rect x="738" y="492" width="75" height="31" fill="#e8eef1"><title>Gap ratio on Federalist • test 1.271349 • peak LR 0.005</title></rect>
+<text x="776" y="513" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="815" y="492" width="75" height="31" fill="#087266"><title>Gap ratio on Maias • test 2.040947 • peak LR 0.00062</title></rect>
+<text x="853" y="513" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">-110</text>
+<text x="939" y="513" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">-87.86</text>
+<text x="1034" y="513" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">1.66284</text>
+<text x="1134" y="513" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">0.1942</text>
+<text x="1265" y="513" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">1,770</text>
+<rect x="22" y="525" width="1256" height="33" fill="#ffffff"><title></title></rect>
+<text x="30" y="547" fill="#152c42" font-size="15" font-weight="400" text-anchor="start">Split reversal</text>
+<rect x="276" y="526" width="75" height="31" fill="#e8eef1"><title>Split reversal on Grant • test 1.554247 • peak LR 0.0057</title></rect>
+<text x="314" y="547" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="353" y="526" width="75" height="31" fill="#8ec3bb"><title>Split reversal on Ulysses • test 1.980014 • peak LR 0.00088</title></rect>
+<text x="391" y="547" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">-3.8</text>
+<rect x="430" y="526" width="75" height="31" fill="#e8eef1"><title>Split reversal on Germinal • test 1.380446 • peak LR 0.0064</title></rect>
+<text x="468" y="547" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="507" y="526" width="75" height="31" fill="#087266"><title>Split reversal on Honglou • test 2.112309 • peak LR 0.00032</title></rect>
+<text x="545" y="547" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">-614</text>
+<rect x="584" y="526" width="75" height="31" fill="#e8eef1"><title>Split reversal on Sposi • test 1.491801 • peak LR 0.0057</title></rect>
+<text x="622" y="547" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="661" y="526" width="75" height="31" fill="#218176"><title>Split reversal on Kant • test 1.437302 • peak LR 0.0013</title></rect>
+<text x="699" y="547" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">-8.8</text>
+<rect x="738" y="526" width="75" height="31" fill="#f4d5ca"><title>Split reversal on Federalist • test 1.272495 • peak LR 0.0057</title></rect>
+<text x="776" y="547" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">+1.1</text>
+<rect x="815" y="526" width="75" height="31" fill="#087266"><title>Split reversal on Maias • test 2.084103 • peak LR 0.0013</title></rect>
+<text x="853" y="547" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">-67.0</text>
+<text x="939" y="547" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">-86.61</text>
+<text x="1034" y="547" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">1.66409</text>
+<text x="1134" y="547" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">0.1947</text>
+<text x="1265" y="547" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">1,771</text>
+<rect x="22" y="559" width="1256" height="33" fill="#f5f8fa"><title></title></rect>
+<text x="30" y="581" fill="#152c42" font-size="15" font-weight="400" text-anchor="start">Progress + Qwen · 75/25</text>
+<rect x="276" y="560" width="75" height="31" fill="#b9462e"><title>Progress + Qwen · 75/25 on Grant • test 1.568655 • peak LR 0.0025</title></rect>
+<text x="314" y="581" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">+14.4</text>
+<rect x="353" y="560" width="75" height="31" fill="#8ec3bb"><title>Progress + Qwen · 75/25 on Ulysses • test 1.980014 • peak LR 0.00088</title></rect>
+<text x="391" y="581" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">-3.8</text>
+<rect x="430" y="560" width="75" height="31" fill="#b9462e"><title>Progress + Qwen · 75/25 on Germinal • test 1.414347 • peak LR 0.0028</title></rect>
+<text x="468" y="581" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">+33.9</text>
+<rect x="507" y="560" width="75" height="31" fill="#087266"><title>Progress + Qwen · 75/25 on Honglou • test 2.112309 • peak LR 0.00032</title></rect>
+<text x="545" y="581" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">-614</text>
+<rect x="584" y="560" width="75" height="31" fill="#e8eef1"><title>Progress + Qwen · 75/25 on Sposi • test 1.491801 • peak LR 0.0057</title></rect>
+<text x="622" y="581" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="661" y="560" width="75" height="31" fill="#218176"><title>Progress + Qwen · 75/25 on Kant • test 1.437302 • peak LR 0.0013</title></rect>
+<text x="699" y="581" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">-8.8</text>
+<rect x="738" y="560" width="75" height="31" fill="#e8eef1"><title>Progress + Qwen · 75/25 on Federalist • test 1.271349 • peak LR 0.005</title></rect>
+<text x="776" y="581" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="815" y="560" width="75" height="31" fill="#087266"><title>Progress + Qwen · 75/25 on Maias • test 2.040947 • peak LR 0.00062</title></rect>
+<text x="853" y="581" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">-110</text>
+<text x="939" y="581" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">-86.11</text>
+<text x="1034" y="581" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">1.66459</text>
+<text x="1134" y="581" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">0.1958</text>
+<text x="1265" y="581" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">9,378</text>
+<rect x="22" y="593" width="1256" height="33" fill="#ffffff"><title></title></rect>
+<text x="30" y="615" fill="#152c42" font-size="15" font-weight="400" text-anchor="start">Local curves</text>
+<rect x="276" y="594" width="75" height="31" fill="#e8eef1"><title>Local curves on Grant • test 1.554247 • peak LR 0.0057</title></rect>
+<text x="314" y="615" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="353" y="594" width="75" height="31" fill="#8ec3bb"><title>Local curves on Ulysses • test 1.980014 • peak LR 0.00088</title></rect>
+<text x="391" y="615" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">-3.8</text>
+<rect x="430" y="594" width="75" height="31" fill="#e8eef1"><title>Local curves on Germinal • test 1.380446 • peak LR 0.0064</title></rect>
+<text x="468" y="615" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="507" y="594" width="75" height="31" fill="#087266"><title>Local curves on Honglou • test 2.112309 • peak LR 0.00032</title></rect>
+<text x="545" y="615" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">-614</text>
+<rect x="584" y="594" width="75" height="31" fill="#e8eef1"><title>Local curves on Sposi • test 1.491801 • peak LR 0.0057</title></rect>
+<text x="622" y="615" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="661" y="594" width="75" height="31" fill="#e8eef1"><title>Local curves on Kant • test 1.446112 • peak LR 0.0016</title></rect>
+<text x="699" y="615" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="738" y="594" width="75" height="31" fill="#e8eef1"><title>Local curves on Federalist • test 1.271349 • peak LR 0.005</title></rect>
+<text x="776" y="615" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="815" y="594" width="75" height="31" fill="#087266"><title>Local curves on Maias • test 2.084103 • peak LR 0.0013</title></rect>
+<text x="853" y="615" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">-67.0</text>
+<text x="939" y="615" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">-85.65</text>
+<text x="1034" y="615" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">1.66505</text>
+<text x="1134" y="615" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">0.1945</text>
+<text x="1265" y="615" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">1,771</text>
+<rect x="22" y="627" width="1256" height="33" fill="#f5f8fa"><title></title></rect>
+<text x="30" y="649" fill="#152c42" font-size="15" font-weight="400" text-anchor="start">Curve blend</text>
+<rect x="276" y="628" width="75" height="31" fill="#e8eef1"><title>Curve blend on Grant • test 1.554247 • peak LR 0.0057</title></rect>
+<text x="314" y="649" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="353" y="628" width="75" height="31" fill="#8ec3bb"><title>Curve blend on Ulysses • test 1.980014 • peak LR 0.00088</title></rect>
+<text x="391" y="649" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">-3.8</text>
+<rect x="430" y="628" width="75" height="31" fill="#e8eef1"><title>Curve blend on Germinal • test 1.380446 • peak LR 0.0064</title></rect>
+<text x="468" y="649" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="507" y="628" width="75" height="31" fill="#087266"><title>Curve blend on Honglou • test 2.119552 • peak LR 0.00024</title></rect>
+<text x="545" y="649" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">-607</text>
+<rect x="584" y="628" width="75" height="31" fill="#e8eef1"><title>Curve blend on Sposi • test 1.491801 • peak LR 0.0057</title></rect>
+<text x="622" y="649" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="661" y="628" width="75" height="31" fill="#e8eef1"><title>Curve blend on Kant • test 1.446112 • peak LR 0.0016</title></rect>
+<text x="699" y="649" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="738" y="628" width="75" height="31" fill="#e8eef1"><title>Curve blend on Federalist • test 1.271349 • peak LR 0.005</title></rect>
+<text x="776" y="649" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="815" y="628" width="75" height="31" fill="#087266"><title>Curve blend on Maias • test 2.084103 • peak LR 0.0013</title></rect>
+<text x="853" y="649" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">-67.0</text>
+<text x="939" y="649" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">-84.75</text>
+<text x="1034" y="649" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">1.66595</text>
+<text x="1134" y="649" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">0.1950</text>
+<text x="1265" y="649" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">1,770</text>
+<rect x="22" y="661" width="1256" height="33" fill="#ffffff"><title></title></rect>
+<text x="30" y="683" fill="#152c42" font-size="15" font-weight="400" text-anchor="start">Local rank + Qwen · 50/50</text>
+<rect x="276" y="662" width="75" height="31" fill="#e8eef1"><title>Local rank + Qwen · 50/50 on Grant • test 1.554247 • peak LR 0.0057</title></rect>
+<text x="314" y="683" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="353" y="662" width="75" height="31" fill="#e8eef1"><title>Local rank + Qwen · 50/50 on Ulysses • test 1.983773 • peak LR 0.001</title></rect>
+<text x="391" y="683" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="430" y="662" width="75" height="31" fill="#e8eef1"><title>Local rank + Qwen · 50/50 on Germinal • test 1.380446 • peak LR 0.0064</title></rect>
+<text x="468" y="683" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="507" y="662" width="75" height="31" fill="#087266"><title>Local rank + Qwen · 50/50 on Honglou • test 2.164214 • peak LR 0.0004</title></rect>
+<text x="545" y="683" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">-563</text>
+<rect x="584" y="662" width="75" height="31" fill="#e8eef1"><title>Local rank + Qwen · 50/50 on Sposi • test 1.491801 • peak LR 0.0057</title></rect>
+<text x="622" y="683" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="661" y="662" width="75" height="31" fill="#e8eef1"><title>Local rank + Qwen · 50/50 on Kant • test 1.446112 • peak LR 0.0016</title></rect>
+<text x="699" y="683" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="738" y="662" width="75" height="31" fill="#e8eef1"><title>Local rank + Qwen · 50/50 on Federalist • test 1.271349 • peak LR 0.005</title></rect>
+<text x="776" y="683" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="815" y="662" width="75" height="31" fill="#087266"><title>Local rank + Qwen · 50/50 on Maias • test 2.084103 • peak LR 0.0013</title></rect>
+<text x="853" y="683" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">-67.0</text>
+<text x="939" y="683" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">-78.70</text>
+<text x="1034" y="683" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">1.67201</text>
+<text x="1134" y="683" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">0.1960</text>
+<text x="1265" y="683" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">9,368</text>
+<rect x="22" y="695" width="1256" height="33" fill="#f5f8fa"><title></title></rect>
+<text x="30" y="717" fill="#152c42" font-size="15" font-weight="400" text-anchor="start">Qwen · first two proposals</text>
+<rect x="276" y="696" width="75" height="31" fill="#e8b9ab"><title>Qwen · first two proposals on Grant • test 1.557173 • peak LR 0.00315</title></rect>
+<text x="314" y="717" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">+2.9</text>
+<rect x="353" y="696" width="75" height="31" fill="#e8eef1"><title>Qwen · first two proposals on Ulysses • test 1.983773 • peak LR 0.001</title></rect>
+<text x="391" y="717" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="430" y="696" width="75" height="31" fill="#e8eef1"><title>Qwen · first two proposals on Germinal • test 1.380446 • peak LR 0.0064</title></rect>
+<text x="468" y="717" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="507" y="696" width="75" height="31" fill="#087266"><title>Qwen · first two proposals on Honglou • test 2.329240 • peak LR 0.0005</title></rect>
+<text x="545" y="717" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">-398</text>
+<rect x="584" y="696" width="75" height="31" fill="#bf553e"><title>Qwen · first two proposals on Sposi • test 1.500870 • peak LR 0.0045</title></rect>
+<text x="622" y="717" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">+9.1</text>
+<rect x="661" y="696" width="75" height="31" fill="#218176"><title>Qwen · first two proposals on Kant • test 1.437302 • peak LR 0.0013</title></rect>
+<text x="699" y="717" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">-8.8</text>
+<rect x="738" y="696" width="75" height="31" fill="#f4d5ca"><title>Qwen · first two proposals on Federalist • test 1.272495 • peak LR 0.0057</title></rect>
+<text x="776" y="717" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">+1.1</text>
+<rect x="815" y="696" width="75" height="31" fill="#087266"><title>Qwen · first two proposals on Maias • test 2.084103 • peak LR 0.0013</title></rect>
+<text x="853" y="717" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">-67.0</text>
+<text x="939" y="717" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">-57.53</text>
+<text x="1034" y="717" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">1.69318</text>
+<text x="1134" y="717" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">0.1655</text>
+<text x="1265" y="717" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">1,646</text>
+<rect x="22" y="729" width="1256" height="33" fill="#ffffff"><title></title></rect>
+<text x="30" y="751" fill="#152c42" font-size="15" font-weight="400" text-anchor="start">Successive halving</text>
+<rect x="276" y="730" width="75" height="31" fill="#e8eef1"><title>Successive halving on Grant • test 1.554247 • peak LR 0.0057</title></rect>
+<text x="314" y="751" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="353" y="730" width="75" height="31" fill="#b9462e"><title>Successive halving on Ulysses • test 2.015503 • peak LR 0.00225</title></rect>
+<text x="391" y="751" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">+31.7</text>
+<rect x="430" y="730" width="75" height="31" fill="#b9462e"><title>Successive halving on Germinal • test 1.398279 • peak LR 0.004</title></rect>
+<text x="468" y="751" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">+17.8</text>
+<rect x="507" y="730" width="75" height="31" fill="#e8eef1"><title>Successive halving on Honglou • test 2.726764 • peak LR 0.00062</title></rect>
+<text x="545" y="751" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="584" y="730" width="75" height="31" fill="#bd5039"><title>Successive halving on Sposi • test 1.501169 • peak LR 0.0064</title></rect>
+<text x="622" y="751" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">+9.4</text>
+<rect x="661" y="730" width="75" height="31" fill="#e8eef1"><title>Successive halving on Kant • test 1.446112 • peak LR 0.0016</title></rect>
+<text x="699" y="751" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="738" y="730" width="75" height="31" fill="#e8eef1"><title>Successive halving on Federalist • test 1.271349 • peak LR 0.005</title></rect>
+<text x="776" y="751" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="815" y="730" width="75" height="31" fill="#087266"><title>Successive halving on Maias • test 2.084103 • peak LR 0.0013</title></rect>
+<text x="853" y="751" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">-67.0</text>
+<text x="939" y="751" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">-1.01</text>
+<text x="1034" y="751" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">1.74969</text>
+<text x="1134" y="751" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">0.1945</text>
+<text x="1265" y="751" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">1,769</text>
+<rect x="22" y="763" width="1256" height="33" fill="#f5f8fa"><title></title></rect>
+<text x="30" y="785" fill="#152c42" font-size="15" font-weight="400" text-anchor="start">Early validation</text>
+<rect x="276" y="764" width="75" height="31" fill="#e8eef1"><title>Early validation on Grant • test 1.554247 • peak LR 0.0057</title></rect>
+<text x="314" y="785" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="353" y="764" width="75" height="31" fill="#e8eef1"><title>Early validation on Ulysses • test 1.983773 • peak LR 0.001</title></rect>
+<text x="391" y="785" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="430" y="764" width="75" height="31" fill="#e8eef1"><title>Early validation on Germinal • test 1.380446 • peak LR 0.0064</title></rect>
+<text x="468" y="785" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="507" y="764" width="75" height="31" fill="#e8eef1"><title>Early validation on Honglou • test 2.726764 • peak LR 0.00062</title></rect>
+<text x="545" y="785" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="584" y="764" width="75" height="31" fill="#e8eef1"><title>Early validation on Sposi • test 1.491801 • peak LR 0.0057</title></rect>
+<text x="622" y="785" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="661" y="764" width="75" height="31" fill="#e8eef1"><title>Early validation on Kant • test 1.446112 • peak LR 0.0016</title></rect>
+<text x="699" y="785" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="738" y="764" width="75" height="31" fill="#e8eef1"><title>Early validation on Federalist • test 1.271349 • peak LR 0.005</title></rect>
+<text x="776" y="785" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="815" y="764" width="75" height="31" fill="#e8eef1"><title>Early validation on Maias • test 2.151122 • peak LR 0.0016</title></rect>
+<text x="853" y="785" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<text x="939" y="785" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">+0.00</text>
+<text x="1034" y="785" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">1.75070</text>
+<text x="1134" y="785" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">0.1948</text>
+<text x="1265" y="785" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">1,770</text>
+<rect x="22" y="797" width="1256" height="33" fill="#e0eaf2"><title></title></rect>
+<text x="30" y="819" fill="#152c42" font-size="15" font-weight="700" text-anchor="start">Qwen · rank at 20%</text>
+<rect x="276" y="798" width="75" height="31" fill="#e8eef1"><title>Qwen · rank at 20% on Grant • test 1.554247 • peak LR 0.0057</title></rect>
+<text x="314" y="819" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="353" y="798" width="75" height="31" fill="#e8eef1"><title>Qwen · rank at 20% on Ulysses • test 1.983773 • peak LR 0.001</title></rect>
+<text x="391" y="819" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="430" y="798" width="75" height="31" fill="#e8eef1"><title>Qwen · rank at 20% on Germinal • test 1.380446 • peak LR 0.0064</title></rect>
+<text x="468" y="819" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="507" y="798" width="75" height="31" fill="#e8eef1"><title>Qwen · rank at 20% on Honglou • test 2.726764 • peak LR 0.00062</title></rect>
+<text x="545" y="819" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="584" y="798" width="75" height="31" fill="#e8eef1"><title>Qwen · rank at 20% on Sposi • test 1.491801 • peak LR 0.0057</title></rect>
+<text x="622" y="819" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="661" y="798" width="75" height="31" fill="#e8eef1"><title>Qwen · rank at 20% on Kant • test 1.446112 • peak LR 0.0016</title></rect>
+<text x="699" y="819" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="738" y="798" width="75" height="31" fill="#e8eef1"><title>Qwen · rank at 20% on Federalist • test 1.271349 • peak LR 0.005</title></rect>
+<text x="776" y="819" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="815" y="798" width="75" height="31" fill="#e8eef1"><title>Qwen · rank at 20% on Maias • test 2.151122 • peak LR 0.0016</title></rect>
+<text x="853" y="819" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<text x="939" y="819" fill="#152c42" font-size="15" font-weight="700" text-anchor="end">+0.00</text>
+<text x="1034" y="819" fill="#152c42" font-size="15" font-weight="700" text-anchor="end">1.75070</text>
+<text x="1134" y="819" fill="#152c42" font-size="15" font-weight="700" text-anchor="end">0.1965</text>
+<text x="1265" y="819" fill="#152c42" font-size="15" font-weight="700" text-anchor="end">9,367</text>
+<rect x="22" y="831" width="1256" height="33" fill="#f5f8fa"><title></title></rect>
+<text x="30" y="853" fill="#152c42" font-size="15" font-weight="400" text-anchor="start">Qwen · finish all four</text>
+<rect x="276" y="832" width="75" height="31" fill="#e8b9ab"><title>Qwen · finish all four on Grant • test 1.557173 • peak LR 0.00315</title></rect>
+<text x="314" y="853" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">+2.9</text>
+<rect x="353" y="832" width="75" height="31" fill="#8ec3bb"><title>Qwen · finish all four on Ulysses • test 1.980014 • peak LR 0.00088</title></rect>
+<text x="391" y="853" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">-3.8</text>
+<rect x="430" y="832" width="75" height="31" fill="#e8eef1"><title>Qwen · finish all four on Germinal • test 1.380446 • peak LR 0.0064</title></rect>
+<text x="468" y="853" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="507" y="832" width="75" height="31" fill="#b9462e"><title>Qwen · finish all four on Honglou • test 4.676937 • peak LR 0.00225</title></rect>
+<text x="545" y="853" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">+1950</text>
+<rect x="584" y="832" width="75" height="31" fill="#e8eef1"><title>Qwen · finish all four on Sposi • test 1.491801 • peak LR 0.0057</title></rect>
+<text x="622" y="853" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="661" y="832" width="75" height="31" fill="#e8eef1"><title>Qwen · finish all four on Kant • test 1.446112 • peak LR 0.0016</title></rect>
+<text x="699" y="853" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="738" y="832" width="75" height="31" fill="#e8eef1"><title>Qwen · finish all four on Federalist • test 1.271349 • peak LR 0.005</title></rect>
+<text x="776" y="853" fill="#152c42" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<rect x="815" y="832" width="75" height="31" fill="#087266"><title>Qwen · finish all four on Maias • test 2.005018 • peak LR 0.001</title></rect>
+<text x="853" y="853" fill="#ffffff" font-size="14" font-weight="400" text-anchor="middle">-146</text>
+<text x="939" y="853" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">+225.40</text>
+<text x="1034" y="853" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">1.97611</text>
+<text x="1134" y="853" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">0.1296</text>
+<text x="1265" y="853" fill="#152c42" font-size="15" font-weight="400" text-anchor="end">561</text>
+<text x="30" y="899" fill="#466074" font-size="15" font-weight="400" text-anchor="start">* Preselected predictor. All strategies except the fixed grid use Qwen3-32B proposals. Ties use the same measured outcome.</text>
+<text x="30" y="924" fill="#466074" font-size="15" font-weight="400" text-anchor="start">Right columns show means per book. Cost includes one fresh deployment at the allocated A100 rate. LM tokens include input and output.</text>
+<text x="30" y="949" fill="#466074" font-size="15" font-weight="400" text-anchor="start">The 300 and 450 second views truncate the original searches at completed rounds. Each book contributes one paired comparison.</text>
+</g></svg>

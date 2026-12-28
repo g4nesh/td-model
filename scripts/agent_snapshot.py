@@ -117,7 +117,9 @@ def inventory(root, *, scan=True):
                     _scan(path)
                 rows.append(dict(path=rel, bytes=info.st_size, sha256=digest))
         check(len(rows) > start, f"Empty {folder}")
-    return sorted(rows, key=lambda r: r["path"])
+    # The archive orders Path objects by component. A raw string sort puts
+    # agent.json before agent/0 even though the directory sorts first.
+    return sorted(rows, key=lambda r: Path(r["path"]))
 
 
 def _raise(error):

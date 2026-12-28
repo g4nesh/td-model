@@ -39,6 +39,14 @@ def tree(tmp_path, monkeypatch):
     return pod, target
 
 
+def test_manifest_order_matches_sibling_file_and_folder(tree, tmp_path):
+    pod, target = tree
+    (pod / snap.ROOTS[0] / "profiles.json").write_text("{}")
+    receipt = snap.pack(pod, tmp_path)
+    restored = snap.receive(target, Path(receipt["bundle"]), receipt["sha256"])
+    assert restored["files_verified"] == 7
+
+
 def test_browser_roundtrip_no_second_archive(tree, tmp_path):
     pod, target = tree
     receipt = snap.pack(pod, tmp_path)

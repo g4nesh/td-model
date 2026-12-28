@@ -1,70 +1,127 @@
-% Working paper. Use the official preprint option for non-anonymous drafts.
+% Short project proposal. This file and neurips_2025.sty are sufficient to build it.
+% The earlier, longer study remains available as technical-report.tex.
 \documentclass{article}
 \usepackage[T1]{fontenc}
 \PassOptionsToPackage{numbers,sort&compress}{natbib}
 \usepackage[preprint]{neurips_2025}
-\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,tikz}
-\definecolor{ocean}{HTML}{005F75}
-\definecolor{copper}{HTML}{AC451E}
+\usepackage{amsmath,booktabs,tikz}
+\definecolor{ink}{HTML}{324B60}
+\definecolor{ocean}{HTML}{006C70}
+\definecolor{rust}{HTML}{9B481E}
 \usepackage[colorlinks=true,linkcolor=ocean,citecolor=ocean,urlcolor=ocean]{hyperref}
-\hypersetup{
-  pdftitle={What Is an Early Learning Curve Worth? Choosing Learning Rates Under Data Reuse},
-  pdfauthor={Ganesh Talluri},
-  pdfsubject={Research preprint on numerical prediction and learning-rate selection}
-}
-\newcommand{\regret}{\mathcal{R}}
-\newcommand{\repo}[2]{\href{https://github.com/g4nesh/td-model/#1}{#2}}
-% The primitive permits a generated row fragment before a booktabs rule.
-\makeatletter
-\let\inputrows\@@input
-\makeatother
-\setlength{\emergencystretch}{1em}
-\title{What Is an Early Learning Curve Worth?\\Choosing Learning Rates Under Data Reuse}
+\hypersetup{pdftitle={Compute-Efficient Experimental Search for AI Research Agents},
+  pdfauthor={Ganesh Talluri},pdfsubject={A proposal for allocating training compute across experiments proposed by a frontier model}}
+\title{Compute-Efficient Experimental Search\\for AI Research Agents}
 \author{Ganesh Talluri\\TD Model}
-
-\input{generated/portfolio-meta}
 \begin{document}
 \maketitle
+
 \begin{abstract}
-Can the first fifth of training tell us which learning rates to keep?
-In a pilot of 128 byte-level language models, 15 early leaders later fell materially behind. Only one showed our overfitting signature of rising validation loss and falling training loss.
-Forecasting training loss and the generalization gap separately kept 31 of 32 winners when retaining two of four rates.
-We ran 640 more models in 160 comparisons. The frozen rule passed two of four initial transfer tests. On a final holdout, a progress forecast kept 13 of 16 winners. Directly training the two extreme rates kept 12, used fewer targets and gave slightly better test loss. A median forecast tracked byte perplexity within 5\% at all 16 future checks in 79 of 384 prospective runs. We find stronger evidence for choosing rates than for simulating training.
+Could an AI research agent find a better model by finishing fewer of the experiments it proposes? We propose pairing a frontier model that designs experiments with a predictor that allocates training compute. We tested the allocation step on 640 small language-model runs. In a retrospective replay, the best rule matched exhaustive search's learning rate in 64 of 80 cases using 68\% of the training targets. A cheaper rule matched 62 using 60\%. We propose a fixed-budget trial to test whether spending the remaining compute on new ideas improves the agent's final result.
 \end{abstract}
 
-\section{Introduction}
+\section{How many ideas can the agent test?}
 
-A fast start can be misleading in two ways. A model can fit its training examples increasingly well while its validation loss rises. Alternatively, it can continue improving while a slower competitor overtakes it. Both outcomes can change which run deserves the remaining budget. Only the first suggests that continuing the current run could damage validation performance.
+Suppose an agent proposes four learning rates for a new training job. Finishing every run gives the agent four final losses to learn from. Picking two rates up front doubles the number of rounds it can afford, but risks discarding the best rate before training starts.
+
+We propose a third option. Train all four candidates for a fifth of their schedules. A numerical predictor compares the early losses with similar past runs and selects two candidates to finish. The agent receives the measured losses, sees which runs are incomplete and proposes the next four rates.
+
+For example, if the highest proposed rate beats the other finalist, the agent could explore beyond the original range. If it starts fast but finishes poorly, the agent could instead sample more densely between the two middle rates. The value of screening depends on what the agent does with the extra rounds.
 
 \begin{figure}[ht]
 \centering
-\input{generated/curves}
-\caption{Validation loss in nats per byte against fraction of updates completed. Each panel shows the \textcolor{copper}{dashed early leader} and the \textcolor{ocean}{solid final winner} out of four rates. At left, both improve. At right, the leader's validation loss ends above its 20\% value as its training loss drops from 1.869 to 1.112. These examples were chosen after observation. Vertical scales differ.}
-\label{fig:cases}
+\begin{tikzpicture}[x=.655cm,y=.63cm,font=\small]
+\node[anchor=west,font=\footnotesize\bfseries] at (-4.9,3.03) {Allocation rule};
+\node[font=\footnotesize\bfseries] at (6,3.03) {Budget of 12 full training runs};
+\node[font=\footnotesize\bfseries] at (13.55,3.03) {Rounds};
+\foreach \y/\n/\labeltext/\price/\paint in
+  {2.18/3/Finish all four/4.0/ink,1.22/5/Screen four/2.4/ocean,0.26/6/Pick two up front/2.0/rust}{%
+  \node[anchor=west] at (-4.9,\y) {\labeltext};
+  \foreach \j in {1,...,\n} {
+    \fill[\paint] ({12*(\j-1)/\n+.035},\y-.36) rectangle ({12*\j/\n-.035},\y+.36);
+    \node[white,font=\footnotesize\bfseries] at ({12*(\j-.5)/\n},\y) {\price};
+  }
+  \node[font=\bfseries] at (13.55,\y) {\n};
+}
+\end{tikzpicture}
+\caption{Illustrative search capacity. Each block is one round, labeled by its cost in full runs. Screening costs $4(0.2)+2(0.8)=2.4$ runs with exact resumption. This example assumes equally expensive runs and excludes retraining, inference and scheduling overhead.}
+\label{fig:rounds}
 \end{figure}
 
-We separate the ability to forecast absolute performance from the ability to pick the best final model. To test how much a decision depends on the observed curve, we transfer rankings across matched runs and compare them with choices made before training begins.
+\textbf{The harder comparison is five rounds against six.} Early measurements must improve the shortlist enough to justify giving up a whole round of proposals. We use a cheaper rule that sees only the training plan to measure what the curves add.
 
 \clearpage
-\input{pilot-design}
+\section{What the training runs show}
+
+Our \href{https://github.com/g4nesh/td-model/tree/c48b0b5/reports/portfolio-2026-12-27}{six experiments} covered four byte-level language-model architectures and six texts. Models had 0.35 to 0.91 million parameters and trained for 2,560 to 10,240 updates. Each of 160 searches compared four predefined rates with matched initialization and batches. We finished all 640 runs to audit every decision. No frontier model proposed these rates.
+
+\paragraph{Choosing two finalists.}
+On a holdout of eight settings with two seeds each, keeping the two rates with lowest validation loss at 20\% preserved the eventual winner in 9 of 16 searches. A predictor frozen before this test used recent training progress to forecast remaining improvement. It kept 13 winners at the same training budget. Simply training the lowest and highest rates kept 12, used fewer targets and achieved slightly lower mean test loss.
+
+\subsection{Would we choose the same rate for a new run?}
+
+We used the first seed to search, chose the finalist with the lowest final validation loss, and evaluated that rate on the second seed's test data. We used each seed pair in one direction only. The resulting 80 comparisons span 72 base settings because eight used two rate grids.
+
+Earlier selectors often discarded the highest rate too soon. We tried reserving one place for it. To fill the other, we compared the new search with 48 historical sweeps. The plan-only rule matches sweeps by model size, planned updates and data reuse. The curve rule also considers learning speed and the gap between training and validation loss. Each rule chooses the remaining rate whose position in the grid performed best on average, weighting similar sweeps more heavily.
+
+\begin{table}[ht]
+\centering
+\caption{Second-seed replay. A match means choosing the same rate as exhaustive search. A large miss means test loss on the new seed exceeded that choice's loss by more than 0.01 nats per byte. The last column averages the signed difference across all 80 comparisons. Lower is better for loss and misses.}
+\label{tab:replay}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Selection rule & Targets & Matches & Large misses & Mean difference\\
+\midrule
+Exhaustive search & 100\% & 80 & 0 & 0.00000 \\
+Lowest two early losses & 68\% & 49 & 24 & $+0.03143$ \\
+Highest rate + lowest other early loss & 68\% & 44 & 26 & $+0.02987$ \\
+Curve retrieval alone & 68\% & 59 & 10 & $+0.00907$ \\
+Lowest and highest rates & 60\% & 48 & 16 & $+0.00251$ \\
+Highest rate + plan only & 60\% & 62 & 6 & $+0.00079$ \\
+Highest rate + curves & 68\% & \textbf{64} & \textbf{3} & $\mathbf{+0.00002}$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Why 68\%?}
+Here every policy pays for one more full run on the second seed. Screening therefore costs $(2.4+1)/(4+1)=68\%$ of exhaustive training targets. Choosing two up front costs $3/5=60\%$. We count next-byte training targets in replay. These figures exclude inference and other costs. We paid to complete all four rates.
+
+\paragraph{What the average hides.}
+With the highest rate reserved, adding curves improved test loss in nine comparisons, tied in 68 and hurt in three. Against exhaustive search, the largest loss increase was 0.02270 nats per byte. We chose this rule after inspecting the results. Its advantage needs a fresh test, especially when the agent can change the grid between rounds.
+
 \clearpage
-\input{pilot-results}
-\clearpage
-\input{pilot-controls}
-\clearpage
-\input{new-results}
-\input{trajectory}
-\input{grid}
-\input{reuse}
-\input{discussion}
-\clearpage
-\bibliographystyle{plainnat}
-{\raggedright\bibliography{references}}
-\clearpage
-\appendix
-\input{appendix}
-\clearpage
-\input{transfer-appendix}
-\clearpage
-\input{alerts}
+\section{Testing the frontier model and predictor together}
+
+LLAMBO uses language models to propose candidates for Bayesian optimization \citep{llambo}. AlphaEvolve gives a model feedback from automated evaluation \citep{alpha}. For training experiments, Hyperband allocates resources across candidates \citep{hb}, and prior work learns to rank partial curves across datasets \citep{rank}. Our question is whether an agent can use the extra rounds to find a better configuration for the same total cost.
+
+\paragraph{What we know about the language model.}
+In a \href{https://github.com/g4nesh/td-model/tree/c48b0b5/reports/reversal-2026-12-27}{separate pilot}, Qwen3-14B ranked four predefined rates in 32 searches. With two finalists, Qwen kept 18 winners. A predictor based on the training--validation gap kept 22. Combining their scores with 75\% weight on the predictor kept 23. Qwen favored the first answer position in 115 of 128 rotated queries. This pilot gives little evidence that asking a model to rank candidates helps. Its ability to propose new ones remains untested here.
+
+\subsection{A fixed-budget trial}
+
+\paragraph{First, isolate selection.}
+Ask one fixed frontier model to propose four rates per task. Give the same proposals, past results and 20\% measurements to the model and the numerical selector separately. Each chooses two finalists. Freeze the last two rules in Table~\ref{tab:replay} before collecting new runs. Include a baseline that keeps the two lowest early validation losses. Finish every candidate in an audit run to measure which winners each rule discarded. Report the audit cost separately.
+
+\paragraph{Then, let the searches diverge.}
+Start each strategy from the same first proposals on eight new corpora with larger models. Compare model-only selection, model proposals with numerical screening, the cheaper plan-only rule, and successive halving. Include exhaustive evaluation as a reference. Hold the frontier model, starting history and prompt format fixed. Each agent sees only the observations its strategy paid for. Return validation results and the remaining budget after each round. Keep test data hidden until the agent commits to its final choice.
+
+\paragraph{Measure what the budget buys.}
+Give every strategy the same dollar limit, reserving enough for one fresh-seed run of its final choice. Charge for GPU time including failed jobs, model calls and any new historical data collection. Record input and output tokens, elapsed time and completed rounds separately. Compare final test loss within each corpus, averaging paired seeds before comparing corpora. Report the worst loss increase as well as the mean.
+
+\textbf{Decision rule.} We would advance the predictor if it beats both the model alone and the plan-only rule on mean test loss at equal cost, wins against both on at least six of eight corpora, and trails neither by more than 0.01 nats per byte on any corpus. If the cheaper rule wins, use the difference to explore more ideas. A positive result would justify a separate test on choices such as learning-rate schedules and batch sizes.
+
+\begingroup
+\small
+\begin{thebibliography}{4}
+\bibitem{llambo} T. Liu, N. Astorga, N. Seedat and M. van der Schaar.
+\href{https://openreview.net/forum?id=OOxotBmGol}{Large Language Models to Enhance Bayesian Optimization}. ICLR, 2024.
+\bibitem{alpha} A. Novikov et al.
+\href{https://arxiv.org/abs/2506.13131}{AlphaEvolve: A coding agent for scientific and algorithmic discovery}. 2025.
+\bibitem{hb} L. Li et al.
+\href{https://jmlr.org/papers/v18/16-558.html}{Hyperband: A Novel Bandit-Based Approach to Hyperparameter Optimization}. JMLR, 2018.
+\bibitem{rank} M. Wistuba and T. Pedapati.
+\href{https://proceedings.mlr.press/v119/wistuba20a.html}{Learning to Rank Learning Curves}. ICML, 2020.
+\end{thebibliography}
+\endgroup
 \end{document}

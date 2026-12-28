@@ -1,0 +1,70 @@
+% Working paper. Use the official preprint option for non-anonymous drafts.
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\PassOptionsToPackage{numbers,sort&compress}{natbib}
+\usepackage[preprint]{neurips_2025}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,tikz}
+\definecolor{ocean}{HTML}{005F75}
+\definecolor{copper}{HTML}{AC451E}
+\usepackage[colorlinks=true,linkcolor=ocean,citecolor=ocean,urlcolor=ocean]{hyperref}
+\hypersetup{
+  pdftitle={What Is an Early Learning Curve Worth? Choosing Learning Rates Under Data Reuse},
+  pdfauthor={Ganesh Talluri},
+  pdfsubject={Research preprint on numerical prediction and learning-rate selection}
+}
+\newcommand{\regret}{\mathcal{R}}
+\newcommand{\repo}[2]{\href{https://github.com/g4nesh/td-model/#1}{#2}}
+% The primitive permits a generated row fragment before a booktabs rule.
+\makeatletter
+\let\inputrows\@@input
+\makeatother
+\setlength{\emergencystretch}{1em}
+\title{What Is an Early Learning Curve Worth?\\Choosing Learning Rates Under Data Reuse}
+\author{Ganesh Talluri\\TD Model}
+
+\input{generated/portfolio-meta}
+\begin{document}
+\maketitle
+\begin{abstract}
+Can the first fifth of training tell us which learning rates to keep?
+In a pilot of 128 byte-level language models, 15 early leaders later fell materially behind. Only one showed our overfitting signature of rising validation loss and falling training loss.
+Forecasting training loss and the generalization gap separately kept 31 of 32 winners when retaining two of four rates.
+We ran 640 more models in 160 comparisons. The frozen rule passed two of four initial transfer tests. On a final holdout, a progress forecast kept 13 of 16 winners. Directly training the two extreme rates kept 12, used fewer targets and gave slightly better test loss. A median forecast tracked byte perplexity within 5\% at all 16 future checks in 79 of 384 prospective runs. We find stronger evidence for choosing rates than for simulating training.
+\end{abstract}
+
+\section{Introduction}
+
+A fast start can be misleading in two ways. A model can fit its training examples increasingly well while its validation loss rises. Alternatively, it can continue improving while a slower competitor overtakes it. Both outcomes can change which run deserves the remaining budget. Only the first suggests that continuing the current run could damage validation performance.
+
+\begin{figure}[ht]
+\centering
+\input{generated/curves}
+\caption{Validation loss in nats per byte against fraction of updates completed. Each panel shows the \textcolor{copper}{dashed early leader} and the \textcolor{ocean}{solid final winner} out of four rates. At left, both improve. At right, the leader's validation loss ends above its 20\% value as its training loss drops from 1.869 to 1.112. These examples were chosen after observation. Vertical scales differ.}
+\label{fig:cases}
+\end{figure}
+
+We separate the ability to forecast absolute performance from the ability to pick the best final model. To test how much a decision depends on the observed curve, we transfer rankings across matched runs and compare them with choices made before training begins.
+
+\clearpage
+\input{pilot-design}
+\clearpage
+\input{pilot-results}
+\clearpage
+\input{pilot-controls}
+\clearpage
+\input{new-results}
+\input{trajectory}
+\input{grid}
+\input{reuse}
+\input{discussion}
+\clearpage
+\bibliographystyle{plainnat}
+{\raggedright\bibliography{references}}
+\clearpage
+\appendix
+\input{appendix}
+\clearpage
+\input{transfer-appendix}
+\clearpage
+\input{alerts}
+\end{document}

@@ -1,12 +1,20 @@
-# What Is an Early Learning Curve Worth?
+# Compute-Efficient Experimental Search for AI Research Agents
 
-Open [the preprint](main.pdf) or edit [the main LaTeX source](main.tex). This is a working research paper. It uses the NeurIPS preprint layout and makes no claim of submission, review or acceptance.
+[Three-page proposal](main.pdf) · [Editable source](main.tex) · [Detailed technical report](technical-report.pdf) · [Data and methods](../reports/portfolio-2026-12-27/README.md)
 
-## Edit and build
+The proposal asks whether a frontier model can use a numerical selector to explore more configurations under a fixed budget. The 640-run study measured selection on predefined grids. The proposed agent trial has no results yet. The earlier Qwen pilot measured ranking only. Both documents use the NeurIPS preprint layout.
 
-From this directory, run `tectonic main.tex`. The first build can fetch standard TeX dependencies. Later builds with the same cache can use `tectonic -C main.tex`. Tectonic 0.17.0 was used for the initial draft. On Overleaf, upload all top-level TeX files, the style and bibliography, and the generated TeX fragments under `generated/`. Select `main.tex` as the main document.
+## Edit the short paper
 
-* [main.tex](main.tex) contains the title, author, abstract and introduction.
+Edit [main.tex](main.tex) directly. It contains all text, the figure, table and references. For Overleaf, upload only that file and [neurips_2025.sty](neurips_2025.sty) at the project root. Locally, run `tectonic main.tex` in this directory. After the first build, `tectonic -C main.tex` uses the cached TeX dependencies.
+
+Figure 1 illustrates the cost of search alone. Table 1 adds one full training run on another seed for each strategy. The table summarizes the `ABCDEF` records in [reuse.json](../reports/portfolio-2026-12-27/reuse.json) and [anchors.json](../reports/portfolio-2026-12-27/anchors.json). The [holdout](../reports/portfolio-2026-12-27/F/tables.md) and [earlier ranking pilot](../reports/reversal-2026-12-27/README.md) use different searches and track winner retention. The eight-corpus proposal evaluates the full agent by test loss at equal cost. Its thresholds are prospective design choices.
+
+## Rebuild the detailed report
+
+The original 16-page study, *What Is an Early Learning Curve Worth?*, is preserved as [technical-report.tex](technical-report.tex) and [technical-report.pdf](technical-report.pdf). Run `tectonic technical-report.tex` here with the other sources and generated fragments in place. This document records the earlier research question and its proposed follow-up. The commands below check its supporting material and do not rewrite the short proposal.
+
+* [technical-report.tex](technical-report.tex) contains the title, author, abstract and introduction.
 * [pilot-design.tex](pilot-design.tex), [pilot-results.tex](pilot-results.tex) and [pilot-controls.tex](pilot-controls.tex) cover the first study, primary failure and retrospective controls.
 * [new-results.tex](new-results.tex) describes the A–D transfer experiments, their primary comparison and exploratory rankers. [trajectory.tex](trajectory.tex) separates replayed forecasts from prospective ones. [trajectory-note.tex](trajectory-note.tex) examines a failure on long runs.
 * [grid.tex](grid.tex) reports the shifted grids. [cross.tex](cross.tex) covers the final holdout. [reuse.tex](reuse.tex) tests the selected rate on the second seed in replay.

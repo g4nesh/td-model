@@ -1,0 +1,386 @@
+{
+  "collection": {
+    "excluded_works": [
+      {
+        "ebook": 815,
+        "reason": "Excluded before training. Spans of 145 and 144 bytes past the proposed training prefix matched Federalist validation bytes.",
+        "sha256": "734b3b0352dc2ec312a6b2b9e9165aac054439eee2d6e8d83d1fd9a35d1c9e2d",
+        "title": "Democracy in America \u2014 Volume 1"
+      }
+    ],
+    "format": "Unmodified body after START marker and before END marker, including line endings. 80% and 90% byte cuts rounded down. Byte cuts may split a UTF-8 sequence.",
+    "provider": "Project Gutenberg",
+    "revisions": "Last update date from the header. SHA256 pins exact original bytes.",
+    "verification": "python -m scripts.scale_text --verify-only"
+  },
+  "datasets": [
+    {
+      "dataset": "dracula",
+      "manifest_sha256": "1f8559cfd0b0c3c2cd5dc69990ed4eb45d529d1bfe35d1eeb8532fdbe8800457",
+      "prefix_sha256": {
+        "180000": "95c5ca85cf1dc14bb6756479b04c8798e6b8361ec040fb6076668276fbd14337",
+        "60000": "451f2c99972d4d2bb9937db523b5fa73ba252dad70eb55ddbfbe6938da436863"
+      },
+      "source": {
+        "attribution_url": "https://www.gutenberg.org/ebooks/345",
+        "author": "Bram Stoker",
+        "bytes": 890348,
+        "credits": "Chuck Greif and the Online Distributed Proofreading Team",
+        "ebook": 345,
+        "language": "English",
+        "provider": "Project Gutenberg",
+        "revision": "2025-09-24",
+        "rights": "Unmodified source and full Project Gutenberg terms retained. See LICENSE.txt and check local rights before redistribution.",
+        "rights_url": "https://www.gutenberg.org/ebooks/345",
+        "sha256": "96cd16eacdbfebae8fdda5591f66e0cc8ee76be18e0cd1aca02bc00615782d28",
+        "title": "Dracula",
+        "url": "https://www.gutenberg.org/cache/epub/345/pg345.txt"
+      },
+      "split_files": {
+        "test": {
+          "bytes": 87060,
+          "sha256": "7a16250ab460053e463c690d012cc2d74e902d4af9765fc9af93d374b655b50b",
+          "source_end": 871454,
+          "source_start": 784394
+        },
+        "train": {
+          "bytes": 696472,
+          "sha256": "013df64973461b1b374ea4d91024c744b6d28dfb469ccf04d83961419ae27693",
+          "source_end": 697335,
+          "source_start": 863
+        },
+        "validation": {
+          "bytes": 87059,
+          "sha256": "20554ba6b78d88610768bf13606602daf37e20bc4530e26aee1060e6fa5cc082",
+          "source_end": 784394,
+          "source_start": 697335
+        }
+      }
+    },
+    {
+      "dataset": "littlewomen",
+      "manifest_sha256": "baf01abd805b3c87e6a148139556751a8b51a602e1cc0a77ff1c556e91dfb046",
+      "prefix_sha256": {
+        "180000": "19ea38c9b657747d2f69b43ed9355414e2be5087797100b2f6920c7a68d091de",
+        "60000": "95b837283d8ce92deccaadba9f66a184717c3cd8e99160d721b30e89fae810f0"
+      },
+      "source": {
+        "attribution_url": "https://www.gutenberg.org/ebooks/514",
+        "author": "Louisa May Alcott",
+        "bytes": 1071398,
+        "credits": "No separate production credits listed in the edition header.",
+        "ebook": 514,
+        "language": "English",
+        "provider": "Project Gutenberg",
+        "revision": "2026-10-06",
+        "rights": "Unmodified source and full Project Gutenberg terms retained. See LICENSE.txt and check local rights before redistribution.",
+        "rights_url": "https://www.gutenberg.org/ebooks/514",
+        "sha256": "36831477b339dbcd7e7206119d77e9e58b9727ef3c299d1a1dc4446e1db97850",
+        "title": "Little Women",
+        "url": "https://www.gutenberg.org/cache/epub/514/pg514.txt"
+      },
+      "split_files": {
+        "test": {
+          "bytes": 105170,
+          "sha256": "cd4512661c90360d76472e98138b109282fe963349cc6e99ee33f29232480fe6",
+          "source_end": 1052499,
+          "source_start": 947329
+        },
+        "train": {
+          "bytes": 841352,
+          "sha256": "088e449f1c340a7322a8cf153aba4677856791ea77712915886e38f394cdbbdc",
+          "source_end": 842160,
+          "source_start": 808
+        },
+        "validation": {
+          "bytes": 105169,
+          "sha256": "1fe8195da1ec04b2e638b692e3dcd235ecde812dfea9e9373cc3d5fd4e33bd76",
+          "source_end": 947329,
+          "source_start": 842160
+        }
+      }
+    },
+    {
+      "dataset": "vanity",
+      "manifest_sha256": "c8e20283dc7fecf82d2dc10531209981051598499c31e476c681119800277b68",
+      "prefix_sha256": {
+        "180000": "dc74d61c02dc615e6ae5dfb8f8e60ee97e82b591c441fc5181c038b7d6e3c2c1",
+        "60000": "a187601f5fbd4366597dd98722a9f92de3c0c02d668c80c3804015047923c982"
+      },
+      "source": {
+        "attribution_url": "https://www.gutenberg.org/ebooks/599",
+        "author": "William Makepeace Thackeray",
+        "bytes": 1765821,
+        "credits": "Produced by Juli Rew.",
+        "ebook": 599,
+        "language": "English",
+        "provider": "Project Gutenberg",
+        "revision": "2024-03-19",
+        "rights": "Unmodified source and full Project Gutenberg terms retained. See LICENSE.txt and check local rights before redistribution.",
+        "rights_url": "https://www.gutenberg.org/ebooks/599",
+        "sha256": "36c7db9809ec4e833125f9ccc81ee66583ea6d698114b2907d2220599126fddd",
+        "title": "Vanity Fair",
+        "url": "https://www.gutenberg.org/cache/epub/599/pg599.txt"
+      },
+      "split_files": {
+        "test": {
+          "bytes": 174608,
+          "sha256": "3592102582aa0d62e9e18d52a9a578be44f8bc47c80bb490a16774e1b431f820",
+          "source_end": 1746923,
+          "source_start": 1572315
+        },
+        "train": {
+          "bytes": 1396859,
+          "sha256": "bf0868082c3fbe17ff7599a774740b518213b4bf9cab83cac8584aedd3346a77",
+          "source_end": 1397708,
+          "source_start": 849
+        },
+        "validation": {
+          "bytes": 174607,
+          "sha256": "42e85d21c74fabae2f0f04412c1de0a5d299ef4646f16498d755d93f3156871d",
+          "source_end": 1572315,
+          "source_start": 1397708
+        }
+      }
+    },
+    {
+      "dataset": "womanwhite",
+      "manifest_sha256": "5ef500b867bb0fbce6f355f8bfe52681bffa01116b5fc5c60481a84d5de2dcce",
+      "prefix_sha256": {
+        "180000": "13b4e7a1a71068e36e35b91e5eef774e6fa69602da33c0cf1a9f2b05f85e2277",
+        "60000": "90f93bcfa38aa46fd242e4db9ad186d5a56d7a4b3a88076805b3202ae3a6a652"
+      },
+      "source": {
+        "attribution_url": "https://www.gutenberg.org/ebooks/583",
+        "author": "Wilkie Collins",
+        "bytes": 1419450,
+        "credits": "No separate production credits listed in the edition header.",
+        "ebook": 583,
+        "language": "English",
+        "provider": "Project Gutenberg",
+        "revision": "2026-07-28",
+        "rights": "Unmodified source and full Project Gutenberg terms retained. See LICENSE.txt and check local rights before redistribution.",
+        "rights_url": "https://www.gutenberg.org/ebooks/583",
+        "sha256": "c8cb8872f6c0a2a5b6489873c6c7b8c39f006c3fa44219738186a96f2c1d1254",
+        "title": "The Woman in White",
+        "url": "https://www.gutenberg.org/cache/epub/583/pg583.txt"
+      },
+      "split_files": {
+        "test": {
+          "bytes": 139973,
+          "sha256": "a34928f6572355df08070921bba25efddebc00d799f019da4c865fa8c8ca84df",
+          "source_end": 1400545,
+          "source_start": 1260572
+        },
+        "train": {
+          "bytes": 1119778,
+          "sha256": "d1edb6989a6e8d6c1588c7c690f48c3f08067c9a6db6e8ce41c90b1acd840124",
+          "source_end": 1120600,
+          "source_start": 822
+        },
+        "validation": {
+          "bytes": 139972,
+          "sha256": "3de94c3f1f5c56beebee1cd23de0f0cbf44a262e906b959f962024dc8414db9e",
+          "source_end": 1260572,
+          "source_start": 1120600
+        }
+      }
+    },
+    {
+      "dataset": "cabin",
+      "manifest_sha256": "e20e0efdbbadafbeac4aef6dad197917c75a39e2cf17e2a9820f29b19b84de7e",
+      "prefix_sha256": {
+        "180000": "5f14be143b56dce11d54b3743697d57cb70cb1a75836fa5939da5a3d3268f324",
+        "60000": "f4ef676b02e979c2911fa8b9bdfa2235b55e35532591a290dcf3e7757c252726"
+      },
+      "source": {
+        "attribution_url": "https://www.gutenberg.org/ebooks/203",
+        "author": "Harriet Beecher Stowe",
+        "bytes": 1079453,
+        "credits": "Judith Boss, an Anonymous Volunteer and David Widger",
+        "ebook": 203,
+        "language": "English",
+        "provider": "Project Gutenberg",
+        "revision": "2026-01-13",
+        "rights": "Unmodified source and full Project Gutenberg terms retained. See LICENSE.txt and check local rights before redistribution.",
+        "rights_url": "https://www.gutenberg.org/ebooks/203",
+        "sha256": "95e4ce1153f8506d9903df84541cfa99c8ac6ad3ad69bcf5ea37d042d01a0a98",
+        "title": "Uncle Tom's Cabin",
+        "url": "https://www.gutenberg.org/cache/epub/203/pg203.txt"
+      },
+      "split_files": {
+        "test": {
+          "bytes": 105966,
+          "sha256": "d4285eeec56519d18a5e5b0130263275f3e2280f1d8d0fc6fc7218922db4a961",
+          "source_end": 1060549,
+          "source_start": 954583
+        },
+        "train": {
+          "bytes": 847720,
+          "sha256": "dae75b74a0b34a2676494ad315f8d2abeda2fbb8dea0cdab92903db4e7a1d3c0",
+          "source_end": 848618,
+          "source_start": 898
+        },
+        "validation": {
+          "bytes": 105965,
+          "sha256": "e356a2f7eb3b425da3ce805a71305dd16640215a4e06c64ee486bf03c4db77c8",
+          "source_end": 954583,
+          "source_start": 848618
+        }
+      }
+    },
+    {
+      "dataset": "northsouth",
+      "manifest_sha256": "66dd8b8e1d94604ad93ceac3ee04150c0c665dc9151bf7d55054606961edb650",
+      "prefix_sha256": {
+        "180000": "f2525b4f7037fb1e691a33ad1447ac1ab63909c5b9a7843f849fe4d6fde9b909",
+        "60000": "85bc92eb874e0bccae1ecada25715da36398c651d1dad9b8f82c6e644aaa7bf4"
+      },
+      "source": {
+        "attribution_url": "https://www.gutenberg.org/ebooks/4276",
+        "author": "Elizabeth Cleghorn Gaskell",
+        "bytes": 1054663,
+        "credits": "Produced by Chuck Greif and the Online Distributed Proofreading Team",
+        "ebook": 4276,
+        "language": "English",
+        "provider": "Project Gutenberg",
+        "revision": "2025-01-16",
+        "rights": "Unmodified source and full Project Gutenberg terms retained. See LICENSE.txt and check local rights before redistribution.",
+        "rights_url": "https://www.gutenberg.org/ebooks/4276",
+        "sha256": "675a034c9711be4483f17316ac09fc9ec58d4503516db9b95ed70dc64fce9c79",
+        "title": "North and South",
+        "url": "https://www.gutenberg.org/cache/epub/4276/pg4276.txt"
+      },
+      "split_files": {
+        "test": {
+          "bytes": 103485,
+          "sha256": "dbb899ff42c6b23b6a1282ffc53b4f58879333afaa26f293e4d5c9c16bd1b017",
+          "source_end": 1035761,
+          "source_start": 932276
+        },
+        "train": {
+          "bytes": 827880,
+          "sha256": "dfc816f65352fb026f0c4a3d0a9024b550a2f385248b52fece965dc8ee627d62",
+          "source_end": 828791,
+          "source_start": 911
+        },
+        "validation": {
+          "bytes": 103485,
+          "sha256": "7240f86eb2582c6ed7180da99f3e8d5e5d1d8414b9e96c0cf54ff02780c6e51d",
+          "source_end": 932276,
+          "source_start": 828791
+        }
+      }
+    }
+  ],
+  "overlap_audit": {
+    "maximal_exact_matches": [],
+    "minimum_span_bytes": 128,
+    "previous_split_sha256": {
+      "data/agent-text-20261228/federalist/test.txt": "2b97440d0fdbe690bebcea21188cec3cee14c9b2a938bf9d30881e7ec5b81b7b",
+      "data/agent-text-20261228/federalist/train.txt": "b0513234da2c8ef0c38361c2b0c1b6c0e46be12bfa1fcaa0862cbddaf2658465",
+      "data/agent-text-20261228/federalist/validation.txt": "05af8f2b33b48710e9aa6c61962d786a57f7c018ad00f1cd365e5ec53ab7c34b",
+      "data/agent-text-20261228/germinal/test.txt": "67720f2f826ee5baff8a089e0dd96d2477852254230864eb0ed100090a449b67",
+      "data/agent-text-20261228/germinal/train.txt": "6ae5d9cd36e1e25ff94dd8f7fa14fd509a409790bb559aa538a97dd85dbd9061",
+      "data/agent-text-20261228/germinal/validation.txt": "14a3162a79eb963823c9c90ed7f22db339b66bde9458d093448e9bd0605750d8",
+      "data/agent-text-20261228/grant/test.txt": "702f89f4403e823582273b4be8625c67a0d19945ce0ba24d13366226295f9980",
+      "data/agent-text-20261228/grant/train.txt": "7c1e8cc35ffc7ad283e9783f0c9c1a893546ecc8f4916dfa0e77734df827f8b1",
+      "data/agent-text-20261228/grant/validation.txt": "baa3823c4d2f9b2d50fd08dac7f9d7fb189b50085347368decda32d0ca69cfb8",
+      "data/agent-text-20261228/honglou/test.txt": "c2eef040a4b921427163b8b502c70561c7ae96aa4af1c23633ce3175f71a275c",
+      "data/agent-text-20261228/honglou/train.txt": "1981ffcb8b8d861c9da5a68b4fb20ffcd3459b2bf88cdca0f3853a2c8e92086a",
+      "data/agent-text-20261228/honglou/validation.txt": "627ea422cec377e86d554800482835859ff4561714c6ebe6b4f126a20fc40596",
+      "data/agent-text-20261228/kant/test.txt": "b2bdcdafe14c05f3c489d0d2d2cdacbccaf1211ed1bf742f1f0947bac254a4f7",
+      "data/agent-text-20261228/kant/train.txt": "36f128d993c62e8cf98bc2e6377de1040730d63fca2f077e11ba8316d6607f24",
+      "data/agent-text-20261228/kant/validation.txt": "06ab6f24cad846e927a8fcb6122c0f4db2d58c5e3f00ade833270a05fea2cfd0",
+      "data/agent-text-20261228/maias/test.txt": "e3b872f6ddc3f5e4b6f4eb295a3ff74955638520f720de551222a51ddf50f2a1",
+      "data/agent-text-20261228/maias/train.txt": "3d62ca1b5aef0baaaca7263d66635d7eb8a6caae9a72ae8e98d2e1f0a92af4a9",
+      "data/agent-text-20261228/maias/validation.txt": "8c5fa7c084f3da983bda1c308329140e377071cae752fea81cc46b0617ba3640",
+      "data/agent-text-20261228/sposi/test.txt": "a870df6e981d0f6bc2ddecc2bdb1a350fd859ffcad08a4b741de995b144f08ba",
+      "data/agent-text-20261228/sposi/train.txt": "0a8442ac69303f8990504d35ce63f7c1094923b39136707dd799cd47a43623c6",
+      "data/agent-text-20261228/sposi/validation.txt": "590fee59996955f5fe2a25a2467aff94c1e02d36e17baee6478ba004e776c285",
+      "data/agent-text-20261228/ulysses/test.txt": "bb7c8e0ef583b6d963639676d65632dc5de15f4b8ebaedd4fdbc88d9800e120d",
+      "data/agent-text-20261228/ulysses/train.txt": "18d2f94fce89315e96740024c7584541cd4ea2334cb685655f4ea0b5e61cdd9c",
+      "data/agent-text-20261228/ulysses/validation.txt": "5deabeff451bcaa995432c55f94cd0a6a1bdd6e2d719707678c046e1daeba26a",
+      "data/exposure-text-20261228/amaro/test.txt": "d60c684f0c7f783b57621efdb6b9b96090c86ad5089a19ad335904054ca7c216",
+      "data/exposure-text-20261228/amaro/train.txt": "d30d770fa3562601d6c7e22c40045513324850d63a7de08ca1bfca59b5c937d1",
+      "data/exposure-text-20261228/amaro/validation.txt": "f2e4d7304292a9511613ad21e2154eff29e889cd076de3acd788b451360876be",
+      "data/exposure-text-20261228/karamazov/test.txt": "5a6bad72d9436dcade348a2f7d3e4ba3e3d710219df2cbebdce202d34f0101af",
+      "data/exposure-text-20261228/karamazov/train.txt": "bc96291814db24bd6bc92393873be9de2e6c004c2b22b91320ae46d9fd0d0d1b",
+      "data/exposure-text-20261228/karamazov/validation.txt": "d068a78f50733f4fc682a75c6ebd12338eb6222f84f42b83fe9261154172f208",
+      "data/exposure-text-20261228/mousquetaires/test.txt": "1fee87b267ecd60174cdea2f1454c30ae3f4011aff53de3f92c1b21d1e6c46cf",
+      "data/exposure-text-20261228/mousquetaires/train.txt": "e07195e336730c5f1a7ac1673e6cf06e69fc464a37d1809bf10d12ba067b9973",
+      "data/exposure-text-20261228/mousquetaires/validation.txt": "0a8f234fa2b6b973df19450e9e89e47f70f59c349ebf6ee90c0feed129d89d0a",
+      "data/exposure-text-20261228/regenta/test.txt": "7d09b1fb181c821fff94b429da69c950279c70350e599416a934295896b160bc",
+      "data/exposure-text-20261228/regenta/train.txt": "bca2bc4fb494d2ed4a97a805cfe2b1654cecb49a418e3fe6d4c994ff3809baab",
+      "data/exposure-text-20261228/regenta/validation.txt": "e172ae03542dd9d22776fa038f9cde1fe6d5afce5a3c51f5e7b193413224bcb7",
+      "data/exposure-text-20261228/shuihu/test.txt": "80e2e2996f127797af3e64428b91fc32d109828ab5bbec7e3fe38da7faadcea3",
+      "data/exposure-text-20261228/shuihu/train.txt": "49908499a00ebeb74751d997a48b1f9ac0476418cf60dc3c1788e84bf4678d19",
+      "data/exposure-text-20261228/shuihu/validation.txt": "5e2fa9cd083449a9b58a665d4420299399ab6e14d4af6fe20438e0d268833e78",
+      "data/exposure-text-20261228/zauberberg/test.txt": "1716d01439eed80b115eb07125b3af5f4c597ca6ce3b76bf6de37a484ce0c530",
+      "data/exposure-text-20261228/zauberberg/train.txt": "90febd8729753089381152c708a7080ca6a94145b1bbf3f036d1855d0899bcfe",
+      "data/exposure-text-20261228/zauberberg/validation.txt": "6b7b943c4848faa0e0745d83cf1d7d21fdbf5a377163d339b8eabfb215925ce9",
+      "data/gpu-poc-text-20261120/test.txt": "7952b062817620ac99b47296dc945942b55068d0e85baf1f95f300c7ad1480ef",
+      "data/gpu-poc-text-20261120/train.txt": "57f3eb280cfe78d8cebe3aa76d7416607845416e22464dd9709ccb487f8d7b92",
+      "data/gpu-poc-text-20261120/validation.txt": "fbf387067edf87fc0f11e8cc1708be8ff6c944f6eeb98c1e34140c8a95629a00",
+      "data/holdout-text-20261227/lesmis/test.txt": "2620bab7d7a2495ff847655f6e37db44dda160a85f1ec6ef6ef74b0875cd2892",
+      "data/holdout-text-20261227/lesmis/train.txt": "06f5d72eaf34e665a90c3e422eb9c4023d086d698e9fc13ae22884b30ee2ffcc",
+      "data/holdout-text-20261227/lesmis/validation.txt": "a521517fc2c656dea99f436336e3cb3f7c4f424561dfe51c30a613f845497f21",
+      "data/holdout-text-20261227/war/test.txt": "f010121cf2795537bc84568ad2c845fd98b3a99c64a333eddba745d6cc586ac2",
+      "data/holdout-text-20261227/war/train.txt": "ed5d8fd93ce85c5515af68880cecde84511eda8888b8fcced67d038f71cd0e5d",
+      "data/holdout-text-20261227/war/validation.txt": "6434e49748590f84d6b7b43361d467ef49ac65bc95cc0ff88aef4033168acbf9",
+      "data/long-text-20261227/quijote/test.txt": "9a367d714cf5cb8207d064da2e2737183a2cd99d114388505e9a248bf31107b2",
+      "data/long-text-20261227/quijote/train.txt": "6c7b2d8a9f73f4458e550923caf254f34b808b67e8351f229ae077aa6ea7589f",
+      "data/long-text-20261227/quijote/validation.txt": "20abc49c3634417941a91679ec4d27a1abf94d9cd5fd8a400c72c3ccc336b865",
+      "data/long-text-20261227/wealth/test.txt": "d11aaeb740837fc5f62441d727ac849e6e9e1506e224c5b3cd49d6b3211fa658",
+      "data/long-text-20261227/wealth/train.txt": "3a0554a1d3005496fe7e4c1935df24a867ce6c44071f614bed1b8a4c0f08e14c",
+      "data/long-text-20261227/wealth/validation.txt": "feb9d99cca15be703c0ca60cba0f73e65d6a7050f14533a7082e58b3823919c7",
+      "data/portfolio-text-20261227/darwin/test.txt": "86740a161fc6e27b12b944f2ca88888dea5c27273b8f0785a24e0ed6be8252f7",
+      "data/portfolio-text-20261227/darwin/train.txt": "7caf46cd0f6d87c1525a671308f2338a4fe6cb322827beb0275b92e1f1f5bbe1",
+      "data/portfolio-text-20261227/darwin/validation.txt": "cff53f96a61836f49510bd1a9a0b1c57e08533c052b5fd5ef103c513799d430a",
+      "data/portfolio-text-20261227/david/test.txt": "a79fc8b246080f5185bb7ad8e17d129d439c6fc1efbce57fad5823c06ddc1308",
+      "data/portfolio-text-20261227/david/train.txt": "01f7c91b040dc7bcca8e4784449261d5c1e69bb62272851d9196698edd86557a",
+      "data/portfolio-text-20261227/david/validation.txt": "e87e37fbf326f5f629513e6f1064234d83134bcaba06dee12c5777803f109594",
+      "data/portfolio-text-20261227/monte/test.txt": "c6ddd2c3137fea6f5beb94d797697caf81121797754faf4c4402fc37e0eb8d1c",
+      "data/portfolio-text-20261227/monte/train.txt": "ef1ad46a3c6911ecfe37875c630aea0ead27e63ac60c7493179850db1910b6d1",
+      "data/portfolio-text-20261227/monte/validation.txt": "76d96f26a97b61a3bda234ed11fc4efddf9ce262fdbfb492ba8d2bac8c09c598",
+      "data/portfolio-text-20261227/python/test.txt": "be40a34a6fdb72a801c14bafaa2ac006c30b32f94e2ef4f6daafa0b658d93571",
+      "data/portfolio-text-20261227/python/train.txt": "682030c4f9f9ca4b59622a565c90a99201325f65f5adfcaed4e52508805cb3b8",
+      "data/portfolio-text-20261227/python/validation.txt": "815b8852e025d41e51392988294d7d35797b2ddf9f8dd84655c842db58c1d1a4",
+      "data/retrieval-text-20261229/bleak/test.txt": "dd8d154baabfbe58644393a099a5f76f7b90e8762b95445afac60e33fbe28b0e",
+      "data/retrieval-text-20261229/bleak/train.txt": "1054c3d119c4237ade935a95af92f364db151ce1eed724185dd505b244cee54d",
+      "data/retrieval-text-20261229/bleak/validation.txt": "6d8812f08dbf0330ecbc18465df740cfc4e24bb09a4141bea2c10d64fe492061",
+      "data/retrieval-text-20261229/crime/test.txt": "9b12d7b43a6549d39cbdab934f566ffa64b5b5a1a0cc8546b3ac282f551590f0",
+      "data/retrieval-text-20261229/crime/train.txt": "25318aff61d6c0b88a7147bf514fd779893bde3eab615c69b534bf1ff8253d2b",
+      "data/retrieval-text-20261229/crime/validation.txt": "795ba9e4709ae395c706a3c22ea19892d8d8c41903fe748415b348500eccc336",
+      "data/retrieval-text-20261229/expectations/test.txt": "30dd85f2cf49013ecc90daa16b8613eb29a8db11083b2963bba567a1398f48de",
+      "data/retrieval-text-20261229/expectations/train.txt": "9ef0587053e4871d4c7f5c4a5c6489c87d55038448eb1e9833c1547e68e80335",
+      "data/retrieval-text-20261229/expectations/validation.txt": "f4320f40cffdec76a6cd47b995d30ea502cb96e06103ccb2dd2563b3f74f5843",
+      "data/retrieval-text-20261229/eyre/test.txt": "cfdbb35ccb84f521f2108b7e91c6f0d7d57529f124a30753a10053e514fa91e7",
+      "data/retrieval-text-20261229/eyre/train.txt": "c05ad46f369d94996bf163ecebea74ef624658c34a82f977f8e918b63c8ac04a",
+      "data/retrieval-text-20261229/eyre/validation.txt": "918678e41b161ff50a6c216c7541d350eaaaa968c74779d53bcfb35cf76c5841",
+      "data/retrieval-text-20261229/iliad/test.txt": "c1c042fd577254b6c05bfb7312c15d70da4fcc41b82f94dfe049aed13dcb2a4e",
+      "data/retrieval-text-20261229/iliad/train.txt": "ed19d51b9a757238f178b77619b38097694a42e00e0b748eed26d795c3e8679a",
+      "data/retrieval-text-20261229/iliad/validation.txt": "328dea0aba7c4be67a693e6f61e2173a9b9ba036d5fe8e2201636d0f5791e83c",
+      "data/retrieval-text-20261229/montaigne/test.txt": "591c8348dbbe90abe7474fc84f456ca64c790b355ef6f03876d1a8fb0eef3e0a",
+      "data/retrieval-text-20261229/montaigne/train.txt": "2ccbf8fc563e07d9630fae25511867f1e4442061b448256d5d36f9835269c616",
+      "data/retrieval-text-20261229/montaigne/validation.txt": "ee0598991dacacc6dcb7cd2e4e3446135786b24ce5e9aecd79d438bcf0909802",
+      "data/reversal-text-20261227/middle/test.txt": "43c722eea1e1fdf2dc297d8dc434bd88a59da386c17746d28f1341e43139848b",
+      "data/reversal-text-20261227/middle/train.txt": "cf33ffdbb8ae2b0c2998ddf3854c8b31fcff092df5243ab340828c1c7fe8f173",
+      "data/reversal-text-20261227/middle/validation.txt": "f15124afdb4146b71ce75828d4e0d2a426a4759e9949cd0bbe9b361a692df85f",
+      "data/reversal-text-20261227/moby/test.txt": "f2a5ee912811e734d44dfcde2eef3ac4ffcc55318813675ca572b79dc460cdf6",
+      "data/reversal-text-20261227/moby/train.txt": "ee3d81e1ed2975cce69f0a66987c8fc532066a3926d111bed99b079251ae7af3",
+      "data/reversal-text-20261227/moby/validation.txt": "6602072714af6d928cf01210fc9f6cd376900b9c96824e3cb7b750c10db61b3b",
+      "data/transfer-text-20261227/prose/test.txt": "876301446fa0e6c0c4f6dc67786ba83446ab9529bc1ebbc0ff735c7724e7057a",
+      "data/transfer-text-20261227/prose/train.txt": "b3e934450c41892103f24854d76ec9b30be7b6ee78ee15f71c898c14d356b79a",
+      "data/transfer-text-20261227/prose/validation.txt": "d704b2bdac6a91067a340d3fee20bf58a472d6529124fe7fda1131a09b48e875",
+      "data/transfer-text-20261227/shakespeare/test.txt": "c54f3753a4e6e3c3d1759212815a7caf826e68a33021b25312984400bed40a1f",
+      "data/transfer-text-20261227/shakespeare/train.txt": "8564bb90b6305620187b212d62ee40694e1b3639401878b3fdc4ec395016ec4a",
+      "data/transfer-text-20261227/shakespeare/validation.txt": "ef3b6eb3897a96dde32bc0b42686ea22f84dbf93746e611936b431d2a9524fac"
+    },
+    "scope": "Every pair among the 18 new full splits, plus each against 99 earlier full splits. Does not rule out shorter matches or paraphrases.",
+    "verification": "python -m scripts.scale_text --verify-overlap"
+  },
+  "root": "data/scale-text-20261229",
+  "schema": "td-scale-corpora-collection-v1",
+  "scope": "Six English novels by six authors. Each training prefix has the same validation and test bytes within its work. Size changes also change available content."
+}

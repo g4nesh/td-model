@@ -1,8 +1,8 @@
 # Compute-Efficient Experimental Search for AI Research Agents
 
-[Current editable paper](main.tex) · [Eight-book study](../reports/agent-2026-12-28/README.md) · [Six-book follow-up](../reports/exposure-2026-12-28/README.md) · [First-study interactive comparison](../reports/agent-2026-12-28/explorer.html)
+[Current editable paper](main.tex) · [Eight-book study](../reports/agent-2026-12-28/README.md) · [Data reuse study](../reports/exposure-2026-12-28/README.md) · [Frozen blend study](../reports/retrieval-2026-12-29/README.md) · [First-study interactive comparison](../reports/agent-2026-12-28/explorer.html)
 
-The paper follows Qwen3-32B as it proposes learning rates under a fixed search budget. It reports estimated cost and fresh-seed test loss for a 24-rate menu. The follow-up varies available training text within each book and reports all final-fit time overruns. The first-round blend is a retrospective validation diagnostic. Its independent deployment and scaling tests are prospective.
+The paper follows Qwen3-32B as it proposes learning rates under a fixed search budget. The first study examines a 24-rate menu. The second varies available training text within each book and reports final-fit overruns and a retrospective first-round blend. The third tests that frozen blend end to end on six further works. Across 24 contexts it reduced test loss relative to Qwen ranking by 0.07178 nats per byte. The fixed grid achieved nearly the same loss as the blend at lower estimated cost. A separate ten-fit rule was designed after inspecting the first four works and reused the corresponding fresh test outcomes. The larger-width comparison remains separate.
 
 The [earlier three-page PDF](main.pdf) and [earlier Overleaf ZIP](td-model-overleaf.zip) cover the eight-book study only. The [proposal](proposal.pdf) and [original source](proposal.tex) preserve the decision rule written before that experiment.
 
@@ -15,6 +15,23 @@ From the repository root run `.venv/bin/python -m unittest paper.test_agent` to 
 The primary rule and plan-only comparison used 48 historical groups from the reuse and reversal studies. The exploratory split forecast used 192 historical runs from the gap comparison and reuse studies. The [frozen design](../reports/agent-2026-12-28/freeze.json) preserves the original text. The [study report](../reports/agent-2026-12-28/README.md) covers all 21 strategies, the two retrospective budget cutoffs and the full replay procedure.
 
 Run `PYTHONPATH=. .venv/bin/python reports/exposure-2026-12-28/verify.py --paper` from the repository root for the follow-up. This reconstructs the archived summary from 1,152 decisions, checks the reported intervals and cost comparisons and recomputes the retrospective blend from the two component rankings. The [follow-up report](../reports/exposure-2026-12-28/README.md) lists all 32 strategies and describes a separate optional audit of the raw checkpoint archive.
+
+For the frozen blend, [the protocol](../docs/retrieval-search.md) defines both primary comparisons, the two training sizes, the fixed groups and the budgets. The [main summary](../reports/retrieval-2026-12-29/main/summary.json) covers 408 decisions. This check verifies all three pairs of works, their combined estimates and the eight displayed rows without requiring the separate scale panel.
+
+```sh
+PYTHONPATH=reports/retrieval-2026-12-29 .venv/bin/python - <<'PY'
+from pathlib import Path
+import verify
+for pair in ("pair0", "pair1", "pair2"):
+    verify.audit(pair)
+panel = verify.audit("main")[0]["panels"]["pooled"]
+tex = Path("paper/main.tex").read_text()
+for policy in verify.HEADLINE:
+    assert verify.paper_row(panel, policy) in tex, policy
+PY
+```
+
+The [ten-fit diagnostic](../scripts/retrieval_shortcut.py) needs the three archived search banks. Its selection step reads final validation from ten full fits. Only after fixing all selections does it check for an identical rate, context and seed in the fresh deployments. Its implied cost excludes CPU selection. This diagnostic cannot show that the rule will match future searches.
 
 ## Rebuild the detailed report
 

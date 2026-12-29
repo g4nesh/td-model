@@ -18,14 +18,14 @@
 \maketitle
 
 \begin{abstract}
-Can a research agent spend less on experiments by forecasting which runs to finish? On eight books, screening at 20\% of training let Qwen3-32B try 20 learning rates instead of 12. The preselected predictor missed its success criterion. On six new books, separately forecasting training loss and the generalization gap improved on Qwen's ranking under heavy data reuse. The gain disappeared with more text. A fixed grid cost less than either method. Most final fits exceeded their time allowance, so the follow-up provides descriptive evidence. The strongest use case is protecting slower learners when early validation is misleading.
+Can a research agent spend less by forecasting which experiments to finish? We test learning-rate search for small language models across three studies. In the final study, a frozen blend of two forecasts ranked Qwen3-32B's proposals after 20\% of training. On six new books at equal training targets, the blend reduced fresh-seed test loss by 0.07178 nats per byte relative to Qwen ranking, using 79.2\% fewer Qwen tokens at 3.6\% lower estimated cost. Most of the gain came from the smallest training sets. The blend cost 6.8\% more than a fixed grid for nearly the same loss. In an exploratory replay, a simple rule reproduced all 24 of the blend's final choices on fixed proposals.
 \end{abstract}
 
 \section{Which experiments should an agent finish?}
 
 A research agent proposes four learning rates. One learns quickly, but its training loss keeps falling after validation loss starts to rise. A slower candidate might finish ahead. The agent has to decide whether another measurement is worth more than trying a new candidate.
 
-We use a language model to propose experiments and a numerical model to decide which ones continue. This separates candidate generation, as studied in LLAMBO \citep{llambo}, from resource allocation \citep{hb} and ranking partial learning curves \citep{rank}. Our question is whether a better first decision still helps once later proposals depend on the results of earlier rounds.
+We use a language model to propose experiments and a numerical model to decide which ones continue. This separates candidate generation, as studied in LLAMBO \citep{llambo}, from resource allocation \citep{hb} and ranking partial learning curves \citep{rank}. We ask whether better early choices survive later changes in proposals, and whether a simpler search achieves the same result.
 
 \begin{figure}[ht]
 \centering
@@ -223,11 +223,55 @@ Equal rank blend & 10 & 9 & 6 & 25 & 0.00691 \\ % slate:blend50
 
 Retrieval and split chose the same pair 23 times. At least one kept the winner in 31 searches. Averaging their ranks, breaking ties by better worst rank and then smaller learning rate, kept only 25 winners. There is little room to improve on retrieval by combining these two choices. At 180k retrieval kept fewer first-round winners than split yet achieved lower final test loss. A first-round hit cannot capture how today's finalists change tomorrow's proposals.
 
-\paragraph{Prospective test on fresh works.}
-We propose 17 strategies on six further works, two seeds, 60k and 180k bytes, and 6,400 steps. We will compare the equal rank blend with Qwen ranking, both frozen components, the original grid and a grid that can spend its remaining time one rate at a time. The primary outcome is the paired difference in fresh test loss per book. Each search has a 600-second and 12-run ceiling with 110 seconds reserved separately for a fresh fit and test. We will report actual consumption and violations. Additional blends vary retrieval's weight, preserve each predictor's winner, minimize worst rank or condition on reuse. A parallel comparison gives each selector identical predetermined groups, removing proposal feedback.
+\section{A frozen blend on six further works}
 
-\paragraph{Where the evidence ends.}
-If throughput and storage permit, we will increase width from 320 to 512 (1.83M to 4.48M parameters) on two of the same works. This tests scale within one architecture. The present results support checking slow rates under heavy reuse. They do not establish savings over a grid, transfer to larger training systems or improvement in open-ended research by a frontier agent.
+We froze the numerical predictors, their history and the equal rank rule before collecting new runs. We compared 17 strategies on six English-language works (including translations), two seeds and nested 60k and 180k prefixes. The 24 contexts used the same 1.83M-parameter mixer, 6,400 updates and 24 rates. Two books share an author. In Montaigne, six exact spans of at least 128 bytes recurred between validation and test. No cross-split match of this length touched a training prefix. Each replicate remained tied to one GPU.
+
+\paragraph{What was fixed.}
+The primary contrasts were the equal blend minus Qwen ranking and minus the grid. We also tested both components, a sequential grid and six other hybrids varying weights, winner protection, worst rank and sensitivity to reuse. To isolate ranking, five more rules saw the same five predetermined groups of four rates, without proposal calls or feedback. Each screened four and finished two per group.
+
+\paragraph{Why equal training budgets were feasible.}
+We kept text on the GPU, staged the original random draws and replayed gradient operations with CUDA graphs. In matched width-320 fixtures, training took 8.84--8.85 seconds versus 83.52--84.29 with eager execution. Both A100s reproduced the original terminal states exactly. This engineering speedup applied to all strategies. It changes the cost comparison across studies.
+
+All 408 policy decisions used 39,321,600 search targets and stayed within 600 A100 seconds. The 86 distinct fresh fits and tests used at most 10.36 seconds each, below the revised 110-second reserve. The three measurement windows covered 576 search runs and 1,347 distinct Qwen calls over 57.6 minutes (approximately \$4.21 on two A100s, excluding gaps between windows).
+
+\clearpage
+\section{Better than Qwen ranking, close to a grid}
+
+\begin{table}[ht]
+\caption{Eight of 17 frozen-study strategies, averaged over 24 contexts. Loss is fresh-seed test cross-entropy in nats per byte. Tokens are Qwen inputs plus outputs. Charged A100 seconds and estimated USD include search, retraining and test. The first six rows use adaptive Qwen proposals except for the grid. The last two use identical fixed groups.}
+\label{tab:retrieval}
+\centering
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Strategy & Test loss & Tokens & Seconds & USD \\
+\midrule
+Qwen ranking & 1.87540 & 16,689 & 127.6 & 0.07782 \\ % retrieval:qwen
+Fixed grid & 1.80387 & 0 & 115.2 & 0.07023 \\ % retrieval:grid
+Local retrieval & 1.80445 & 3,465 & 123.1 & 0.07503 \\ % retrieval:rp_local
+Split & 1.80537 & 3,465 & 123.0 & 0.07501 \\ % retrieval:reversal_split
+\textbf{Equal rank blend} & 1.80362 & 3,465 & 123.1 & 0.07503 \\ % retrieval:blend50
+Blend, protect low rate & 1.80310 & 3,466 & 123.0 & 0.07502 \\ % retrieval:reuse_low
+\midrule
+Fixed groups, blend & 1.80381 & 0 & 120.4 & 0.07342 \\ % retrieval:slate_blend50
+Fixed groups, early validation & 1.95384 & 0 & 120.2 & 0.07327 \\ % retrieval:slate_early
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Replacing Qwen's ranking.}
+The blend reduced test loss on all six books. The paired difference averaged $-0.07178$ (95\% interval $[-0.11453,-0.03172]$, 20,000 book resamples). It was $-0.14113$ at 60k and $-0.00243$ at 180k. Keeping the five proposal calls but dropping 20 ranking calls reduced Qwen tokens by 79.2\% and estimated cost by 3.6\%. On identical fixed groups, the blend kept the eventual validation winner in 113 of 120 groups. Qwen ranking and early validation each kept 45.
+
+\paragraph{What the extra compute bought.}
+The blend cost 6.8\% more than the grid. Its mean difference was $-0.00026$ ($[-0.00338,+0.00290]$), with three wins, one tie and two losses by book. Weighting the five authors equally shrank the difference to $-0.00006$. Both grids picked the same rates. Intervals against retrieval and split also included zero. Protecting the lowest rate under heavy reuse gave the lowest exploratory mean, improving on the blend by 0.00052. Selecting among 17 strategies makes this a hypothesis for replication.
+
+\paragraph{Could the agent skip screening?}
+After inspecting the first four books, we tried a rule using only the planned reuse and offered rates. In each fixed group we took the two smallest rates at 60k and the middle two at 180k. We ranked the ten full fits by final validation loss. The rule matched 107 of 120 promoted pairs and all 24 final choices of the fixed-group blend, including eight of eight on the two remaining works. It matched only 13 adaptive choices. The shared deployments give the same 1.80381 test loss as the fixed-group blend. Ten fits plus deployment would cost about \$0.05948, 19.0\% less, excluding CPU selection. This exploratory replay used no new deployments.
+
+% SCALE_RESULTS
+\paragraph{Scope.}
+The evidence supports replacing Qwen ranking under heavy reuse. A simple grid remains competitive for this small menu. We plan to repeat the first two works at width 512 (4.48M parameters). This tests one architecture and cannot establish transfer to frontier-scale training.
 
 \begingroup
 \small

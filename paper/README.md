@@ -1,6 +1,8 @@
 # Compute-Efficient Experimental Search for AI Research Agents
 
-[Current PDF](search-scale-2026-12-29.pdf) · [Editable LaTeX](main.tex) · [Overleaf upload](search-scale-2026-12-29.zip) · [Cost and loss explorer](../reports/scale-2026-12-29/explorer.html)
+[Current PDF](search-elimination-2026-12-29.pdf) · [Editable LaTeX](main.tex) · [Overleaf upload](search-elimination-2026-12-29.zip) · [Cost and loss explorer](../reports/regret-2026-12-29/explorer.html)
+
+**Section 12** tests the [cost of dropping a finalist](../reports/regret-2026-12-29/README.md) on six fresh works. The predictor improved the hybrid's last cut. The six-fit rule remained competitive at lower estimated cost. Run `.venv/bin/python -m scripts.regret_paper` from the project root to check Table 10, the paired results, the reversal example and the source archive. The [earlier ten-page PDF](search-scale-2026-12-29.pdf) and its [Overleaf bundle](search-scale-2026-12-29.zip) are preserved.
 
 [Eight-book study](../reports/agent-2026-12-28/README.md) · [Data reuse study](../reports/exposure-2026-12-28/README.md) · [Frozen blend study](../reports/retrieval-2026-12-29/README.md) · [First-study interactive comparison](../reports/agent-2026-12-28/explorer.html)
 

@@ -18,7 +18,7 @@
 \maketitle
 
 \begin{abstract}
-Can a research agent decide which training runs to finish more cheaply than a language model alone? We compare Qwen3-32B with learning-curve forecasts, fixed search rules and numerical optimizers. In a 12-fit study, a frozen hybrid cut total Qwen tokens relative to Qwen ranking by 79.2\% and estimated cost by 3.6\%. Our subsequent six-fit study used eight new works and byte models up to 95.94M parameters. On six novels, a simple rule based on data reuse beat direct Qwen by 0.06412 nats per byte in learning-rate search but differed from Bayesian optimization by only 0.00089. On two nonfiction works with 32 configurations, direct Qwen achieved the lowest mean loss. The hybrid often shortlisted the right run and discarded it at the next decision.
+Which training runs should a research agent finish? We compare Qwen3-32B, learning-curve forecasts, fixed rules and numerical optimizers. In a 12-fit study a hybrid cut Qwen tokens by 79.2\% relative to Qwen ranking but reduced estimated cost by only 3.6\%. In a six-fit study a reuse rule beat direct Qwen on six novels, while direct Qwen led on a broader menu on two nonfiction works. On six further works we predicted the loss from discarding each finalist at 60\% of training. In rate search this raised correct decisions from 59 to 101 of 108 and reduced fresh-seed test loss by 0.01288 nats per byte versus the hybrid. The reuse rule still matched or slightly improved on the predictor at lower estimated cost.
 \end{abstract}
 
 \section{Which experiments should an agent finish?}
@@ -466,8 +466,48 @@ On 60k bytes of \emph{Little Women}, the hybrid kept rates 0.00115 and 0.00225. 
 
 \paragraph{Would finishing the lower rate help?}
 In an exploratory replay on the 36 high-reuse rate panels, we finished the lower rate in the hybrid's pair. This increased validation wins from 23 to 27 but raised mean excess loss above the panel minimum from 0.055 to 0.090. A few expensive mistakes outweighed the additional wins. We did not collect new test results for this change.
-\paragraph{Implication for experimental search.}
-On a familiar rate menu, start with the reuse rule or a numerical optimizer. Where Qwen can propose bundles, compare the hybrid with direct selection before spending tokens on curve ranking. A useful next target is the expected loss from discarding each survivor at 60\%. Test that decision on new tasks under a fixed elapsed-time budget. The present evidence covers short, repeated-text training with one model family and a constrained proposer. Transfer to longer training or autonomous research remains open.
+\paragraph{Which decision should change?}
+On a fixed menu, a useful control is to give two strategies exactly the same finalists. This isolates a common failure in the hybrid. It advances a good candidate at 20\%, then drops it at 60\% when another candidate has a temporary lead. The next study tests whether the magnitude of a possible reversal is predictable.
+
+\clearpage
+\section{What does it cost to drop a finalist?}
+
+On \emph{The History of the Peloponnesian War}, the rate 0.00180 led 0.00088 at 60\% of training, with validation losses of 1.593 and 1.621. The slower starter finished ahead, 1.563 to 1.601. The new predictor kept it. After retraining, its test loss was 1.645 against 1.700 for the early leader. This example comes from the first seed pair at 105k bytes.
+
+\paragraph{A forecast at 60\%.}
+For candidates $i,j$ with final validation losses $V_i,V_j$, dropping $i$ costs $\max(0,V_j-V_i)$. We keep the candidate with the larger predicted cost. We froze a blend of kernel regression on remaining loss change (50\%), paired residual ridge (25\%) and nearest historical pairs (25\%). It uses the recipe, losses and train--validation gaps through 60\%. We fitted it to 880 search records on eight earlier works. Removing eight repeated groups in a sensitivity check left all 144 decisions unchanged.
+
+\paragraph{Matched search.}
+On three new novels and three nonfiction works we gave the predictor and hybrid the same two finalists per group. Both paid for 12 candidates through 20\%, six through 60\% and three to completion. All methods used 19,660,800 search targets, then one fresh fit. We sealed choices before scoring test loss. The 1.83M rate menu used 60k, 105k and 180k bytes with two seed pairs per size. The 21.86M study used 60k and 180k with one pair and changed the rates, batch, optimizer and decay options together.
+
+\begin{table}[ht]
+\centering\small
+\caption{Mean fresh-seed test loss in nats per byte and estimated warm dollars per search including retraining. Lower is better. Six books receive equal weight. We show eight of 33 policies. The plan-only variant retains the hybrid's first cut and uses recipe features at the second.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Rates, 36 searches} & \multicolumn{2}{c}{Changed menu, 12 searches}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Strategy & Test & USD & Test & USD \\
+\midrule
+% begin elimination
+Hybrid + elimination predictor & 1.67049 & 0.03232 & 1.69723 & 0.04697 \\
+Hybrid + plan only & 1.66986 & 0.03232 & 1.69723 & 0.04697 \\
+Original hybrid & 1.68337 & 0.03230 & 1.71046 & 0.04697 \\
+Six-fit reuse rule & 1.66996 & 0.03165 & 1.69417 & 0.04568 \\
+Reuse pair + elimination predictor & 1.66986 & 0.03230 & 1.69417 & 0.04695 \\
+GP with expected improvement & 1.67069 & 0.03165 & 1.69623 & 0.04569 \\
+Direct Qwen & 1.73256 & 0.03224 & 1.69505 & 0.04631 \\
+Qwen ranking & 1.79234 & 0.03387 & 1.76368 & 0.04855 \\
+% end elimination
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{What improved?}
+At 1.83M, the predictor corrected 44 of the hybrid's decisions and introduced two errors. Mean loss from the second cut fell from 0.03151 to 0.00077. The paired test difference was $-0.01288$ across six books (descriptive 95\% bootstrap interval $[-0.02069,-0.00490]$). Against the reuse rule the difference was $+0.00053$ $[-0.00024,+0.00150]$. The plan-only variant chose the same final recipe as the predictor in 33 of 36 searches.
+
+\paragraph{Where is the remaining opportunity?}
+On the changed menu the predictor kept the better finalist in all 36 pairs, up from 23. The first cut had already lost 12 group winners. Direct Qwen, the reuse rule and Bayesian search all achieved lower mean test loss. We would next test whether protecting a candidate with a different learning rate at 20\% improves search under an enforced time limit. These short byte-model runs leave transfer to long training and autonomous research open.
 
 \begingroup
 \small

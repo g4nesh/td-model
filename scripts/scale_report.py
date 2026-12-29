@@ -35,7 +35,7 @@ def rows_for(module):
     sealed = read(root/'sealed.json')
     binding = file_sha(root/'sealed.json')
     main = module == scale
-    load = scale.load_curve if main else factor.load
+    load = scale.load_curve if main else module.load
     for key,c in module.ITEMS.items():
         bank=[load(c,i,False,sealed['binding']) for i in range(len(c['configs']))]
         val=[r['validation'][-1] for r in bank]

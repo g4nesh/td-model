@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 from pathlib import Path
+from statistics import fmean
 
 from scripts import scale_report as report
 from scripts.scale_plan import check, read, file_sha
@@ -47,7 +48,18 @@ def render(summary):
         cells = [f"{mean('factor', name, size)['test']:.5f}" for size in ('60000', '180000', 'all')]
         cells.extend([f"{stats['tokens']:,.0f}", f"{stats['usd']:.4f}"])
         cross.append(line('adaptive', name, cells))
-    return dict(novels='\n'.join(loss), costs='\n'.join(cost), adaptive='\n'.join(cross))
+    # Scale each comparator separately. Print signed differences beside every bar.
+    values = summary['tiers']['rates']['all']['reuse_32']['contrasts']
+    pairs = [values[n]['by_book'] for n in ('qwen_direct', 'gp_ei')]
+    paired = []
+    for j, name in enumerate(report.scale.books.CORPORA):
+        cells = [str(6-j), report.scale.books.TITLES[name]]
+        for comp in pairs:
+            d = comp[name]
+            denom = max(abs(x) for x in comp.values()) or 1
+            cells.extend([f"{d:+.5f}", f"{(.78)*d/denom:.6f}"])
+        paired.append('/'.join(cells))
+    return dict(paired=',\n'.join(paired), novels='\n'.join(loss), costs='\n'.join(cost), adaptive='\n'.join(cross))
 
 
 def update(tex, tables):
@@ -61,12 +73,49 @@ def update(tex, tables):
     return tex
 
 
+def sensitivity(rows, tier, first, second):
+    """Remove one paired search at a time, preserving all observations in the paper."""
+    def losses(policy):
+        return {r['key']: r['test'] for r in rows
+                if r['tier'] == tier and r['policy'] == policy}
+
+    a, b = losses(first), losses(second)
+    check(a.keys() == b.keys() and len(a) > 1, 'Missing paired search')
+    differences = {k: a[k] - b[k] for k in a}
+    best = min(differences, key=differences.get)
+    omitted = fmean(v for k, v in differences.items() if k != best)
+    return best, fmean(differences.values()), omitted
+
+
+def check_prose(text, s, rows):
+    """Check rounded contrasts where subtracting printed means would mislead."""
+    tail = text.split(r'\section{Six fits on fresh books and wider models}')[-1]
+    for tier, comparator in (('rates', 'gp_ei'), ('large', 'qwen_direct'),
+                             ('stress', 'qwen_direct')):
+        key, full, omitted = sensitivity(rows, tier, 'reuse_32', comparator)
+        print(f'{tier} vs {comparator}: {full:+.8f}, omitting {key}: {omitted:+.8f}')
+        for d in (full, omitted):
+            check(f'{abs(d):.5f}' in tail, 'Paper sensitivity differs')
+    for size in ('all', '60000', '180000'):
+        delta = s['tiers']['rates'][size]['reuse_32']['contrasts']['qwen_direct']['delta']
+        check(f'{delta:.5f}' in tail, 'Rate contrast differs')
+    factor = s['tiers']['factor']['all']
+    hybrid = factor['blend50']['mean']
+    for other in ('qwen', 'qwen_direct'):
+        ref = factor[other]['mean']
+        check(f"{abs(hybrid['test']-ref['test']):.5f}" in tail, 'Nonfiction loss differs')
+        for k in ('tokens', 'usd'):
+            pct = abs(100 * (hybrid[k] / ref[k] - 1))
+            check(f'{pct:.1f}' + r'\%' in tail, 'Nonfiction cost or token change differs')
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--write', action='store_true')
     args = ap.parse_args()
     dest = report.OUT/'decisions.csv'
-    s = report.analyze(report.parse(dest))
+    rows = report.parse(dest)
+    s = report.analyze(rows)
     s['ledger_sha256'] = file_sha(dest)
     check(s == read(report.OUT/'summary.json'), 'Summary mismatch')
     tables = render(s)
@@ -75,7 +124,8 @@ def main():
     if args.write:
         PAPER.write_text(new)
     check(PAPER.read_text() == new, 'Paper and report differ')
-    print('Verified', sum(len(x.splitlines()) for x in tables.values()), 'six-fit preprint rows')
+    check_prose(new, s, rows)
+    print('Verified 28 table rows and six paired book comparisons')
 
 
 if __name__ == '__main__':

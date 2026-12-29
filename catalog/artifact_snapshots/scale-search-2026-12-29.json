@@ -1,0 +1,34 @@
+{
+  "archive_bytes": 1539880837,
+  "archive_sha256": "96a42e1c061690003bffee015cf47ffa721ee4ec61c6df2faafdd10ff84aae64",
+  "contents": [
+    "data",
+    "runs"
+  ],
+  "file_count": 4475,
+  "files_manifest": "scale-search-2026-12-29.files.json",
+  "files_manifest_sha256": "bce651b132912640c9e0ecec31ba2d6f71d954d0b56e827838cd8216c656daf3",
+  "parts": [
+    {
+      "bytes": 536870912,
+      "name": "experiments.tar.zst.part-0000",
+      "sha256": "03d2cc935dcb7e52edeef882786ab269e0e9518bf4cc2d801d6e0944be1fa6e0"
+    },
+    {
+      "bytes": 536870912,
+      "name": "experiments.tar.zst.part-0001",
+      "sha256": "4f3672078a6033ce3b413c0c664ec66f5e81fb4aa1562507b0af0a21b7d00214"
+    },
+    {
+      "bytes": 466139013,
+      "name": "experiments.tar.zst.part-0002",
+      "sha256": "7542b289873b0ea362d2f8a50f5e1795166e918e69e86006252a0bbd998299a0"
+    }
+  ],
+  "publication_status": "prepared; verify release before claiming it is uploaded",
+  "release_url": "https://github.com/g4nesh/td-model/releases/tag/scale-search-2026-12-29",
+  "repository": "g4nesh/td-model",
+  "schema_version": 1,
+  "tag": "scale-search-2026-12-29",
+  "uncompressed_bytes": 1756491866
+}

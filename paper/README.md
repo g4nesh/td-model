@@ -1,8 +1,12 @@
 # Compute-Efficient Experimental Search for AI Research Agents
 
-[Current PDF](search-2026-12-29.pdf) · [Editable LaTeX](main.tex) · [Overleaf upload](search-2026-12-29.zip) · [Cost and loss explorer](../reports/retrieval-2026-12-29/explorer.html)
+[Current PDF](search-scale-2026-12-29.pdf) · [Editable LaTeX](main.tex) · [Overleaf upload](search-scale-2026-12-29.zip) · [Cost and loss explorer](../reports/scale-2026-12-29/explorer.html)
 
 [Eight-book study](../reports/agent-2026-12-28/README.md) · [Data reuse study](../reports/exposure-2026-12-28/README.md) · [Frozen blend study](../reports/retrieval-2026-12-29/README.md) · [First-study interactive comparison](../reports/agent-2026-12-28/explorer.html)
+
+**New in Sections 9–11.** The [six-fit study](../reports/scale-2026-12-29/README.md) tested the frozen rule and hybrid on eight further works with models up to 95.94M parameters. The simple rule beat direct Qwen on each of six novels in rate search and came close to Bayesian optimization. Direct Qwen won the larger search over 32 configurations on two nonfiction works. The [decision ledger](../reports/scale-2026-12-29/decisions.csv) contains all 1,208 choices. The [previous seven-page version](search-2026-12-29.pdf), [source bundle](search-2026-12-29.zip) and [frozen blend explorer](../reports/retrieval-2026-12-29/explorer.html) remain available.
+
+Run `.venv/bin/python -m scripts.scale_paper` from the root to check Tables 7–9, Figure 3 and the sensitivity calculations. Run `.venv/bin/python -m scripts.scale_examples` to inspect the rate winners and the 95.94M reversal. See the [replication instructions](../reports/scale-2026-12-29/README.md#reproduction) for a replay against raw records.
 
 The paper follows Qwen3-32B as it proposes learning rates under a fixed search budget. The first study examines a 24-rate menu. The second varies available training text within each book and reports final-fit overruns and a retrospective first-round blend. The third tests that frozen blend end to end on six further works. Across 24 contexts it reduced test loss relative to Qwen ranking by 0.07178 nats per byte. The fixed grid achieved nearly the same loss as the blend at lower estimated cost. A separate ten-fit rule was designed after inspecting the first four works and reused the corresponding fresh test outcomes. The larger-width comparison covers the same two books at both sizes. A second deployment seed set tests budget interruption. Run `.venv/bin/python reports/retrieval-2026-12-29/verify.py --paper` to verify the six-work study, the width comparison and all four budget rows.
 
@@ -10,7 +14,7 @@ The [earlier three-page PDF](main.pdf) and [earlier Overleaf ZIP](td-model-overl
 
 ## Edit and check the short paper
 
-Use the built-in LaTeX editor on [main.tex](main.tex), or upload this file and [neurips_2025.sty](neurips_2025.sty) together to Overleaf. Both figures use TikZ. The tables and references are editable in the same TeX file. The NeurIPS preprint style implies no conference submission or acceptance.
+Use the built-in LaTeX editor on [main.tex](main.tex), or upload this file and [neurips_2025.sty](neurips_2025.sty) together to Overleaf. All three figures use TikZ. The tables and references are editable in the same TeX file. The NeurIPS preprint style implies no conference submission or acceptance.
 
 From the repository root run `.venv/bin/python -m unittest paper.test_agent` to check the study values. The table has one policy identifier in a TeX comment per row. The checks match the reported decisions to the locked choices, recompute per-strategy cost and training budgets, and compare all displayed rows and the paired plot with the [decision ledger](../reports/agent-2026-12-28/decisions.csv). They also check the [round-three example](../reports/agent-2026-12-28/rounds.csv) against [the measured curves](../reports/agent-2026-12-28/curves.json) and resample the paired book differences for the uncertainty intervals. No training, inference or private snapshot download is needed for these checks.
 

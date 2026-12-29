@@ -18,14 +18,14 @@
 \maketitle
 
 \begin{abstract}
-Can a research agent spend less by forecasting which experiments to finish? We test learning-rate search for small language models across three studies. In the third study, a frozen blend of two forecasts ranked Qwen3-32B's proposals after 20\% of training. On six new books at equal training targets, the blend reduced fresh-seed test loss by 0.07178 nats per byte relative to Qwen ranking, using 79.2\% fewer Qwen tokens at 3.6\% lower estimated cost. Most of the gain came from the smallest training sets. The blend cost 6.8\% more than a fixed grid for nearly the same loss. At 2.46 times the parameter count on two of the books, the grid again came close. On fixed proposals, a simple rate rule reproduced all 24 main choices in an exploratory replay.
+Can a research agent decide which training runs to finish more cheaply than a language model alone? We compare Qwen3-32B with learning-curve forecasts, fixed search rules and numerical optimizers. In a 12-fit study, a frozen hybrid cut total Qwen tokens relative to Qwen ranking by 79.2\% and estimated cost by 3.6\%. Our subsequent six-fit study used eight new works and byte models up to 95.94M parameters. On six novels, a simple rule based on data reuse beat direct Qwen by 0.06412 nats per byte in learning-rate search but differed from Bayesian optimization by only 0.00089. On two nonfiction works with 32 configurations, direct Qwen achieved the lowest mean loss. The hybrid often shortlisted the right run and discarded it at the next decision.
 \end{abstract}
 
 \section{Which experiments should an agent finish?}
 
 A research agent proposes four learning rates. One learns quickly, but its training loss keeps falling after validation loss starts to rise. A slower candidate might finish ahead. The agent has to decide whether another measurement is worth more than trying a new candidate.
 
-We use a language model to propose experiments and a numerical model to decide which ones continue. This separates candidate generation, as studied in LLAMBO \citep{llambo}, from resource allocation \citep{hb} and ranking partial learning curves \citep{rank}. We ask whether better early choices survive later changes in proposals, and whether a simpler search achieves the same result.
+We test a division of labor in which a language model proposes experiments and a numerical model decides which ones continue. This separates candidate generation, as studied in LLAMBO \citep{llambo}, from resource allocation \citep{hb} and ranking partial learning curves \citep{rank}. We ask whether better early choices survive later changes in proposals, and whether a simpler search achieves the same result.
 
 \begin{figure}[ht]
 \centering
@@ -50,7 +50,7 @@ We use a language model to propose experiments and a numerical model to decide w
 \end{figure}
 
 \paragraph{The search loop.}
-The open-weight model Qwen3-32B \citep{qwen} chose from 24 peak AdamW rates between 0.00024 and 0.0064. On each book, every agent strategy started with the same four proposals. After each round, we returned measured losses and the fraction completed for each run. Qwen used this history and the remaining budget to propose four unused rates. We restricted greedy, non-thinking decoding to menu letters.
+In our first study, the open-weight model Qwen3-32B \citep{qwen} chose from 24 peak AdamW rates between 0.00024 and 0.0064. On each book, every agent strategy started with the same four proposals. After each round, we returned measured losses and the fraction completed for each run. Qwen used this history and the remaining budget to propose four unused rates. We restricted greedy, non-thinking decoding to menu letters.
 
 \paragraph{The outcome.}
 Each strategy chose the completed run with the lowest final validation loss. We trained a fresh model at its rate on a new seed and scored it on held-out text. This tests the full sequence of decisions, including the later proposals that screening changes.
@@ -315,8 +315,159 @@ Cap & Qwen & Grid & Blend & Fixed blend & Reuse rule & Rule USD \\
 \end{table}
 
 The adaptive blend beat Qwen at all four ceilings but trailed the grid at the three smaller ones. At six, screening fixed groups instead of adaptive proposals closed most of the gap. The six-fit reuse rule cost \$0.03782 versus \$0.07498 for the 12-fit adaptive blend, with a loss increase of 0.00017. On the two works outside rule design it achieved 0.00451 lower loss. The latter comparison has only two books and reuses the same test data. It motivates a prospective test of cheaper search.
-\paragraph{Practical conclusion.}
-For an agent already proposing candidates, a numerical screen can reduce ranking calls and avoid costly mistakes under heavy data reuse. For this narrow menu we would start with the grid. The next test should ask whether the screen pays for itself when candidate interactions matter. We would vary learning rate, regularization and schedule together, give each method its true budget in advance and compare time to a fixed quality target on new corpora.
+
+\clearpage
+\section{Six fits on fresh books and wider models}
+
+We fixed the search budget at six full fits before collecting data on six further novels. Each work contributed 60k and 180k training bytes with the same held-out text. For the rate-only comparison we paired two search seeds per work and training size. We averaged fresh-seed losses within work, then across works. Books are the units of comparison. They are new to our benchmark. Qwen may have seen the texts in pretraining.
+
+\paragraph{Two ways to spend six fits.}
+Each of three panels offered four ordered learning rates. The rule trained the two lowest to completion when planned targets per training byte reached 32, and the middle two otherwise. These books test two exposure levels, 54.6 and 18.2. They cannot locate the best threshold. The hybrid gave equal weight to the frozen retrieval and split rankings at 20\%, then kept the validation leader at 60\%. Each panel cost $4(0.2)+2(0.4)+1(0.4)=2$ fits. Qwen ranking used the same schedule, averaging choice probabilities over four orderings at 20\%. Qwen direct chose six full fits sequentially with validation feedback. We used single-letter responses with thinking disabled.
+
+\begin{table}[ht]
+\caption{Fresh-seed test loss in nats per byte. The first column varies only rate. The joint columns vary rate, optimizer, batch size and weight decay together. Parentheses count books and search seeds per training size. Comparisons across widths require matching books and seeds.}\label{tab:novels}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+ & Rate only & \multicolumn{3}{c}{Joint search} \\
+\cmidrule(lr){2-2}\cmidrule(lr){3-5}
+Policy & 1.83M $(6\times2)$ & 1.83M $(4\times1)$ & 21.86M $(4\times2)$ & 95.94M $(2\times1)$ \\
+\midrule
+% begin six-fit novels
+\textbf{Six-fit rule} & 1.73807 & 1.75124 & 1.76947 & 1.75794 \\ % scale:novels:reuse_32
+\textbf{Frozen hybrid} & 1.74993 & 1.75629 & 1.78255 & 1.79389 \\ % scale:novels:blend50
+Qwen ranking & 1.88756 & 1.81236 & 1.90188 & 1.80186 \\ % scale:novels:qwen
+Qwen direct & 1.80219 & 1.76789 & 1.78147 & 1.76362 \\ % scale:novels:qwen_direct
+Qwen both gates & 1.89483 & 1.80997 & 1.94633 & 1.90061 \\ % scale:novels:qwen_both
+Original grid & 1.74307 & 1.75105 & 1.77799 & 1.75903 \\ % scale:novels:grid
+Balanced grid & 1.81868 & 1.77352 & 1.82762 & 1.76894 \\ % scale:novels:balanced_grid
+Always low & 1.73898 & 1.75462 & 1.77043 & 1.75944 \\ % scale:novels:two_low
+Early validation & 1.88756 & 1.81236 & 1.93274 & 1.87028 \\ % scale:novels:early
+Successive halving & 1.89014 & 1.81808 & 1.91984 & 1.87028 \\ % scale:novels:successive_halving
+Hyperband variant & 1.78941 & 1.81397 & 1.86010 & 1.85746 \\ % scale:novels:hyperband
+GP with EI & 1.73895 & 1.79837 & 1.80365 & 1.76396 \\ % scale:novels:gp_ei
+Random & 1.74921 & 1.75791 & 1.77651 & 1.76573 \\ % scale:novels:random
+% end six-fit novels
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Does the decision survive the next cut?}
+On the six novels, the hybrid's pair contained the eventual validation winner in 66 of 72 rate panels. At 60\%, the current loss eliminated 23 of those 66. The six-fit rule kept 65 winners and finished both survivors. Qwen ranking and early validation each finished only 10 winners. At 60k, the hybrid kept all 36 winners through the first cut, while Qwen kept none. Each book contributes 12 panels.
+
+\paragraph{Holding the search space constant.}
+For the joint menu we rotated three bundles of optimizer, batch and decay across the panels. We trained two-layer byte mixers with BF16 autocast and FP32 evaluation. The earlier experiments used FP32. The largest model saw only 0.034 targets per parameter, so this tests short training at higher width.
+On the same two books and seed pairs, the rule scored 1.74365, 1.75392 and 1.75794 in order of increasing width. The hybrid scored 1.75374, 1.76340 and 1.79389. Increasing width gave no consistent improvement at this budget.
+
+The rule beat direct Qwen by 0.01199 on average at 21.86M and by 0.00567 at 95.94M. Both comparisons depend on a single search. Omitting the largest gain in each tier (60k bytes of \emph{Dracula} and \emph{Little Women}, respectively) would put direct Qwen ahead by 0.00194 and 0.00242. We retain all observations in Table~\ref{tab:novels}.
+
+\clearpage
+\section{What an agent pays to search}
+
+Each policy received 19,660,800 training targets for search, then 3,276,800 for a fresh fit before testing. We trained the full candidate bank once. Each policy could read only the prefixes it bought. We charged their measured times, numerical scoring, Qwen inference and the final fit and test, even for shared choices. We excluded cold starts, snapshot I/O and hypothetical resume costs. The cost estimates use \$4.39 per two-A100 hour. Equal targets can cost different amounts because batch sizes change update counts.
+All 1,208 decisions met the search and retraining time limits. The 880 candidate runs and 305 distinct fresh fits spanned about 128 minutes on two A100s.
+
+\begin{table}[ht]
+\caption{Mean Qwen input plus output tokens and estimated warm USD per decision, including final training and test. The hybrid and rule need no Qwen calls on fixed panels.}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{1.83M, rate only} & \multicolumn{2}{c}{21.86M, joint} & \multicolumn{2}{c}{95.94M, joint} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Policy & Tokens & USD & Tokens & USD & Tokens & USD \\
+\midrule
+% begin six-fit costs
+\textbf{Six-fit rule} & 0 & 0.0316 & 0 & 0.0535 & 0 & 0.1479 \\ % scale:costs:reuse_32
+\textbf{Frozen hybrid} & 0 & 0.0323 & 0 & 0.0546 & 0 & 0.1536 \\ % scale:costs:blend50
+Qwen ranking & 7,191 & 0.0338 & 7,202 & 0.0557 & 7,203 & 0.1552 \\ % scale:costs:qwen
+Qwen direct & 2,815 & 0.0323 & 2,822 & 0.0550 & 2,823 & 0.1508 \\ % scale:costs:qwen_direct
+Balanced grid & 0 & 0.0316 & 0 & 0.0537 & 0 & 0.1499 \\ % scale:costs:balanced_grid
+GP with EI & 0 & 0.0316 & 0 & 0.0535 & 0 & 0.1478 \\ % scale:costs:gp_ei
+% end six-fit costs
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Letting Qwen propose experiments.}
+On \emph{Life on the Mississippi} and \emph{South}, we crossed four rates, two optimizers, two decay values and two batch sizes at 21.86M parameters. Qwen chose three distinct bundles in sequence using only paid feedback. Within each bundle it could choose two rates up front, rank partial curves, or delegate to the rule or hybrid. The last three rows of Table~\ref{tab:crossed} hold bundles fixed. We used two seeds per training size. This is a separate two-book comparison.
+
+\begin{table}[ht]
+\caption{The 32-configuration search. Loss columns split by training bytes and then average both sizes. The balanced grid and Gaussian process with expected improvement (GP with EI) search without Qwen.}\label{tab:crossed}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Policy & 60k & 180k & Mean loss & Tokens & USD \\
+\midrule
+% begin six-fit adaptive
+\textbf{Six-fit rule} & 2.02668 & 1.81391 & 1.92029 & 1,270 & 0.0557 \\ % scale:adaptive:reuse_32
+\textbf{Frozen hybrid} & 2.00757 & 1.81192 & 1.90974 & 1,486 & 0.0589 \\ % scale:adaptive:blend50
+Qwen ranking & 2.18041 & 1.80774 & 1.99407 & 8,740 & 0.0593 \\ % scale:adaptive:qwen
+Qwen direct & 1.98604 & 1.80774 & 1.89689 & 3,383 & 0.0571 \\ % scale:adaptive:qwen_direct
+Balanced grid & 2.12976 & 1.81170 & 1.97073 & 0 & 0.0575 \\ % scale:adaptive:balanced_grid
+GP with EI & 2.26440 & 1.81243 & 2.03841 & 0 & 0.0631 \\ % scale:adaptive:gp_ei
+Fixed bundles, rule & 2.00949 & 1.80971 & 1.90960 & 0 & 0.0554 \\ % scale:adaptive:fixed_reuse_32
+Fixed bundles, hybrid & 2.01216 & 1.80971 & 1.91093 & 0 & 0.0568 \\ % scale:adaptive:fixed_blend50
+Fixed bundles, Qwen & 2.21697 & 1.80874 & 2.01286 & 7,246 & 0.0562 \\ % scale:adaptive:fixed_qwen
+% end six-fit adaptive
+\bottomrule
+\end{tabular*}
+\end{table}
+Direct Qwen achieved lower mean test loss than the rule and the hybrid on both works. Relative to direct Qwen the hybrid saved 56.1\% of model tokens, yet cost 3.1\% more and increased loss by 0.01285. Relative to Qwen ranking it saved 83.0\% of tokens and 0.6\% of cost. The mean loss improvement of 0.08433 against ranking came largely from one search on Twain. The hybrid won only three of eight comparisons with one tie.
+
+\paragraph{What changed?}
+In the three fixed bundles on 180k bytes, the top offered learning rate won 10 of 12 validation panels. The middle-pair rule excluded it by design. The hybrid kept just two winners, while Qwen ranking advanced all 12 at the first cut. On the novels the top rate won only seven of 36 rate-only panels at 180k. The texts, menus and optimizer settings changed together, so we cannot attribute the difference to genre.
+
+\clearpage
+\section{How much of the gain survives a stronger baseline?}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=.53cm,font=\small]
+\node[anchor=west,font=\bfseries] at (0,7.0) {Rate-only search};
+\node[font=\bfseries] at (5.9,7.0) {Rule vs.\ direct Qwen};
+\node[font=\bfseries] at (11.2,7.0) {Rule vs.\ GP with EI};
+\draw[ink!35] (0,6.55) -- (13.6,6.55);
+\foreach \axis in {6.3,11.6} {
+  \draw[ink!55] (\axis,.52) -- (\axis,6.55);
+}
+\foreach \y/\book/\deltaone/\pxone/\deltatwo/\pxtwo in {
+% begin six-fit paired
+6/Dracula/-0.01673/-0.099593/-0.00006/-0.009538,
+5/Little Women/-0.07574/-0.450957/-0.00523/-0.780000,
+4/Vanity Fair/-0.09187/-0.546972/+0.00000/0.000000,
+3/The Woman in White/-0.04710/-0.280441/-0.00151/-0.225638,
+2/Uncle Tom's Cabin/-0.13101/-0.780000/+0.00000/0.000000,
+1/North and South/-0.02230/-0.132748/+0.00147/0.218987
+% end six-fit paired
+}{
+  \node[anchor=west,inner sep=0pt] at (.04,\y) {\book};
+  \foreach \axis/\deltaloss/\extent in {6.3/\deltaone/\pxone,11.6/\deltatwo/\pxtwo} {
+    \ifdim\extent pt<0pt
+      \fill[ocean] (\axis,\y-.2) rectangle ({\axis+\extent},\y+.2);
+      \node[font=\footnotesize,anchor=east,ocean] at ({\axis+\extent},\y) {$\deltaloss$};
+    \else\ifdim\extent pt>0pt
+      \fill[rust] (\axis,\y-.2) rectangle ({\axis+\extent},\y+.2);
+      \node[font=\footnotesize,anchor=west,rust] at ({\axis+\extent},\y) {$\deltaloss$};
+    \else
+      \fill[ink] (\axis,\y) circle (1.5pt);
+      \node[font=\footnotesize,anchor=west,ink] at (\axis,\y) {Tie};
+    \fi\fi
+  }
+}
+\end{tikzpicture}
+\caption{Six-fit rule minus comparator, in nats per byte. Each bar averages both training sizes and both seed pairs within a novel. Teal favors the rule. The two columns use different horizontal scales so that small differences remain visible.}
+\end{figure}
+The rule beat direct Qwen on all six novels. The paired mean was $-0.06412$ nats per byte (descriptive 95\% book bootstrap interval $[-0.09716,-0.03348]$). Almost all the advantage came from the 60k prefixes ($-0.12753$, versus $-0.00071$ at 180k). Against the original grid, the mean was $-0.00500$ with two wins, two ties and two losses by book.
+
+The rule and Gaussian process selected the same configuration in 19 of 24 searches. The rule's mean difference of $-0.00089$ had a bootstrap interval of $[-0.00287,+0.00048]$. Removing a single 180k search on \emph{Little Women} left a difference of $-0.00002$ across the other 23. The Gaussian process found the lowest full validation loss in 23 searches, compared with 20 for the rule. The test endpoint asks how well the chosen recipe trains again.
+
+\paragraph{A reversal at 95.94M parameters.}
+On 60k bytes of \emph{Little Women}, the hybrid kept rates 0.00115 and 0.00225. At 60\% the larger rate led 1.783 to 1.832. The complete curves reversed the order, ending at 1.916 and 1.775 respectively for the larger and smaller rates. Retraining the hybrid's choice gave 2.001 on test. The six-fit rule finished the smaller rate and selected it, scoring 1.851.
+
+\paragraph{Would finishing the lower rate help?}
+In an exploratory replay on the 36 high-reuse rate panels, we finished the lower rate in the hybrid's pair. This increased validation wins from 23 to 27 but raised mean excess loss above the panel minimum from 0.055 to 0.090. A few expensive mistakes outweighed the additional wins. We did not collect new test results for this change.
+\paragraph{Implication for experimental search.}
+On a familiar rate menu, start with the reuse rule or a numerical optimizer. Where Qwen can propose bundles, compare the hybrid with direct selection before spending tokens on curve ranking. A useful next target is the expected loss from discarding each survivor at 60\%. Test that decision on new tasks under a fixed elapsed-time budget. The present evidence covers short, repeated-text training with one model family and a constrained proposer. Transfer to longer training or autonomous research remains open.
 
 \begingroup
 \small

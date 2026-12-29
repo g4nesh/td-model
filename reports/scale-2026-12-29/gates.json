@@ -1,0 +1,972 @@
+{
+  "bridge": {
+    "180000": {
+      "blend50": {
+        "full_hits": 5,
+        "gate1_regret": 0.004476201161256577,
+        "gate2_regret": 0.0019045408885913218,
+        "lost_at_60": 4,
+        "lost_at_pair": 3,
+        "pair_hits": 9,
+        "panel_regret": 0.006380742049847898,
+        "panels": 12
+      },
+      "blend_both": {
+        "full_hits": 5,
+        "gate1_regret": 0.004476201161256577,
+        "gate2_regret": 0.0019045408885913218,
+        "lost_at_60": 4,
+        "lost_at_pair": 3,
+        "pair_hits": 9,
+        "panel_regret": 0.006380742049847898,
+        "panels": 12
+      },
+      "early": {
+        "full_hits": 4,
+        "gate1_regret": 0.0005706728822679011,
+        "gate2_regret": 0.005985612921161121,
+        "lost_at_60": 7,
+        "lost_at_pair": 1,
+        "pair_hits": 11,
+        "panel_regret": 0.006556285803429022,
+        "panels": 12
+      },
+      "qwen": {
+        "full_hits": 4,
+        "gate1_regret": 0.0005706728822679011,
+        "gate2_regret": 0.005985612921161121,
+        "lost_at_60": 7,
+        "lost_at_pair": 1,
+        "pair_hits": 11,
+        "panel_regret": 0.006556285803429022,
+        "panels": 12
+      },
+      "qwen_both": {
+        "full_hits": 6,
+        "gate1_regret": 0.0005706728822679011,
+        "gate2_regret": 0.003123518951363887,
+        "lost_at_60": 5,
+        "lost_at_pair": 1,
+        "pair_hits": 11,
+        "panel_regret": 0.003694191833631788,
+        "panels": 12
+      },
+      "reuse_32": {
+        "full_hits": 9,
+        "gate1_regret": 0.004476201161256577,
+        "gate2_regret": 0.0,
+        "lost_at_60": 0,
+        "lost_at_pair": 3,
+        "pair_hits": 9,
+        "panel_regret": 0.004476201161256577,
+        "panels": 12
+      },
+      "two_low": {
+        "full_hits": 1,
+        "gate1_regret": 0.09588328740472955,
+        "gate2_regret": 0.0,
+        "lost_at_60": 0,
+        "lost_at_pair": 11,
+        "pair_hits": 1,
+        "panel_regret": 0.09588328740472955,
+        "panels": 12
+      }
+    },
+    "60000": {
+      "blend50": {
+        "full_hits": 7,
+        "gate1_regret": 0.013981457606661363,
+        "gate2_regret": 0.029811758517565807,
+        "lost_at_60": 4,
+        "lost_at_pair": 1,
+        "pair_hits": 11,
+        "panel_regret": 0.04379321612422717,
+        "panels": 12
+      },
+      "blend_both": {
+        "full_hits": 6,
+        "gate1_regret": 0.013981457606661363,
+        "gate2_regret": 0.0581800689622376,
+        "lost_at_60": 5,
+        "lost_at_pair": 1,
+        "pair_hits": 11,
+        "panel_regret": 0.07216152656889896,
+        "panels": 12
+      },
+      "early": {
+        "full_hits": 0,
+        "gate1_regret": 0.2345197246041526,
+        "gate2_regret": 0.01605090548127841,
+        "lost_at_60": 1,
+        "lost_at_pair": 11,
+        "pair_hits": 1,
+        "panel_regret": 0.25057063008543107,
+        "panels": 12
+      },
+      "qwen": {
+        "full_hits": 0,
+        "gate1_regret": 0.2345197246041526,
+        "gate2_regret": 0.01605090548127841,
+        "lost_at_60": 1,
+        "lost_at_pair": 11,
+        "pair_hits": 1,
+        "panel_regret": 0.25057063008543107,
+        "panels": 12
+      },
+      "qwen_both": {
+        "full_hits": 0,
+        "gate1_regret": 0.2345197246041526,
+        "gate2_regret": 0.043311030456423705,
+        "lost_at_60": 1,
+        "lost_at_pair": 11,
+        "pair_hits": 1,
+        "panel_regret": 0.2778307550605763,
+        "panels": 12
+      },
+      "reuse_32": {
+        "full_hits": 11,
+        "gate1_regret": 0.013981457606661363,
+        "gate2_regret": 0.0,
+        "lost_at_60": 0,
+        "lost_at_pair": 1,
+        "pair_hits": 11,
+        "panel_regret": 0.013981457606661363,
+        "panels": 12
+      },
+      "two_low": {
+        "full_hits": 11,
+        "gate1_regret": 0.013981457606661363,
+        "gate2_regret": 0.0,
+        "lost_at_60": 0,
+        "lost_at_pair": 1,
+        "pair_hits": 11,
+        "panel_regret": 0.013981457606661363,
+        "panels": 12
+      }
+    },
+    "all": {
+      "blend50": {
+        "full_hits": 12,
+        "gate1_regret": 0.00922882938395897,
+        "gate2_regret": 0.015858149703078566,
+        "lost_at_60": 8,
+        "lost_at_pair": 4,
+        "pair_hits": 20,
+        "panel_regret": 0.025086979087037536,
+        "panels": 24
+      },
+      "blend_both": {
+        "full_hits": 11,
+        "gate1_regret": 0.00922882938395897,
+        "gate2_regret": 0.03004230492541446,
+        "lost_at_60": 9,
+        "lost_at_pair": 4,
+        "pair_hits": 20,
+        "panel_regret": 0.03927113430937343,
+        "panels": 24
+      },
+      "early": {
+        "full_hits": 4,
+        "gate1_regret": 0.11754519874321027,
+        "gate2_regret": 0.011018259201219766,
+        "lost_at_60": 8,
+        "lost_at_pair": 12,
+        "pair_hits": 12,
+        "panel_regret": 0.12856345794443003,
+        "panels": 24
+      },
+      "qwen": {
+        "full_hits": 4,
+        "gate1_regret": 0.11754519874321027,
+        "gate2_regret": 0.011018259201219766,
+        "lost_at_60": 8,
+        "lost_at_pair": 12,
+        "pair_hits": 12,
+        "panel_regret": 0.12856345794443003,
+        "panels": 24
+      },
+      "qwen_both": {
+        "full_hits": 6,
+        "gate1_regret": 0.11754519874321027,
+        "gate2_regret": 0.023217274703893797,
+        "lost_at_60": 6,
+        "lost_at_pair": 12,
+        "pair_hits": 12,
+        "panel_regret": 0.14076247344710405,
+        "panels": 24
+      },
+      "reuse_32": {
+        "full_hits": 20,
+        "gate1_regret": 0.00922882938395897,
+        "gate2_regret": 0.0,
+        "lost_at_60": 0,
+        "lost_at_pair": 4,
+        "pair_hits": 20,
+        "panel_regret": 0.00922882938395897,
+        "panels": 24
+      },
+      "two_low": {
+        "full_hits": 12,
+        "gate1_regret": 0.05493237250569546,
+        "gate2_regret": 0.0,
+        "lost_at_60": 0,
+        "lost_at_pair": 12,
+        "pair_hits": 12,
+        "panel_regret": 0.05493237250569546,
+        "panels": 24
+      }
+    }
+  },
+  "factor": {
+    "180000": {
+      "fixed_blend50": {
+        "full_hits": 2,
+        "gate1_regret": 0.024138153168936527,
+        "gate2_regret": 0.0,
+        "lost_at_60": 0,
+        "lost_at_pair": 10,
+        "pair_hits": 2,
+        "panel_regret": 0.024138153168936527,
+        "panels": 12
+      },
+      "fixed_qwen": {
+        "full_hits": 10,
+        "gate1_regret": 0.0,
+        "gate2_regret": 0.0034299676777009847,
+        "lost_at_60": 2,
+        "lost_at_pair": 0,
+        "pair_hits": 12,
+        "panel_regret": 0.0034299676777009847,
+        "panels": 12
+      },
+      "fixed_reuse_32": {
+        "full_hits": 2,
+        "gate1_regret": 0.024138153168936527,
+        "gate2_regret": 0.0,
+        "lost_at_60": 0,
+        "lost_at_pair": 10,
+        "pair_hits": 2,
+        "panel_regret": 0.024138153168936527,
+        "panels": 12
+      }
+    },
+    "60000": {
+      "fixed_blend50": {
+        "full_hits": 5,
+        "gate1_regret": 0.0,
+        "gate2_regret": 0.2685578493003337,
+        "lost_at_60": 7,
+        "lost_at_pair": 0,
+        "pair_hits": 12,
+        "panel_regret": 0.2685578493003337,
+        "panels": 12
+      },
+      "fixed_qwen": {
+        "full_hits": 0,
+        "gate1_regret": 0.27524000262371273,
+        "gate2_regret": 0.0957016085812672,
+        "lost_at_60": 1,
+        "lost_at_pair": 11,
+        "pair_hits": 1,
+        "panel_regret": 0.3709416112049799,
+        "panels": 12
+      },
+      "fixed_reuse_32": {
+        "full_hits": 12,
+        "gate1_regret": 0.0,
+        "gate2_regret": 0.0,
+        "lost_at_60": 0,
+        "lost_at_pair": 0,
+        "pair_hits": 12,
+        "panel_regret": 0.0,
+        "panels": 12
+      }
+    },
+    "all": {
+      "fixed_blend50": {
+        "full_hits": 7,
+        "gate1_regret": 0.012069076584468263,
+        "gate2_regret": 0.13427892465016686,
+        "lost_at_60": 7,
+        "lost_at_pair": 10,
+        "pair_hits": 14,
+        "panel_regret": 0.14634800123463512,
+        "panels": 24
+      },
+      "fixed_qwen": {
+        "full_hits": 10,
+        "gate1_regret": 0.13762000131185637,
+        "gate2_regret": 0.04956578812948409,
+        "lost_at_60": 3,
+        "lost_at_pair": 11,
+        "pair_hits": 13,
+        "panel_regret": 0.18718578944134046,
+        "panels": 24
+      },
+      "fixed_reuse_32": {
+        "full_hits": 14,
+        "gate1_regret": 0.012069076584468263,
+        "gate2_regret": 0.0,
+        "lost_at_60": 0,
+        "lost_at_pair": 10,
+        "pair_hits": 14,
+        "panel_regret": 0.012069076584468263,
+        "panels": 24
+      }
+    }
+  },
+  "large": {
+    "180000": {
+      "blend50": {
+        "full_hits": 11,
+        "gate1_regret": 0.003045505081138359,
+        "gate2_regret": 0.004423118663467729,
+        "lost_at_60": 6,
+        "lost_at_pair": 7,
+        "pair_hits": 17,
+        "panel_regret": 0.007468623744606088,
+        "panels": 24
+      },
+      "blend_both": {
+        "full_hits": 11,
+        "gate1_regret": 0.003045505081138359,
+        "gate2_regret": 0.004423118663467729,
+        "lost_at_60": 6,
+        "lost_at_pair": 7,
+        "pair_hits": 17,
+        "panel_regret": 0.007468623744606088,
+        "panels": 24
+      },
+      "early": {
+        "full_hits": 10,
+        "gate1_regret": 0.004353607453235153,
+        "gate2_regret": 0.01410352861001867,
+        "lost_at_60": 10,
+        "lost_at_pair": 4,
+        "pair_hits": 20,
+        "panel_regret": 0.01845713606325382,
+        "panels": 24
+      },
+      "qwen": {
+        "full_hits": 10,
+        "gate1_regret": 0.00438473119344542,
+        "gate2_regret": 0.014072404869808403,
+        "lost_at_60": 9,
+        "lost_at_pair": 5,
+        "pair_hits": 19,
+        "panel_regret": 0.01845713606325382,
+        "panels": 24
+      },
+      "qwen_both": {
+        "full_hits": 10,
+        "gate1_regret": 0.00438473119344542,
+        "gate2_regret": 0.012570142039998197,
+        "lost_at_60": 9,
+        "lost_at_pair": 5,
+        "pair_hits": 19,
+        "panel_regret": 0.016954873233443617,
+        "panels": 24
+      },
+      "reuse_32": {
+        "full_hits": 16,
+        "gate1_regret": 0.00308562710915411,
+        "gate2_regret": 0.0,
+        "lost_at_60": 0,
+        "lost_at_pair": 8,
+        "pair_hits": 16,
+        "panel_regret": 0.00308562710915411,
+        "panels": 24
+      },
+      "two_low": {
+        "full_hits": 4,
+        "gate1_regret": 0.06065554965335205,
+        "gate2_regret": 0.0,
+        "lost_at_60": 0,
+        "lost_at_pair": 20,
+        "pair_hits": 4,
+        "panel_regret": 0.06065554965335205,
+        "panels": 24
+      }
+    },
+    "60000": {
+      "blend50": {
+        "full_hits": 12,
+        "gate1_regret": 0.06949709302683167,
+        "gate2_regret": 0.08622526784417943,
+        "lost_at_60": 6,
+        "lost_at_pair": 6,
+        "pair_hits": 18,
+        "panel_regret": 0.1557223608710111,
+        "panels": 24
+      },
+      "blend_both": {
+        "full_hits": 12,
+        "gate1_regret": 0.06949709302683167,
+        "gate2_regret": 0.07621216070440394,
+        "lost_at_60": 6,
+        "lost_at_pair": 6,
+        "pair_hits": 18,
+        "panel_regret": 0.14570925373123558,
+        "panels": 24
+      },
+      "early": {
+        "full_hits": 0,
+        "gate1_regret": 0.5992886265979004,
+        "gate2_regret": 0.009368498316226529,
+        "lost_at_60": 0,
+        "lost_at_pair": 24,
+        "pair_hits": 0,
+        "panel_regret": 0.6086571249141269,
+        "panels": 24
+      },
+      "qwen": {
+        "full_hits": 1,
+        "gate1_regret": 0.5877960988732798,
+        "gate2_regret": 0.009368498316226529,
+        "lost_at_60": 0,
+        "lost_at_pair": 23,
+        "pair_hits": 1,
+        "panel_regret": 0.5971645971895062,
+        "panels": 24
+      },
+      "qwen_both": {
+        "full_hits": 1,
+        "gate1_regret": 0.5877960988732798,
+        "gate2_regret": 0.11635450829458081,
+        "lost_at_60": 0,
+        "lost_at_pair": 23,
+        "pair_hits": 1,
+        "panel_regret": 0.7041506071678606,
+        "panels": 24
+      },
+      "reuse_32": {
+        "full_hits": 22,
+        "gate1_regret": 0.0054336481262998075,
+        "gate2_regret": 0.0,
+        "lost_at_60": 0,
+        "lost_at_pair": 2,
+        "pair_hits": 22,
+        "panel_regret": 0.0054336481262998075,
+        "panels": 24
+      },
+      "two_low": {
+        "full_hits": 22,
+        "gate1_regret": 0.0054336481262998075,
+        "gate2_regret": 0.0,
+        "lost_at_60": 0,
+        "lost_at_pair": 2,
+        "pair_hits": 22,
+        "panel_regret": 0.0054336481262998075,
+        "panels": 24
+      }
+    },
+    "all": {
+      "blend50": {
+        "full_hits": 23,
+        "gate1_regret": 0.03627129905398501,
+        "gate2_regret": 0.045324193253823586,
+        "lost_at_60": 12,
+        "lost_at_pair": 13,
+        "pair_hits": 35,
+        "panel_regret": 0.08159549230780859,
+        "panels": 48
+      },
+      "blend_both": {
+        "full_hits": 23,
+        "gate1_regret": 0.03627129905398501,
+        "gate2_regret": 0.040317639683935834,
+        "lost_at_60": 12,
+        "lost_at_pair": 13,
+        "pair_hits": 35,
+        "panel_regret": 0.07658893873792084,
+        "panels": 48
+      },
+      "early": {
+        "full_hits": 10,
+        "gate1_regret": 0.30182111702556774,
+        "gate2_regret": 0.0117360134631226,
+        "lost_at_60": 10,
+        "lost_at_pair": 28,
+        "pair_hits": 20,
+        "panel_regret": 0.3135571304886903,
+        "panels": 48
+      },
+      "qwen": {
+        "full_hits": 11,
+        "gate1_regret": 0.2960904150333626,
+        "gate2_regret": 0.011720451593017467,
+        "lost_at_60": 9,
+        "lost_at_pair": 28,
+        "pair_hits": 20,
+        "panel_regret": 0.3078108666263801,
+        "panels": 48
+      },
+      "qwen_both": {
+        "full_hits": 11,
+        "gate1_regret": 0.2960904150333626,
+        "gate2_regret": 0.0644623251672895,
+        "lost_at_60": 9,
+        "lost_at_pair": 28,
+        "pair_hits": 20,
+        "panel_regret": 0.3605527402006521,
+        "panels": 48
+      },
+      "reuse_32": {
+        "full_hits": 38,
+        "gate1_regret": 0.004259637617726959,
+        "gate2_regret": 0.0,
+        "lost_at_60": 0,
+        "lost_at_pair": 10,
+        "pair_hits": 38,
+        "panel_regret": 0.004259637617726959,
+        "panels": 48
+      },
+      "two_low": {
+        "full_hits": 26,
+        "gate1_regret": 0.03304459888982593,
+        "gate2_regret": 0.0,
+        "lost_at_60": 0,
+        "lost_at_pair": 22,
+        "pair_hits": 26,
+        "panel_regret": 0.03304459888982593,
+        "panels": 48
+      }
+    }
+  },
+  "rates": {
+    "180000": {
+      "blend50": {
+        "full_hits": 20,
+        "gate1_regret": 0.0009659520180025854,
+        "gate2_regret": 0.003024641566340259,
+        "lost_at_60": 10,
+        "lost_at_pair": 6,
+        "pair_hits": 30,
+        "panel_regret": 0.003990593584342845,
+        "panels": 36
+      },
+      "blend_both": {
+        "full_hits": 21,
+        "gate1_regret": 0.0009659520180025854,
+        "gate2_regret": 0.002916979544509578,
+        "lost_at_60": 9,
+        "lost_at_pair": 6,
+        "pair_hits": 30,
+        "panel_regret": 0.003882931562512163,
+        "panels": 36
+      },
+      "early": {
+        "full_hits": 10,
+        "gate1_regret": 0.002596747030729497,
+        "gate2_regret": 0.00714723049622047,
+        "lost_at_60": 17,
+        "lost_at_pair": 9,
+        "pair_hits": 27,
+        "panel_regret": 0.009743977526949967,
+        "panels": 36
+      },
+      "qwen": {
+        "full_hits": 10,
+        "gate1_regret": 0.002596747030729497,
+        "gate2_regret": 0.00714723049622047,
+        "lost_at_60": 17,
+        "lost_at_pair": 9,
+        "pair_hits": 27,
+        "panel_regret": 0.009743977526949967,
+        "panels": 36
+      },
+      "qwen_both": {
+        "full_hits": 11,
+        "gate1_regret": 0.002596747030729497,
+        "gate2_regret": 0.0056627789796085525,
+        "lost_at_60": 16,
+        "lost_at_pair": 9,
+        "pair_hits": 27,
+        "panel_regret": 0.00825952601033805,
+        "panels": 36
+      },
+      "reuse_32": {
+        "full_hits": 29,
+        "gate1_regret": 0.0010754799672442934,
+        "gate2_regret": 0.0,
+        "lost_at_60": 0,
+        "lost_at_pair": 7,
+        "pair_hits": 29,
+        "panel_regret": 0.0010754799672442934,
+        "panels": 36
+      },
+      "two_low": {
+        "full_hits": 9,
+        "gate1_regret": 0.019093560369849532,
+        "gate2_regret": 0.0,
+        "lost_at_60": 0,
+        "lost_at_pair": 27,
+        "pair_hits": 9,
+        "panel_regret": 0.019093560369849532,
+        "panels": 36
+      }
+    },
+    "60000": {
+      "blend50": {
+        "full_hits": 23,
+        "gate1_regret": 0.0,
+        "gate2_regret": 0.05487382882764165,
+        "lost_at_60": 13,
+        "lost_at_pair": 0,
+        "pair_hits": 36,
+        "panel_regret": 0.05487382882764165,
+        "panels": 36
+      },
+      "blend_both": {
+        "full_hits": 21,
+        "gate1_regret": 0.0,
+        "gate2_regret": 0.07272041184799462,
+        "lost_at_60": 15,
+        "lost_at_pair": 0,
+        "pair_hits": 36,
+        "panel_regret": 0.07272041184799462,
+        "panels": 36
+      },
+      "early": {
+        "full_hits": 0,
+        "gate1_regret": 0.3499129817427929,
+        "gate2_regret": 0.0,
+        "lost_at_60": 0,
+        "lost_at_pair": 36,
+        "pair_hits": 0,
+        "panel_regret": 0.3499129817427929,
+        "panels": 36
+      },
+      "qwen": {
+        "full_hits": 0,
+        "gate1_regret": 0.3499129817427929,
+        "gate2_regret": 0.0,
+        "lost_at_60": 0,
+        "lost_at_pair": 36,
+        "pair_hits": 0,
+        "panel_regret": 0.3499129817427929,
+        "panels": 36
+      },
+      "qwen_both": {
+        "full_hits": 0,
+        "gate1_regret": 0.3499129817427929,
+        "gate2_regret": 0.017164093323694594,
+        "lost_at_60": 0,
+        "lost_at_pair": 36,
+        "pair_hits": 0,
+        "panel_regret": 0.3670770750664875,
+        "panels": 36
+      },
+      "reuse_32": {
+        "full_hits": 36,
+        "gate1_regret": 0.0,
+        "gate2_regret": 0.0,
+        "lost_at_60": 0,
+        "lost_at_pair": 0,
+        "pair_hits": 36,
+        "panel_regret": 0.0,
+        "panels": 36
+      },
+      "two_low": {
+        "full_hits": 36,
+        "gate1_regret": 0.0,
+        "gate2_regret": 0.0,
+        "lost_at_60": 0,
+        "lost_at_pair": 0,
+        "pair_hits": 36,
+        "panel_regret": 0.0,
+        "panels": 36
+      }
+    },
+    "all": {
+      "blend50": {
+        "full_hits": 43,
+        "gate1_regret": 0.0004829760090012927,
+        "gate2_regret": 0.028949235196990955,
+        "lost_at_60": 23,
+        "lost_at_pair": 6,
+        "pair_hits": 66,
+        "panel_regret": 0.029432211205992247,
+        "panels": 72
+      },
+      "blend_both": {
+        "full_hits": 42,
+        "gate1_regret": 0.0004829760090012927,
+        "gate2_regret": 0.0378186956962521,
+        "lost_at_60": 24,
+        "lost_at_pair": 6,
+        "pair_hits": 66,
+        "panel_regret": 0.038301671705253386,
+        "panels": 72
+      },
+      "early": {
+        "full_hits": 10,
+        "gate1_regret": 0.1762548643867612,
+        "gate2_regret": 0.003573615248110235,
+        "lost_at_60": 17,
+        "lost_at_pair": 45,
+        "pair_hits": 27,
+        "panel_regret": 0.17982847963487142,
+        "panels": 72
+      },
+      "qwen": {
+        "full_hits": 10,
+        "gate1_regret": 0.1762548643867612,
+        "gate2_regret": 0.003573615248110235,
+        "lost_at_60": 17,
+        "lost_at_pair": 45,
+        "pair_hits": 27,
+        "panel_regret": 0.17982847963487142,
+        "panels": 72
+      },
+      "qwen_both": {
+        "full_hits": 11,
+        "gate1_regret": 0.1762548643867612,
+        "gate2_regret": 0.011413436151651572,
+        "lost_at_60": 16,
+        "lost_at_pair": 45,
+        "pair_hits": 27,
+        "panel_regret": 0.18766830053841277,
+        "panels": 72
+      },
+      "reuse_32": {
+        "full_hits": 65,
+        "gate1_regret": 0.0005377399836221467,
+        "gate2_regret": 0.0,
+        "lost_at_60": 0,
+        "lost_at_pair": 7,
+        "pair_hits": 65,
+        "panel_regret": 0.0005377399836221467,
+        "panels": 72
+      },
+      "two_low": {
+        "full_hits": 45,
+        "gate1_regret": 0.009546780184924766,
+        "gate2_regret": 0.0,
+        "lost_at_60": 0,
+        "lost_at_pair": 27,
+        "pair_hits": 45,
+        "panel_regret": 0.009546780184924766,
+        "panels": 72
+      }
+    }
+  },
+  "stress": {
+    "180000": {
+      "blend50": {
+        "full_hits": 2,
+        "gate1_regret": 0.0005403706981861323,
+        "gate2_regret": 0.008133309332372218,
+        "lost_at_60": 2,
+        "lost_at_pair": 2,
+        "pair_hits": 4,
+        "panel_regret": 0.00867368003055835,
+        "panels": 6
+      },
+      "blend_both": {
+        "full_hits": 2,
+        "gate1_regret": 0.0005403706981861323,
+        "gate2_regret": 0.008133309332372218,
+        "lost_at_60": 2,
+        "lost_at_pair": 2,
+        "pair_hits": 4,
+        "panel_regret": 0.00867368003055835,
+        "panels": 6
+      },
+      "early": {
+        "full_hits": 2,
+        "gate1_regret": 0.004590669111515881,
+        "gate2_regret": 0.01561367329078652,
+        "lost_at_60": 3,
+        "lost_at_pair": 1,
+        "pair_hits": 5,
+        "panel_regret": 0.0202043424023024,
+        "panels": 6
+      },
+      "qwen": {
+        "full_hits": 2,
+        "gate1_regret": 0.004590669111515881,
+        "gate2_regret": 0.01561367329078652,
+        "lost_at_60": 3,
+        "lost_at_pair": 1,
+        "pair_hits": 5,
+        "panel_regret": 0.0202043424023024,
+        "panels": 6
+      },
+      "qwen_both": {
+        "full_hits": 1,
+        "gate1_regret": 0.004590669111515881,
+        "gate2_regret": 0.01570037159532467,
+        "lost_at_60": 4,
+        "lost_at_pair": 1,
+        "pair_hits": 5,
+        "panel_regret": 0.02029104070684055,
+        "panels": 6
+      },
+      "reuse_32": {
+        "full_hits": 4,
+        "gate1_regret": 0.0005403706981861323,
+        "gate2_regret": 0.0,
+        "lost_at_60": 0,
+        "lost_at_pair": 2,
+        "pair_hits": 4,
+        "panel_regret": 0.0005403706981861323,
+        "panels": 6
+      },
+      "two_low": {
+        "full_hits": 1,
+        "gate1_regret": 0.07436698061108264,
+        "gate2_regret": 0.0,
+        "lost_at_60": 0,
+        "lost_at_pair": 5,
+        "pair_hits": 1,
+        "panel_regret": 0.07436698061108264,
+        "panels": 6
+      }
+    },
+    "60000": {
+      "blend50": {
+        "full_hits": 2,
+        "gate1_regret": 0.14139397300252476,
+        "gate2_regret": 0.15800836804638763,
+        "lost_at_60": 2,
+        "lost_at_pair": 2,
+        "pair_hits": 4,
+        "panel_regret": 0.2994023410489124,
+        "panels": 6
+      },
+      "blend_both": {
+        "full_hits": 3,
+        "gate1_regret": 0.14139397300252476,
+        "gate2_regret": 0.1344031108955478,
+        "lost_at_60": 1,
+        "lost_at_pair": 2,
+        "pair_hits": 4,
+        "panel_regret": 0.27579708389807256,
+        "panels": 6
+      },
+      "early": {
+        "full_hits": 0,
+        "gate1_regret": 0.7770352849623077,
+        "gate2_regret": 0.0,
+        "lost_at_60": 0,
+        "lost_at_pair": 6,
+        "pair_hits": 0,
+        "panel_regret": 0.7770352849623077,
+        "panels": 6
+      },
+      "qwen": {
+        "full_hits": 1,
+        "gate1_regret": 0.6893441565010571,
+        "gate2_regret": 0.0,
+        "lost_at_60": 0,
+        "lost_at_pair": 5,
+        "pair_hits": 1,
+        "panel_regret": 0.6893441565010571,
+        "panels": 6
+      },
+      "qwen_both": {
+        "full_hits": 0,
+        "gate1_regret": 0.6893441565010571,
+        "gate2_regret": 0.09486817612337754,
+        "lost_at_60": 1,
+        "lost_at_pair": 5,
+        "pair_hits": 1,
+        "panel_regret": 0.7842123326244345,
+        "panels": 6
+      },
+      "reuse_32": {
+        "full_hits": 6,
+        "gate1_regret": 0.0,
+        "gate2_regret": 0.0,
+        "lost_at_60": 0,
+        "lost_at_pair": 0,
+        "pair_hits": 6,
+        "panel_regret": 0.0,
+        "panels": 6
+      },
+      "two_low": {
+        "full_hits": 6,
+        "gate1_regret": 0.0,
+        "gate2_regret": 0.0,
+        "lost_at_60": 0,
+        "lost_at_pair": 0,
+        "pair_hits": 6,
+        "panel_regret": 0.0,
+        "panels": 6
+      }
+    },
+    "all": {
+      "blend50": {
+        "full_hits": 4,
+        "gate1_regret": 0.07096717185035545,
+        "gate2_regret": 0.08307083868937992,
+        "lost_at_60": 4,
+        "lost_at_pair": 4,
+        "pair_hits": 8,
+        "panel_regret": 0.15403801053973537,
+        "panels": 12
+      },
+      "blend_both": {
+        "full_hits": 5,
+        "gate1_regret": 0.07096717185035545,
+        "gate2_regret": 0.07126821011396,
+        "lost_at_60": 3,
+        "lost_at_pair": 4,
+        "pair_hits": 8,
+        "panel_regret": 0.14223538196431545,
+        "panels": 12
+      },
+      "early": {
+        "full_hits": 2,
+        "gate1_regret": 0.3908129770369118,
+        "gate2_regret": 0.00780683664539326,
+        "lost_at_60": 3,
+        "lost_at_pair": 7,
+        "pair_hits": 5,
+        "panel_regret": 0.3986198136823051,
+        "panels": 12
+      },
+      "qwen": {
+        "full_hits": 3,
+        "gate1_regret": 0.34696741280628646,
+        "gate2_regret": 0.00780683664539326,
+        "lost_at_60": 3,
+        "lost_at_pair": 6,
+        "pair_hits": 6,
+        "panel_regret": 0.3547742494516797,
+        "panels": 12
+      },
+      "qwen_both": {
+        "full_hits": 1,
+        "gate1_regret": 0.34696741280628646,
+        "gate2_regret": 0.055284273859351106,
+        "lost_at_60": 5,
+        "lost_at_pair": 6,
+        "pair_hits": 6,
+        "panel_regret": 0.40225168666563754,
+        "panels": 12
+      },
+      "reuse_32": {
+        "full_hits": 10,
+        "gate1_regret": 0.00027018534909306613,
+        "gate2_regret": 0.0,
+        "lost_at_60": 0,
+        "lost_at_pair": 2,
+        "pair_hits": 10,
+        "panel_regret": 0.00027018534909306613,
+        "panels": 12
+      },
+      "two_low": {
+        "full_hits": 7,
+        "gate1_regret": 0.03718349030554132,
+        "gate2_regret": 0.0,
+        "lost_at_60": 0,
+        "lost_at_pair": 5,
+        "pair_hits": 7,
+        "panel_regret": 0.03718349030554132,
+        "panels": 12
+      }
+    }
+  }
+}

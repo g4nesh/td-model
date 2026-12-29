@@ -59,3 +59,18 @@ A strong alternative explanation is that the selection rule mostly identifies wh
 Each policy pays for its own measured training segments, estimated checkpoint overhead, scoring, LLM calls, one fresh fit and test, even where identical calls or fits were cached. Warm GPU-equivalent cost is (search seconds + deployment seconds) × $4.39 / 7,200. The local Qwen model has no per-token fee. Dropping 20 ranking calls while keeping five proposal calls saved 79.2% of model tokens and 3.6% of estimated cost. Relative to the grid the blend cost 6.8% more. For a loss-plus-cost objective, minimize test loss + λ × USD, with λ in nats per byte per dollar. The observed crossover against the grid is about 0.0533. The loss difference is small enough that even the direction is uncertain.
 
 The three physical measurement windows from search to last deployment totaled 3,454 seconds on a two-A100 pod, about $4.21 at the displayed rate. They cover 576 candidate runs, 1,347 unique Qwen calls and 86 fresh deployments for 408 decisions. This excludes time between windows, profiling, archival, and any additional time the pod remains on. The [main summary](main/summary.json) and [per-decision records](main/decisions.json) retain the breakdown. The [locked source](https://github.com/g4nesh/td-model/commit/b31d5f37fb96d8ea9d9d769d0a87ac41d3230cec) binds the three cohorts and the larger mixer.
+
+## Did the advantage scale?
+
+We compared the same two books, Bleak House and Jane Eyre, at both widths. Each row covers eight contexts with the same search and deployment seed labels. Each method used the entire 12-fit search allowance. The final column gives the blend's estimated cost for one search and fresh fit.
+
+| Parameters | Qwen test | Grid test | Blend test | Blend − Qwen | Blend − grid | Blend USD |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1,825,280 | 1.72865 | 1.69678 | 1.69258 | −0.03607 | −0.00421 | 0.07499 |
+| 4,483,328 | 1.74139 | 1.68999 | 1.68948 | −0.05190 | −0.00051 | 0.11459 |
+
+At the larger width the blend gained 0.10438 over Qwen at 60k but trailed by 0.00057 at 180k. Averaged across both sizes it used 3,462 Qwen tokens versus 16,701, saving 2.5% in estimated cost. The grid cost $0.10717 versus the blend's $0.11459. The exploratory ten-fit rule matched all eight fixed-group blend choices, with test loss 1.68999 at a modeled $0.09080. The lowest exploratory loss, 1.68900, came from keeping both predictors' winners. This same rule underperformed the frozen blend on the main six works. The ranking of variants was unstable.
+
+The [larger comparison](scale/summary.json) ran 192 search fits, 455 unique Qwen calls and 26 fresh deployments. The longest fit and test took 14.78 seconds. The measurement window of 1,658 seconds cost about $2.02. Together the main and width checks covered 768 search fits, 1,802 Qwen calls and 112 distinct deployments. Across 517 ten-second samples per GPU including transitions, utilization averaged 78.9% and 79.8% with a median of 89% on both. The larger-width check repeated two training sources. It cannot establish transfer to a different model family, arbitrary hyperparameter searches or frontier-scale training.
+
+[All 17 strategies and their costs](comparison.csv) · [Validation-only diagnostic](frontier.md) · [Rate rule decisions](shortcut.json) · [Offline interactive comparison](explorer.html)

@@ -102,6 +102,13 @@ def main():
         if args.paper:
             tex=(HERE.parents[1]/"paper/main.tex").read_text()
             check(row in tex, f"Paper differs for {p}")
+    if args.paper:
+        for name, label in (("pair0","1.83M"), ("scale","4.48M")):
+            panel = groups[name]["panels"]["pooled"]
+            values = [f"{panel[policy]['average'][metric]:.5f}" for metric in ("test","usd")
+                      for policy in ("qwen","grid","blend50")]
+            line = " & ".join([label,*values]) + r" \\ % matched:" + name
+            check(line in tex, f"Paper width row differs for {name}")
     # Cluster Dickens's two books, then weight the five authors equally.
     for ref in ("qwen","grid","rp_local","reversal_split"):
         delta=main[rules.PRIMARY]["paired"][ref]["by_book"]

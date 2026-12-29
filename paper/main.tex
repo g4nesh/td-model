@@ -18,7 +18,7 @@
 \maketitle
 
 \begin{abstract}
-Can a research agent spend less by forecasting which experiments to finish? We test learning-rate search for small language models across three studies. In the final study, a frozen blend of two forecasts ranked Qwen3-32B's proposals after 20\% of training. On six new books at equal training targets, the blend reduced fresh-seed test loss by 0.07178 nats per byte relative to Qwen ranking, using 79.2\% fewer Qwen tokens at 3.6\% lower estimated cost. Most of the gain came from the smallest training sets. The blend cost 6.8\% more than a fixed grid for nearly the same loss. In an exploratory replay, a simple rule reproduced all 24 of the blend's final choices on fixed proposals.
+Can a research agent spend less by forecasting which experiments to finish? We test learning-rate search for small language models across three studies. In the final study, a frozen blend of two forecasts ranked Qwen3-32B's proposals after 20\% of training. On six new books at equal training targets, the blend reduced fresh-seed test loss by 0.07178 nats per byte relative to Qwen ranking, using 79.2\% fewer Qwen tokens at 3.6\% lower estimated cost. Most of the gain came from the smallest training sets. The blend cost 6.8\% more than a fixed grid for nearly the same loss. At 2.46 times the parameter count on two of the books, the grid again came close. On fixed proposals, a simple rate rule reproduced all 24 main choices in an exploratory replay.
 \end{abstract}
 
 \section{Which experiments should an agent finish?}
@@ -269,9 +269,34 @@ The blend cost 6.8\% more than the grid. Its mean difference was $-0.00026$ ($[-
 \paragraph{Could the agent skip screening?}
 After inspecting the first four books, we tried a rule using only the planned reuse and offered rates. In each fixed group we took the two smallest rates at 60k and the middle two at 180k. We ranked the ten full fits by final validation loss. The rule matched 107 of 120 promoted pairs and all 24 final choices of the fixed-group blend, including eight of eight on the two remaining works. It matched only 13 adaptive choices. The shared deployments give the same 1.80381 test loss as the fixed-group blend. Ten fits plus deployment would cost about \$0.05948, 19.0\% less, excluding CPU selection. This exploratory replay used no new deployments.
 
-% SCALE_RESULTS
-\paragraph{Scope.}
-The evidence supports replacing Qwen ranking under heavy reuse. A simple grid remains competitive for this small menu. We plan to repeat the first two works at width 512 (4.48M parameters). This tests one architecture and cannot establish transfer to frontier-scale training.
+\clearpage
+\section{When does screening pay?}
+
+\paragraph{Increasing model width.}
+We repeated the same eight searches per method on \emph{Bleak House} and \emph{Jane Eyre} with a wider mixer. This added 192 candidate runs and 26 fresh fits. Both widths used the same number of training targets. The larger model required more GPU time per target.
+
+\begin{table}[ht]
+\caption{Matched books and seed labels. Mean test loss and estimated cost of a search including final training and test. Differences use unrounded values.}
+\label{tab:width}
+\centering
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Test loss} & \multicolumn{3}{c}{Estimated USD} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Parameters & Qwen & Grid & Blend & Qwen & Grid & Blend \\
+\midrule
+1.83M & 1.72865 & 1.69678 & 1.69258 & 0.07779 & 0.07019 & 0.07499 \\ % matched:pair0
+4.48M & 1.74139 & 1.68999 & 1.68948 & 0.11753 & 0.10717 & 0.11459 \\ % matched:scale
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The blend's advantage over Qwen grew from 0.03607 to 0.05190 nats per byte. At 4.48M it gained 0.10438 at 60k but trailed by 0.00057 at 180k. The advantage over the grid shrank from 0.00421 to 0.00051. The ten-fit rule again matched every fixed-group blend choice. With two works and one architecture, we cannot infer a scaling law.
+
+% LIMITS_RESULTS
+\paragraph{Practical conclusion.}
+For an agent already proposing candidates, a numerical screen can reduce ranking calls and avoid costly mistakes under heavy data reuse. For this narrow menu we would start with the grid. The next test should ask whether the screen pays for itself when candidate interactions matter. We would vary learning rate, regularization and schedule together, give each method its true budget in advance and compare time to a fixed quality target on new corpora.
 
 \begingroup
 \small

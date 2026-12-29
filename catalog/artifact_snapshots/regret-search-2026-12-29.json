@@ -1,0 +1,24 @@
+{
+  "archive_bytes": 24121061,
+  "archive_sha256": "9b95ed20daf9943b908a1b06f2f2f3aee2d85376f0fff7377212c27ba33173ed",
+  "contents": [
+    "data",
+    "runs"
+  ],
+  "file_count": 3180,
+  "files_manifest": "regret-search-2026-12-29.files.json",
+  "files_manifest_sha256": "aa2b7b02d571c1c15d982dc2340a025e71c37e754f86fb571a4761be0e5cae77",
+  "parts": [
+    {
+      "bytes": 24121061,
+      "name": "experiments.tar.zst.part-0000",
+      "sha256": "9b95ed20daf9943b908a1b06f2f2f3aee2d85376f0fff7377212c27ba33173ed"
+    }
+  ],
+  "publication_status": "prepared; verify release before claiming it is uploaded",
+  "release_url": "https://github.com/g4nesh/td-model/releases/tag/regret-search-2026-12-29",
+  "repository": "g4nesh/td-model",
+  "schema_version": 1,
+  "tag": "regret-search-2026-12-29",
+  "uncompressed_bytes": 50506676
+}

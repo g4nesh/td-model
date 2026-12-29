@@ -1,0 +1,37 @@
+{
+  "attempts": 814,
+  "calls": 1428,
+  "contexts": 48,
+  "decisions": 1584,
+  "deploy_done": "2026-12-29T20:49:34.240046+00:00",
+  "deploy_fits": 238,
+  "deploy_over": 0,
+  "first_fit": "2026-12-29T19:47:23.536008+00:00",
+  "forecast": "97c22b0a079af54870f85db1730e04ee19a4cb4c6acba40cc8be6f7075dce09d",
+  "freeze": "627a04818e7fcfc12e3e8bf4a65496d959adc0a2732e3a11b272f8fca5d54ac7",
+  "inference_receipts_sha256": "dad33237b7bf672f57a9589f9e17dfd081ad778d75644f7b8b0eba0ca65f1365",
+  "panels": 3456,
+  "pod_usd": 4.549386313005555,
+  "profiles": 8,
+  "sealed": "8ccaaeb2f57ca6b356c9df2a3a42dce594ef4bdbd16073245b1a40e9fafe415e",
+  "search_fits": 576,
+  "search_over": 0,
+  "seconds": 3730.704038,
+  "sha256": "e06e8017e2aafac3d58c1005cc92d328fc34eece2df8f88e22e3bfc6c575007d",
+  "source": "2f4a0842fbb6561f627a18cd1140dace88a09811",
+  "tokens": 843812,
+  "utilization": {
+    "0": {
+      "mean": 80.23421052631579,
+      "median": 87.0,
+      "n": 380,
+      "peak_MiB": 63605
+    },
+    "1": {
+      "mean": 82.48684210526316,
+      "median": 87.0,
+      "n": 380,
+      "peak_MiB": 63605
+    }
+  }
+}

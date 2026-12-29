@@ -1,7 +1,7 @@
 """Derive per-search costs from the sealed measurements and replayable policy ledger.
 
-Run from the repository root under the same pinned source. The lightweight
---check report requires only the decision ledger, not a torch installation.
+Run from the repository root under the same pinned source. The default
+check requires only the decision ledger, not a torch installation.
 """
 from __future__ import annotations
 
@@ -21,7 +21,8 @@ from scripts.scale_plan import read, check, file_sha, policy
 OUT = Path('reports/scale-2026-12-29')
 TIERS = (*scale.TIERS,'factor')
 REFS = ('qwen','qwen_direct','balanced_grid','gp_ei','successive_halving','hyperband',
-        'random','early','blend50','reuse_32','grid','fixed_blend50','fixed_reuse_32')
+        'random','early','blend50','reuse_32','grid','fixed_blend50','fixed_reuse_32',
+        'fixed_qwen','qwen_both','two_low','rp_local','reversal_split')
 COST = 4.39/7200
 NUM = ('targets','updates','input_tokens','output_tokens','tokens','training_s','numeric_s',
        'model_s','search_s','test_s','deploy_s','total_s','usd','test','regret','hit',
@@ -39,6 +40,9 @@ def rows_for(module):
         bank=[load(c,i,False,sealed['binding']) for i in range(len(c['configs']))]
         val=[r['validation'][-1] for r in bank]
         train,meta=module.books.load_subset(c)
+        # The fit stores the test digest and score denominator. Derive the
+        # denominator independently from the held-out corpus after sealing.
+        test_size=len(module.books.load_test(c['dataset']))
         acts=read(root/'actions'/(key+'.json'))
         deployed={i:load(c,i,True,binding) for i in sorted(set(sealed['choices'][key].values()))}
         for r in [*bank,*deployed.values()]:
@@ -50,7 +54,7 @@ def rows_for(module):
                   and cfg['training']['steps']==row['steps'] and cfg['model']['parameters']==c['parameters']
                   and r['runtime']['training_forward']=='bf16','Recipe drift')
             if 'test' in r:
-                check(r['test_targets']==((r['test_bytes']-1)//64)*64,'Incomplete scoring')
+                check(r['test_targets']==((test_size-1)//64)*64,'Incomplete scoring')
 
             check(all(r['config']['data']['sha256'][k]==meta[k]['sha256'] for k in train),
                   'Curve does not match input bytes')

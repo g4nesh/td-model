@@ -10,13 +10,14 @@ or replay of the original predictor are required.
 from __future__ import annotations
 
 import argparse
-from itertools import product
+from itertools import combinations, product
 from math import comb, fsum, isclose
 from pathlib import Path
 from statistics import fmean
 
 from scripts.agent_bank import RATES
 from scripts.agent_search import NO_AGENT
+from scripts.exposure_select import REUSE_THRESHOLD
 from scripts.retrieval_policies import POLICIES, SLATES, TAPE
 from scripts.retrieval_text import CORPORA, TRAIN_BYTES
 from tdmodel.horizon_metrics import check, number, read
@@ -27,6 +28,8 @@ FULL = 6400 * 512
 CEILINGS = (3, 6, 9, 12)
 STUDIES = ("pair0", "pair1", "pair2", "scale")
 METHODS = tuple(p for p in POLICIES if p != "grid")
+RATE_ONLY = {"two_smallest": (0, 1), "two_largest": (2, 3),
+             "extremes": (0, 3), "middle": (1, 2)}
 NOTES = (
     "Exploratory search validation only. Regret is final validation loss of the best completed rate "
     "minus the best of all 24 on that search seed, in nats per byte. Lower is better.",
@@ -43,6 +46,12 @@ NOTES = (
     "Fixed slates use the same four rates at 20% and complete two. Only rounds funded by all five "
     "rankers in the same context enter the matched comparison. No adaptive proposals or prior results.",
     "No fresh-seed test losses, deployment costs or claims of generalization enter these diagnostics.",
+    "Post hoc controls choose two rates without a training prefix. The analysis runs "
+    "no new training, deployment, test or Qwen calls. The comparison holds the offers fixed, "
+    "with two full fits implied per group versus 2.4 for a prefix ranker. No time is imputed to the controls.",
+    "The reuse_32 rule was chosen after inspecting pair0 and pair1, covering four of the six works. "
+    "At 32 or more planned training targets per training byte it takes the two smallest rates, "
+    "otherwise the middle two. Its pooled results are exploratory and include the discovery data.",
 )
 
 
@@ -52,6 +61,66 @@ def uniform_regret(losses, k):
     n = len(ordered)
     check(type(k) is int and 1 <= k <= n and all(number(x) for x in ordered), "Invalid random sample")
     return fsum((ordered[j]-ordered[0])*comb(n-j-1, k-1) for j in range(n-k+1))/comb(n, k)
+
+
+def _rate_pairs(offers, train_bytes):
+    """Use only the offered rates and, for reuse_32, the planned data size."""
+    ordered = sorted(offers, key=RATES.__getitem__)
+    check(len(ordered) == len(set(ordered)) == 4, "Expected four distinct offers")
+    pairs = {name: [(ordered[i], ordered[j])] for name, (i, j) in RATE_ONLY.items()}
+    pairs["reuse_32"] = pairs["two_smallest" if FULL >= REUSE_THRESHOLD*train_bytes else "middle"]
+    pairs["uniform_pair"] = list(combinations(ordered, 2))
+    return pairs
+
+
+def _control_group(offers, selected, losses, train_bytes):
+    """Record full validation outcomes for all possible draws on a single slate."""
+    check(set(selected) == set(SLATES) and all(len(pair) == len(set(pair)) == 2 and
+          set(pair) <= set(offers) for pair in selected.values()), "Invalid matched promotions")
+    choices = {p: [pair] for p, pair in selected.items()} | _rate_pairs(offers, train_bytes)
+    best = min(losses[i] for i in offers)
+    return dict(offers=tuple(offers), best=best, oracle=min(losses),
+                outcomes={p: [min(losses[i], losses[j]) for i, j in pairs] for p, pairs in choices.items()})
+
+
+def _controls(groups):
+    """Average within context first. Random-pair draws are independent by group."""
+    check(1 <= len(groups) <= 5, "Unexpected matched group count")
+    out = {}
+    for p in groups[0]["outcomes"]:
+        choices = [g["outcomes"][p] for g in groups]
+        # At most six choices per group and five groups. Enumerate all 7,776
+        # paths for the random control to avoid taking a minimum of means.
+        out[p] = dict(
+            promotion_regret=fmean(fmean(v-g["best"] for v in g["outcomes"][p]) for g in groups),
+            retained=fmean(fmean(v == g["best"] for v in g["outcomes"][p]) for g in groups),
+            incumbent_regret=fmean(min(path)-groups[0]["oracle"] for path in product(*choices)))
+    return out
+
+
+def _control_panels(data):
+    scores = {key: _controls(groups) for key, groups in data.items()}
+    panels = {}
+    for level in (*TRAIN_BYTES, None):
+        keys = [key for key in scores if level is None or key[1] == level]
+        means = _means([scores[k] for k in keys])
+        for row in means.values():
+            row["vs_blend50"] = row["promotion_regret"]-means["slate_blend50"]["promotion_regret"]
+        panels[str(level) if level else "pooled"] = dict(
+            contexts=len(keys), groups=sum(len(data[k]) for k in keys), methods=means)
+    return panels
+
+
+def _negative_controls(main, scale):
+    """Pair identical book, seed, training size and offered quartet across widths."""
+    large, small = {}, {}
+    for key, value in scale.items():
+        a, b = main[key]["groups"], value["groups"]
+        n = min(len(a), len(b))
+        check([g["offers"] for g in a[:n]] == [g["offers"] for g in b[:n]], "Cross-width offers differ")
+        small[key], large[key] = a[:n], b[:n]
+    return dict(all_320=_control_panels({key: x["groups"] for key, x in main.items()}),
+                matched_320=_control_panels(small), matched_512=_control_panels(large))
 
 
 def _curve(row, losses):
@@ -111,7 +180,9 @@ def _observations(panel, losses, times):
                           retained=fmean(r["promotion"] == 0 for r in kept),
                           incumbent_regret=kept[-1]["regret"], seconds=kept[-1]["seconds"],
                           target_fraction=kept[-1]["targets"]/(12*FULL))
-    return dict(ceilings=frontiers, matched=matched)
+    groups = [_control_group(TAPE[4*j:4*j+4], {p: panel[p]["trajectory"][j]["finished"] for p in SLATES},
+                             losses, panel["qwen"]["train_bytes"]) for j in range(n)]
+    return dict(ceilings=frontiers, matched=matched, groups=groups)
 
 
 def _read_root(root, name):
@@ -214,6 +285,7 @@ def analyze(base):
             main.update(points)
     check(len(main) == 24 and len(scale) == 8 and scale.keys() <= main.keys(), "Study coverage mismatch")
     return dict(notes=list(NOTES), summary_sha256=provenance, script_sha256=file_sha(__file__),
+                negative_controls=_negative_controls(main, scale),
                 widths={"320": _summarize(main), "512": _summarize(scale)})
 
 
@@ -241,6 +313,23 @@ def markdown(result):
             a, b = (data["panels"][str(l)]["matched"][p]["promotion_regret"] for l in TRAIN_BYTES)
             lines.append(f"| {p} | {r['rounds']:.2f} | {r['retained']:.1%} | {r['promotion_regret']:.5f} "
                          f"| {a:.5f} | {b:.5f} | {r['seconds']:.1f} |")
+    lines.extend(["", "## Can rate alone explain the result?", "",
+                  "Four controls use only the offered rates. The exploratory reuse_32 control also uses "
+                  "training size and was chosen after inspecting pair0 and pair1. "
+                  "The random pair averages all six choices per group and all joint paths across groups. "
+                  "Each cell shows promotion regret / retention / incumbent regret against all 24. "
+                  "Only the last two tables match both widths on the same two works, sizes, seeds and offers. "
+                  "These are validation comparisons at a fixed number of offers. No extra fit or test was run."])
+    for name, title in (("all_320", "Width 320, all six works"), ("matched_320", "Width 320, matched works"),
+                        ("matched_512", "Width 512, matched works")):
+        panels = result["negative_controls"][name]
+        lines.extend(["", f"### {title} ({panels['pooled']['groups']} groups)", "",
+                      "| Rule | 60k | 180k | Pooled |", "|---|---:|---:|---:|"])
+        for p in (*SLATES, *RATE_ONLY, "reuse_32", "uniform_pair"):
+            values = [panels[k]["methods"][p] for k in ("60000", "180000", "pooled")]
+            cells = " | ".join(f"{r['promotion_regret']:.5f} / {r['retained']:.1%} / "
+                               f"{r['incumbent_regret']:.5f}" for r in values)
+            lines.append(f"| {p} | {cells} |")
     return "\n".join(lines)+"\n"
 
 

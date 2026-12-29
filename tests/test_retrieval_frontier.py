@@ -73,6 +73,51 @@ class FrontierTests(TestCase):
             with self.assertRaises(ValueError):
                 f.uniform_regret(losses, k)
 
+    def test_rate_only_pairs_ignore_order_and_uniform_paths_include_ties(self):
+        offers = [3, 1, 0, 2]
+        variants = f._rate_pairs(offers, 60000)
+        self.assertEqual(variants, f._rate_pairs(reversed(offers), 60000))
+        self.assertEqual(variants["two_smallest"], [(0, 1)])
+        self.assertEqual(variants["two_largest"], [(2, 3)])
+        self.assertEqual(variants["extremes"], [(0, 3)])
+        self.assertEqual(variants["middle"], [(1, 2)])
+        self.assertEqual(len(variants["uniform_pair"]), 6)
+        losses = [1., 1., 3., 5.]*2 + [0.]
+        groups = [f._control_group([i+j for i in offers], {p: (j+2, j+3) for p in f.SLATES}, losses, 60000)
+                  for j in (0, 4)]
+        controls = f._controls(groups)
+        self.assertEqual(controls["two_largest"], controls["slate_qwen"])
+        self.assertEqual(controls["two_smallest"]["promotion_regret"], 0.)
+        self.assertEqual(controls["two_largest"]["promotion_regret"], 2.)
+        self.assertAlmostEqual(controls["uniform_pair"]["retained"], 5/6)
+        self.assertAlmostEqual(controls["uniform_pair"]["promotion_regret"], 2/6)
+        self.assertAlmostEqual(controls["uniform_pair"]["incumbent_regret"], 1+2/36)
+        self.assertFalse(any("seconds" in r for r in controls.values()))
+
+    def test_post_hoc_reuse_switch_at_32_planned_passes(self):
+        for size, rule in ((60000, "two_smallest"), (102400, "two_smallest"),
+                           (102401, "middle"), (180000, "middle")):
+            pairs = f._rate_pairs([9, 5, 8, 6], size)
+            self.assertEqual(pairs["reuse_32"], pairs[rule])
+        self.assertIn("chosen after inspecting pair0 and pair1", " ".join(f.NOTES))
+
+    def test_width_matching_restricts_contexts_and_identical_funded_groups(self):
+        obs = f._observations(*self.fixture)
+        small = {(b, t, 0): obs for b in ("a", "b") for t in f.TRAIN_BYTES}
+        large = {("a", t, 0): dict(groups=deepcopy(obs["groups"][:3])) for t in f.TRAIN_BYTES}
+        controls = f._negative_controls(small, large)
+        self.assertEqual(controls["all_320"]["pooled"]["groups"], 20)
+        self.assertEqual(controls["matched_320"], controls["matched_512"])
+        self.assertEqual(controls["matched_320"]["60000"]["groups"], 3)
+        self.assertEqual(controls["matched_320"]["pooled"]["groups"], 6)
+        for p, score in obs["matched"].items():
+            control = controls["all_320"]["pooled"]["methods"][p]
+            for field in ("retained", "promotion_regret", "incumbent_regret"):
+                self.assertEqual(score[field], control[field])
+        large["a", 60000, 0]["groups"][0]["offers"] = (2, 3, 4, 5)
+        with self.assertRaisesRegex(ValueError, "Cross-width"):
+            f._negative_controls(small, large)
+
     def test_ceiling_uses_only_whole_already_funded_rounds(self):
         panel, losses, times = self.fixture
         result = f._observations(panel, losses, times)
@@ -115,6 +160,10 @@ class FrontierTests(TestCase):
             result = f.report(base, base/"paper")
             self.assertEqual(result, read(base/"paper"/"frontier.json"))
             self.assertIn("Qwen", (base/"paper"/"frontier.md").read_text())
+            controls = result["negative_controls"]
+            self.assertEqual(controls["matched_320"]["pooled"]["contexts"], 8)
+            self.assertEqual(controls["matched_512"]["pooled"]["groups"], 40)
+            self.assertEqual(controls["all_320"]["180000"]["contexts"], 12)
             for width, count in (("320", 24), ("512", 8)):
                 study = result["widths"][width]
                 self.assertEqual(study["panels"]["pooled"]["contexts"], count)

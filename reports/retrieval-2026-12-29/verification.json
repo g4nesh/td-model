@@ -1,0 +1,40 @@
+{
+  "archive_bytes": 32537875907,
+  "archive_sha256": "c0ae633c4095cac92479f9d00fef2f11393fcf016fe5196924225afd0f828940",
+  "files": 6805,
+  "parts": 24,
+  "snapshot": "retrieval-2026-12-29",
+  "telemetry": {
+    "gpu-1798514350776571497.csv": {
+      "0": {
+        "mean_pct": 78.93036750483559,
+        "median_pct": 89,
+        "samples": 517,
+        "zero_count": 40
+      },
+      "1": {
+        "mean_pct": 79.82785299806577,
+        "median_pct": 89,
+        "samples": 517,
+        "zero_count": 34
+      }
+    },
+    "gpu-1798519523385127861.csv": {
+      "0": {
+        "mean_pct": 81.29761904761905,
+        "median_pct": 89.0,
+        "samples": 84,
+        "zero_count": 6
+      },
+      "1": {
+        "mean_pct": 83.86904761904762,
+        "median_pct": 89.0,
+        "samples": 84,
+        "zero_count": 1
+      }
+    }
+  },
+  "total_bytes": 35903075867,
+  "transfer_plan_sha256": "942a5adcdb4e6fc49d5e28b8af875193e5f75f1e04dd096b666a279e97471f30",
+  "verified": "All parts, concatenated stream and 6805 tar members matched length and SHA256 in retrieval_snapshot ingest without unpacking duplicate weights."
+}

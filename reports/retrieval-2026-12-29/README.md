@@ -122,3 +122,13 @@ root=runs/retrieval-2026-12-29
 .venv/bin/python -m scripts.retrieval_shortcut "$root" reports/regenerated/shortcut.json
 .venv/bin/python -m scripts.retrieval_limits_report "$root" reports/regenerated/limits
 ```
+
+## Archive and elapsed compute
+
+The [private release](https://github.com/g4nesh/td-model/releases/tag/retrieval-2026-12-29) contains 24 archive parts and two manifests. The [publication receipt](../../catalog/artifact_snapshots/retrieval-2026-12-29.published.json) confirms that GitHub's SHA-256 digests and byte counts matched all 26 files.
+
+The [snapshot manifest](../../catalog/artifact_snapshots/retrieval-2026-12-29.json) covers 6,805 files totaling 35,903,075,867 bytes, including 1,233 checkpoint paths. The count includes preflight fixtures and hard links stored with independent contents. For this study there were 768 search fits, 112 distinct deployments for the main and larger models, and 179 additional reduced-budget deployments. That is 1,059 study fits. The extra test seeds and policy replays do not create new training corpora. The 24 compressed pieces occupy 32,537,875,907 bytes. [Verification and utilization](verification.json) record both the archive digest and the measured GPU samples. The Qwen weight cache is excluded. Use the pinned revision and weight receipt for reproduction.
+
+From the first ten-second GPU sample at 03:19 UTC to the final budget audit at 04:59 UTC on December 29, the job spanned about 101 minutes. At $4.39 per pod hour that interval is about $7.37 for both GPUs combined. This includes time between phases. It excludes earlier provisioning, profile runs, transfers, later idle time and storage. This estimate answers how much the measurement interval cost. The per-policy numbers describe what a single warm search would have cost. They should not be added to this total.
+
+Both GPU queues returned success. Local checks passed for both source catalogs, protocol structure, 1,170 pytest cases with 92 skips, the unittest suite (328 total, 14 skips), four first-study paper tests, and the exposure and retrieval paper verifiers. The CPU environment emitted a physical-core detection warning and fell back to logical cores. GPU equality was checked separately on both A100s at both widths. No inference about general training simulation follows from the restoration checks.

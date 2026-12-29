@@ -109,6 +109,18 @@ def main():
                       for policy in ("qwen","grid","blend50")]
             line = " & ".join([label,*values]) + r" \\ % matched:" + name
             check(line in tex, f"Paper width row differs for {name}")
+    from scripts import retrieval_limits_report as limits
+    follow = read(HERE/"limits.json")
+    digest = follow.pop("csv_sha256")
+    check(file_sha(HERE/"limits.csv")==digest and follow==limits.analyze(HERE),
+          "Reduced-budget report drift")
+    if args.paper:
+        for cap,panel in follow["panels"]["pooled"].items():
+            scores = [f"{panel[n]['average']['test']:.5f}" for n in
+                      ("qwen","grid_full","blend50","slate_blend50","reuse_32")]
+            price = f"{panel['reuse_32']['average']['usd']:.5f}"
+            line = " & ".join([cap,*scores,price]) + r" \\ % limit:" + cap
+            check(line in tex, f"Paper budget row differs for {cap}")
     # Cluster Dickens's two books, then weight the five authors equally.
     for ref in ("qwen","grid","rp_local","reversal_split"):
         delta=main[rules.PRIMARY]["paired"][ref]["by_book"]

@@ -74,3 +74,51 @@ At the larger width the blend gained 0.10438 over Qwen at 60k but trailed by 0.0
 The [larger comparison](scale/summary.json) ran 192 search fits, 455 unique Qwen calls and 26 fresh deployments. The longest fit and test took 14.78 seconds. The measurement window of 1,658 seconds cost about $2.02. Together the main and width checks covered 768 search fits, 1,802 Qwen calls and 112 distinct deployments. Across 517 ten-second samples per GPU including transitions, utilization averaged 78.9% and 79.8% with a median of 89% on both. The larger-width check repeated two training sources. It cannot establish transfer to a different model family, arbitrary hyperparameter searches or frontier-scale training.
 
 [All 17 strategies and their costs](comparison.csv) · [Validation-only diagnostic](frontier.md) · [Rate rule decisions](shortcut.json) · [Offline interactive comparison](explorer.html)
+
+## If search has to stop early
+
+The [follow-up](../../docs/retrieval-limits.md) locked 1,632 decisions before testing and ran 179 distinct fits on new deployment seeds. None exceeded the reserve. We reused the original six works, search trajectories and test splits. Each adaptive proposal still assumed a full twelve-run allowance. Results at smaller budgets answer what happens on interruption. They do not measure replanning for a shorter search.
+
+| Cap in full fits | Qwen | Sequential grid | Adaptive blend | Fixed-group blend | Rate rule | Rule USD |
+|---:|---:|---:|---:|---:|---:|---:|
+| 3 | 2.07026 | 1.85515 | 1.88334 | 1.85515 | 1.80443 | 0.02169 |
+| 6 | 2.01237 | 1.80488 | 1.84591 | 1.80453 | 1.80236 | 0.03782 |
+| 9 | 1.95731 | 1.80453 | 1.81116 | 1.80213 | 1.80093 | 0.05405 |
+| 12 | 1.87546 | 1.80346 | 1.80220 | 1.80090 | 1.80090 | 0.05943 |
+
+All strategies had the same caps. Screening used 2.4, 4.8, 7.2 and 12 fits because only whole groups counted. At six, for example, the adaptive blend cost $0.03319, Qwen $0.03431 and the sequential grid $0.03784. The rule spent 3, 6, 9 and 10 fits with no Qwen calls or CPU decision charge. See [all loss, token and dollar comparisons](limits.csv) and the [book-level estimates](limits.json). The main 12-fit results and the last row above use different deployment seeds.
+
+**The proposal order matters.** At six fits, changing from adaptive proposals to fixed groups improved the blend by 0.04138. The fixed blend beat the sequential grid by 0.00035. Both blends used the same training targets. Qwen ranking had higher loss than the adaptive blend at all four caps. There is little evidence here that the adaptive proposer earns its cost on a one-dimensional menu.
+
+**The best cost lead is a six-fit rule.** At 60k, fully train learning rates 0.00024, 0.00115, 0.00062, 0.00145, 0.00040 and 0.00088. At 180k use 0.00115, 0.00225, 0.00145, 0.00350, 0.00088 and 0.00180. Select the lowest final validation loss and retrain once. This is the first three fixed groups, with two rates kept in each. Against the adaptive 12-fit blend, estimated cost fell 49.6% and mean test loss rose 0.00017. Against the 12-fit grid, estimated cost fell 46.1% and mean test loss fell 0.00110. These are cross-budget comparisons. The rate rule was developed on the first four books. On the two remaining books it beat the 12-fit blend by 0.00451 on average. The right next test is a fresh collection, ideally with multiple interacting parameters and an announced budget. The small observed differences do not establish equivalence.
+
+## Design decisions and alternatives
+
+| Decision | Alternative considered | Reason |
+|---|---|---|
+| Freeze both predictors and average ranks equally | Tune the weights on the six works | Keep a prespecified comparison while reporting all alternatives |
+| Compare two nested text sizes | Vary the number of optimization steps | Separate training duration from the amount of available data |
+| Use one fixed menu and an adaptive proposer | Compare the two end-to-end agents alone | Distinguish failures of ranking from differences in proposals |
+| Use the same two books at both widths | Add unrelated large-model examples | Keep text, sizes and seed labels matched |
+| Charge each decision and share identical evaluations | Run a separate copy of every identical test | Preserve the budget comparison without redundant training |
+| Separate the budget replay and reuse rule | Treat exploratory results as confirmatory | Keep the new seeds distinct from new datasets |
+| Run CUDA graphs with exact reference checks | Increase batch size or change precision | Maintain the original learning problem |
+| Keep complete pod results and one verified Mac archive | Keep the loose checkpoint tree plus copies | Minimize storage and preserve recovery |
+
+## Reproduction
+
+The compact report can be checked from this checkout. The validation frontier and the shortcut reconstruction require the archived training records.
+
+```sh
+.venv/bin/python reports/retrieval-2026-12-29/verify.py --paper
+.venv/bin/python reports/retrieval-2026-12-29/explore.py
+```
+
+For a separate regeneration from the raw archive, choose a new empty output directory for each analysis. Keep the original study in place.
+
+```sh
+root=runs/retrieval-2026-12-29
+.venv/bin/python -m scripts.retrieval_frontier "$root" reports/regenerated/frontier
+.venv/bin/python -m scripts.retrieval_shortcut "$root" reports/regenerated/shortcut.json
+.venv/bin/python -m scripts.retrieval_limits_report "$root" reports/regenerated/limits
+```

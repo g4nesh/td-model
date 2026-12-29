@@ -18,7 +18,7 @@
 \maketitle
 
 \begin{abstract}
-Can a research agent spend less by forecasting which experiments to finish? We test learning-rate search for small language models across three studies. In the final study, a frozen blend of two forecasts ranked Qwen3-32B's proposals after 20\% of training. On six new books at equal training targets, the blend reduced fresh-seed test loss by 0.07178 nats per byte relative to Qwen ranking, using 79.2\% fewer Qwen tokens at 3.6\% lower estimated cost. Most of the gain came from the smallest training sets. The blend cost 6.8\% more than a fixed grid for nearly the same loss. At 2.46 times the parameter count on two of the books, the grid again came close. On fixed proposals, a simple rate rule reproduced all 24 main choices in an exploratory replay.
+Can a research agent spend less by forecasting which experiments to finish? We test learning-rate search for small language models across three studies. In the third study, a frozen blend of two forecasts ranked Qwen3-32B's proposals after 20\% of training. On six new books at equal training targets, the blend reduced fresh-seed test loss by 0.07178 nats per byte relative to Qwen ranking, using 79.2\% fewer Qwen tokens at 3.6\% lower estimated cost. Most of the gain came from the smallest training sets. The blend cost 6.8\% more than a fixed grid for nearly the same loss. At 2.46 times the parameter count on two of the books, the grid again came close. On fixed proposals, a simple rate rule reproduced all 24 main choices in an exploratory replay.
 \end{abstract}
 
 \section{Which experiments should an agent finish?}
@@ -294,7 +294,27 @@ Parameters & Qwen & Grid & Blend & Qwen & Grid & Blend \\
 
 The blend's advantage over Qwen grew from 0.03607 to 0.05190 nats per byte. At 4.48M it gained 0.10438 at 60k but trailed by 0.00057 at 180k. The advantage over the grid shrank from 0.00421 to 0.00051. The ten-fit rule again matched every fixed-group blend choice. With two works and one architecture, we cannot infer a scaling law.
 
-% LIMITS_RESULTS
+\paragraph{Interrupting search early.}
+We truncated the width-320 searches at four target ceilings, keeping whole rounds. We locked 1,632 choices and retrained the 179 distinct selections on a second set of deployment seeds. All stayed within budget. The 24 contexts and test texts were unchanged. Qwen still saw its original 12-fit budget, so these results measure interruption.
+
+\begin{table}[ht]
+\caption{Exploratory test loss at each ceiling. The grid fits one rate at a time. Screens spend 2.4, 4.8, 7.2 and 12 fits. The reuse rule takes the first 3, 6, 9 or 10 rates from its list. The last column includes that rule's final fit and test.}
+\label{tab:limits}
+\centering
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule
+Cap & Qwen & Grid & Blend & Fixed blend & Reuse rule & Rule USD \\
+\midrule
+3 & 2.07026 & 1.85515 & 1.88334 & 1.85515 & 1.80443 & 0.02169 \\ % limit:3
+6 & 2.01237 & 1.80488 & 1.84591 & 1.80453 & 1.80236 & 0.03782 \\ % limit:6
+9 & 1.95731 & 1.80453 & 1.81116 & 1.80213 & 1.80093 & 0.05405 \\ % limit:9
+12 & 1.87546 & 1.80346 & 1.80220 & 1.80090 & 1.80090 & 0.05943 \\ % limit:12
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The adaptive blend beat Qwen at all four ceilings but trailed the grid at the three smaller ones. At six, screening fixed groups instead of adaptive proposals closed most of the gap. The six-fit reuse rule cost \$0.03782 versus \$0.07498 for the 12-fit adaptive blend, with a loss increase of 0.00017. On the two works outside rule design it achieved 0.00451 lower loss. The latter comparison has only two books and reuses the same test data. It motivates a prospective test of cheaper search.
 \paragraph{Practical conclusion.}
 For an agent already proposing candidates, a numerical screen can reduce ranking calls and avoid costly mistakes under heavy data reuse. For this narrow menu we would start with the grid. The next test should ask whether the screen pays for itself when candidate interactions matter. We would vary learning rate, regularization and schedule together, give each method its true budget in advance and compare time to a fixed quality target on new corpora.
 

@@ -13,7 +13,7 @@ One matched 6,400-update fixture per device and width. Timings include setup and
 | 512 | [0](pilots/512/gpu0/comparison.json) | 81.00 | 13.44 | 6.03× | 20.9 | 86.6 |
 | 512 | [1](pilots/512/gpu1/comparison.json) | 81.95 | 13.29 | 6.16× | 20.2 | 87.1 |
 
-The pilot used two A100-SXM4-80GB devices, Python 3.12.3, PyTorch 2.8.0+cu129, CUDA 12.9 and NumPy 2.5.4. The original code sampled and dispatched small batches from the CPU. The accelerated version keeps the corpus on device, stages matching CPU random draws and replays the static gradient computation as a CUDA graph. AdamW, learning-rate changes and finite checks remain outside the graph. We changed these together and cannot attribute the gain to any one component.
+The pilot used two A100-SXM4-80GB devices, Python 3.12.3, PyTorch 2.8.0+cu129, CUDA 12.9 and NumPy 2.5.4. The original code sampled and dispatched small batches from the CPU. The accelerated version keeps the corpus on device, stages matching CPU random draws and replays the static gradient computation as a CUDA graph. AdamW, learning-rate changes and the decision to stop on nonfinite values remain outside the graph. We changed these together and cannot attribute the gain to any one component.
 
 ## Frozen study
 

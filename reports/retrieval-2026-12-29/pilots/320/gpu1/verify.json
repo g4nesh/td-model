@@ -1,0 +1,65 @@
+{
+  "atol": 0,
+  "checkpoint_sha256": "1c030e8d0b6f64f143b6e72a98776a005fa00cc4c21696c4b26fdb3ee9446ebe",
+  "checks": [
+    "probe purity",
+    "full versus resumed",
+    "A-B-A sibling isolation",
+    "fresh disk restore",
+    "parent hash",
+    "target accounting"
+  ],
+  "elapsed_s": 2.2145296027883887,
+  "finished": "2026-12-29T03:12:50.745610+00:00",
+  "probe30": true,
+  "repeat_sha256": "5f84b48630083c29b9912052a766921e81186056f06a5a47065a6f1425ed817c",
+  "row": {
+    "architecture": "causal_mixer",
+    "dataset": "synthetic-periodic-noise",
+    "lr": 0.00167,
+    "parameters": 1825280,
+    "run_id": "fixture",
+    "schedule": "cosine",
+    "seed": 570031,
+    "steps": 20,
+    "train_bytes": 65536,
+    "wd": 0.075,
+    "width": 320
+  },
+  "rtol": 0,
+  "runtime": {
+    "backend": "cuda",
+    "cublas_workspace": ":4096:8",
+    "cuda": "12.9",
+    "device": "NVIDIA A100-SXM4-80GB",
+    "fused_adamw": true,
+    "gpu": "1",
+    "numpy": "2.5.4",
+    "precision": "float32",
+    "python": "3.12.3",
+    "retrieval_backend": "graph",
+    "tf32": false,
+    "torch": "2.8.0+cu129"
+  },
+  "sibling_sha256": "1b6763047341198725e5a1f76409e74d963796830cce9b096a53046067382c35",
+  "sources": {
+    "scripts/agent_train.py": "293aedf516ad51c087b42df16d44619bd04630a07908a31419f38c67717d33bc",
+    "scripts/retrieval_fast.py": "02619800968e7e3f2bd2fa1dd390be2bd86ccbfc707e69b8cf875b19f78c2901",
+    "tdmodel/architecture_collect.py": "e17365b2416d6af842b2a7a2c58d168a19eb43c1ad536c4f0f991ca93abf300b",
+    "tdmodel/branching.py": "3bf08c51de2bdde82a041fb2777d1974f56a841902c05fff5d05d806a2d0e360",
+    "tdmodel/horizon_collect.py": "f0c47bb7f0b225104ee922c6ac6f61b1cbb0fa6838d1c652d4a5c63811d68ed9",
+    "tdmodel/horizon_metrics.py": "fa537a1d46133869f790f80ea0dac10e3589fbda3d965296f758375c423d0b08",
+    "tdmodel/trajectory_collect.py": "bc57e11e52c4962d8edc4910be7a487f14d07f394078ba600a9b768972578560",
+    "tdmodel/transfer_engine.py": "dfdf47bd70f8c559eae7e59ce742e1a147dfb3717217d27ffd0b3ac92a5a4c39"
+  },
+  "status": "passed",
+  "validation": [
+    5.685903884092113,
+    2.7548533532681176,
+    1.925025444505991,
+    1.9235614879935383,
+    1.827614847049972,
+    1.6865377147496474,
+    1.588337382503596
+  ]
+}

@@ -1,0 +1,789 @@
+{
+  "collection": {
+    "acquisition": "Originals staged locally by ebook ID, checked against the recorded hashes. The first Great Expectations request failed at DNS resolution. A retry returned HTTP 200 and 1058204 bytes.",
+    "attribution": "Each corpus retains source.txt, the complete footer in LICENSE.txt and ATTRIBUTION.txt. The source object records URLs and contributors.",
+    "excluded_works": [
+      {
+        "ebook": 158,
+        "reason": "The opening table of contents shared three spans of at least 128 bytes with Middlemarch. Replaced by Great Expectations before any training.",
+        "sha256": "532b122b4e6a76cc556d6fdcd729b5892f5c4ce4a1b7060b9f832adfad8680dc",
+        "title": "Emma"
+      }
+    ],
+    "format": "Unmodified UTF-8 originals over HTTPS. The body starts immediately after START marker text and stops before END marker text. Byte cuts may fall inside a code point.",
+    "provider": "Project Gutenberg",
+    "revisions": "Last update date from each source header. SHA256 identifies exact original bytes.",
+    "verification": "python -m scripts.retrieval_text --verify-only"
+  },
+  "datasets": [
+    {
+      "dataset": "bleak",
+      "manifest_sha256": "4968fcea4c2019b5d3f217860817db2f909f2b753fa02700c5803745b3e487c7",
+      "prefix_sha256": {
+        "180000": "e6ad63c20bab6fdc819f1251fbb6cf95283808979842bfa612a440ea403e3e85",
+        "60000": "f8e080cf8d2511bffc366a705bb6275ffc68a248d172acbb59d36e3126469539"
+      },
+      "source": {
+        "attribution_url": "https://www.gutenberg.org/ebooks/1023",
+        "author": "Charles Dickens",
+        "bytes": 2044802,
+        "credits": "Donald Lainson, Toronto, Canada and revised by Thomas Berger and Joseph E. Loewenstein, M.D.",
+        "ebook": 1023,
+        "language": "English",
+        "provider": "Project Gutenberg",
+        "revision": "2026-03-11",
+        "rights": "Unmodified source and full Project Gutenberg terms retained. See LICENSE.txt and check local rights before redistribution.",
+        "rights_url": "https://www.gutenberg.org/ebooks/1023",
+        "sha256": "27e002dee487817b00ba884f3d5ffd8dbb821f82353e914cdc22bf33c413ba16",
+        "title": "Bleak House",
+        "url": "https://www.gutenberg.org/cache/epub/1023/pg1023.txt"
+      },
+      "split_files": {
+        "test": {
+          "bytes": 202495,
+          "sha256": "dd8d154baabfbe58644393a099a5f76f7b90e8762b95445afac60e33fbe28b0e",
+          "source_end": 2025904,
+          "source_start": 1823409
+        },
+        "train": {
+          "bytes": 1619960,
+          "sha256": "1054c3d119c4237ade935a95af92f364db151ce1eed724185dd505b244cee54d",
+          "source_end": 1620914,
+          "source_start": 954
+        },
+        "validation": {
+          "bytes": 202495,
+          "sha256": "6d8812f08dbf0330ecbc18465df740cfc4e24bb09a4141bea2c10d64fe492061",
+          "source_end": 1823409,
+          "source_start": 1620914
+        }
+      }
+    },
+    {
+      "dataset": "eyre",
+      "manifest_sha256": "817a9bcd2f1f0aab5b0972a968f5caa1e7ba3524025c5079ef2780b7bcfabc43",
+      "prefix_sha256": {
+        "180000": "3c5dae26cbc686204c57f12221c3edc26fd039dbf72bf26f39afa70af73c711f",
+        "60000": "1d38e08e48130918b82a92676b4a60a13fd5188c445967ac82198ce18865c9f9"
+      },
+      "source": {
+        "attribution_url": "https://www.gutenberg.org/ebooks/1260",
+        "author": "Charlotte Brontë",
+        "bytes": 1084803,
+        "credits": "Illustrator: F. H. Townsend. David Price",
+        "ebook": 1260,
+        "language": "English",
+        "provider": "Project Gutenberg",
+        "revision": "2025-09-27",
+        "rights": "Unmodified source and full Project Gutenberg terms retained. See LICENSE.txt and check local rights before redistribution.",
+        "rights_url": "https://www.gutenberg.org/ebooks/1260",
+        "sha256": "13414dee2951c3ee731d76d2ffd822016b2479c892162760c5d0eb2aa5fa7631",
+        "title": "Jane Eyre: An Autobiography",
+        "url": "https://www.gutenberg.org/cache/epub/1260/pg1260.txt"
+      },
+      "split_files": {
+        "test": {
+          "bytes": 106498,
+          "sha256": "cfdbb35ccb84f521f2108b7e91c6f0d7d57529f124a30753a10053e514fa91e7",
+          "source_end": 1065889,
+          "source_start": 959391
+        },
+        "train": {
+          "bytes": 851979,
+          "sha256": "c05ad46f369d94996bf163ecebea74ef624658c34a82f977f8e918b63c8ac04a",
+          "source_end": 852894,
+          "source_start": 915
+        },
+        "validation": {
+          "bytes": 106497,
+          "sha256": "918678e41b161ff50a6c216c7541d350eaaaa968c74779d53bcfb35cf76c5841",
+          "source_end": 959391,
+          "source_start": 852894
+        }
+      }
+    },
+    {
+      "dataset": "crime",
+      "manifest_sha256": "dce200dee3b769a6fc42bc0563f80784518921d00a5e262abfea2cb4808914be",
+      "prefix_sha256": {
+        "180000": "a975b6f5cf1896ed29fd33174363682525adc5e04529c2fa0d339bd1cd189757",
+        "60000": "6fa341e805d1e30501dff2cbc3b4e0f09ad4244faf4b361584823b399ad73a9b"
+      },
+      "source": {
+        "attribution_url": "https://www.gutenberg.org/ebooks/2554",
+        "author": "Fyodor Dostoyevsky",
+        "bytes": 1202773,
+        "credits": "Translator: Constance Garnett. John Bickers, Dagny and David Widger",
+        "ebook": 2554,
+        "language": "English",
+        "provider": "Project Gutenberg",
+        "revision": "2026-10-16",
+        "rights": "Unmodified source and full Project Gutenberg terms retained. See LICENSE.txt and check local rights before redistribution.",
+        "rights_url": "https://www.gutenberg.org/ebooks/2554",
+        "sha256": "4a84a709a6e355f5fa555c7276c8a90125eb9d06f63bc8663410c3d1297eb688",
+        "title": "Crime and Punishment",
+        "url": "https://www.gutenberg.org/cache/epub/2554/pg2554.txt"
+      },
+      "split_files": {
+        "test": {
+          "bytes": 118295,
+          "sha256": "9b12d7b43a6549d39cbdab934f566ffa64b5b5a1a0cc8546b3ac282f551590f0",
+          "source_end": 1183866,
+          "source_start": 1065571
+        },
+        "train": {
+          "bytes": 946356,
+          "sha256": "25318aff61d6c0b88a7147bf514fd779893bde3eab615c69b534bf1ff8253d2b",
+          "source_end": 947277,
+          "source_start": 921
+        },
+        "validation": {
+          "bytes": 118294,
+          "sha256": "795ba9e4709ae395c706a3c22ea19892d8d8c41903fe748415b348500eccc336",
+          "source_end": 1065571,
+          "source_start": 947277
+        }
+      }
+    },
+    {
+      "dataset": "montaigne",
+      "manifest_sha256": "50c8852fcb4ea8abb8d45af0801e28a3b1871e9fcc5c14b49479d0366ce2512d",
+      "prefix_sha256": {
+        "180000": "cc1515009606a13dd92393935292ec11c35e0de0f14bacb3e29f44f19989a1c8",
+        "60000": "4a69ea29728953a036a4431821daee2413b51c01716e5df835530edee708a4df"
+      },
+      "source": {
+        "attribution_url": "https://www.gutenberg.org/ebooks/3600",
+        "author": "Michel de Montaigne",
+        "bytes": 3105655,
+        "credits": "Editor: William Carew Hazlitt. Translator: Charles Cotton. David Widger",
+        "ebook": 3600,
+        "language": "English",
+        "provider": "Project Gutenberg",
+        "revision": "2023-03-16",
+        "rights": "Unmodified source and full Project Gutenberg terms retained. See LICENSE.txt and check local rights before redistribution.",
+        "rights_url": "https://www.gutenberg.org/ebooks/3600",
+        "sha256": "1b4c87312f0890e04cecee48e3a5fa263de65743230b819e16cb1bd72f7aee59",
+        "title": "Essays of Michel de Montaigne — Complete",
+        "url": "https://www.gutenberg.org/cache/epub/3600/pg3600.txt"
+      },
+      "split_files": {
+        "test": {
+          "bytes": 308574,
+          "sha256": "591c8348dbbe90abe7474fc84f456ca64c790b355ef6f03876d1a8fb0eef3e0a",
+          "source_end": 3086726,
+          "source_start": 2778152
+        },
+        "train": {
+          "bytes": 2468585,
+          "sha256": "2ccbf8fc563e07d9630fae25511867f1e4442061b448256d5d36f9835269c616",
+          "source_end": 2469579,
+          "source_start": 994
+        },
+        "validation": {
+          "bytes": 308573,
+          "sha256": "ee0598991dacacc6dcb7cd2e4e3446135786b24ce5e9aecd79d438bcf0909802",
+          "source_end": 2778152,
+          "source_start": 2469579
+        }
+      }
+    },
+    {
+      "dataset": "iliad",
+      "manifest_sha256": "2ea42442ef2449f13b348bcc4ce90bf5acb84da36bcb72f4b0afdd34e9f04b41",
+      "prefix_sha256": {
+        "180000": "786697a70bfd1d26324c1668aa871fd16fb860b275de4c5cd77ccfd9ea0938f8",
+        "60000": "a11b7388888fd80d6e13ddb002967219adcf6eac1ca30d384316574c375ae801"
+      },
+      "source": {
+        "attribution_url": "https://www.gutenberg.org/ebooks/6130",
+        "author": "Homer",
+        "bytes": 1161373,
+        "credits": "Translator: Alexander Pope. Annotator: Theodore Alois Buckley. Anne Soulard, Juliet Sutherland, Charles Franks, and The Online Distributed Proofreading Team",
+        "ebook": 6130,
+        "language": "English",
+        "provider": "Project Gutenberg",
+        "revision": "2026-02-07",
+        "rights": "Unmodified source and full Project Gutenberg terms retained. See LICENSE.txt and check local rights before redistribution.",
+        "rights_url": "https://www.gutenberg.org/ebooks/6130",
+        "sha256": "ca4f23115b384b0219427ef208e875f0351820b8f80f28259272997ea581c36b",
+        "title": "The Iliad",
+        "url": "https://www.gutenberg.org/cache/epub/6130/pg6130.txt"
+      },
+      "split_files": {
+        "test": {
+          "bytes": 114152,
+          "sha256": "c1c042fd577254b6c05bfb7312c15d70da4fcc41b82f94dfe049aed13dcb2a4e",
+          "source_end": 1142477,
+          "source_start": 1028325
+        },
+        "train": {
+          "bytes": 913210,
+          "sha256": "ed19d51b9a757238f178b77619b38097694a42e00e0b748eed26d795c3e8679a",
+          "source_end": 914174,
+          "source_start": 964
+        },
+        "validation": {
+          "bytes": 114151,
+          "sha256": "328dea0aba7c4be67a693e6f61e2173a9b9ba036d5fe8e2201636d0f5791e83c",
+          "source_end": 1028325,
+          "source_start": 914174
+        }
+      }
+    },
+    {
+      "dataset": "expectations",
+      "manifest_sha256": "69e0795876dd43cd992122f4d2bec20ff0bdda78a49fb23b46631c5f863155f7",
+      "prefix_sha256": {
+        "180000": "bdb495260841018f2b1a2b4abdedafc6c5f4e849880ba9449bb7b8ec4486b41a",
+        "60000": "4e91a24a272565f85c649b0dfe388e3258b6d873be951e3d60090486e5ba5f6b"
+      },
+      "source": {
+        "attribution_url": "https://www.gutenberg.org/ebooks/1400",
+        "author": "Charles Dickens",
+        "bytes": 1058204,
+        "credits": "An Anonymous Volunteer and David Widger",
+        "ebook": 1400,
+        "language": "English",
+        "provider": "Project Gutenberg",
+        "revision": "2024-12-17",
+        "rights": "Unmodified source and full Project Gutenberg terms retained. See LICENSE.txt and check local rights before redistribution.",
+        "rights_url": "https://www.gutenberg.org/ebooks/1400",
+        "sha256": "9a637118af8e953e9764ec603d9b0a032883384d465acac2e27966a80cf1c6f8",
+        "title": "Great Expectations",
+        "url": "https://www.gutenberg.org/cache/epub/1400/pg1400.txt"
+      },
+      "split_files": {
+        "test": {
+          "bytes": 103842,
+          "sha256": "30dd85f2cf49013ecc90daa16b8613eb29a8db11083b2963bba567a1398f48de",
+          "source_end": 1039299,
+          "source_start": 935457
+        },
+        "train": {
+          "bytes": 830734,
+          "sha256": "9ef0587053e4871d4c7f5c4a5c6489c87d55038448eb1e9833c1547e68e80335",
+          "source_end": 831615,
+          "source_start": 881
+        },
+        "validation": {
+          "bytes": 103842,
+          "sha256": "f4320f40cffdec76a6cd47b995d30ea502cb96e06103ccb2dd2563b3f74f5843",
+          "source_end": 935457,
+          "source_start": 831615
+        }
+      }
+    }
+  ],
+  "overlap_audit": {
+    "interpretation": "Zero matches of 128 bytes or longer with previous works or between distinct new works. Montaigne has 59 matches between splits of that edition. Of these, 53 involve unused training bytes at offsets 220704 or later. The remaining six are between validation and test. No match touches either training prefix.",
+    "limits": "Does not check shorter matches, repeats within one split, paraphrase, translation or exposure during pretraining of the search model.",
+    "maximal_exact_matches": [
+      {
+        "first": "data/retrieval-text-20261229/montaigne/test.txt",
+        "first_offset": 275590,
+        "length": 137,
+        "second": "data/retrieval-text-20261229/montaigne/train.txt",
+        "second_offset": 220704
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/test.txt",
+        "first_offset": 254987,
+        "length": 131,
+        "second": "data/retrieval-text-20261229/montaigne/train.txt",
+        "second_offset": 330295
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/test.txt",
+        "first_offset": 90555,
+        "length": 147,
+        "second": "data/retrieval-text-20261229/montaigne/train.txt",
+        "second_offset": 332992
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/test.txt",
+        "first_offset": 281768,
+        "length": 133,
+        "second": "data/retrieval-text-20261229/montaigne/train.txt",
+        "second_offset": 439036
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/test.txt",
+        "first_offset": 303977,
+        "length": 135,
+        "second": "data/retrieval-text-20261229/montaigne/train.txt",
+        "second_offset": 439825
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/test.txt",
+        "first_offset": 90555,
+        "length": 147,
+        "second": "data/retrieval-text-20261229/montaigne/train.txt",
+        "second_offset": 440129
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/test.txt",
+        "first_offset": 247807,
+        "length": 140,
+        "second": "data/retrieval-text-20261229/montaigne/train.txt",
+        "second_offset": 548654
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/test.txt",
+        "first_offset": 297061,
+        "length": 199,
+        "second": "data/retrieval-text-20261229/montaigne/train.txt",
+        "second_offset": 719766
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/test.txt",
+        "first_offset": 90552,
+        "length": 151,
+        "second": "data/retrieval-text-20261229/montaigne/train.txt",
+        "second_offset": 1666987
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/test.txt",
+        "first_offset": 244387,
+        "length": 134,
+        "second": "data/retrieval-text-20261229/montaigne/train.txt",
+        "second_offset": 1815165
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/test.txt",
+        "first_offset": 262943,
+        "length": 195,
+        "second": "data/retrieval-text-20261229/montaigne/train.txt",
+        "second_offset": 1817004
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/test.txt",
+        "first_offset": 265080,
+        "length": 138,
+        "second": "data/retrieval-text-20261229/montaigne/train.txt",
+        "second_offset": 1817281
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/test.txt",
+        "first_offset": 274068,
+        "length": 133,
+        "second": "data/retrieval-text-20261229/montaigne/train.txt",
+        "second_offset": 1817814
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/test.txt",
+        "first_offset": 280166,
+        "length": 134,
+        "second": "data/retrieval-text-20261229/montaigne/train.txt",
+        "second_offset": 1818453
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/test.txt",
+        "first_offset": 288427,
+        "length": 156,
+        "second": "data/retrieval-text-20261229/montaigne/train.txt",
+        "second_offset": 1819100
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/test.txt",
+        "first_offset": 293912,
+        "length": 128,
+        "second": "data/retrieval-text-20261229/montaigne/train.txt",
+        "second_offset": 1819619
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/test.txt",
+        "first_offset": 302614,
+        "length": 130,
+        "second": "data/retrieval-text-20261229/montaigne/train.txt",
+        "second_offset": 1820033
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/test.txt",
+        "first_offset": 90555,
+        "length": 148,
+        "second": "data/retrieval-text-20261229/montaigne/train.txt",
+        "second_offset": 1820709
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/test.txt",
+        "first_offset": 286086,
+        "length": 128,
+        "second": "data/retrieval-text-20261229/montaigne/train.txt",
+        "second_offset": 1956377
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/test.txt",
+        "first_offset": 305464,
+        "length": 150,
+        "second": "data/retrieval-text-20261229/montaigne/train.txt",
+        "second_offset": 1957120
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/test.txt",
+        "first_offset": 90555,
+        "length": 148,
+        "second": "data/retrieval-text-20261229/montaigne/train.txt",
+        "second_offset": 1957331
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/test.txt",
+        "first_offset": 251910,
+        "length": 141,
+        "second": "data/retrieval-text-20261229/montaigne/train.txt",
+        "second_offset": 2124140
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/test.txt",
+        "first_offset": 259485,
+        "length": 215,
+        "second": "data/retrieval-text-20261229/montaigne/train.txt",
+        "second_offset": 2124510
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/test.txt",
+        "first_offset": 272497,
+        "length": 129,
+        "second": "data/retrieval-text-20261229/montaigne/train.txt",
+        "second_offset": 2125515
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/test.txt",
+        "first_offset": 282581,
+        "length": 137,
+        "second": "data/retrieval-text-20261229/montaigne/train.txt",
+        "second_offset": 2126440
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/test.txt",
+        "first_offset": 283484,
+        "length": 309,
+        "second": "data/retrieval-text-20261229/montaigne/train.txt",
+        "second_offset": 2126567
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/test.txt",
+        "first_offset": 90555,
+        "length": 148,
+        "second": "data/retrieval-text-20261229/montaigne/train.txt",
+        "second_offset": 2129049
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/test.txt",
+        "first_offset": 245899,
+        "length": 134,
+        "second": "data/retrieval-text-20261229/montaigne/train.txt",
+        "second_offset": 2261652
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/test.txt",
+        "first_offset": 258751,
+        "length": 149,
+        "second": "data/retrieval-text-20261229/montaigne/train.txt",
+        "second_offset": 2262651
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/test.txt",
+        "first_offset": 263187,
+        "length": 135,
+        "second": "data/retrieval-text-20261229/montaigne/train.txt",
+        "second_offset": 2262913
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/test.txt",
+        "first_offset": 273591,
+        "length": 143,
+        "second": "data/retrieval-text-20261229/montaigne/train.txt",
+        "second_offset": 2263589
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/test.txt",
+        "first_offset": 291732,
+        "length": 131,
+        "second": "data/retrieval-text-20261229/montaigne/train.txt",
+        "second_offset": 2264810
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/test.txt",
+        "first_offset": 304727,
+        "length": 134,
+        "second": "data/retrieval-text-20261229/montaigne/train.txt",
+        "second_offset": 2265575
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/test.txt",
+        "first_offset": 90555,
+        "length": 148,
+        "second": "data/retrieval-text-20261229/montaigne/train.txt",
+        "second_offset": 2265835
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/test.txt",
+        "first_offset": 271338,
+        "length": 179,
+        "second": "data/retrieval-text-20261229/montaigne/train.txt",
+        "second_offset": 2419161
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/test.txt",
+        "first_offset": 90555,
+        "length": 148,
+        "second": "data/retrieval-text-20261229/montaigne/train.txt",
+        "second_offset": 2422437
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/test.txt",
+        "first_offset": 250676,
+        "length": 131,
+        "second": "data/retrieval-text-20261229/montaigne/validation.txt",
+        "second_offset": 75543
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/test.txt",
+        "first_offset": 255629,
+        "length": 142,
+        "second": "data/retrieval-text-20261229/montaigne/validation.txt",
+        "second_offset": 76026
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/test.txt",
+        "first_offset": 262600,
+        "length": 129,
+        "second": "data/retrieval-text-20261229/montaigne/validation.txt",
+        "second_offset": 76293
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/train.txt",
+        "first_offset": 332992,
+        "length": 147,
+        "second": "data/retrieval-text-20261229/montaigne/validation.txt",
+        "second_offset": 79390
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/train.txt",
+        "first_offset": 221753,
+        "length": 128,
+        "second": "data/retrieval-text-20261229/montaigne/validation.txt",
+        "second_offset": 79388
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/test.txt",
+        "first_offset": 90555,
+        "length": 148,
+        "second": "data/retrieval-text-20261229/montaigne/validation.txt",
+        "second_offset": 79390
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/train.txt",
+        "first_offset": 1666990,
+        "length": 148,
+        "second": "data/retrieval-text-20261229/montaigne/validation.txt",
+        "second_offset": 79390
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/train.txt",
+        "first_offset": 2265835,
+        "length": 148,
+        "second": "data/retrieval-text-20261229/montaigne/validation.txt",
+        "second_offset": 79390
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/train.txt",
+        "first_offset": 1820709,
+        "length": 148,
+        "second": "data/retrieval-text-20261229/montaigne/validation.txt",
+        "second_offset": 79390
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/train.txt",
+        "first_offset": 2422437,
+        "length": 148,
+        "second": "data/retrieval-text-20261229/montaigne/validation.txt",
+        "second_offset": 79390
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/train.txt",
+        "first_offset": 2129049,
+        "length": 148,
+        "second": "data/retrieval-text-20261229/montaigne/validation.txt",
+        "second_offset": 79390
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/train.txt",
+        "first_offset": 1957329,
+        "length": 150,
+        "second": "data/retrieval-text-20261229/montaigne/validation.txt",
+        "second_offset": 79388
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/train.txt",
+        "first_offset": 440129,
+        "length": 147,
+        "second": "data/retrieval-text-20261229/montaigne/validation.txt",
+        "second_offset": 79390
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/test.txt",
+        "first_offset": 269667,
+        "length": 166,
+        "second": "data/retrieval-text-20261229/montaigne/validation.txt",
+        "second_offset": 230398
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/train.txt",
+        "first_offset": 332992,
+        "length": 147,
+        "second": "data/retrieval-text-20261229/montaigne/validation.txt",
+        "second_offset": 232503
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/test.txt",
+        "first_offset": 90555,
+        "length": 148,
+        "second": "data/retrieval-text-20261229/montaigne/validation.txt",
+        "second_offset": 232503
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/train.txt",
+        "first_offset": 1666990,
+        "length": 148,
+        "second": "data/retrieval-text-20261229/montaigne/validation.txt",
+        "second_offset": 232503
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/train.txt",
+        "first_offset": 2265835,
+        "length": 148,
+        "second": "data/retrieval-text-20261229/montaigne/validation.txt",
+        "second_offset": 232503
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/train.txt",
+        "first_offset": 1820709,
+        "length": 148,
+        "second": "data/retrieval-text-20261229/montaigne/validation.txt",
+        "second_offset": 232503
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/train.txt",
+        "first_offset": 2422437,
+        "length": 148,
+        "second": "data/retrieval-text-20261229/montaigne/validation.txt",
+        "second_offset": 232503
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/train.txt",
+        "first_offset": 2129049,
+        "length": 148,
+        "second": "data/retrieval-text-20261229/montaigne/validation.txt",
+        "second_offset": 232503
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/train.txt",
+        "first_offset": 1957331,
+        "length": 148,
+        "second": "data/retrieval-text-20261229/montaigne/validation.txt",
+        "second_offset": 232503
+      },
+      {
+        "first": "data/retrieval-text-20261229/montaigne/train.txt",
+        "first_offset": 440129,
+        "length": 147,
+        "second": "data/retrieval-text-20261229/montaigne/validation.txt",
+        "second_offset": 232503
+      }
+    ],
+    "method": "Index aligned 64-byte blocks in each new split. Scan every 64-byte window in the comparison file, extend matching anchors to both sides and count only the earliest aligned anchor of each maximal match. Every exact span of at least 128 bytes contains an aligned block.",
+    "minimum_span_bytes": 128,
+    "offsets": "Zero-based byte offsets in each split file.",
+    "previous_split_sha256": {
+      "data/agent-text-20261228/federalist/test.txt": "2b97440d0fdbe690bebcea21188cec3cee14c9b2a938bf9d30881e7ec5b81b7b",
+      "data/agent-text-20261228/federalist/train.txt": "b0513234da2c8ef0c38361c2b0c1b6c0e46be12bfa1fcaa0862cbddaf2658465",
+      "data/agent-text-20261228/federalist/validation.txt": "05af8f2b33b48710e9aa6c61962d786a57f7c018ad00f1cd365e5ec53ab7c34b",
+      "data/agent-text-20261228/germinal/test.txt": "67720f2f826ee5baff8a089e0dd96d2477852254230864eb0ed100090a449b67",
+      "data/agent-text-20261228/germinal/train.txt": "6ae5d9cd36e1e25ff94dd8f7fa14fd509a409790bb559aa538a97dd85dbd9061",
+      "data/agent-text-20261228/germinal/validation.txt": "14a3162a79eb963823c9c90ed7f22db339b66bde9458d093448e9bd0605750d8",
+      "data/agent-text-20261228/grant/test.txt": "702f89f4403e823582273b4be8625c67a0d19945ce0ba24d13366226295f9980",
+      "data/agent-text-20261228/grant/train.txt": "7c1e8cc35ffc7ad283e9783f0c9c1a893546ecc8f4916dfa0e77734df827f8b1",
+      "data/agent-text-20261228/grant/validation.txt": "baa3823c4d2f9b2d50fd08dac7f9d7fb189b50085347368decda32d0ca69cfb8",
+      "data/agent-text-20261228/honglou/test.txt": "c2eef040a4b921427163b8b502c70561c7ae96aa4af1c23633ce3175f71a275c",
+      "data/agent-text-20261228/honglou/train.txt": "1981ffcb8b8d861c9da5a68b4fb20ffcd3459b2bf88cdca0f3853a2c8e92086a",
+      "data/agent-text-20261228/honglou/validation.txt": "627ea422cec377e86d554800482835859ff4561714c6ebe6b4f126a20fc40596",
+      "data/agent-text-20261228/kant/test.txt": "b2bdcdafe14c05f3c489d0d2d2cdacbccaf1211ed1bf742f1f0947bac254a4f7",
+      "data/agent-text-20261228/kant/train.txt": "36f128d993c62e8cf98bc2e6377de1040730d63fca2f077e11ba8316d6607f24",
+      "data/agent-text-20261228/kant/validation.txt": "06ab6f24cad846e927a8fcb6122c0f4db2d58c5e3f00ade833270a05fea2cfd0",
+      "data/agent-text-20261228/maias/test.txt": "e3b872f6ddc3f5e4b6f4eb295a3ff74955638520f720de551222a51ddf50f2a1",
+      "data/agent-text-20261228/maias/train.txt": "3d62ca1b5aef0baaaca7263d66635d7eb8a6caae9a72ae8e98d2e1f0a92af4a9",
+      "data/agent-text-20261228/maias/validation.txt": "8c5fa7c084f3da983bda1c308329140e377071cae752fea81cc46b0617ba3640",
+      "data/agent-text-20261228/sposi/test.txt": "a870df6e981d0f6bc2ddecc2bdb1a350fd859ffcad08a4b741de995b144f08ba",
+      "data/agent-text-20261228/sposi/train.txt": "0a8442ac69303f8990504d35ce63f7c1094923b39136707dd799cd47a43623c6",
+      "data/agent-text-20261228/sposi/validation.txt": "590fee59996955f5fe2a25a2467aff94c1e02d36e17baee6478ba004e776c285",
+      "data/agent-text-20261228/ulysses/test.txt": "bb7c8e0ef583b6d963639676d65632dc5de15f4b8ebaedd4fdbc88d9800e120d",
+      "data/agent-text-20261228/ulysses/train.txt": "18d2f94fce89315e96740024c7584541cd4ea2334cb685655f4ea0b5e61cdd9c",
+      "data/agent-text-20261228/ulysses/validation.txt": "5deabeff451bcaa995432c55f94cd0a6a1bdd6e2d719707678c046e1daeba26a",
+      "data/exposure-text-20261228/amaro/test.txt": "d60c684f0c7f783b57621efdb6b9b96090c86ad5089a19ad335904054ca7c216",
+      "data/exposure-text-20261228/amaro/train.txt": "d30d770fa3562601d6c7e22c40045513324850d63a7de08ca1bfca59b5c937d1",
+      "data/exposure-text-20261228/amaro/validation.txt": "f2e4d7304292a9511613ad21e2154eff29e889cd076de3acd788b451360876be",
+      "data/exposure-text-20261228/karamazov/test.txt": "5a6bad72d9436dcade348a2f7d3e4ba3e3d710219df2cbebdce202d34f0101af",
+      "data/exposure-text-20261228/karamazov/train.txt": "bc96291814db24bd6bc92393873be9de2e6c004c2b22b91320ae46d9fd0d0d1b",
+      "data/exposure-text-20261228/karamazov/validation.txt": "d068a78f50733f4fc682a75c6ebd12338eb6222f84f42b83fe9261154172f208",
+      "data/exposure-text-20261228/mousquetaires/test.txt": "1fee87b267ecd60174cdea2f1454c30ae3f4011aff53de3f92c1b21d1e6c46cf",
+      "data/exposure-text-20261228/mousquetaires/train.txt": "e07195e336730c5f1a7ac1673e6cf06e69fc464a37d1809bf10d12ba067b9973",
+      "data/exposure-text-20261228/mousquetaires/validation.txt": "0a8f234fa2b6b973df19450e9e89e47f70f59c349ebf6ee90c0feed129d89d0a",
+      "data/exposure-text-20261228/regenta/test.txt": "7d09b1fb181c821fff94b429da69c950279c70350e599416a934295896b160bc",
+      "data/exposure-text-20261228/regenta/train.txt": "bca2bc4fb494d2ed4a97a805cfe2b1654cecb49a418e3fe6d4c994ff3809baab",
+      "data/exposure-text-20261228/regenta/validation.txt": "e172ae03542dd9d22776fa038f9cde1fe6d5afce5a3c51f5e7b193413224bcb7",
+      "data/exposure-text-20261228/shuihu/test.txt": "80e2e2996f127797af3e64428b91fc32d109828ab5bbec7e3fe38da7faadcea3",
+      "data/exposure-text-20261228/shuihu/train.txt": "49908499a00ebeb74751d997a48b1f9ac0476418cf60dc3c1788e84bf4678d19",
+      "data/exposure-text-20261228/shuihu/validation.txt": "5e2fa9cd083449a9b58a665d4420299399ab6e14d4af6fe20438e0d268833e78",
+      "data/exposure-text-20261228/zauberberg/test.txt": "1716d01439eed80b115eb07125b3af5f4c597ca6ce3b76bf6de37a484ce0c530",
+      "data/exposure-text-20261228/zauberberg/train.txt": "90febd8729753089381152c708a7080ca6a94145b1bbf3f036d1855d0899bcfe",
+      "data/exposure-text-20261228/zauberberg/validation.txt": "6b7b943c4848faa0e0745d83cf1d7d21fdbf5a377163d339b8eabfb215925ce9",
+      "data/gpu-poc-text-20261120/test.txt": "7952b062817620ac99b47296dc945942b55068d0e85baf1f95f300c7ad1480ef",
+      "data/gpu-poc-text-20261120/train.txt": "57f3eb280cfe78d8cebe3aa76d7416607845416e22464dd9709ccb487f8d7b92",
+      "data/gpu-poc-text-20261120/validation.txt": "fbf387067edf87fc0f11e8cc1708be8ff6c944f6eeb98c1e34140c8a95629a00",
+      "data/holdout-text-20261227/lesmis/test.txt": "2620bab7d7a2495ff847655f6e37db44dda160a85f1ec6ef6ef74b0875cd2892",
+      "data/holdout-text-20261227/lesmis/train.txt": "06f5d72eaf34e665a90c3e422eb9c4023d086d698e9fc13ae22884b30ee2ffcc",
+      "data/holdout-text-20261227/lesmis/validation.txt": "a521517fc2c656dea99f436336e3cb3f7c4f424561dfe51c30a613f845497f21",
+      "data/holdout-text-20261227/war/test.txt": "f010121cf2795537bc84568ad2c845fd98b3a99c64a333eddba745d6cc586ac2",
+      "data/holdout-text-20261227/war/train.txt": "ed5d8fd93ce85c5515af68880cecde84511eda8888b8fcced67d038f71cd0e5d",
+      "data/holdout-text-20261227/war/validation.txt": "6434e49748590f84d6b7b43361d467ef49ac65bc95cc0ff88aef4033168acbf9",
+      "data/long-text-20261227/quijote/test.txt": "9a367d714cf5cb8207d064da2e2737183a2cd99d114388505e9a248bf31107b2",
+      "data/long-text-20261227/quijote/train.txt": "6c7b2d8a9f73f4458e550923caf254f34b808b67e8351f229ae077aa6ea7589f",
+      "data/long-text-20261227/quijote/validation.txt": "20abc49c3634417941a91679ec4d27a1abf94d9cd5fd8a400c72c3ccc336b865",
+      "data/long-text-20261227/wealth/test.txt": "d11aaeb740837fc5f62441d727ac849e6e9e1506e224c5b3cd49d6b3211fa658",
+      "data/long-text-20261227/wealth/train.txt": "3a0554a1d3005496fe7e4c1935df24a867ce6c44071f614bed1b8a4c0f08e14c",
+      "data/long-text-20261227/wealth/validation.txt": "feb9d99cca15be703c0ca60cba0f73e65d6a7050f14533a7082e58b3823919c7",
+      "data/portfolio-text-20261227/darwin/test.txt": "86740a161fc6e27b12b944f2ca88888dea5c27273b8f0785a24e0ed6be8252f7",
+      "data/portfolio-text-20261227/darwin/train.txt": "7caf46cd0f6d87c1525a671308f2338a4fe6cb322827beb0275b92e1f1f5bbe1",
+      "data/portfolio-text-20261227/darwin/validation.txt": "cff53f96a61836f49510bd1a9a0b1c57e08533c052b5fd5ef103c513799d430a",
+      "data/portfolio-text-20261227/david/test.txt": "a79fc8b246080f5185bb7ad8e17d129d439c6fc1efbce57fad5823c06ddc1308",
+      "data/portfolio-text-20261227/david/train.txt": "01f7c91b040dc7bcca8e4784449261d5c1e69bb62272851d9196698edd86557a",
+      "data/portfolio-text-20261227/david/validation.txt": "e87e37fbf326f5f629513e6f1064234d83134bcaba06dee12c5777803f109594",
+      "data/portfolio-text-20261227/monte/test.txt": "c6ddd2c3137fea6f5beb94d797697caf81121797754faf4c4402fc37e0eb8d1c",
+      "data/portfolio-text-20261227/monte/train.txt": "ef1ad46a3c6911ecfe37875c630aea0ead27e63ac60c7493179850db1910b6d1",
+      "data/portfolio-text-20261227/monte/validation.txt": "76d96f26a97b61a3bda234ed11fc4efddf9ce262fdbfb492ba8d2bac8c09c598",
+      "data/portfolio-text-20261227/python/test.txt": "be40a34a6fdb72a801c14bafaa2ac006c30b32f94e2ef4f6daafa0b658d93571",
+      "data/portfolio-text-20261227/python/train.txt": "682030c4f9f9ca4b59622a565c90a99201325f65f5adfcaed4e52508805cb3b8",
+      "data/portfolio-text-20261227/python/validation.txt": "815b8852e025d41e51392988294d7d35797b2ddf9f8dd84655c842db58c1d1a4",
+      "data/reversal-text-20261227/middle/test.txt": "43c722eea1e1fdf2dc297d8dc434bd88a59da386c17746d28f1341e43139848b",
+      "data/reversal-text-20261227/middle/train.txt": "cf33ffdbb8ae2b0c2998ddf3854c8b31fcff092df5243ab340828c1c7fe8f173",
+      "data/reversal-text-20261227/middle/validation.txt": "f15124afdb4146b71ce75828d4e0d2a426a4759e9949cd0bbe9b361a692df85f",
+      "data/reversal-text-20261227/moby/test.txt": "f2a5ee912811e734d44dfcde2eef3ac4ffcc55318813675ca572b79dc460cdf6",
+      "data/reversal-text-20261227/moby/train.txt": "ee3d81e1ed2975cce69f0a66987c8fc532066a3926d111bed99b079251ae7af3",
+      "data/reversal-text-20261227/moby/validation.txt": "6602072714af6d928cf01210fc9f6cd376900b9c96824e3cb7b750c10db61b3b",
+      "data/transfer-text-20261227/prose/test.txt": "876301446fa0e6c0c4f6dc67786ba83446ab9529bc1ebbc0ff735c7724e7057a",
+      "data/transfer-text-20261227/prose/train.txt": "b3e934450c41892103f24854d76ec9b30be7b6ee78ee15f71c898c14d356b79a",
+      "data/transfer-text-20261227/prose/validation.txt": "d704b2bdac6a91067a340d3fee20bf58a472d6529124fe7fda1131a09b48e875",
+      "data/transfer-text-20261227/shakespeare/test.txt": "c54f3753a4e6e3c3d1759212815a7caf826e68a33021b25312984400bed40a1f",
+      "data/transfer-text-20261227/shakespeare/train.txt": "8564bb90b6305620187b212d62ee40694e1b3639401878b3fdc4ec395016ec4a",
+      "data/transfer-text-20261227/shakespeare/validation.txt": "ef3b6eb3897a96dde32bc0b42686ea22f84dbf93746e611936b431d2a9524fac"
+    },
+    "scope": "Each pair among 18 new splits, plus each new split against all 81 earlier splits, including 18 from exposure-text-20261228. Comparison uses full splits before taking training prefixes.",
+    "verification": "python -m scripts.retrieval_text --verify-overlap"
+  },
+  "root": "data/retrieval-text-20261229",
+  "schema": "td-retrieval-corpora-collection-v1",
+  "scope": "Six English-language works by five authors, including two by Dickens. Each body has contiguous, disjoint training, validation and test positions split at 80% and 90% rounded down. The first 60000 or 180000 training bytes share validation and test files within a work. Varying the length also changes the observed content. Reuse levels and seeds do not create independent works. Prior authors and languages may recur.",
+  "verified_utc": "2026-12-29T03:12:35+00:00"
+}

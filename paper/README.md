@@ -1,16 +1,20 @@
 # Compute-Efficient Experimental Search for AI Research Agents
 
-[Three-page preprint](main.pdf) · [Editable source](main.tex) · [Overleaf ZIP](td-model-overleaf.zip) · [Study results](../reports/agent-2026-12-28/README.md) · [Interactive comparison](../reports/agent-2026-12-28/explorer.html)
+[Current editable paper](main.tex) · [Eight-book study](../reports/agent-2026-12-28/README.md) · [Six-book follow-up](../reports/exposure-2026-12-28/README.md) · [First-study interactive comparison](../reports/agent-2026-12-28/explorer.html)
 
-The paper follows Qwen3-32B as it proposes learning rates under a fixed training budget. It reports what the agent tried, what each strategy cost in replay and how the chosen rate performed after retraining. The [proposal](proposal.pdf) and [original source](proposal.tex) preserve the decision rule written before the eight-book experiment. The experiment used an open-weight model and restricted the agent to a menu of learning rates.
+The paper follows Qwen3-32B as it proposes learning rates under a fixed search budget. It reports estimated cost and fresh-seed test loss for a 24-rate menu. The follow-up varies available training text within each book and reports all final-fit time overruns. The first-round blend is a retrospective validation diagnostic. Its independent deployment and scaling tests are prospective.
+
+The [earlier three-page PDF](main.pdf) and [earlier Overleaf ZIP](td-model-overleaf.zip) cover the eight-book study only. The [proposal](proposal.pdf) and [original source](proposal.tex) preserve the decision rule written before that experiment.
 
 ## Edit and check the short paper
 
-Upload the [source bundle](td-model-overleaf.zip) to Overleaf as a new project. It contains [main.tex](main.tex) and [neurips_2025.sty](neurips_2025.sty) at the root. Both figures use TikZ. The table and references are editable in the same TeX file. Locally run `tectonic main.tex` from this directory, or `tectonic -C main.tex` with cached dependencies. The NeurIPS preprint style implies no conference submission or acceptance.
+Use the built-in LaTeX editor on [main.tex](main.tex), or upload this file and [neurips_2025.sty](neurips_2025.sty) together to Overleaf. Both figures use TikZ. The tables and references are editable in the same TeX file. The NeurIPS preprint style implies no conference submission or acceptance.
 
 From the repository root run `.venv/bin/python -m unittest paper.test_agent` to check the study values. The table has one policy identifier in a TeX comment per row. The checks match the reported decisions to the locked choices, recompute per-strategy cost and training budgets, and compare all displayed rows and the paired plot with the [decision ledger](../reports/agent-2026-12-28/decisions.csv). They also check the [round-three example](../reports/agent-2026-12-28/rounds.csv) against [the measured curves](../reports/agent-2026-12-28/curves.json) and resample the paired book differences for the uncertainty intervals. No training, inference or private snapshot download is needed for these checks.
 
 The primary rule and plan-only comparison used 48 historical groups from the reuse and reversal studies. The exploratory split forecast used 192 historical runs from the gap comparison and reuse studies. The [frozen design](../reports/agent-2026-12-28/freeze.json) preserves the original text. The [study report](../reports/agent-2026-12-28/README.md) covers all 21 strategies, the two retrospective budget cutoffs and the full replay procedure.
+
+Run `PYTHONPATH=. .venv/bin/python reports/exposure-2026-12-28/verify.py --paper` from the repository root for the follow-up. This reconstructs the archived summary from 1,152 decisions, checks the reported intervals and cost comparisons and recomputes the retrospective blend from the two component rankings. The [follow-up report](../reports/exposure-2026-12-28/README.md) lists all 32 strategies and describes a separate optional audit of the raw checkpoint archive.
 
 ## Rebuild the detailed report
 

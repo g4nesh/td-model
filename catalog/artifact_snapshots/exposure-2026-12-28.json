@@ -1,0 +1,89 @@
+{
+  "archive_bytes": 21489873557,
+  "archive_sha256": "cfdb54b95666013363afebdf62dc83dc4ff3b700786506224568532e60a55cd7",
+  "contents": [
+    "data",
+    "runs"
+  ],
+  "file_count": 8013,
+  "files_manifest": "exposure-2026-12-28.files.json",
+  "files_manifest_sha256": "7d4a118a3d7c26223f47c29037c525e729402ebbe914ae4ec3f3bc6e22c45934",
+  "parts": [
+    {
+      "bytes": 1600000000,
+      "name": "experiments.tar.zst.part-0000",
+      "sha256": "f36cfdb4c6f1c953ea9fef66791c8ab645d13b16fed661028b2f65e4f2f300e7"
+    },
+    {
+      "bytes": 1600000000,
+      "name": "experiments.tar.zst.part-0001",
+      "sha256": "930992b6a021c2cde7ed335510324f25d7b5d321b00bf070cb3b5ea01c95dec2"
+    },
+    {
+      "bytes": 1600000000,
+      "name": "experiments.tar.zst.part-0002",
+      "sha256": "953cd7745d01f088757caca2e8fa942f63302f7a67c6badf5416d085decdd9cb"
+    },
+    {
+      "bytes": 1600000000,
+      "name": "experiments.tar.zst.part-0003",
+      "sha256": "8b811706ac0bc6cc3e536aaaddfe474db5fcd01a57a1fab8f5b5ecc8050afcce"
+    },
+    {
+      "bytes": 1600000000,
+      "name": "experiments.tar.zst.part-0004",
+      "sha256": "60774655d387d365341a902f27cb94933f27a6b266a79060e0970329b1c14139"
+    },
+    {
+      "bytes": 1600000000,
+      "name": "experiments.tar.zst.part-0005",
+      "sha256": "54baa7b6e0708e5dc92d4b7daf6963ba15bc00d465c9b095f2f19766a1e4e5a9"
+    },
+    {
+      "bytes": 1600000000,
+      "name": "experiments.tar.zst.part-0006",
+      "sha256": "c6690aa37c222a55c2f54390eab097eb4293bd9e3ed781ded7c89a46713ece69"
+    },
+    {
+      "bytes": 1600000000,
+      "name": "experiments.tar.zst.part-0007",
+      "sha256": "9e13b5b1141747428d266ae7758c5939a501c1f8af0b10bc73b3f9c67cc9fe06"
+    },
+    {
+      "bytes": 1600000000,
+      "name": "experiments.tar.zst.part-0008",
+      "sha256": "a9346ee1cb465a54dd7434bc6561a1f73c74058b8a088b67abdd820739072c85"
+    },
+    {
+      "bytes": 1600000000,
+      "name": "experiments.tar.zst.part-0009",
+      "sha256": "064e8808f716e3fa68390ec640d48617b3f8ff1a634b6b9b3b7cb225565b061a"
+    },
+    {
+      "bytes": 1600000000,
+      "name": "experiments.tar.zst.part-0010",
+      "sha256": "6d46e1e53e75c755cec95c1476e5a8594ceb2c44acb2861f7b72fe0e097a28fa"
+    },
+    {
+      "bytes": 1600000000,
+      "name": "experiments.tar.zst.part-0011",
+      "sha256": "b94f4c6a71c9305b4f76c84aedc5d5e3e920e8d5f55d334881fe291e1f40cd1e"
+    },
+    {
+      "bytes": 1600000000,
+      "name": "experiments.tar.zst.part-0012",
+      "sha256": "90e98e2b8f90baf5d27a4d0b356a5301f55c533b788698cf8ec62acc58040454"
+    },
+    {
+      "bytes": 689873557,
+      "name": "experiments.tar.zst.part-0013",
+      "sha256": "14e4723b055ce793264980a0ac0216efc15feb38c6192e32c94a20d759ba77d5"
+    }
+  ],
+  "publication_status": "prepared; verify release before claiming it is uploaded",
+  "release_url": "https://github.com/g4nesh/td-model/releases/tag/exposure-2026-12-28",
+  "repository": "g4nesh/td-model",
+  "schema_version": 1,
+  "tag": "exposure-2026-12-28",
+  "uncompressed_bytes": 23819208223
+}

@@ -10,7 +10,7 @@
 \definecolor{rust}{HTML}{9B481E}
 \usepackage[colorlinks=true,linkcolor=ocean,citecolor=ocean,urlcolor=ocean]{hyperref}
 \hypersetup{pdftitle={Compute-Efficient Experimental Search for AI Research Agents},
-  pdfauthor={Ganesh Talluri},pdfsubject={A matched-budget study of training forecasts and Qwen3-32B proposals}}
+  pdfauthor={Ganesh Talluri},pdfsubject={Training forecasts and Qwen3-32B proposals under search budgets}}
 \title{Compute-Efficient Experimental Search\\for AI Research Agents}
 \author{Ganesh Talluri\\TD Model}
 
@@ -18,7 +18,7 @@
 \maketitle
 
 \begin{abstract}
-Can an AI research agent train a better model by stopping some experiments early? On eight books, screening at 20\% of training let Qwen3-32B try 20 learning rates instead of 12 for the same training budget. On every book, the preselected predictor kept the eventual winner of the first four proposals. After retraining, it beat both Qwen's ranking and a rule based on the training plan on just one book. Among 21 strategies, forecasting training loss and the generalization gap separately gave the lowest mean test loss (1.6517 nats per byte). Its advantage over a fixed grid (1.6532) remains uncertain.
+Can a research agent spend less on experiments by forecasting which runs to finish? On eight books, screening at 20\% of training let Qwen3-32B try 20 learning rates instead of 12. The preselected predictor missed its success criterion. On six new books, separately forecasting training loss and the generalization gap improved on Qwen's ranking under heavy data reuse. The gain disappeared with more text. A fixed grid cost less than either method. Most final fits exceeded their time allowance, so the follow-up provides descriptive evidence. The strongest use case is protecting slower learners when early validation is misleading.
 \end{abstract}
 
 \section{Which experiments should an agent finish?}
@@ -45,7 +45,7 @@ We use a language model to propose experiments and a numerical model to decide w
   \node at (15,\y) {\done};
 }
 \end{tikzpicture}
-\caption{Each block represents four proposals. Screening costs $4(0.2)+2(0.8)=2.4$ full runs in training targets per round. It buys two more rounds than finishing all four, but one fewer than picking two up front. Counts exclude the final retraining run.}
+\caption{Each block represents four proposals in the eight-book study. Screening costs $4(0.2)+2(0.8)=2.4$ full runs in training targets per round. It buys two more rounds than finishing all four, but one fewer than picking two up front. Counts exclude the final retraining run.}
 \label{fig:rounds}
 \end{figure}
 
@@ -150,8 +150,84 @@ We fit two ridge regressions on 192 earlier runs. Both use the training plan and
 \paragraph{The comparison changes the conclusion.}
 Split used 79.3\% fewer Qwen tokens than Qwen ranking, saving only 1.0\% in estimated cost. Against finishing all proposals it used 95.4\% more tokens and cost 0.8\% more. Its mean loss difference was $-0.00329$ (95\% interval $[-0.01230,+0.00423]$). Against the fixed grid the difference was $-0.00149$ (95\% interval $[-0.00711,+0.00450]$). We bootstrapped paired books 20,000 times. These intervals are descriptive given eight books, one seed pair per book and selection among 21 strategies.
 
-\paragraph{What to test next.}
-Together, the two books with 60,000 training bytes each accounted for 98.5\% of the split forecast's aggregate gain over Qwen ranking. This post hoc comparison mixes data reuse with book and language. We would keep the fixed grid for this small menu and test whether the agent should reserve one slot for a slower rate under heavy reuse. Vary the training set size within each new book, repeat across seeds and compare that safeguard against the frozen split forecast, grid and finish-all under the same budget.
+\paragraph{A hypothesis for six new books.}
+Together, the two books with 60,000 training bytes each accounted for 98.5\% of the split forecast's aggregate gain over Qwen ranking. This post hoc comparison mixes data reuse with book and language. If reuse matters, the difference should grow within a book as the same number of updates draws on less text. We fixed split as the primary predictor for the follow-up. The designated challenger, \textbf{guarded split}, keeps split's first choice and reserves the second slot for the lowest proposed rate when the plan calls for at least 32 targets per training byte. If that rate already ranks first, the runner-up keeps its slot.
+
+\paragraph{An alternative to absolute loss forecasts.}
+The exploratory \textbf{local retrieval} rule lets both slots depend on past experiments. It orders each group of four by learning rate. For position $j$, it estimates relative loss from 48 past groups as
+\[
+  s_j(x)=\sum_{h=1}^{48}w_h(x)\bigl(V_{hj}-\bar V_h\bigr),
+  \qquad w_h(x)\propto \exp\bigl(-\|z(x)-z_h\|^2/2\bigr),\quad \sum_h w_h(x)=1.
+\]
+Here $\bar V_h$ is the group mean final validation loss. The nine scaled features in $z$ describe model size, training length, reuse, gap levels and changes, and validation contrasts and trends at 20\%. The two smallest scores advance. Removing the first study's automatic slot for the highest rate lets retrieval discard a fast starter.
+
+\clearpage
+\section{How data reuse changes the search}
+
+We trained the same 1.83M-parameter model on nested prefixes of six new works, one in each of six languages. Within each work we fixed validation and test text and paired two search seeds across three training sizes. Each run sampled 3,276,800 targets with replacement. The three sizes give 54.6, 18.2 and 6.1 targets per training byte. Changing size also changes content and sampled positions, so the comparison cannot isolate a causal effect of repetition.
+
+For each of 36 book, seed and size combinations, we completed all 24 rates and replayed 32 strategies. We locked the choices before testing. Strategies selecting the same rate in the same context shared a fresh fit, charged in full to each. We averaged seeds and applicable sizes within each book, then weighted books equally. Intervals use 20,000 paired bootstrap draws of six books, without adjustment for multiple comparisons. Each replicate ran on a different GPU, confounding device with seed.
+
+\begin{table}[ht]
+\caption{Six of 32 strategies. Test loss in nats per byte by training size and pooled over all sizes. Tokens sum Qwen inputs and outputs. USD includes final fitting and testing. Both are means per search context. Pass counts contexts out of 36 meeting both search and final-fit limits. All losses include overruns.}
+\label{tab:reuse}
+\centering
+\small
+\setlength{\tabcolsep}{2.0pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Strategy & 60k & 180k & 540k & Pooled & Tokens & USD & Pass \\
+\midrule
+Fixed grid & 2.0366 & 1.8407 & 1.6675 & 1.8483 & 0 & 0.3315 & 11 \\ % reuse:grid
+Qwen, finish all & 2.2904 & 1.8242 & 1.6700 & 1.9282 & 751 & 0.3057 & 11 \\ % reuse:all
+Qwen ranking & 2.5062 & 1.8393 & 1.6690 & 2.0048 & 9,284 & 0.3775 & 7 \\ % reuse:qwen
+Split & 2.0594 & 1.8477 & 1.6726 & 1.8599 & 1,773 & 0.3791 & 9 \\ % reuse:reversal_split
+Guarded split & 2.0409 & 1.8477 & 1.6726 & 1.8538 & 1,773 & 0.3777 & 11 \\ % reuse:split_low_reuse
+Local retrieval & 2.0409 & 1.8184 & 1.6693 & 1.8429 & 1,773 & 0.3781 & 10 \\ % reuse:rp_local
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{The gain over Qwen came from 60k.}
+Pooled split minus Qwen ranking was $-0.14488$ nats per byte (95\% interval $[-0.24648,-0.05667]$). At 60k the difference was $-0.44677$ ($[-0.77479,-0.17229]$). Qwen picked a median rate of 0.00180, over twice split's 0.00088. At 180k and 540k split trailed by 0.00847 and 0.00366. Moving from 540k to 60k favored split on all six books. Guarding the lowest rate at 60k improved on split by 0.01845 on average, with three book wins and three ties. Guarded split and retrieval picked the same final rate in all 12 of those searches.
+
+\paragraph{The fixed grid remains competitive.}
+Pooled split minus grid was $+0.01162$ ($[-0.00697,+0.03077]$). Retrieval ranked first among 32 strategies but beat the grid on only four books, with a pooled difference of $-0.00540$ ($[-0.01871,+0.01423]$) at 14.1\% higher estimated cost. Its advantage came from 180k. Split cut Qwen tokens by 80.9\% relative to Qwen ranking while costing 0.4\% more overall. Most spending went to training.
+
+\paragraph{The final-fit budget failed.}
+Every search stayed within 600 A100 seconds and 12 full runs' worth of targets. Only whole rounds counted. The grid finished four or eight rates, leaving some time unused. Of 203 distinct fresh fits including testing, 153 exceeded the separate 75-second allowance (maximum 82.85). Only four contexts passed for both Qwen ranking and split. Conditioning on these could bias the comparison. We therefore report all outcomes as descriptive and make no equal-total-compute claim. The physical audit covered 864 search runs and 3,132 distinct Qwen calls. From first training to last test, the two A100s cost approximately \$76.26 over 17.37 hours, including idle time.
+
+\clearpage
+\section{Do the predictors catch different winners?}
+
+Adaptive proposals make it hard to tell whether a strategy chose better finalists or simply saw better candidates. We replayed the first round in each of the 36 contexts, where all agent strategies saw the same four rates. Each rule below kept two using the first 20\%. A hit means the pair contained the eventual validation winner. Regret is the best final validation loss in the pair minus the best of all four.
+
+\begin{table}[ht]
+\caption{First-round hits out of 12 per size and 36 overall. Regret averages all 36 validation differences in nats per byte. The equal rank blend is a retrospective calculation on the archived rankings. It has no fresh test loss in this study.}
+\label{tab:slate}
+\centering
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Selector & 60k & 180k & 540k & All hits & Regret \\
+\midrule
+Qwen ranking & 0 & 5 & 10 & 15 & 0.10638 \\ % slate:qwen
+Early validation & 2 & 6 & 11 & 19 & 0.10685 \\ % slate:early
+Split & 10 & 9 & 6 & 25 & 0.00736 \\ % slate:reversal_split
+Guarded split & 12 & 9 & 6 & 27 & 0.00416 \\ % slate:split_low_reuse
+Local retrieval & 12 & 7 & 9 & 28 & 0.00293 \\ % slate:rp_local
+Equal rank blend & 10 & 9 & 6 & 25 & 0.00691 \\ % slate:blend50
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Retrieval and split chose the same pair 23 times. At least one kept the winner in 31 searches. Averaging their ranks, breaking ties by better worst rank and then smaller learning rate, kept only 25 winners. There is little room to improve on retrieval by combining these two choices. At 180k retrieval kept fewer first-round winners than split yet achieved lower final test loss. A first-round hit cannot capture how today's finalists change tomorrow's proposals.
+
+\paragraph{Prospective test on fresh works.}
+We propose 17 strategies on six further works, two seeds, 60k and 180k bytes, and 6,400 steps. We will compare the equal rank blend with Qwen ranking, both frozen components, the original grid and a grid that can spend its remaining time one rate at a time. The primary outcome is the paired difference in fresh test loss per book. Each search has a 600-second and 12-run ceiling with 110 seconds reserved separately for a fresh fit and test. We will report actual consumption and violations. Additional blends vary retrieval's weight, preserve each predictor's winner, minimize worst rank or condition on reuse. A parallel comparison gives each selector identical predetermined groups, removing proposal feedback.
+
+\paragraph{Where the evidence ends.}
+If throughput and storage permit, we will increase width from 320 to 512 (1.83M to 4.48M parameters) on two of the same works. This tests scale within one architecture. The present results support checking slow rates under heavy reuse. They do not establish savings over a grid, transfer to larger training systems or improvement in open-ended research by a frontier agent.
 
 \begingroup
 \small

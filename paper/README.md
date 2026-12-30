@@ -1,6 +1,8 @@
 # Compute-Efficient Experimental Search for AI Research Agents
 
-[Current PDF](search-elimination-2026-12-29.pdf) · [Editable LaTeX](main.tex) · [Overleaf upload](search-elimination-2026-12-29.zip) · [Cost and loss explorer](../reports/regret-2026-12-29/explorer.html)
+**Follow-up on optimizer search** · [Two-page PDF](overnight.pdf) · [Editable LaTeX](overnight.tex) · [Overleaf ZIP](overnight.zip) · [Results, decisions and replication](../reports/overnight-2026-12-30/README.md). Four live studies examine which training recipes to run, how long to run them and whether the cost of calibration pays off. These tests isolate the training controller and make no claims about API savings. Compile with `cd paper && tectonic overnight.tex` from the repository root.
+
+[Main paper PDF](search-elimination-2026-12-29.pdf) · [Editable LaTeX](main.tex) · [Overleaf upload](search-elimination-2026-12-29.zip) · [Cost and loss explorer](../reports/regret-2026-12-29/explorer.html)
 
 **Section 12** tests the [cost of dropping a finalist](../reports/regret-2026-12-29/README.md) on six fresh works. The predictor improved the hybrid's last cut. The six-fit rule remained competitive at lower estimated cost. Run `.venv/bin/python -m scripts.regret_paper` from the project root to check Table 10, the paired results, the reversal example and the source archive. The [earlier ten-page PDF](search-scale-2026-12-29.pdf) and its [Overleaf bundle](search-scale-2026-12-29.zip) are preserved.
 

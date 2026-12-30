@@ -1,0 +1,131 @@
+% Compile with neurips_2025.sty in the same directory.
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\PassOptionsToPackage{numbers,sort&compress}{natbib}
+\usepackage[preprint]{neurips_2025}
+\usepackage{amsmath,booktabs,xcolor}
+\definecolor{ocean}{HTML}{006C70}
+\usepackage[colorlinks=true,linkcolor=ocean,urlcolor=ocean]{hyperref}
+\hypersetup{pdftitle={Can a smaller optimizer search pay for itself?},pdfauthor={Ganesh Talluri}}
+\title{Can a Smaller Optimizer Search Pay for Itself?}
+\author{Ganesh Talluri\\TD Model}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Can an agent tune a series of related models at half the cost without hurting test loss?
+In three 24-job campaigns on 10.82M byte Transformers, a two-recipe shortlist saved
+54.03\% of device time and 54.30\% of training targets, including calibration.
+It matched a six-recipe search's exact weights in 68 of 72 decisions and improved
+test loss in four. A fixed pair found the same winners more cheaply. On larger models, the learned selectors lost to stronger controls.
+\end{abstract}
+
+\section{What does a search buy?}
+An agent can choose both a training recipe and its duration.
+Our frozen controller ran two trials before checking for overfitting. It expanded to six in
+72 of 96 searches. Optimizer search took 55.90 seconds versus 63.83 for six full trials, with
+slightly worse test loss. The warning came too late.
+
+We instead estimated the improvement remaining after 160 of 1,600 updates for each recipe.
+For a validation loss $v_i(t)$ and matched development runs $D$, the projected score is
+\[
+  s_i = v_i(160) -
+  \operatorname{mean}_{d\in D}\bigl[v_{di}(160)-\min_{t\geq160}v_{di}(t)\bigr].
+\]
+We probe three historically promising recipes, continue the lowest score until two consecutive
+80-step checks fail to improve, and choose the best validation checkpoint observed across all three.
+The original schedule stays fixed. Each trial draws 32 windows of 64 bytes per update.
+
+\section{Repeated tuning with a trained controller}
+We developed selectors using 576 fits on 12 books and locked one per task before running searches on
+24 other authors. We tested 3.30M GELU and 10.82M SwiGLU decoders with two
+12-recipe menus. The optimizer menu varies the optimizer and decay together with the rate.
+We locked decisions before test scoring and averaged three fresh starts per distinct choice,
+charging one deployment. All partial trials count. No search borrows another policy's training.
+
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Task & Selected policy & Time saved & Targets saved & $\Delta$ test & Upper bound\\
+\midrule
+Rate, fixed & Historical pair & 56.72\% & 57.14\% & $-0.00060$ & $+0.00023$\\
+Optimizer, fixed & Historical single & 71.07\% & 71.43\% & $-0.01975$ & $+0.00303$\\
+Rate, learned duration & Single with patience & 60.75\% & 63.10\% & $-0.01621$ & $-0.01043$\\
+Optimizer, learned duration & Three probes & 56.87\% & 61.87\% & $-0.00898$ & $-0.00137$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The strongest required references by loss were six Gaussian-process trials for fixed tasks and
+six early stops for flexible tasks. All four passed against every required reference.
+Three probes took 14.33 vs 33.21 seconds. All five book-level losses came at highest reuse.
+
+We require upper bounds below $+0.005$ nats per byte for mean loss change (new minus
+reference) and at most zero for each cost minus half its reference. We also check for any mean
+loss increase. We average repeats by book before computing paired one-sided $t$ bounds
+(98.75\% for initial claims, 95\% per follow-up, conditional on calibration).
+\newpage
+
+\section{When setup costs count}
+Let $A$ and $B$ denote mean costs per decision for the new and reference policies, respectively.
+With a one-time development cost $D$, saving half over $N$ searches requires
+$A + D/N \leq B/2$ for both device seconds and training targets.
+Charging all 5,277 development device-seconds to the three-probe controller puts the estimated
+threshold at 2,313 similar searches against six with patience. The crossover depends on
+measured means. A user with no archive and only 24 jobs would pay more.
+
+\section{Direct deployment of the best weights}
+On two A100 SXM 80 GB GPUs we timed independent trials through checkpoint selection,
+restoration and test. We locked weight hashes before testing and paired seeds by book.
+Common warmup, data preparation and archiving are excluded.
+
+\paragraph{Larger model.}
+We transferred the frozen historical table to an eight-block 25.96M SwiGLU decoder on the same
+24 books. We also broadened the six-recipe baseline to include rates that the reuse rule omitted.
+The probe selected the lowest rate in 69 of 72 decisions. The broader search favored
+the two highest rates in 65. The probe saved 76.91\% of time but increased loss by
+0.02525 nats per byte. This failure motivated calibrating at the target scale.
+
+\paragraph{Fresh campaign.}
+We calibrated the 10.82M model on two additional books and reserved
+24 new books for evaluation. Three seeds shared these books. Each used 60,000 training bytes.
+We kept the best Adam and AdamW recipes by mean minimum validation loss across calibration books.
+Each recipe ran up to one check beyond the later of its two best checkpoints, capped at 1,600 steps.
+The pair paid for both calibration searches and selector fitting over each 24-job campaign.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Method & Seconds/job & Train targets/job & Test loss & Time saved\\
+\midrule
+Six with patience & 24.240 & 5.896M & 1.858460 & ---\\
+\textbf{Calibrated pair} & 11.144 & 2.694M & 1.858025 & 54.03\%\\
+Fixed extreme rates & 9.695 & 2.357M & 1.858025 & 60.00\%\\
+Calibrated single & 6.530 & 1.547M & 1.856660 & 73.06\%\\
+Three probes & 8.095 & 1.809M & 1.866079 & 66.60\%\\
+Promote two of six at 10\% & 13.369 & 2.910M & 1.893010 & 44.85\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only the calibrated pair was prespecified as the challenger. It chose rates 0.0002 and 0.0031
+in all three campaigns. The older probe excludes development. The pair's 95\% lower limits
+on savings were 53.15\% for time and 53.29\% for training targets. The upper loss-change bound
+was $-0.000014$. Dropping one book sometimes moved it above zero but never above $+0.005$.
+Only four books differed (one-sided sign test $p=0.0625$).
+
+\paragraph{Matching the checkpoint rule.}
+On the same 24 new books at 180,000 training bytes, we tested the 25.96M model with two
+new seeds. One calibrated recipe with two- and three-checkpoint averages took 31.51 seconds
+including setup. It beat six raw trials (1.57711 vs 1.59959). Giving six trials the same averaging
+lowered their loss to 1.55733 at 90.96 seconds. The single recipe saved 65.36\% of time but
+lost on every book. Raw calibration chose 0.0026 twice. The averaged search chose 0.00175
+in 44 of 48 decisions.
+
+\section{What the evidence supports}
+An exploratory replay used each pair of books for calibration and the remaining 22 for selection.
+Switching from raw to averaged validation to select two recipes raised agreement
+with six averaged trials from 13.9\% to 96.8\%. These overlapping splits give no new test losses
+or timings. There is no joint guarantee across studies. The live English Project Gutenberg tests
+support narrowing the menu under heavy reuse. The fixed pair leaves the value of learning it unresolved.
+\end{document}

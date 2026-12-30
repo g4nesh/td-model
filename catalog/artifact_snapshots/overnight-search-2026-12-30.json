@@ -1,0 +1,24 @@
+{
+  "archive_bytes": 53269978,
+  "archive_sha256": "aad14f75968a2845e7bc7b6c838f799c7c9bee9b161c0593b2b326acea702e2e",
+  "contents": [
+    "data",
+    "runs"
+  ],
+  "file_count": 6996,
+  "files_manifest": "overnight-search-2026-12-30.files.json",
+  "files_manifest_sha256": "5beb5df68cf7b21a5cf86214ff3b4f6175444afd3deec5bd9402df0f5c8ca35e",
+  "parts": [
+    {
+      "bytes": 53269978,
+      "name": "experiments.tar.zst.part-0000",
+      "sha256": "aad14f75968a2845e7bc7b6c838f799c7c9bee9b161c0593b2b326acea702e2e"
+    }
+  ],
+  "publication_status": "prepared; verify release before claiming it is uploaded",
+  "release_url": "https://github.com/g4nesh/td-model/releases/tag/overnight-search-2026-12-30",
+  "repository": "g4nesh/td-model",
+  "schema_version": 1,
+  "tag": "overnight-search-2026-12-30",
+  "uncompressed_bytes": 149400161
+}

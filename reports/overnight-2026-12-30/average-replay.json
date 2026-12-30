@@ -1,0 +1,134 @@
+{
+  "averaged_1": [
+    {
+      "exact_panels": 23,
+      "half_when_setup_extra": 276,
+      "heldout_choices": 6072,
+      "max_validation_excess": 0.0005720065283558728,
+      "mean_validation_excess": 2.383360534816137e-05,
+      "menus": {
+        "0.00175": 276
+      },
+      "pairs": 276,
+      "same_checkpoint": 5819,
+      "training_saving_setup_extra": 0.7391455538996523,
+      "training_saving_setup_serves_two_jobs": 0.7608834244080146
+    },
+    {
+      "exact_panels": 0,
+      "half_when_setup_extra": 276,
+      "heldout_choices": 6072,
+      "max_validation_excess": 0.04202486965332164,
+      "mean_validation_excess": 0.00048691065009834913,
+      "menus": {
+        "0.00175": 272,
+        "0.0031": 4
+      },
+      "pairs": 276,
+      "same_checkpoint": 5234,
+      "training_saving_setup_extra": 0.7327869382128356,
+      "training_saving_setup_serves_two_jobs": 0.755054693361766
+    }
+  ],
+  "averaged_2": [
+    {
+      "exact_panels": 188,
+      "half_when_setup_extra": 181,
+      "heldout_choices": 6072,
+      "max_validation_excess": 0.0005720065283558728,
+      "mean_validation_excess": 8.289949686316998e-06,
+      "menus": {
+        "0.00175,0.0026": 89,
+        "0.00175,0.0031": 187
+      },
+      "pairs": 276,
+      "same_checkpoint": 5984,
+      "training_saving_setup_extra": 0.5012894446964298,
+      "training_saving_setup_serves_two_jobs": 0.542848657638394
+    },
+    {
+      "exact_panels": 13,
+      "half_when_setup_extra": 147,
+      "heldout_choices": 6072,
+      "max_validation_excess": 0.004424672252810069,
+      "mean_validation_excess": 9.650207381553712e-05,
+      "menus": {
+        "0.00075,0.00175": 2,
+        "0.00175,0.0026": 33,
+        "0.00175,0.0031": 241
+      },
+      "pairs": 276,
+      "same_checkpoint": 5772,
+      "training_saving_setup_extra": 0.5006580435321106,
+      "training_saving_setup_serves_two_jobs": 0.542269873237768
+    }
+  ],
+  "raw_1": [
+    {
+      "exact_panels": 0,
+      "half_when_setup_extra": 276,
+      "heldout_choices": 6072,
+      "max_validation_excess": 0.04320325566043559,
+      "mean_validation_excess": 0.022301026651613945,
+      "menus": {
+        "0.0026": 217,
+        "0.0031": 59
+      },
+      "pairs": 276,
+      "same_checkpoint": 53,
+      "training_saving_setup_extra": 0.663597485906823,
+      "training_saving_setup_serves_two_jobs": 0.6916310287479212
+    },
+    {
+      "exact_panels": 0,
+      "half_when_setup_extra": 276,
+      "heldout_choices": 6072,
+      "max_validation_excess": 0.04435978092970072,
+      "mean_validation_excess": 0.01728381482126443,
+      "menus": {
+        "0.00175": 7,
+        "0.0026": 152,
+        "0.0031": 117
+      },
+      "pairs": 276,
+      "same_checkpoint": 466,
+      "training_saving_setup_extra": 0.6706422117155443,
+      "training_saving_setup_serves_two_jobs": 0.6980886940725822
+    }
+  ],
+  "raw_2": [
+    {
+      "exact_panels": 0,
+      "half_when_setup_extra": 0,
+      "heldout_choices": 6072,
+      "max_validation_excess": 0.029353552909225922,
+      "mean_validation_excess": 0.01614171201135476,
+      "menus": {
+        "0.00175,0.0026": 12,
+        "0.0026,0.0031": 264
+      },
+      "pairs": 276,
+      "same_checkpoint": 493,
+      "training_saving_setup_extra": 0.43042614311324223,
+      "training_saving_setup_serves_two_jobs": 0.4778906311871387
+    },
+    {
+      "exact_panels": 0,
+      "half_when_setup_extra": 5,
+      "heldout_choices": 6072,
+      "max_validation_excess": 0.041885661402479624,
+      "mean_validation_excess": 0.01243126976979942,
+      "menus": {
+        "0.00175,0.0026": 19,
+        "0.00175,0.0031": 6,
+        "0.0026,0.0031": 251
+      },
+      "pairs": 276,
+      "same_checkpoint": 1190,
+      "training_saving_setup_extra": 0.4362365510333761,
+      "training_saving_setup_serves_two_jobs": 0.4832168384472614
+    }
+  ],
+  "scope": "Post hoc, validation only. Splits overlap. No wall time or test estimate.",
+  "training_budget": "2 calibration books plus 22 jobs vs 22 or 24 broad searches"
+}

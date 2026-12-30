@@ -1,0 +1,1647 @@
+{
+  "agent": {
+    "results": [
+      {
+        "by_book": {
+          "ambassadors": 1.7298448150020045,
+          "carrie": 1.6696090004516393,
+          "england": 2.3968471442942967,
+          "hume": 1.555027467304686,
+          "jungle": 1.98902646555196,
+          "marsh": 2.351885749436443,
+          "native": 1.5883768799231581,
+          "rousseau": 1.6891266455320326,
+          "tomjones": 1.5691001963036575,
+          "travels": 1.8237244488024937,
+          "trollope": 1.6822411441061897,
+          "warfare": 2.0893040745718254
+        },
+        "expand_to": "plan3",
+        "expanded": null,
+        "fits": 2.3333333333333335,
+        "fixed": true,
+        "gp6": {
+          "delta": -0.012186955822347948,
+          "saving": 0.5198208003025414
+        },
+        "reuse6": {
+          "delta": 0.009805421674432324,
+          "saving": 0.5195924784618969
+        },
+        "signal": "uniform",
+        "test": 1.8445095026066989,
+        "total_s": 37.33882355432164
+      },
+      {
+        "by_book": {
+          "ambassadors": 1.7298448150020045,
+          "carrie": 1.669609000451639,
+          "england": 2.413432001311458,
+          "hume": 1.5636505672788168,
+          "jungle": 1.98902646555196,
+          "marsh": 2.351885749436443,
+          "native": 1.5986431273236945,
+          "rousseau": 1.690828406519254,
+          "tomjones": 1.5760966369527032,
+          "travels": 1.8237244488024937,
+          "trollope": 1.6801168823381132,
+          "warfare": 2.0893040745718254
+        },
+        "expand_to": "plan3",
+        "expanded": [
+          "agent-jungle-0",
+          "agent-warfare-0",
+          "agent-warfare-1",
+          "agent-carrie-0",
+          "agent-carrie-1",
+          "agent-ambassadors-1",
+          "agent-travels-0",
+          "agent-trollope-1"
+        ],
+        "fits": 2.3333333333333335,
+        "fixed": true,
+        "gp6": {
+          "delta": -0.008682943800679724,
+          "saving": 0.5198111665954295
+        },
+        "reuse6": {
+          "delta": 0.013309433696100548,
+          "saving": 0.5195828401740248
+        },
+        "signal": "rebound",
+        "test": 1.8480135146283672,
+        "total_s": 37.339572673171965
+      },
+      {
+        "by_book": {
+          "ambassadors": 1.7298448150020045,
+          "carrie": 1.669609000451639,
+          "england": 2.413432001311458,
+          "hume": 1.5534807641741604,
+          "jungle": 1.98902646555196,
+          "marsh": 2.351885749436443,
+          "native": 1.5986431273236945,
+          "rousseau": 1.690828406519254,
+          "tomjones": 1.5760966369527032,
+          "travels": 1.8237244488024937,
+          "trollope": 1.6801168823381132,
+          "warfare": 2.0893040745718254
+        },
+        "expand_to": "plan3",
+        "expanded": [
+          "agent-jungle-0",
+          "agent-warfare-0",
+          "agent-warfare-1",
+          "agent-carrie-1",
+          "agent-hume-0",
+          "agent-marsh-0",
+          "agent-marsh-1",
+          "agent-trollope-1"
+        ],
+        "fits": 2.3333333333333335,
+        "fixed": true,
+        "gp6": {
+          "delta": -0.009530427392734428,
+          "saving": 0.5197920633722075
+        },
+        "reuse6": {
+          "delta": 0.012461950104045846,
+          "saving": 0.5195637278673542
+        },
+        "signal": "gap",
+        "test": 1.8471660310363125,
+        "total_s": 37.34105814334988
+      },
+      {
+        "by_book": {
+          "ambassadors": 1.7298448150020045,
+          "carrie": 1.669609000451639,
+          "england": 2.3949134796753992,
+          "hume": 1.5636505672788168,
+          "jungle": 1.98902646555196,
+          "marsh": 2.351885749436443,
+          "native": 1.5986431273236945,
+          "rousseau": 1.690828406519254,
+          "tomjones": 1.5760966369527032,
+          "travels": 1.8237244488024937,
+          "trollope": 1.683303274990228,
+          "warfare": 2.0893040745718254
+        },
+        "expand_to": "plan3",
+        "expanded": [
+          "agent-jungle-0",
+          "agent-jungle-1",
+          "agent-warfare-0",
+          "agent-warfare-1",
+          "agent-travels-1",
+          "agent-marsh-0",
+          "agent-marsh-1",
+          "agent-england-0"
+        ],
+        "fits": 2.3333333333333335,
+        "fixed": true,
+        "gp6": {
+          "delta": -0.00996062121600838,
+          "saving": 0.5198426662022263
+        },
+        "reuse6": {
+          "delta": 0.012031756280771891,
+          "saving": 0.5196143547586637
+        },
+        "signal": "validation",
+        "test": 1.8467358372130385,
+        "total_s": 37.33712325791
+      },
+      {
+        "by_book": {
+          "ambassadors": 1.7298448150020045,
+          "carrie": 1.669609000451639,
+          "england": 2.3821959518960325,
+          "hume": 1.5636505672788168,
+          "jungle": 1.98902646555196,
+          "marsh": 2.351885749436443,
+          "native": 1.5813675401373408,
+          "rousseau": 1.6857231235575898,
+          "tomjones": 1.5760966369527032,
+          "travels": 1.8237244488024937,
+          "trollope": 1.683303274990228,
+          "warfare": 2.0893040745718254
+        },
+        "expand_to": "plan3",
+        "expanded": [
+          "agent-jungle-0",
+          "agent-jungle-1",
+          "agent-rousseau-0",
+          "agent-warfare-0",
+          "agent-native-1",
+          "agent-marsh-0",
+          "agent-marsh-1",
+          "agent-england-1"
+        ],
+        "fits": 2.3333333333333335,
+        "fixed": true,
+        "gp6": {
+          "delta": -0.012885487709957103,
+          "saving": 0.5196839499916133
+        },
+        "reuse6": {
+          "delta": 0.009106889786823169,
+          "saving": 0.519455563079606
+        },
+        "signal": "separation",
+        "test": 1.8438109707190897,
+        "total_s": 37.34946505986024
+      },
+      {
+        "by_book": {
+          "ambassadors": 1.7298448150020043,
+          "carrie": 1.669609000451639,
+          "england": 2.4092857870571676,
+          "hume": 1.5614947922852842,
+          "jungle": 1.9890264655519598,
+          "marsh": 2.351885749436443,
+          "native": 1.5960765654735602,
+          "rousseau": 1.6904029662724485,
+          "tomjones": 1.5743475267904419,
+          "travels": 1.822001525001487,
+          "trollope": 1.6824943338811482,
+          "warfare": 2.0893040745718254
+        },
+        "expand_to": "reuse6",
+        "expanded": null,
+        "fits": 2.3333333333333335,
+        "fixed": true,
+        "gp6": {
+          "delta": -0.009548658281096079,
+          "saving": 0.5200722839589939
+        },
+        "reuse6": {
+          "delta": 0.012443719215684193,
+          "saving": 0.5198440816970636
+        },
+        "signal": "uniform",
+        "test": 1.8471478001479509,
+        "total_s": 37.319268138591454
+      },
+      {
+        "by_book": {
+          "ambassadors": 1.7298448150020045,
+          "carrie": 1.669609000451639,
+          "england": 2.413432001311458,
+          "hume": 1.5636505672788168,
+          "jungle": 1.98902646555196,
+          "marsh": 2.351885749436443,
+          "native": 1.5986431273236945,
+          "rousseau": 1.690828406519254,
+          "tomjones": 1.5760966369527032,
+          "travels": 1.8237244488024937,
+          "trollope": 1.683303274990228,
+          "warfare": 2.0893040745718254
+        },
+        "expand_to": "reuse6",
+        "expanded": [
+          "agent-warfare-0",
+          "agent-carrie-1"
+        ],
+        "fits": 2.3333333333333335,
+        "fixed": true,
+        "gp6": {
+          "delta": -0.008417411079670164,
+          "saving": 0.519936385221472
+        },
+        "reuse6": {
+          "delta": 0.01357496641711011,
+          "saving": 0.5197081183406456
+        },
+        "signal": "rebound",
+        "test": 1.8482790473493766,
+        "total_s": 37.329835649605634
+      },
+      {
+        "by_book": {
+          "ambassadors": 1.7298448150020045,
+          "carrie": 1.669609000451639,
+          "england": 2.413432001311458,
+          "hume": 1.5636505672788168,
+          "jungle": 1.98902646555196,
+          "marsh": 2.351885749436443,
+          "native": 1.5986431273236945,
+          "rousseau": 1.690828406519254,
+          "tomjones": 1.5760966369527032,
+          "travels": 1.8237244488024937,
+          "trollope": 1.683303274990228,
+          "warfare": 2.0893040745718254
+        },
+        "expand_to": "reuse6",
+        "expanded": [
+          "agent-warfare-0",
+          "agent-warfare-1"
+        ],
+        "fits": 2.3333333333333335,
+        "fixed": true,
+        "gp6": {
+          "delta": -0.008417411079670164,
+          "saving": 0.5200856407632402
+        },
+        "reuse6": {
+          "delta": 0.01357496641711011,
+          "saving": 0.5198574448523766
+        },
+        "signal": "gap",
+        "test": 1.8482790473493766,
+        "total_s": 37.31822951101801
+      },
+      {
+        "by_book": {
+          "ambassadors": 1.7298448150020045,
+          "carrie": 1.669609000451639,
+          "england": 2.413432001311458,
+          "hume": 1.5636505672788168,
+          "jungle": 1.98902646555196,
+          "marsh": 2.351885749436443,
+          "native": 1.5986431273236945,
+          "rousseau": 1.690828406519254,
+          "tomjones": 1.5760966369527032,
+          "travels": 1.8237244488024937,
+          "trollope": 1.683303274990228,
+          "warfare": 2.0893040745718254
+        },
+        "expand_to": "reuse6",
+        "expanded": [
+          "agent-marsh-0",
+          "agent-marsh-1"
+        ],
+        "fits": 2.3333333333333335,
+        "fixed": true,
+        "gp6": {
+          "delta": -0.008417411079670164,
+          "saving": 0.5201168869681169
+        },
+        "reuse6": {
+          "delta": 0.01357496641711011,
+          "saving": 0.5198887059146046
+        },
+        "signal": "validation",
+        "test": 1.8482790473493766,
+        "total_s": 37.31579980033631
+      },
+      {
+        "by_book": {
+          "ambassadors": 1.7298448150020045,
+          "carrie": 1.669609000451639,
+          "england": 2.413432001311458,
+          "hume": 1.5636505672788168,
+          "jungle": 1.98902646555196,
+          "marsh": 2.351885749436443,
+          "native": 1.5986431273236945,
+          "rousseau": 1.690828406519254,
+          "tomjones": 1.5760966369527032,
+          "travels": 1.8237244488024937,
+          "trollope": 1.683303274990228,
+          "warfare": 2.0893040745718254
+        },
+        "expand_to": "reuse6",
+        "expanded": [
+          "agent-marsh-0",
+          "agent-marsh-1"
+        ],
+        "fits": 2.3333333333333335,
+        "fixed": true,
+        "gp6": {
+          "delta": -0.008417411079670164,
+          "saving": 0.5201168869681169
+        },
+        "reuse6": {
+          "delta": 0.01357496641711011,
+          "saving": 0.5198887059146046
+        },
+        "signal": "separation",
+        "test": 1.8482790473493766,
+        "total_s": 37.31579980033631
+      },
+      {
+        "by_book": {
+          "ambassadors": 1.7298448150020045,
+          "carrie": 1.669609000451639,
+          "england": 2.413432001311458,
+          "hume": 1.5636505672788168,
+          "jungle": 1.98902646555196,
+          "marsh": 2.351885749436443,
+          "native": 1.5986431273236945,
+          "rousseau": 1.690828406519254,
+          "tomjones": 1.5760966369527032,
+          "travels": 1.8237244488024937,
+          "trollope": 1.6726391526770041,
+          "warfare": 2.0893040745718254
+        },
+        "expand_to": "reuse6",
+        "expanded": [
+          "agent-warfare-0",
+          "agent-warfare-1",
+          "agent-carrie-0",
+          "agent-carrie-1",
+          "agent-ambassadors-1",
+          "agent-travels-0",
+          "agent-trollope-1"
+        ],
+        "fits": 3.166666666666667,
+        "fixed": false,
+        "gp6": {
+          "delta": -0.009306087939105478,
+          "descriptive_upper": 0.02068477867661483,
+          "saving": 0.401598829224707
+        },
+        "reuse6": {
+          "delta": 0.012686289557674793,
+          "descriptive_upper": 0.021328768747956604,
+          "saving": 0.4013142936662294
+        },
+        "signal": "local_0.005",
+        "test": 1.8473903704899415,
+        "total_s": 46.53178593399287
+      },
+      {
+        "by_book": {
+          "ambassadors": 1.7298448150020045,
+          "carrie": 1.669609000451639,
+          "england": 2.413432001311458,
+          "hume": 1.5636505672788168,
+          "jungle": 1.98902646555196,
+          "marsh": 2.351885749436443,
+          "native": 1.5986431273236945,
+          "rousseau": 1.690828406519254,
+          "tomjones": 1.5760966369527032,
+          "travels": 1.8237244488024937,
+          "trollope": 1.683303274990228,
+          "warfare": 2.0893040745718254
+        },
+        "expand_to": "reuse6",
+        "expanded": [
+          "agent-warfare-0"
+        ],
+        "fits": 2.1666666666666665,
+        "fixed": false,
+        "gp6": {
+          "delta": -0.008417411079670164,
+          "descriptive_upper": 0.021466540506235726,
+          "saving": 0.5435980706310733
+        },
+        "reuse6": {
+          "delta": 0.01357496641711011,
+          "descriptive_upper": 0.021949321943487723,
+          "saving": 0.543381054715655
+        },
+        "signal": "local_0.02",
+        "test": 1.8482790473493766,
+        "total_s": 35.4898986072189
+      },
+      {
+        "by_book": {
+          "ambassadors": 1.7298448150020045,
+          "carrie": 1.669609000451639,
+          "england": 2.413432001311458,
+          "hume": 1.5636505672788168,
+          "jungle": 1.98902646555196,
+          "marsh": 2.351885749436443,
+          "native": 1.5986431273236945,
+          "rousseau": 1.690828406519254,
+          "tomjones": 1.5760966369527032,
+          "travels": 1.8237244488024937,
+          "trollope": 1.683303274990228,
+          "warfare": 2.0893040745718254
+        },
+        "expand_to": "reuse6",
+        "expanded": [
+          "agent-warfare-0"
+        ],
+        "fits": 2.1666666666666665,
+        "fixed": false,
+        "gp6": {
+          "delta": -0.008417411079670164,
+          "descriptive_upper": 0.021466540506235726,
+          "saving": 0.5435980706310733
+        },
+        "reuse6": {
+          "delta": 0.01357496641711011,
+          "descriptive_upper": 0.021949321943487723,
+          "saving": 0.543381054715655
+        },
+        "signal": "local_0.05",
+        "test": 1.8482790473493766,
+        "total_s": 35.4898986072189
+      },
+      {
+        "by_book": {
+          "ambassadors": 1.7298448150020045,
+          "carrie": 1.669609000451639,
+          "england": 2.413432001311458,
+          "hume": 1.5636505672788168,
+          "jungle": 1.98902646555196,
+          "marsh": 2.351885749436443,
+          "native": 1.5986431273236945,
+          "rousseau": 1.690828406519254,
+          "tomjones": 1.5760966369527032,
+          "travels": 1.8237244488024937,
+          "trollope": 1.683303274990228,
+          "warfare": 2.0893040745718254
+        },
+        "expand_to": "reuse6",
+        "expanded": [],
+        "fits": 2.0,
+        "fixed": false,
+        "gp6": {
+          "delta": -0.008417411079670164,
+          "descriptive_upper": 0.021466540506235726,
+          "saving": 0.5673849172366096
+        },
+        "reuse6": {
+          "delta": 0.01357496641711011,
+          "descriptive_upper": 0.021949321943487723,
+          "saving": 0.5671792117998697
+        },
+        "signal": "local_0.1",
+        "test": 1.8482790473493766,
+        "total_s": 33.64022900704165
+      }
+    ],
+    "signals": {
+      "agent-ambassadors-0": {
+        "gap": 0.2942175832674456,
+        "rebound": 0.0,
+        "separation": 0.03937712729322751,
+        "validation": 1.7372277715240356
+      },
+      "agent-ambassadors-1": {
+        "gap": 0.349029973562867,
+        "rebound": 0.007428833657207701,
+        "separation": 0.03347300348695059,
+        "validation": 1.7356027659077875
+      },
+      "agent-carrie-0": {
+        "gap": 0.37476799408242933,
+        "rebound": 0.008629396535229317,
+        "separation": 0.002335931451960205,
+        "validation": 1.6795120740703438
+      },
+      "agent-carrie-1": {
+        "gap": 0.385359691061981,
+        "rebound": 0.019785672021790157,
+        "separation": 0.02572301684460543,
+        "validation": 1.7009633144903173
+      },
+      "agent-england-0": {
+        "gap": 0.330737219038453,
+        "rebound": 0.0,
+        "separation": 0.04010790684857146,
+        "validation": 1.7531754677199398
+      },
+      "agent-england-1": {
+        "gap": 0.33273443333936936,
+        "rebound": 0.0,
+        "separation": 0.06884754860149078,
+        "validation": 1.7332051119040541
+      },
+      "agent-hume-0": {
+        "gap": 0.4003188246962104,
+        "rebound": 0.0,
+        "separation": 0.010238516916834861,
+        "validation": 1.5353462531480484
+      },
+      "agent-hume-1": {
+        "gap": 0.34331975766410894,
+        "rebound": 0.0,
+        "separation": 0.02984378430634238,
+        "validation": 1.5664109831932096
+      },
+      "agent-jungle-0": {
+        "gap": 0.4501801068570317,
+        "rebound": 0.0015945760070765758,
+        "separation": 0.12003571351487663,
+        "validation": 1.8295482918497825
+      },
+      "agent-jungle-1": {
+        "gap": 0.29913566248013024,
+        "rebound": 0.0007368584591167515,
+        "separation": 0.09267295623256833,
+        "validation": 1.842878002487845
+      },
+      "agent-marsh-0": {
+        "gap": 0.4712511486265787,
+        "rebound": 0.0,
+        "separation": 0.17262441096540337,
+        "validation": 2.235102200887121
+      },
+      "agent-marsh-1": {
+        "gap": 0.5113024089227354,
+        "rebound": 0.0,
+        "separation": 0.6667048971056215,
+        "validation": 2.257450432641755
+      },
+      "agent-native-0": {
+        "gap": 0.08709443848280407,
+        "rebound": 0.0,
+        "separation": 0.09000302817915884,
+        "validation": 1.5518223728450014
+      },
+      "agent-native-1": {
+        "gap": 0.017751171691474,
+        "rebound": 0.0,
+        "separation": 0.09874927682070256,
+        "validation": 1.6127488812074553
+      },
+      "agent-rousseau-0": {
+        "gap": 0.2637490580429085,
+        "rebound": 0.0,
+        "separation": 0.12570919504090328,
+        "validation": 1.686299506927257
+      },
+      "agent-rousseau-1": {
+        "gap": 0.28348728031386394,
+        "rebound": 0.0,
+        "separation": 0.013557030157023142,
+        "validation": 1.6702951495053728
+      },
+      "agent-tomjones-0": {
+        "gap": 0.25616620108558585,
+        "rebound": 0.0,
+        "separation": 0.08502529145799409,
+        "validation": 1.618287646412294
+      },
+      "agent-tomjones-1": {
+        "gap": 0.27856154617604023,
+        "rebound": 0.0,
+        "separation": 0.011034449790193523,
+        "validation": 1.6059982575919531
+      },
+      "agent-travels-0": {
+        "gap": 0.29366220155886924,
+        "rebound": 0.010324979085939656,
+        "separation": 0.03688252670799308,
+        "validation": 1.7446479277759481
+      },
+      "agent-travels-1": {
+        "gap": 0.20012168537896158,
+        "rebound": 0.0,
+        "separation": 0.041780571775619,
+        "validation": 1.7691827034034353
+      },
+      "agent-trollope-0": {
+        "gap": 0.27891967049228095,
+        "rebound": 0.0,
+        "separation": 0.019973477020608588,
+        "validation": 1.640080198260204
+      },
+      "agent-trollope-1": {
+        "gap": 0.47995773061598324,
+        "rebound": 0.012036840885427225,
+        "separation": 0.020082315564510456,
+        "validation": 1.6679213733824128
+      },
+      "agent-warfare-0": {
+        "gap": 1.0769305296716123,
+        "rebound": 0.06476209176473668,
+        "separation": 0.10710760296694666,
+        "validation": 2.234098825658025
+      },
+      "agent-warfare-1": {
+        "gap": 0.8488848113053673,
+        "rebound": 0.008806914895386875,
+        "separation": 0.05011760726541059,
+        "validation": 2.16042957362432
+      }
+    }
+  },
+  "main": {
+    "results": [
+      {
+        "by_book": {
+          "ambassadors": 1.7153097034056541,
+          "carrie": 1.6421428692273548,
+          "england": 2.363150428362326,
+          "hume": 1.5239876387046505,
+          "jungle": 1.9597085297233696,
+          "marsh": 2.3717192385745127,
+          "native": 1.5388094719585999,
+          "rousseau": 1.6677423919330467,
+          "tomjones": 1.5250182269616854,
+          "travels": 1.7783371957358622,
+          "trollope": 1.6562092940645168,
+          "warfare": 2.1190493238065358
+        },
+        "expand_to": "plan3",
+        "expanded": null,
+        "fits": 2.3333333333333335,
+        "fixed": true,
+        "gp6": {
+          "delta": 0.007612171435669409,
+          "saving": 0.5229006185335597
+        },
+        "reuse6": {
+          "delta": 0.007820638338139008,
+          "saving": 0.5225575825300854
+        },
+        "signal": "uniform",
+        "test": 1.8217653593715095,
+        "total_s": 24.906833322535494
+      },
+      {
+        "by_book": {
+          "ambassadors": 1.7153097034056541,
+          "carrie": 1.6421428692273548,
+          "england": 2.363150428362326,
+          "hume": 1.5240261763736407,
+          "jungle": 1.9597085297233696,
+          "marsh": 2.3717192385745127,
+          "native": 1.5388094719585999,
+          "rousseau": 1.6677423919330465,
+          "tomjones": 1.5250182269616852,
+          "travels": 1.777083687106615,
+          "trollope": 1.6536752863135988,
+          "warfare": 2.0801269231248023
+        },
+        "expand_to": "plan3",
+        "expanded": [
+          "rates-rousseau-0",
+          "rates-warfare-0",
+          "rates-warfare-1",
+          "novel-warfare-0",
+          "novel-warfare-1",
+          "rates-carrie-1",
+          "novel-carrie-0",
+          "novel-carrie-1",
+          "rates-ambassadors-1",
+          "novel-ambassadors-0",
+          "novel-ambassadors-1",
+          "rates-travels-0",
+          "novel-travels-0",
+          "rates-marsh-0",
+          "rates-marsh-1",
+          "novel-trollope-1"
+        ],
+        "fits": 2.3333333333333335,
+        "fixed": true,
+        "gp6": {
+          "delta": 0.0040562231529269925,
+          "saving": 0.522868113269448
+        },
+        "reuse6": {
+          "delta": 0.004264690055396592,
+          "saving": 0.5225250538945834
+        },
+        "signal": "rebound",
+        "test": 1.8182094110887672,
+        "total_s": 24.908530250317806
+      },
+      {
+        "by_book": {
+          "ambassadors": 1.7153097034056541,
+          "carrie": 1.6421428692273548,
+          "england": 2.363150428362326,
+          "hume": 1.52391056336667,
+          "jungle": 1.9597085297233696,
+          "marsh": 2.3717192385745127,
+          "native": 1.5388094719585999,
+          "rousseau": 1.6677423919330465,
+          "tomjones": 1.5250182269616852,
+          "travels": 1.777083687106615,
+          "trollope": 1.6544399247543788,
+          "warfare": 2.0801269231248023
+        },
+        "expand_to": "plan3",
+        "expanded": [
+          "rates-warfare-0",
+          "rates-warfare-1",
+          "novel-warfare-0",
+          "novel-warfare-1",
+          "novel-carrie-1",
+          "rates-hume-0",
+          "rates-hume-1",
+          "novel-ambassadors-0",
+          "novel-ambassadors-1",
+          "rates-marsh-0",
+          "rates-marsh-1",
+          "novel-marsh-0",
+          "novel-marsh-1",
+          "novel-trollope-0",
+          "rates-england-0",
+          "rates-england-1"
+        ],
+        "fits": 2.3333333333333335,
+        "fixed": true,
+        "gp6": {
+          "delta": 0.004110308605744443,
+          "saving": 0.522936948764027
+        },
+        "reuse6": {
+          "delta": 0.0043187755082140416,
+          "saving": 0.5225939388821064
+        },
+        "signal": "gap",
+        "test": 1.8182634965415847,
+        "total_s": 24.90493671350608
+      },
+      {
+        "by_book": {
+          "ambassadors": 1.7153097034056541,
+          "carrie": 1.6421428692273548,
+          "england": 2.363150428362326,
+          "hume": 1.5240261763736407,
+          "jungle": 1.9597085297233696,
+          "marsh": 2.3717192385745127,
+          "native": 1.5388094719585999,
+          "rousseau": 1.6677423919330465,
+          "tomjones": 1.5250182269616852,
+          "travels": 1.777083687106615,
+          "trollope": 1.6605126711255722,
+          "warfare": 2.0801269231248023
+        },
+        "expand_to": "plan3",
+        "expanded": [
+          "rates-jungle-0",
+          "rates-jungle-1",
+          "novel-jungle-0",
+          "novel-jungle-1",
+          "rates-warfare-0",
+          "rates-warfare-1",
+          "novel-warfare-0",
+          "novel-warfare-1",
+          "rates-ambassadors-1",
+          "novel-ambassadors-0",
+          "novel-ambassadors-1",
+          "rates-travels-0",
+          "rates-marsh-0",
+          "rates-marsh-1",
+          "novel-marsh-0",
+          "novel-marsh-1"
+        ],
+        "fits": 2.3333333333333335,
+        "fixed": true,
+        "gp6": {
+          "delta": 0.004626005220591441,
+          "saving": 0.5228311290849661
+        },
+        "reuse6": {
+          "delta": 0.00483447212306104,
+          "saving": 0.5224880431183527
+        },
+        "signal": "validation",
+        "test": 1.8187791931564317,
+        "total_s": 24.91046099882482
+      },
+      {
+        "by_book": {
+          "ambassadors": 1.7153097034056541,
+          "carrie": 1.6421428692273548,
+          "england": 2.363150428362326,
+          "hume": 1.5240261763736407,
+          "jungle": 1.9597085297233696,
+          "marsh": 2.3717192385745127,
+          "native": 1.5388094719585999,
+          "rousseau": 1.6677423919330465,
+          "tomjones": 1.5250182269616852,
+          "travels": 1.777083687106615,
+          "trollope": 1.6605126711255722,
+          "warfare": 2.0801269231248023
+        },
+        "expand_to": "plan3",
+        "expanded": [
+          "rates-jungle-0",
+          "rates-jungle-1",
+          "novel-jungle-0",
+          "novel-jungle-1",
+          "rates-warfare-0",
+          "rates-warfare-1",
+          "novel-warfare-0",
+          "novel-warfare-1",
+          "rates-carrie-0",
+          "rates-hume-1",
+          "novel-ambassadors-0",
+          "novel-ambassadors-1",
+          "rates-marsh-0",
+          "rates-marsh-1",
+          "novel-marsh-0",
+          "novel-marsh-1"
+        ],
+        "fits": 2.3333333333333335,
+        "fixed": true,
+        "gp6": {
+          "delta": 0.004626005220591441,
+          "saving": 0.5229147496355402
+        },
+        "reuse6": {
+          "delta": 0.00483447212306104,
+          "saving": 0.522571723792374
+        },
+        "signal": "separation",
+        "test": 1.8187791931564317,
+        "total_s": 24.906095612499886
+      },
+      {
+        "by_book": {
+          "ambassadors": 1.7153097034056541,
+          "carrie": 1.6421428692273548,
+          "england": 2.363150428362326,
+          "hume": 1.52391056336667,
+          "jungle": 1.9597085297233696,
+          "marsh": 2.3717192385745127,
+          "native": 1.5388094719585999,
+          "rousseau": 1.6677423919330465,
+          "tomjones": 1.5250182269616852,
+          "travels": 1.777083687106615,
+          "trollope": 1.6476025399424055,
+          "warfare": 2.0801269231248023
+        },
+        "expand_to": "plan3",
+        "expanded": [
+          "novel-rousseau-0",
+          "novel-rousseau-1",
+          "rates-tomjones-0",
+          "rates-tomjones-1",
+          "novel-warfare-0",
+          "novel-warfare-1",
+          "rates-hume-0",
+          "rates-hume-1",
+          "novel-travels-0",
+          "novel-travels-1",
+          "rates-native-0",
+          "rates-native-1",
+          "novel-trollope-0",
+          "novel-trollope-1",
+          "rates-england-0",
+          "rates-england-1"
+        ],
+        "fits": 2.3333333333333335,
+        "fixed": true,
+        "gp6": {
+          "delta": 0.0035405265380799946,
+          "saving": 0.5229062773956092
+        },
+        "reuse6": {
+          "delta": 0.0037489934405495937,
+          "saving": 0.5225632454608751
+        },
+        "signal": "static",
+        "test": 1.8176937144739203,
+        "total_s": 24.906537903301395
+      },
+      {
+        "by_book": {
+          "ambassadors": 1.7152640767805865,
+          "carrie": 1.64154241388264,
+          "england": 2.363150428362326,
+          "hume": 1.524016541956393,
+          "jungle": 1.9597085297233694,
+          "marsh": 2.368045757827978,
+          "native": 1.5389590785278626,
+          "rousseau": 1.6677423919330465,
+          "tomjones": 1.5250182269616852,
+          "travels": 1.7773970642639267,
+          "trollope": 1.6594368268603081,
+          "warfare": 2.1337528096113783
+        },
+        "expand_to": "reuse6",
+        "expanded": null,
+        "fits": 2.3333333333333335,
+        "fixed": true,
+        "gp6": {
+          "delta": 0.008682990955118227,
+          "saving": 0.5228926182960827
+        },
+        "reuse6": {
+          "delta": 0.008891457857587826,
+          "saving": 0.5225495765404117
+        },
+        "signal": "uniform",
+        "test": 1.8228361788909584,
+        "total_s": 24.907250972587292
+      },
+      {
+        "by_book": {
+          "ambassadors": 1.7153097034056541,
+          "carrie": 1.6421428692273548,
+          "england": 2.363150428362326,
+          "hume": 1.5240261763736407,
+          "jungle": 1.9597085297233696,
+          "marsh": 2.3276374696160995,
+          "native": 1.5388094719585999,
+          "rousseau": 1.6677423919330465,
+          "tomjones": 1.5250182269616852,
+          "travels": 1.777083687106615,
+          "trollope": 1.6605126711255722,
+          "warfare": 2.078548967324764
+        },
+        "expand_to": "reuse6",
+        "expanded": [
+          "novel-warfare-0",
+          "novel-warfare-1",
+          "rates-marsh-0",
+          "rates-marsh-1"
+        ],
+        "fits": 2.3333333333333335,
+        "fixed": true,
+        "gp6": {
+          "delta": 0.0008210281573871417,
+          "saving": 0.5228741049410629
+        },
+        "reuse6": {
+          "delta": 0.0010294950598567405,
+          "saving": 0.5225310498742295
+        },
+        "signal": "rebound",
+        "test": 1.8149742160932272,
+        "total_s": 24.90821745685793
+      },
+      {
+        "by_book": {
+          "ambassadors": 1.7153097034056541,
+          "carrie": 1.6421428692273548,
+          "england": 2.363150428362326,
+          "hume": 1.5240261763736407,
+          "jungle": 1.9597085297233696,
+          "marsh": 2.3276374696160995,
+          "native": 1.5388094719585999,
+          "rousseau": 1.6677423919330465,
+          "tomjones": 1.5250182269616852,
+          "travels": 1.777083687106615,
+          "trollope": 1.6605126711255722,
+          "warfare": 2.078548967324764
+        },
+        "expand_to": "reuse6",
+        "expanded": [
+          "novel-warfare-0",
+          "novel-warfare-1",
+          "rates-marsh-0",
+          "rates-marsh-1"
+        ],
+        "fits": 2.3333333333333335,
+        "fixed": true,
+        "gp6": {
+          "delta": 0.0008210281573871417,
+          "saving": 0.5228741049410629
+        },
+        "reuse6": {
+          "delta": 0.0010294950598567405,
+          "saving": 0.5225310498742295
+        },
+        "signal": "gap",
+        "test": 1.8149742160932272,
+        "total_s": 24.90821745685793
+      },
+      {
+        "by_book": {
+          "ambassadors": 1.7153097034056541,
+          "carrie": 1.6421428692273548,
+          "england": 2.363150428362326,
+          "hume": 1.5240261763736407,
+          "jungle": 1.9597085297233696,
+          "marsh": 2.3276374696160995,
+          "native": 1.5388094719585999,
+          "rousseau": 1.6677423919330465,
+          "tomjones": 1.5250182269616852,
+          "travels": 1.777083687106615,
+          "trollope": 1.6605126711255722,
+          "warfare": 2.078548967324764
+        },
+        "expand_to": "reuse6",
+        "expanded": [
+          "novel-warfare-0",
+          "novel-warfare-1",
+          "rates-marsh-0",
+          "rates-marsh-1"
+        ],
+        "fits": 2.3333333333333335,
+        "fixed": true,
+        "gp6": {
+          "delta": 0.0008210281573871417,
+          "saving": 0.5228741049410629
+        },
+        "reuse6": {
+          "delta": 0.0010294950598567405,
+          "saving": 0.5225310498742295
+        },
+        "signal": "validation",
+        "test": 1.8149742160932272,
+        "total_s": 24.90821745685793
+      },
+      {
+        "by_book": {
+          "ambassadors": 1.7153097034056541,
+          "carrie": 1.6421428692273548,
+          "england": 2.363150428362326,
+          "hume": 1.5240261763736407,
+          "jungle": 1.9597085297233696,
+          "marsh": 2.3276374696160995,
+          "native": 1.5388094719585999,
+          "rousseau": 1.6677423919330465,
+          "tomjones": 1.5250182269616852,
+          "travels": 1.777083687106615,
+          "trollope": 1.6605126711255722,
+          "warfare": 2.138510524147403
+        },
+        "expand_to": "reuse6",
+        "expanded": [
+          "rates-marsh-0",
+          "rates-marsh-1",
+          "novel-marsh-0",
+          "novel-marsh-1"
+        ],
+        "fits": 2.3333333333333335,
+        "fixed": true,
+        "gp6": {
+          "delta": 0.005817824559273728,
+          "saving": 0.5230468422271332
+        },
+        "reuse6": {
+          "delta": 0.006026291461743327,
+          "saving": 0.5227039113589691
+        },
+        "signal": "separation",
+        "test": 1.8199710124951138,
+        "total_s": 24.899199757485704
+      },
+      {
+        "by_book": {
+          "ambassadors": 1.7153097034056541,
+          "carrie": 1.6421428692273548,
+          "england": 2.363150428362326,
+          "hume": 1.5240261763736407,
+          "jungle": 1.9597085297233696,
+          "marsh": 2.3717192385745127,
+          "native": 1.5388094719585999,
+          "rousseau": 1.6677423919330465,
+          "tomjones": 1.5250182269616852,
+          "travels": 1.777083687106615,
+          "trollope": 1.6605126711255722,
+          "warfare": 2.078548967324764
+        },
+        "expand_to": "reuse6",
+        "expanded": [
+          "rates-tomjones-0",
+          "rates-tomjones-1",
+          "novel-warfare-0",
+          "novel-warfare-1"
+        ],
+        "fits": 2.3333333333333335,
+        "fixed": true,
+        "gp6": {
+          "delta": 0.004494508903921575,
+          "saving": 0.5228701338691621
+        },
+        "reuse6": {
+          "delta": 0.004702975806391174,
+          "saving": 0.5225270759471152
+        },
+        "signal": "static",
+        "test": 1.8186476968397616,
+        "total_s": 24.90842476550218
+      },
+      {
+        "by_book": {
+          "ambassadors": 1.7147621839048448,
+          "carrie": 1.63493740509078,
+          "england": 2.363150428362326,
+          "hume": 1.5240261763736407,
+          "jungle": 1.9597085297233696,
+          "marsh": 2.3276374696160995,
+          "native": 1.5388094719585999,
+          "rousseau": 1.6677423919330465,
+          "tomjones": 1.5250182269616852,
+          "travels": 1.777083687106615,
+          "trollope": 1.6536752863135988,
+          "warfare": 2.081417949715109
+        },
+        "expand_to": "reuse6",
+        "expanded": [
+          "rates-warfare-0",
+          "rates-warfare-1",
+          "novel-warfare-0",
+          "novel-warfare-1",
+          "rates-carrie-1",
+          "novel-carrie-0",
+          "novel-carrie-1",
+          "rates-ambassadors-1",
+          "novel-ambassadors-0",
+          "novel-ambassadors-1",
+          "rates-travels-0",
+          "novel-travels-0",
+          "rates-marsh-0",
+          "rates-marsh-1",
+          "novel-marsh-1",
+          "novel-trollope-1"
+        ],
+        "fits": 3.333333333333333,
+        "fixed": false,
+        "gp6": {
+          "delta": -0.0001557540141972439,
+          "descriptive_upper": 0.0028744904401380163,
+          "saving": 0.3798418751170013
+        },
+        "reuse6": {
+          "delta": 5.2712888272354874e-05,
+          "descriptive_upper": 0.0012037324177488389,
+          "saving": 0.37939597941278114
+        },
+        "signal": "local_0.005",
+        "test": 1.813997433921643,
+        "total_s": 32.37517307735915
+      },
+      {
+        "by_book": {
+          "ambassadors": 1.7149844263558862,
+          "carrie": 1.6386712403176462,
+          "england": 2.363150428362326,
+          "hume": 1.5240261763736407,
+          "jungle": 1.9597085297233696,
+          "marsh": 2.3276374696160995,
+          "native": 1.5388094719585999,
+          "rousseau": 1.6677423919330465,
+          "tomjones": 1.5250182269616852,
+          "travels": 1.777083687106615,
+          "trollope": 1.6605126711255722,
+          "warfare": 2.081417949715109
+        },
+        "expand_to": "reuse6",
+        "expanded": [
+          "rates-warfare-0",
+          "rates-warfare-1",
+          "novel-warfare-0",
+          "novel-warfare-1",
+          "novel-carrie-1",
+          "novel-ambassadors-1",
+          "rates-marsh-0",
+          "rates-marsh-1"
+        ],
+        "fits": 2.6666666666666665,
+        "fixed": false,
+        "gp6": {
+          "delta": 0.0007437011932928487,
+          "descriptive_upper": 0.004161752323703845,
+          "saving": 0.47542977098085926
+        },
+        "reuse6": {
+          "delta": 0.0009521680957624475,
+          "descriptive_upper": 0.003090617763880676,
+          "saving": 0.4750526032839504
+        },
+        "signal": "local_0.02",
+        "test": 1.814896889129133,
+        "total_s": 27.385035000434275
+      },
+      {
+        "by_book": {
+          "ambassadors": 1.7153097034056541,
+          "carrie": 1.6421428692273548,
+          "england": 2.363150428362326,
+          "hume": 1.5240261763736407,
+          "jungle": 1.9597085297233696,
+          "marsh": 2.3276374696160995,
+          "native": 1.5388094719585999,
+          "rousseau": 1.6677423919330465,
+          "tomjones": 1.5250182269616852,
+          "travels": 1.777083687106615,
+          "trollope": 1.6605126711255722,
+          "warfare": 2.081455771073069
+        },
+        "expand_to": "reuse6",
+        "expanded": [
+          "rates-warfare-1",
+          "novel-warfare-0",
+          "novel-warfare-1",
+          "rates-marsh-0",
+          "rates-marsh-1"
+        ],
+        "fits": 2.4166666666666665,
+        "fixed": false,
+        "gp6": {
+          "delta": 0.0010632618030792333,
+          "descriptive_upper": 0.0044498639578878,
+          "saving": 0.511082994873735
+        },
+        "reuse6": {
+          "delta": 0.001271728705548832,
+          "descriptive_upper": 0.003573610785578686,
+          "saving": 0.5107314619605008
+        },
+        "signal": "local_0.05",
+        "test": 1.8152164497389194,
+        "total_s": 25.523768900735174
+      },
+      {
+        "by_book": {
+          "ambassadors": 1.7153097034056541,
+          "carrie": 1.6421428692273548,
+          "england": 2.363150428362326,
+          "hume": 1.5240261763736407,
+          "jungle": 1.9597085297233696,
+          "marsh": 2.350575669373086,
+          "native": 1.5388094719585999,
+          "rousseau": 1.6677423919330465,
+          "tomjones": 1.5250182269616852,
+          "travels": 1.777083687106615,
+          "trollope": 1.6605126711255722,
+          "warfare": 2.078548967324764
+        },
+        "expand_to": "reuse6",
+        "expanded": [
+          "novel-warfare-0",
+          "novel-warfare-1",
+          "rates-marsh-0"
+        ],
+        "fits": 2.25,
+        "fixed": false,
+        "gp6": {
+          "delta": 0.002732544803802676,
+          "descriptive_upper": 0.007493661342785287,
+          "saving": 0.534676375053031
+        },
+        "reuse6": {
+          "delta": 0.002941011706272275,
+          "descriptive_upper": 0.006977564198483865,
+          "saving": 0.5343418058567069
+        },
+        "signal": "local_0.1",
+        "test": 1.816885732739643,
+        "total_s": 24.2920834061224
+      }
+    ],
+    "signals": {
+      "novel-ambassadors-0": {
+        "gap": 0.5218789363235872,
+        "rebound": 0.018518494039513334,
+        "separation": 0.05853972068242208,
+        "static": -0.09850615,
+        "validation": 1.733596952812428
+      },
+      "novel-ambassadors-1": {
+        "gap": 0.5427293852898096,
+        "rebound": 0.025952795058740152,
+        "separation": 0.04417119165868044,
+        "static": -0.09850615,
+        "validation": 1.7442352578879252
+      },
+      "novel-carrie-0": {
+        "gap": 0.4600903455982688,
+        "rebound": 0.008592687118560427,
+        "separation": 0.022934135865882777,
+        "static": -0.17120808,
+        "validation": 1.6719062585971018
+      },
+      "novel-carrie-1": {
+        "gap": 0.4773937808173643,
+        "rebound": 0.02065830032458016,
+        "separation": 0.04404416024679936,
+        "static": -0.17120808,
+        "validation": 1.684367623593403
+      },
+      "novel-england-0": {
+        "gap": 0.4017285103715724,
+        "rebound": 0.0,
+        "separation": 0.003697534925470203,
+        "static": -0.17351814,
+        "validation": 1.695754218920242
+      },
+      "novel-england-1": {
+        "gap": 0.39174110546833796,
+        "rebound": 0.0,
+        "separation": 0.0016867501575503763,
+        "static": -0.17351814,
+        "validation": 1.7064858921697534
+      },
+      "novel-hume-0": {
+        "gap": 0.4146397905380228,
+        "rebound": 0.0,
+        "separation": 0.001721695441518678,
+        "static": -0.17351814,
+        "validation": 1.4898981695991909
+      },
+      "novel-hume-1": {
+        "gap": 0.4147594455702728,
+        "rebound": 0.0,
+        "separation": 0.003987541752851431,
+        "static": -0.17351814,
+        "validation": 1.4880444698126671
+      },
+      "novel-jungle-0": {
+        "gap": 0.41677821331862264,
+        "rebound": 0.004603755528137299,
+        "separation": 0.04579990149580104,
+        "static": -0.1103177,
+        "validation": 1.815134978345129
+      },
+      "novel-jungle-1": {
+        "gap": 0.4229146073168437,
+        "rebound": 0.0,
+        "separation": 0.06722060961132059,
+        "static": -0.1103177,
+        "validation": 1.8049206033428304
+      },
+      "novel-marsh-0": {
+        "gap": 0.6433094500240053,
+        "rebound": 0.0,
+        "separation": 0.5196813890818492,
+        "static": -0.09850615,
+        "validation": 2.1648635823863547
+      },
+      "novel-marsh-1": {
+        "gap": 0.6069784744341513,
+        "rebound": 0.005395597175196443,
+        "separation": 0.461245844581724,
+        "static": -0.09850615,
+        "validation": 2.1773171165051384
+      },
+      "novel-native-0": {
+        "gap": 0.1868361678640431,
+        "rebound": 0.0,
+        "separation": 0.00566313726091261,
+        "static": -0.2668626,
+        "validation": 1.5144684182175463
+      },
+      "novel-native-1": {
+        "gap": 0.13939009866231933,
+        "rebound": 0.0,
+        "separation": 0.021498867259489796,
+        "static": -0.2668626,
+        "validation": 1.5086855973598836
+      },
+      "novel-rousseau-0": {
+        "gap": 0.3361967805284758,
+        "rebound": 0.002479329886600379,
+        "separation": 0.0015786234717924952,
+        "static": -0.04928706,
+        "validation": 1.6510299558196944
+      },
+      "novel-rousseau-1": {
+        "gap": 0.32486658488786757,
+        "rebound": 0.0,
+        "separation": 0.0009420156059021245,
+        "static": -0.04928706,
+        "validation": 1.6478344759977874
+      },
+      "novel-tomjones-0": {
+        "gap": 0.3107206500236479,
+        "rebound": 0.0,
+        "separation": 0.013570866823564343,
+        "static": -0.26739067,
+        "validation": 1.5749960451113918
+      },
+      "novel-tomjones-1": {
+        "gap": 0.3303971562899237,
+        "rebound": 0.0,
+        "separation": 0.005172981673212007,
+        "static": -0.26739067,
+        "validation": 1.572424861493651
+      },
+      "novel-travels-0": {
+        "gap": 0.33747870533822244,
+        "rebound": 0.0108110394016947,
+        "separation": 0.0011407130050939962,
+        "static": -0.04045825,
+        "validation": 1.7286751413417099
+      },
+      "novel-travels-1": {
+        "gap": 0.3228263630189536,
+        "rebound": 0.0,
+        "separation": 0.023920905131861847,
+        "static": -0.04045825,
+        "validation": 1.7128500921278684
+      },
+      "novel-trollope-0": {
+        "gap": 0.46547220007010903,
+        "rebound": 0.0024013895715990774,
+        "separation": 0.0079793066232281,
+        "static": -0.04045825,
+        "validation": 1.643106111280956
+      },
+      "novel-trollope-1": {
+        "gap": 0.4687146209833364,
+        "rebound": 0.006839298141221306,
+        "separation": 0.019609451393397315,
+        "static": -0.04045825,
+        "validation": 1.6559670010161058
+      },
+      "novel-warfare-0": {
+        "gap": 1.3137934866195584,
+        "rebound": 0.13594601552114538,
+        "separation": 0.22792178767692883,
+        "static": -0.01302625,
+        "validation": 2.2765177591780836
+      },
+      "novel-warfare-1": {
+        "gap": 1.330549931366297,
+        "rebound": 0.1439291735785284,
+        "separation": 0.23261111417811975,
+        "static": -0.01302625,
+        "validation": 2.295119960929843
+      },
+      "rates-ambassadors-0": {
+        "gap": 0.3185385197734476,
+        "rebound": 0.0,
+        "separation": 0.008366287788643456,
+        "static": -0.04560472,
+        "validation": 1.71903846473039
+      },
+      "rates-ambassadors-1": {
+        "gap": 0.35403508317298016,
+        "rebound": 0.005772048812641817,
+        "separation": 0.01750770418986458,
+        "static": -0.04560472,
+        "validation": 1.7251257355330072
+      },
+      "rates-carrie-0": {
+        "gap": 0.3501795917816466,
+        "rebound": 0.0026946979900093204,
+        "separation": 0.01888232736262152,
+        "static": -0.01515982,
+        "validation": 1.6500321558077493
+      },
+      "rates-carrie-1": {
+        "gap": 0.35856397466231216,
+        "rebound": 0.011332834689001148,
+        "separation": 0.02645542563045189,
+        "static": -0.01515982,
+        "validation": 1.6619301731812621
+      },
+      "rates-england-0": {
+        "gap": 0.40826168474527313,
+        "rebound": 0.0,
+        "separation": 0.002636276599963905,
+        "static": -0.01336535,
+        "validation": 1.7005868132003725
+      },
+      "rates-england-1": {
+        "gap": 0.42474955314782026,
+        "rebound": 0.0,
+        "separation": 0.0033792362138393983,
+        "static": -0.01336535,
+        "validation": 1.7069306765453285
+      },
+      "rates-hume-0": {
+        "gap": 0.4516385768527704,
+        "rebound": 0.0003478743626947889,
+        "separation": 0.013068153227172807,
+        "static": -0.01336535,
+        "validation": 1.489521491629965
+      },
+      "rates-hume-1": {
+        "gap": 0.4514240885177132,
+        "rebound": 0.0,
+        "separation": 0.028143623690559227,
+        "static": -0.01336535,
+        "validation": 1.4847839368961528
+      },
+      "rates-jungle-0": {
+        "gap": 0.3551864695930682,
+        "rebound": 0.0,
+        "separation": 0.031154632162415652,
+        "static": -0.04560472,
+        "validation": 1.8077888928062444
+      },
+      "rates-jungle-1": {
+        "gap": 0.3301579411778439,
+        "rebound": 0.0,
+        "separation": 0.032504781923598625,
+        "static": -0.04560472,
+        "validation": 1.8014238960203022
+      },
+      "rates-marsh-0": {
+        "gap": 1.219554375677467,
+        "rebound": 0.10487147116984152,
+        "separation": 0.37976643820297484,
+        "static": -0.04560472,
+        "validation": 2.2763054808219914
+      },
+      "rates-marsh-1": {
+        "gap": 1.1378853683059131,
+        "rebound": 0.09119577579153981,
+        "separation": 0.359486245034069,
+        "static": -0.04560472,
+        "validation": 2.2506688859338237
+      },
+      "rates-native-0": {
+        "gap": 0.18662119697162227,
+        "rebound": 0.0,
+        "separation": 0.0006585845351843034,
+        "static": -0.01336535,
+        "validation": 1.5149160361381893
+      },
+      "rates-native-1": {
+        "gap": 0.14810699241700243,
+        "rebound": 0.00091174694126539,
+        "separation": 0.0073449290941789425,
+        "static": -0.01336535,
+        "validation": 1.5118175147379935
+      },
+      "rates-rousseau-0": {
+        "gap": 0.3373950586422465,
+        "rebound": 0.004010325953752947,
+        "separation": 0.010321322246169773,
+        "static": -0.01515982,
+        "validation": 1.649501500661136
+      },
+      "rates-rousseau-1": {
+        "gap": 0.3260670513102957,
+        "rebound": 0.0,
+        "separation": 0.003660458307040093,
+        "static": -0.01515982,
+        "validation": 1.642020912860751
+      },
+      "rates-tomjones-0": {
+        "gap": 0.3468353975071654,
+        "rebound": 0.0,
+        "separation": 0.008129216697801755,
+        "static": -0.01336535,
+        "validation": 1.5729292372164358
+      },
+      "rates-tomjones-1": {
+        "gap": 0.3412411496250236,
+        "rebound": 0.0,
+        "separation": 0.0023232552724437028,
+        "static": -0.01336535,
+        "validation": 1.57988936862805
+      },
+      "rates-travels-0": {
+        "gap": 0.3406547596329541,
+        "rebound": 0.006369509333240764,
+        "separation": 0.009106778980124242,
+        "static": -0.01515982,
+        "validation": 1.7263304806314497
+      },
+      "rates-travels-1": {
+        "gap": 0.3306259363387041,
+        "rebound": 0.0,
+        "separation": 0.022375618625112503,
+        "static": -0.01515982,
+        "validation": 1.7159007360742318
+      },
+      "rates-trollope-0": {
+        "gap": 0.3333169862898593,
+        "rebound": 0.0,
+        "separation": 0.013333600299360704,
+        "static": -0.01515982,
+        "validation": 1.626382073826089
+      },
+      "rates-trollope-1": {
+        "gap": 0.3388970124202346,
+        "rebound": 0.003372285411647802,
+        "separation": 0.02195691247195697,
+        "static": -0.01515982,
+        "validation": 1.6338355784223162
+      },
+      "rates-warfare-0": {
+        "gap": 1.0726307854260175,
+        "rebound": 0.04941202920340304,
+        "separation": 0.29908069485396593,
+        "static": -0.04560472,
+        "validation": 2.169346858241158
+      },
+      "rates-warfare-1": {
+        "gap": 1.0830704935914472,
+        "rebound": 0.05222327321853104,
+        "separation": 0.30147514156863586,
+        "static": -0.04560472,
+        "validation": 2.190160908752608
+      }
+    }
+  },
+  "scope": "Post hoc replay after inspection. Four main and two agent 12-work batches. 28 search fits per batch except local thresholds. No timing of allocation. Uniform is the exact random expectation. No formal inference."
+}

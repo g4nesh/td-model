@@ -1,0 +1,469 @@
+{
+  "avg_fits": 2.375,
+  "extra_fits": 18,
+  "main_searches": 48,
+  "methods": {
+    "gp6": {
+      "by_book": {
+        "ambassadors": 1.7021364857667411,
+        "carrie": 1.6418897594006643,
+        "england": 2.371869933557841,
+        "hume": 1.5237771411088443,
+        "jungle": 1.9597085297233694,
+        "marsh": 2.3276374696160995,
+        "native": 1.5404440428425097,
+        "rousseau": 1.6677423919330465,
+        "tomjones": 1.5231392146701956,
+        "travels": 1.7832929407382316,
+        "trollope": 1.6467823961574295,
+        "warfare": 2.081417949715109
+      },
+      "routed_minus_this": 0.004929747960655669,
+      "routed_savings": 0.5166003329525073,
+      "test": 1.8141531879358401,
+      "total_s": 52.20470679710464,
+      "upper95": 0.01209899548268482
+    },
+    "plan2": {
+      "by_book": {
+        "ambassadors": 1.715309703405654,
+        "carrie": 1.6421428692273548,
+        "england": 2.3631504283623266,
+        "hume": 1.5240261763736405,
+        "jungle": 1.9597085297233694,
+        "marsh": 2.3717192385745127,
+        "native": 1.5388094719585999,
+        "rousseau": 1.6677423919330465,
+        "tomjones": 1.5250182269616854,
+        "travels": 1.7770836871066151,
+        "trollope": 1.6605126711255724,
+        "warfare": 2.1385105241474025
+      },
+      "routed_minus_this": -0.0045615573451525115,
+      "routed_savings": -0.12549849512464473,
+      "test": 1.8236444932416482,
+      "total_s": 22.421831742420586,
+      "upper95": 0.004243532915886892
+    },
+    "plan3": {
+      "by_book": {
+        "ambassadors": 1.715309703405654,
+        "carrie": 1.6421428692273548,
+        "england": 2.3631504283623266,
+        "hume": 1.5239105633666703,
+        "jungle": 1.9597085297233694,
+        "marsh": 2.3717192385745127,
+        "native": 1.5388094719585999,
+        "rousseau": 1.6677423919330465,
+        "tomjones": 1.5250182269616854,
+        "travels": 1.7808442129943558,
+        "trollope": 1.6476025399424055,
+        "warfare": 2.080126923124802
+      },
+      "routed_minus_this": 0.0010758442652639144,
+      "routed_savings": 0.15393064114237565,
+      "test": 1.8180070916312319,
+      "total_s": 29.82703205102007,
+      "upper95": 0.003007936648541185
+    },
+    "reuse6": {
+      "by_book": {
+        "ambassadors": 1.7147621839048448,
+        "carrie": 1.6349374050907797,
+        "england": 2.3631504283623266,
+        "hume": 1.5239105633666703,
+        "jungle": 1.9597085297233694,
+        "marsh": 2.3276374696160995,
+        "native": 1.5406047507897547,
+        "rousseau": 1.6677423919330465,
+        "tomjones": 1.5250182269616854,
+        "travels": 1.7808442129943558,
+        "trollope": 1.6476025399424055,
+        "warfare": 2.081417949715109
+      },
+      "routed_minus_this": 0.005138214863125212,
+      "routed_savings": 0.5162527670232557,
+      "test": 1.8139447210333708,
+      "total_s": 52.16719841216238,
+      "upper95": 0.011861739317496194
+    },
+    "routed": {
+      "by_book": {
+        "ambassadors": 1.715309703405654,
+        "carrie": 1.6421428692273548,
+        "england": 2.3631504283623266,
+        "hume": 1.5239105633666703,
+        "jungle": 1.9597085297233694,
+        "marsh": 2.3717192385745127,
+        "native": 1.5388094719585999,
+        "rousseau": 1.6677423919330465,
+        "tomjones": 1.5250182269616854,
+        "travels": 1.7808442129943558,
+        "trollope": 1.6605126711255724,
+        "warfare": 2.080126923124802
+      },
+      "test": 1.819082935896496,
+      "total_s": 25.23573788403236
+    },
+    "uniform": {
+      "by_book": {
+        "ambassadors": 1.715309703405654,
+        "carrie": 1.6421428692273548,
+        "england": 2.3631504283623266,
+        "hume": 1.5239828214960267,
+        "jungle": 1.9597085297233694,
+        "marsh": 2.3717192385745127,
+        "native": 1.5388094719585999,
+        "rousseau": 1.6677423919330465,
+        "tomjones": 1.5250182269616854,
+        "travels": 1.7784938843145177,
+        "trollope": 1.655671371931885,
+        "warfare": 2.1166166737639274
+      },
+      "routed_minus_this": -0.0024475317412463635,
+      "routed_savings": -0.001466579856717276,
+      "test": 1.8215304676377422,
+      "total_s": 25.19878185814539,
+      "upper95": 0.003163567491800095
+    }
+  },
+  "routes": {
+    "novel-ambassadors-0": {
+      "first": 9,
+      "gap": 0.09850615,
+      "second": 0,
+      "spend": 0,
+      "third": 5
+    },
+    "novel-ambassadors-1": {
+      "first": 9,
+      "gap": 0.09850615,
+      "second": 0,
+      "spend": 0,
+      "third": 5
+    },
+    "novel-carrie-0": {
+      "first": 6,
+      "gap": 0.17120808,
+      "second": 9,
+      "spend": 0,
+      "third": 2
+    },
+    "novel-carrie-1": {
+      "first": 6,
+      "gap": 0.17120808,
+      "second": 9,
+      "spend": 0,
+      "third": 2
+    },
+    "novel-england-0": {
+      "first": 6,
+      "gap": 0.17351814,
+      "second": 10,
+      "spend": 0,
+      "third": 2
+    },
+    "novel-england-1": {
+      "first": 6,
+      "gap": 0.17351814,
+      "second": 10,
+      "spend": 0,
+      "third": 2
+    },
+    "novel-hume-0": {
+      "first": 5,
+      "gap": 0.17351814,
+      "second": 2,
+      "spend": 0,
+      "third": 10
+    },
+    "novel-hume-1": {
+      "first": 5,
+      "gap": 0.17351814,
+      "second": 2,
+      "spend": 0,
+      "third": 10
+    },
+    "novel-jungle-0": {
+      "first": 1,
+      "gap": 0.1103177,
+      "second": 5,
+      "spend": 0,
+      "third": 9
+    },
+    "novel-jungle-1": {
+      "first": 1,
+      "gap": 0.1103177,
+      "second": 5,
+      "spend": 0,
+      "third": 9
+    },
+    "novel-marsh-0": {
+      "first": 0,
+      "gap": 0.09850615,
+      "second": 5,
+      "spend": 0,
+      "third": 8
+    },
+    "novel-marsh-1": {
+      "first": 0,
+      "gap": 0.09850615,
+      "second": 5,
+      "spend": 0,
+      "third": 8
+    },
+    "novel-native-0": {
+      "first": 10,
+      "gap": 0.2668626,
+      "second": 6,
+      "spend": 0,
+      "third": 2
+    },
+    "novel-native-1": {
+      "first": 10,
+      "gap": 0.2668626,
+      "second": 6,
+      "spend": 0,
+      "third": 2
+    },
+    "novel-rousseau-0": {
+      "first": 2,
+      "gap": 0.04928706,
+      "second": 10,
+      "spend": 0,
+      "third": 5
+    },
+    "novel-rousseau-1": {
+      "first": 2,
+      "gap": 0.04928706,
+      "second": 10,
+      "spend": 0,
+      "third": 5
+    },
+    "novel-tomjones-0": {
+      "first": 5,
+      "gap": 0.26739067,
+      "second": 2,
+      "spend": 0,
+      "third": 10
+    },
+    "novel-tomjones-1": {
+      "first": 5,
+      "gap": 0.26739067,
+      "second": 2,
+      "spend": 0,
+      "third": 10
+    },
+    "novel-travels-0": {
+      "first": 5,
+      "gap": 0.04045825,
+      "second": 9,
+      "spend": 0,
+      "third": 2
+    },
+    "novel-travels-1": {
+      "first": 5,
+      "gap": 0.04045825,
+      "second": 9,
+      "spend": 0,
+      "third": 2
+    },
+    "novel-trollope-0": {
+      "first": 9,
+      "gap": 0.04045825,
+      "second": 5,
+      "spend": 0,
+      "third": 2
+    },
+    "novel-trollope-1": {
+      "first": 9,
+      "gap": 0.04045825,
+      "second": 5,
+      "spend": 0,
+      "third": 2
+    },
+    "novel-warfare-0": {
+      "first": 5,
+      "gap": 0.01302625,
+      "second": 9,
+      "spend": 1,
+      "third": 1
+    },
+    "novel-warfare-1": {
+      "first": 5,
+      "gap": 0.01302625,
+      "second": 9,
+      "spend": 1,
+      "third": 1
+    },
+    "rates-ambassadors-0": {
+      "first": 4,
+      "gap": 0.04560472,
+      "second": 9,
+      "spend": 0,
+      "third": 1
+    },
+    "rates-ambassadors-1": {
+      "first": 4,
+      "gap": 0.04560472,
+      "second": 9,
+      "spend": 0,
+      "third": 1
+    },
+    "rates-carrie-0": {
+      "first": 1,
+      "gap": 0.01515982,
+      "second": 9,
+      "spend": 1,
+      "third": 5
+    },
+    "rates-carrie-1": {
+      "first": 1,
+      "gap": 0.01515982,
+      "second": 9,
+      "spend": 1,
+      "third": 5
+    },
+    "rates-england-0": {
+      "first": 10,
+      "gap": 0.01336535,
+      "second": 2,
+      "spend": 1,
+      "third": 5
+    },
+    "rates-england-1": {
+      "first": 10,
+      "gap": 0.01336535,
+      "second": 2,
+      "spend": 1,
+      "third": 5
+    },
+    "rates-hume-0": {
+      "first": 10,
+      "gap": 0.01336535,
+      "second": 2,
+      "spend": 1,
+      "third": 5
+    },
+    "rates-hume-1": {
+      "first": 10,
+      "gap": 0.01336535,
+      "second": 2,
+      "spend": 1,
+      "third": 5
+    },
+    "rates-jungle-0": {
+      "first": 4,
+      "gap": 0.04560472,
+      "second": 9,
+      "spend": 0,
+      "third": 1
+    },
+    "rates-jungle-1": {
+      "first": 4,
+      "gap": 0.04560472,
+      "second": 9,
+      "spend": 0,
+      "third": 1
+    },
+    "rates-marsh-0": {
+      "first": 4,
+      "gap": 0.04560472,
+      "second": 9,
+      "spend": 0,
+      "third": 1
+    },
+    "rates-marsh-1": {
+      "first": 4,
+      "gap": 0.04560472,
+      "second": 9,
+      "spend": 0,
+      "third": 1
+    },
+    "rates-native-0": {
+      "first": 10,
+      "gap": 0.01336535,
+      "second": 2,
+      "spend": 1,
+      "third": 5
+    },
+    "rates-native-1": {
+      "first": 10,
+      "gap": 0.01336535,
+      "second": 2,
+      "spend": 1,
+      "third": 5
+    },
+    "rates-rousseau-0": {
+      "first": 1,
+      "gap": 0.01515982,
+      "second": 9,
+      "spend": 1,
+      "third": 5
+    },
+    "rates-rousseau-1": {
+      "first": 1,
+      "gap": 0.01515982,
+      "second": 9,
+      "spend": 1,
+      "third": 5
+    },
+    "rates-tomjones-0": {
+      "first": 10,
+      "gap": 0.01336535,
+      "second": 2,
+      "spend": 1,
+      "third": 5
+    },
+    "rates-tomjones-1": {
+      "first": 10,
+      "gap": 0.01336535,
+      "second": 2,
+      "spend": 1,
+      "third": 5
+    },
+    "rates-travels-0": {
+      "first": 1,
+      "gap": 0.01515982,
+      "second": 9,
+      "spend": 1,
+      "third": 5
+    },
+    "rates-travels-1": {
+      "first": 1,
+      "gap": 0.01515982,
+      "second": 9,
+      "spend": 1,
+      "third": 5
+    },
+    "rates-trollope-0": {
+      "first": 1,
+      "gap": 0.01515982,
+      "second": 9,
+      "spend": 1,
+      "third": 5
+    },
+    "rates-trollope-1": {
+      "first": 1,
+      "gap": 0.01515982,
+      "second": 9,
+      "spend": 1,
+      "third": 5
+    },
+    "rates-warfare-0": {
+      "first": 4,
+      "gap": 0.04560472,
+      "second": 9,
+      "spend": 0,
+      "third": 1
+    },
+    "rates-warfare-1": {
+      "first": 4,
+      "gap": 0.04560472,
+      "second": 9,
+      "spend": 0,
+      "third": 1
+    }
+  },
+  "timing": "Recombined live costs exclude extra routing overhead. Random is an expectation."
+}

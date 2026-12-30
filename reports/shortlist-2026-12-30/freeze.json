@@ -1,0 +1,7083 @@
+{
+  "agents": [
+    "qwen3",
+    "qwen_plan3",
+    "qwen6",
+    "qwen_plan6"
+  ],
+  "budgets": {
+    "blind3": 3,
+    "blind48": 4.8,
+    "early3": 3,
+    "early48": 4.8,
+    "global3": 3,
+    "gp3": 3,
+    "gp6": 6,
+    "grid3": 3,
+    "grid6": 6,
+    "half6": 6,
+    "live3": 3,
+    "live48": 4.8,
+    "lower3": 3,
+    "plan2": 2,
+    "plan3": 3,
+    "random3": 3,
+    "random6": 6,
+    "reuse3": 3,
+    "reuse6": 6,
+    "shuffled3": 3
+  },
+  "items": {
+    "agent-ambassadors-0": {
+      "cap": 1200,
+      "configs": [
+        {
+          "batch": 16,
+          "lr": 0.0003,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00068,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00128,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.0021,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.0005,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00096,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00165,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.003,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00038,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00081,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.0014,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00255,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        }
+      ],
+      "dataset": "ambassadors",
+      "deploy_seeds": [
+        983012,
+        993012,
+        1003012
+      ],
+      "gpu": 0,
+      "key": "agent-ambassadors-0",
+      "parameters": 21863168,
+      "seed": 973012,
+      "tier": "agent",
+      "train_bytes": 60000,
+      "width": 1152
+    },
+    "agent-ambassadors-1": {
+      "cap": 1200,
+      "configs": [
+        {
+          "batch": 16,
+          "lr": 0.0003,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00068,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00128,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.0021,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.0005,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00096,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00165,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.003,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00038,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00081,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.0014,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00255,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        }
+      ],
+      "dataset": "ambassadors",
+      "deploy_seeds": [
+        983013,
+        993013,
+        1003013
+      ],
+      "gpu": 1,
+      "key": "agent-ambassadors-1",
+      "parameters": 21863168,
+      "seed": 973013,
+      "tier": "agent",
+      "train_bytes": 60000,
+      "width": 1152
+    },
+    "agent-carrie-0": {
+      "cap": 1200,
+      "configs": [
+        {
+          "batch": 16,
+          "lr": 0.0003,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00068,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00128,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.0021,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.0005,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00096,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00165,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.003,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00038,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00081,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.0014,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00255,
+          "optimizer": "adam",
+          "wd": 0.0001
+        }
+      ],
+      "dataset": "carrie",
+      "deploy_seeds": [
+        983008,
+        993008,
+        1003008
+      ],
+      "gpu": 0,
+      "key": "agent-carrie-0",
+      "parameters": 21863168,
+      "seed": 973008,
+      "tier": "agent",
+      "train_bytes": 105000,
+      "width": 1152
+    },
+    "agent-carrie-1": {
+      "cap": 1200,
+      "configs": [
+        {
+          "batch": 16,
+          "lr": 0.0003,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00068,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00128,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.0021,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.0005,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00096,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00165,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.003,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00038,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00081,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.0014,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00255,
+          "optimizer": "adam",
+          "wd": 0.0001
+        }
+      ],
+      "dataset": "carrie",
+      "deploy_seeds": [
+        983009,
+        993009,
+        1003009
+      ],
+      "gpu": 1,
+      "key": "agent-carrie-1",
+      "parameters": 21863168,
+      "seed": 973009,
+      "tier": "agent",
+      "train_bytes": 105000,
+      "width": 1152
+    },
+    "agent-england-0": {
+      "cap": 1200,
+      "configs": [
+        {
+          "batch": 16,
+          "lr": 0.0003,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00068,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00128,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.0021,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.0005,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00096,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00165,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.003,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00038,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00081,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.0014,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00255,
+          "optimizer": "adamw",
+          "wd": 0.2
+        }
+      ],
+      "dataset": "england",
+      "deploy_seeds": [
+        983022,
+        993022,
+        1003022
+      ],
+      "gpu": 1,
+      "key": "agent-england-0",
+      "parameters": 21863168,
+      "seed": 973022,
+      "tier": "agent",
+      "train_bytes": 180000,
+      "width": 1152
+    },
+    "agent-england-1": {
+      "cap": 1200,
+      "configs": [
+        {
+          "batch": 16,
+          "lr": 0.0003,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00068,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00128,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.0021,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.0005,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00096,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00165,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.003,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00038,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00081,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.0014,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00255,
+          "optimizer": "adamw",
+          "wd": 0.2
+        }
+      ],
+      "dataset": "england",
+      "deploy_seeds": [
+        983023,
+        993023,
+        1003023
+      ],
+      "gpu": 0,
+      "key": "agent-england-1",
+      "parameters": 21863168,
+      "seed": 973023,
+      "tier": "agent",
+      "train_bytes": 180000,
+      "width": 1152
+    },
+    "agent-hume-0": {
+      "cap": 1200,
+      "configs": [
+        {
+          "batch": 16,
+          "lr": 0.0003,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00068,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00128,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.0021,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.0005,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00096,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00165,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.003,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00038,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00081,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.0014,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00255,
+          "optimizer": "adamw",
+          "wd": 0.2
+        }
+      ],
+      "dataset": "hume",
+      "deploy_seeds": [
+        983010,
+        993010,
+        1003010
+      ],
+      "gpu": 1,
+      "key": "agent-hume-0",
+      "parameters": 21863168,
+      "seed": 973010,
+      "tier": "agent",
+      "train_bytes": 180000,
+      "width": 1152
+    },
+    "agent-hume-1": {
+      "cap": 1200,
+      "configs": [
+        {
+          "batch": 16,
+          "lr": 0.0003,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00068,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00128,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.0021,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.0005,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00096,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00165,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.003,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00038,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00081,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.0014,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00255,
+          "optimizer": "adamw",
+          "wd": 0.2
+        }
+      ],
+      "dataset": "hume",
+      "deploy_seeds": [
+        983011,
+        993011,
+        1003011
+      ],
+      "gpu": 0,
+      "key": "agent-hume-1",
+      "parameters": 21863168,
+      "seed": 973011,
+      "tier": "agent",
+      "train_bytes": 180000,
+      "width": 1152
+    },
+    "agent-jungle-0": {
+      "cap": 1200,
+      "configs": [
+        {
+          "batch": 16,
+          "lr": 0.0003,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00068,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00128,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.0021,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.0005,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00096,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00165,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.003,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00038,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00081,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.0014,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00255,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        }
+      ],
+      "dataset": "jungle",
+      "deploy_seeds": [
+        983000,
+        993000,
+        1003000
+      ],
+      "gpu": 0,
+      "key": "agent-jungle-0",
+      "parameters": 21863168,
+      "seed": 973000,
+      "tier": "agent",
+      "train_bytes": 60000,
+      "width": 1152
+    },
+    "agent-jungle-1": {
+      "cap": 1200,
+      "configs": [
+        {
+          "batch": 16,
+          "lr": 0.0003,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00068,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00128,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.0021,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.0005,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00096,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00165,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.003,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00038,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00081,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.0014,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00255,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        }
+      ],
+      "dataset": "jungle",
+      "deploy_seeds": [
+        983001,
+        993001,
+        1003001
+      ],
+      "gpu": 1,
+      "key": "agent-jungle-1",
+      "parameters": 21863168,
+      "seed": 973001,
+      "tier": "agent",
+      "train_bytes": 60000,
+      "width": 1152
+    },
+    "agent-marsh-0": {
+      "cap": 1200,
+      "configs": [
+        {
+          "batch": 16,
+          "lr": 0.0003,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00068,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00128,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.0021,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.0005,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00096,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00165,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.003,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00038,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00081,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.0014,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00255,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        }
+      ],
+      "dataset": "marsh",
+      "deploy_seeds": [
+        983018,
+        993018,
+        1003018
+      ],
+      "gpu": 1,
+      "key": "agent-marsh-0",
+      "parameters": 21863168,
+      "seed": 973018,
+      "tier": "agent",
+      "train_bytes": 60000,
+      "width": 1152
+    },
+    "agent-marsh-1": {
+      "cap": 1200,
+      "configs": [
+        {
+          "batch": 16,
+          "lr": 0.0003,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00068,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00128,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.0021,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.0005,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00096,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00165,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.003,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00038,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00081,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.0014,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00255,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        }
+      ],
+      "dataset": "marsh",
+      "deploy_seeds": [
+        983019,
+        993019,
+        1003019
+      ],
+      "gpu": 0,
+      "key": "agent-marsh-1",
+      "parameters": 21863168,
+      "seed": 973019,
+      "tier": "agent",
+      "train_bytes": 60000,
+      "width": 1152
+    },
+    "agent-native-0": {
+      "cap": 1200,
+      "configs": [
+        {
+          "batch": 16,
+          "lr": 0.0003,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00068,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00128,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.0021,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.0005,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00096,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00165,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.003,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00038,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00081,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.0014,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00255,
+          "optimizer": "adamw",
+          "wd": 0.2
+        }
+      ],
+      "dataset": "native",
+      "deploy_seeds": [
+        983016,
+        993016,
+        1003016
+      ],
+      "gpu": 0,
+      "key": "agent-native-0",
+      "parameters": 21863168,
+      "seed": 973016,
+      "tier": "agent",
+      "train_bytes": 180000,
+      "width": 1152
+    },
+    "agent-native-1": {
+      "cap": 1200,
+      "configs": [
+        {
+          "batch": 16,
+          "lr": 0.0003,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00068,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00128,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.0021,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.0005,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00096,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00165,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.003,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00038,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00081,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.0014,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00255,
+          "optimizer": "adamw",
+          "wd": 0.2
+        }
+      ],
+      "dataset": "native",
+      "deploy_seeds": [
+        983017,
+        993017,
+        1003017
+      ],
+      "gpu": 1,
+      "key": "agent-native-1",
+      "parameters": 21863168,
+      "seed": 973017,
+      "tier": "agent",
+      "train_bytes": 180000,
+      "width": 1152
+    },
+    "agent-rousseau-0": {
+      "cap": 1200,
+      "configs": [
+        {
+          "batch": 16,
+          "lr": 0.0003,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00068,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00128,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.0021,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.0005,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00096,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00165,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.003,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00038,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00081,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.0014,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00255,
+          "optimizer": "adam",
+          "wd": 0.0001
+        }
+      ],
+      "dataset": "rousseau",
+      "deploy_seeds": [
+        983002,
+        993002,
+        1003002
+      ],
+      "gpu": 1,
+      "key": "agent-rousseau-0",
+      "parameters": 21863168,
+      "seed": 973002,
+      "tier": "agent",
+      "train_bytes": 105000,
+      "width": 1152
+    },
+    "agent-rousseau-1": {
+      "cap": 1200,
+      "configs": [
+        {
+          "batch": 16,
+          "lr": 0.0003,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00068,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00128,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.0021,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.0005,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00096,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00165,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.003,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00038,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00081,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.0014,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00255,
+          "optimizer": "adam",
+          "wd": 0.0001
+        }
+      ],
+      "dataset": "rousseau",
+      "deploy_seeds": [
+        983003,
+        993003,
+        1003003
+      ],
+      "gpu": 0,
+      "key": "agent-rousseau-1",
+      "parameters": 21863168,
+      "seed": 973003,
+      "tier": "agent",
+      "train_bytes": 105000,
+      "width": 1152
+    },
+    "agent-tomjones-0": {
+      "cap": 1200,
+      "configs": [
+        {
+          "batch": 16,
+          "lr": 0.0003,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00068,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00128,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.0021,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.0005,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00096,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00165,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.003,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00038,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00081,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.0014,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00255,
+          "optimizer": "adamw",
+          "wd": 0.2
+        }
+      ],
+      "dataset": "tomjones",
+      "deploy_seeds": [
+        983004,
+        993004,
+        1003004
+      ],
+      "gpu": 0,
+      "key": "agent-tomjones-0",
+      "parameters": 21863168,
+      "seed": 973004,
+      "tier": "agent",
+      "train_bytes": 180000,
+      "width": 1152
+    },
+    "agent-tomjones-1": {
+      "cap": 1200,
+      "configs": [
+        {
+          "batch": 16,
+          "lr": 0.0003,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00068,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00128,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.0021,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.0005,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00096,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00165,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.003,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00038,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00081,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.0014,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00255,
+          "optimizer": "adamw",
+          "wd": 0.2
+        }
+      ],
+      "dataset": "tomjones",
+      "deploy_seeds": [
+        983005,
+        993005,
+        1003005
+      ],
+      "gpu": 1,
+      "key": "agent-tomjones-1",
+      "parameters": 21863168,
+      "seed": 973005,
+      "tier": "agent",
+      "train_bytes": 180000,
+      "width": 1152
+    },
+    "agent-travels-0": {
+      "cap": 1200,
+      "configs": [
+        {
+          "batch": 16,
+          "lr": 0.0003,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00068,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00128,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.0021,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.0005,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00096,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00165,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.003,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00038,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00081,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.0014,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00255,
+          "optimizer": "adam",
+          "wd": 0.0001
+        }
+      ],
+      "dataset": "travels",
+      "deploy_seeds": [
+        983014,
+        993014,
+        1003014
+      ],
+      "gpu": 1,
+      "key": "agent-travels-0",
+      "parameters": 21863168,
+      "seed": 973014,
+      "tier": "agent",
+      "train_bytes": 105000,
+      "width": 1152
+    },
+    "agent-travels-1": {
+      "cap": 1200,
+      "configs": [
+        {
+          "batch": 16,
+          "lr": 0.0003,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00068,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00128,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.0021,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.0005,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00096,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00165,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.003,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00038,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00081,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.0014,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00255,
+          "optimizer": "adam",
+          "wd": 0.0001
+        }
+      ],
+      "dataset": "travels",
+      "deploy_seeds": [
+        983015,
+        993015,
+        1003015
+      ],
+      "gpu": 0,
+      "key": "agent-travels-1",
+      "parameters": 21863168,
+      "seed": 973015,
+      "tier": "agent",
+      "train_bytes": 105000,
+      "width": 1152
+    },
+    "agent-trollope-0": {
+      "cap": 1200,
+      "configs": [
+        {
+          "batch": 16,
+          "lr": 0.0003,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00068,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00128,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.0021,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.0005,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00096,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00165,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.003,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00038,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00081,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.0014,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00255,
+          "optimizer": "adam",
+          "wd": 0.0001
+        }
+      ],
+      "dataset": "trollope",
+      "deploy_seeds": [
+        983020,
+        993020,
+        1003020
+      ],
+      "gpu": 0,
+      "key": "agent-trollope-0",
+      "parameters": 21863168,
+      "seed": 973020,
+      "tier": "agent",
+      "train_bytes": 105000,
+      "width": 1152
+    },
+    "agent-trollope-1": {
+      "cap": 1200,
+      "configs": [
+        {
+          "batch": 16,
+          "lr": 0.0003,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00068,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00128,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.0021,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.0005,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00096,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00165,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.003,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00038,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00081,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.0014,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00255,
+          "optimizer": "adam",
+          "wd": 0.0001
+        }
+      ],
+      "dataset": "trollope",
+      "deploy_seeds": [
+        983021,
+        993021,
+        1003021
+      ],
+      "gpu": 1,
+      "key": "agent-trollope-1",
+      "parameters": 21863168,
+      "seed": 973021,
+      "tier": "agent",
+      "train_bytes": 105000,
+      "width": 1152
+    },
+    "agent-warfare-0": {
+      "cap": 1200,
+      "configs": [
+        {
+          "batch": 16,
+          "lr": 0.0003,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00068,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00128,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.0021,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.0005,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00096,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00165,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.003,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00038,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00081,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.0014,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00255,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        }
+      ],
+      "dataset": "warfare",
+      "deploy_seeds": [
+        983006,
+        993006,
+        1003006
+      ],
+      "gpu": 1,
+      "key": "agent-warfare-0",
+      "parameters": 21863168,
+      "seed": 973006,
+      "tier": "agent",
+      "train_bytes": 60000,
+      "width": 1152
+    },
+    "agent-warfare-1": {
+      "cap": 1200,
+      "configs": [
+        {
+          "batch": 16,
+          "lr": 0.0003,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00068,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.00128,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.0021,
+          "optimizer": "adam",
+          "wd": 0.0001
+        },
+        {
+          "batch": 16,
+          "lr": 0.0005,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00096,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00165,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.003,
+          "optimizer": "adamw",
+          "wd": 0.2
+        },
+        {
+          "batch": 16,
+          "lr": 0.00038,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00081,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.0014,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        },
+        {
+          "batch": 16,
+          "lr": 0.00255,
+          "optimizer": "adamw",
+          "wd": 0.0005
+        }
+      ],
+      "dataset": "warfare",
+      "deploy_seeds": [
+        983007,
+        993007,
+        1003007
+      ],
+      "gpu": 0,
+      "key": "agent-warfare-1",
+      "parameters": 21863168,
+      "seed": 973007,
+      "tier": "agent",
+      "train_bytes": 60000,
+      "width": 1152
+    },
+    "novel-ambassadors-0": {
+      "cap": 360,
+      "configs": [
+        {
+          "batch": 8,
+          "lr": 0.00045176,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00142916,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00285221,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.003591,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.000285,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00035882,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00071611,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00179934,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00056878,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0009016,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00113513,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00226542,
+          "optimizer": "adamw",
+          "wd": 0.075
+        }
+      ],
+      "dataset": "ambassadors",
+      "deploy_seeds": [
+        983012,
+        993012,
+        1003012
+      ],
+      "gpu": 1,
+      "key": "novel-ambassadors-0",
+      "parameters": 1825280,
+      "seed": 973012,
+      "tier": "novel",
+      "train_bytes": 60000,
+      "width": 320
+    },
+    "novel-ambassadors-1": {
+      "cap": 360,
+      "configs": [
+        {
+          "batch": 8,
+          "lr": 0.00045176,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00142916,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00285221,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.003591,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.000285,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00035882,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00071611,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00179934,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00056878,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0009016,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00113513,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00226542,
+          "optimizer": "adamw",
+          "wd": 0.075
+        }
+      ],
+      "dataset": "ambassadors",
+      "deploy_seeds": [
+        983013,
+        993013,
+        1003013
+      ],
+      "gpu": 0,
+      "key": "novel-ambassadors-1",
+      "parameters": 1825280,
+      "seed": 973013,
+      "tier": "novel",
+      "train_bytes": 60000,
+      "width": 320
+    },
+    "novel-carrie-0": {
+      "cap": 360,
+      "configs": [
+        {
+          "batch": 8,
+          "lr": 0.000285,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00035882,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00045176,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00226542,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00071611,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0009016,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00113513,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.003591,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00056878,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00142916,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00179934,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00285221,
+          "optimizer": "adamw",
+          "wd": 0.075
+        }
+      ],
+      "dataset": "carrie",
+      "deploy_seeds": [
+        983008,
+        993008,
+        1003008
+      ],
+      "gpu": 1,
+      "key": "novel-carrie-0",
+      "parameters": 1825280,
+      "seed": 973008,
+      "tier": "novel",
+      "train_bytes": 105000,
+      "width": 320
+    },
+    "novel-carrie-1": {
+      "cap": 360,
+      "configs": [
+        {
+          "batch": 8,
+          "lr": 0.000285,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00035882,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00045176,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00226542,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00071611,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0009016,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00113513,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.003591,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00056878,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00142916,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00179934,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00285221,
+          "optimizer": "adamw",
+          "wd": 0.075
+        }
+      ],
+      "dataset": "carrie",
+      "deploy_seeds": [
+        983009,
+        993009,
+        1003009
+      ],
+      "gpu": 0,
+      "key": "novel-carrie-1",
+      "parameters": 1825280,
+      "seed": 973009,
+      "tier": "novel",
+      "train_bytes": 105000,
+      "width": 320
+    },
+    "novel-england-0": {
+      "cap": 360,
+      "configs": [
+        {
+          "batch": 8,
+          "lr": 0.00045176,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00056878,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00071611,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00142916,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00035882,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00113513,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00179934,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00226542,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.000285,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0009016,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00285221,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.003591,
+          "optimizer": "adamw",
+          "wd": 0.075
+        }
+      ],
+      "dataset": "england",
+      "deploy_seeds": [
+        983022,
+        993022,
+        1003022
+      ],
+      "gpu": 0,
+      "key": "novel-england-0",
+      "parameters": 1825280,
+      "seed": 973022,
+      "tier": "novel",
+      "train_bytes": 180000,
+      "width": 320
+    },
+    "novel-england-1": {
+      "cap": 360,
+      "configs": [
+        {
+          "batch": 8,
+          "lr": 0.00045176,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00056878,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00071611,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00142916,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00035882,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00113513,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00179934,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00226542,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.000285,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0009016,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00285221,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.003591,
+          "optimizer": "adamw",
+          "wd": 0.075
+        }
+      ],
+      "dataset": "england",
+      "deploy_seeds": [
+        983023,
+        993023,
+        1003023
+      ],
+      "gpu": 1,
+      "key": "novel-england-1",
+      "parameters": 1825280,
+      "seed": 973023,
+      "tier": "novel",
+      "train_bytes": 180000,
+      "width": 320
+    },
+    "novel-hume-0": {
+      "cap": 360,
+      "configs": [
+        {
+          "batch": 8,
+          "lr": 0.000285,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0009016,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00113513,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.003591,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00045176,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00179934,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00226542,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00285221,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00035882,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00056878,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00071611,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00142916,
+          "optimizer": "adamw",
+          "wd": 0.075
+        }
+      ],
+      "dataset": "hume",
+      "deploy_seeds": [
+        983010,
+        993010,
+        1003010
+      ],
+      "gpu": 0,
+      "key": "novel-hume-0",
+      "parameters": 1825280,
+      "seed": 973010,
+      "tier": "novel",
+      "train_bytes": 180000,
+      "width": 320
+    },
+    "novel-hume-1": {
+      "cap": 360,
+      "configs": [
+        {
+          "batch": 8,
+          "lr": 0.000285,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0009016,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00113513,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.003591,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00045176,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00179934,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00226542,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00285221,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00035882,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00056878,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00071611,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00142916,
+          "optimizer": "adamw",
+          "wd": 0.075
+        }
+      ],
+      "dataset": "hume",
+      "deploy_seeds": [
+        983011,
+        993011,
+        1003011
+      ],
+      "gpu": 1,
+      "key": "novel-hume-1",
+      "parameters": 1825280,
+      "seed": 973011,
+      "tier": "novel",
+      "train_bytes": 180000,
+      "width": 320
+    },
+    "novel-jungle-0": {
+      "cap": 360,
+      "configs": [
+        {
+          "batch": 8,
+          "lr": 0.00056878,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00071611,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00179934,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00226542,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00035882,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00045176,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0009016,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00113513,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.000285,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00142916,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00285221,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.003591,
+          "optimizer": "adamw",
+          "wd": 0.075
+        }
+      ],
+      "dataset": "jungle",
+      "deploy_seeds": [
+        983000,
+        993000,
+        1003000
+      ],
+      "gpu": 1,
+      "key": "novel-jungle-0",
+      "parameters": 1825280,
+      "seed": 973000,
+      "tier": "novel",
+      "train_bytes": 60000,
+      "width": 320
+    },
+    "novel-jungle-1": {
+      "cap": 360,
+      "configs": [
+        {
+          "batch": 8,
+          "lr": 0.00056878,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00071611,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00179934,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00226542,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00035882,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00045176,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0009016,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00113513,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.000285,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00142916,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00285221,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.003591,
+          "optimizer": "adamw",
+          "wd": 0.075
+        }
+      ],
+      "dataset": "jungle",
+      "deploy_seeds": [
+        983001,
+        993001,
+        1003001
+      ],
+      "gpu": 0,
+      "key": "novel-jungle-1",
+      "parameters": 1825280,
+      "seed": 973001,
+      "tier": "novel",
+      "train_bytes": 60000,
+      "width": 320
+    },
+    "novel-marsh-0": {
+      "cap": 360,
+      "configs": [
+        {
+          "batch": 8,
+          "lr": 0.0009016,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00113513,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00226542,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.003591,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.000285,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00045176,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00056878,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00071611,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00035882,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00142916,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00179934,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00285221,
+          "optimizer": "adamw",
+          "wd": 0.075
+        }
+      ],
+      "dataset": "marsh",
+      "deploy_seeds": [
+        983018,
+        993018,
+        1003018
+      ],
+      "gpu": 0,
+      "key": "novel-marsh-0",
+      "parameters": 1825280,
+      "seed": 973018,
+      "tier": "novel",
+      "train_bytes": 60000,
+      "width": 320
+    },
+    "novel-marsh-1": {
+      "cap": 360,
+      "configs": [
+        {
+          "batch": 8,
+          "lr": 0.0009016,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00113513,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00226542,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.003591,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.000285,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00045176,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00056878,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00071611,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00035882,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00142916,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00179934,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00285221,
+          "optimizer": "adamw",
+          "wd": 0.075
+        }
+      ],
+      "dataset": "marsh",
+      "deploy_seeds": [
+        983019,
+        993019,
+        1003019
+      ],
+      "gpu": 1,
+      "key": "novel-marsh-1",
+      "parameters": 1825280,
+      "seed": 973019,
+      "tier": "novel",
+      "train_bytes": 60000,
+      "width": 320
+    },
+    "novel-native-0": {
+      "cap": 360,
+      "configs": [
+        {
+          "batch": 8,
+          "lr": 0.000285,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00045176,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00056878,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00285221,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00035882,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0009016,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00142916,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00179934,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00071611,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00113513,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00226542,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.003591,
+          "optimizer": "adamw",
+          "wd": 0.075
+        }
+      ],
+      "dataset": "native",
+      "deploy_seeds": [
+        983016,
+        993016,
+        1003016
+      ],
+      "gpu": 1,
+      "key": "novel-native-0",
+      "parameters": 1825280,
+      "seed": 973016,
+      "tier": "novel",
+      "train_bytes": 180000,
+      "width": 320
+    },
+    "novel-native-1": {
+      "cap": 360,
+      "configs": [
+        {
+          "batch": 8,
+          "lr": 0.000285,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00045176,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00056878,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00285221,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00035882,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0009016,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00142916,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00179934,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00071611,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00113513,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00226542,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.003591,
+          "optimizer": "adamw",
+          "wd": 0.075
+        }
+      ],
+      "dataset": "native",
+      "deploy_seeds": [
+        983017,
+        993017,
+        1003017
+      ],
+      "gpu": 0,
+      "key": "novel-native-1",
+      "parameters": 1825280,
+      "seed": 973017,
+      "tier": "novel",
+      "train_bytes": 180000,
+      "width": 320
+    },
+    "novel-rousseau-0": {
+      "cap": 360,
+      "configs": [
+        {
+          "batch": 8,
+          "lr": 0.00056878,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00071611,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00113513,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00142916,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.000285,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00179934,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00285221,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.003591,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00035882,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00045176,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0009016,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00226542,
+          "optimizer": "adamw",
+          "wd": 0.075
+        }
+      ],
+      "dataset": "rousseau",
+      "deploy_seeds": [
+        983002,
+        993002,
+        1003002
+      ],
+      "gpu": 0,
+      "key": "novel-rousseau-0",
+      "parameters": 1825280,
+      "seed": 973002,
+      "tier": "novel",
+      "train_bytes": 105000,
+      "width": 320
+    },
+    "novel-rousseau-1": {
+      "cap": 360,
+      "configs": [
+        {
+          "batch": 8,
+          "lr": 0.00056878,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00071611,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00113513,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00142916,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.000285,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00179934,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00285221,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.003591,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00035882,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00045176,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0009016,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00226542,
+          "optimizer": "adamw",
+          "wd": 0.075
+        }
+      ],
+      "dataset": "rousseau",
+      "deploy_seeds": [
+        983003,
+        993003,
+        1003003
+      ],
+      "gpu": 1,
+      "key": "novel-rousseau-1",
+      "parameters": 1825280,
+      "seed": 973003,
+      "tier": "novel",
+      "train_bytes": 105000,
+      "width": 320
+    },
+    "novel-tomjones-0": {
+      "cap": 360,
+      "configs": [
+        {
+          "batch": 8,
+          "lr": 0.00045176,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00113513,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00142916,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.003591,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00071611,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00179934,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00226542,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00285221,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.000285,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00035882,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00056878,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0009016,
+          "optimizer": "adamw",
+          "wd": 0.075
+        }
+      ],
+      "dataset": "tomjones",
+      "deploy_seeds": [
+        983004,
+        993004,
+        1003004
+      ],
+      "gpu": 1,
+      "key": "novel-tomjones-0",
+      "parameters": 1825280,
+      "seed": 973004,
+      "tier": "novel",
+      "train_bytes": 180000,
+      "width": 320
+    },
+    "novel-tomjones-1": {
+      "cap": 360,
+      "configs": [
+        {
+          "batch": 8,
+          "lr": 0.00045176,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00113513,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00142916,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.003591,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00071611,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00179934,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00226542,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00285221,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.000285,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00035882,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00056878,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0009016,
+          "optimizer": "adamw",
+          "wd": 0.075
+        }
+      ],
+      "dataset": "tomjones",
+      "deploy_seeds": [
+        983005,
+        993005,
+        1003005
+      ],
+      "gpu": 0,
+      "key": "novel-tomjones-1",
+      "parameters": 1825280,
+      "seed": 973005,
+      "tier": "novel",
+      "train_bytes": 180000,
+      "width": 320
+    },
+    "novel-travels-0": {
+      "cap": 360,
+      "configs": [
+        {
+          "batch": 8,
+          "lr": 0.00035882,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00045176,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00071611,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00285221,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00056878,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00113513,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00179934,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.003591,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.000285,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0009016,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00142916,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00226542,
+          "optimizer": "adamw",
+          "wd": 0.075
+        }
+      ],
+      "dataset": "travels",
+      "deploy_seeds": [
+        983014,
+        993014,
+        1003014
+      ],
+      "gpu": 0,
+      "key": "novel-travels-0",
+      "parameters": 1825280,
+      "seed": 973014,
+      "tier": "novel",
+      "train_bytes": 105000,
+      "width": 320
+    },
+    "novel-travels-1": {
+      "cap": 360,
+      "configs": [
+        {
+          "batch": 8,
+          "lr": 0.00035882,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00045176,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00071611,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00285221,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00056878,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00113513,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00179934,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.003591,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.000285,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0009016,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00142916,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00226542,
+          "optimizer": "adamw",
+          "wd": 0.075
+        }
+      ],
+      "dataset": "travels",
+      "deploy_seeds": [
+        983015,
+        993015,
+        1003015
+      ],
+      "gpu": 1,
+      "key": "novel-travels-1",
+      "parameters": 1825280,
+      "seed": 973015,
+      "tier": "novel",
+      "train_bytes": 105000,
+      "width": 320
+    },
+    "novel-trollope-0": {
+      "cap": 360,
+      "configs": [
+        {
+          "batch": 8,
+          "lr": 0.00045176,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00056878,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00071611,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0009016,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.000285,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00142916,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00226542,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.003591,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00035882,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00113513,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00179934,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00285221,
+          "optimizer": "adamw",
+          "wd": 0.075
+        }
+      ],
+      "dataset": "trollope",
+      "deploy_seeds": [
+        983020,
+        993020,
+        1003020
+      ],
+      "gpu": 1,
+      "key": "novel-trollope-0",
+      "parameters": 1825280,
+      "seed": 973020,
+      "tier": "novel",
+      "train_bytes": 105000,
+      "width": 320
+    },
+    "novel-trollope-1": {
+      "cap": 360,
+      "configs": [
+        {
+          "batch": 8,
+          "lr": 0.00045176,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00056878,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00071611,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0009016,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.000285,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00142916,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00226542,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.003591,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00035882,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00113513,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00179934,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00285221,
+          "optimizer": "adamw",
+          "wd": 0.075
+        }
+      ],
+      "dataset": "trollope",
+      "deploy_seeds": [
+        983021,
+        993021,
+        1003021
+      ],
+      "gpu": 0,
+      "key": "novel-trollope-1",
+      "parameters": 1825280,
+      "seed": 973021,
+      "tier": "novel",
+      "train_bytes": 105000,
+      "width": 320
+    },
+    "novel-warfare-0": {
+      "cap": 360,
+      "configs": [
+        {
+          "batch": 8,
+          "lr": 0.000285,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00056878,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00113513,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00142916,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00045176,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00071611,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00226542,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.003591,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00035882,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0009016,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00179934,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00285221,
+          "optimizer": "adamw",
+          "wd": 0.075
+        }
+      ],
+      "dataset": "warfare",
+      "deploy_seeds": [
+        983006,
+        993006,
+        1003006
+      ],
+      "gpu": 0,
+      "key": "novel-warfare-0",
+      "parameters": 1825280,
+      "seed": 973006,
+      "tier": "novel",
+      "train_bytes": 60000,
+      "width": 320
+    },
+    "novel-warfare-1": {
+      "cap": 360,
+      "configs": [
+        {
+          "batch": 8,
+          "lr": 0.000285,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00056878,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00113513,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00142916,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00045176,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00071611,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00226542,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.003591,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00035882,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0009016,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00179934,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00285221,
+          "optimizer": "adamw",
+          "wd": 0.075
+        }
+      ],
+      "dataset": "warfare",
+      "deploy_seeds": [
+        983007,
+        993007,
+        1003007
+      ],
+      "gpu": 1,
+      "key": "novel-warfare-1",
+      "parameters": 1825280,
+      "seed": 973007,
+      "tier": "novel",
+      "train_bytes": 60000,
+      "width": 320
+    },
+    "rates-ambassadors-0": {
+      "cap": 360,
+      "configs": [
+        {
+          "batch": 8,
+          "lr": 0.00024,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00115,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00225,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0057,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00062,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00145,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0035,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0045,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0004,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00088,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0018,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0028,
+          "optimizer": "adamw",
+          "wd": 0.075
+        }
+      ],
+      "dataset": "ambassadors",
+      "deploy_seeds": [
+        983012,
+        993012,
+        1003012
+      ],
+      "gpu": 0,
+      "key": "rates-ambassadors-0",
+      "parameters": 1825280,
+      "seed": 973012,
+      "tier": "rates",
+      "train_bytes": 60000,
+      "width": 320
+    },
+    "rates-ambassadors-1": {
+      "cap": 360,
+      "configs": [
+        {
+          "batch": 8,
+          "lr": 0.00024,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00115,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00225,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0057,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00062,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00145,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0035,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0045,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0004,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00088,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0018,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0028,
+          "optimizer": "adamw",
+          "wd": 0.075
+        }
+      ],
+      "dataset": "ambassadors",
+      "deploy_seeds": [
+        983013,
+        993013,
+        1003013
+      ],
+      "gpu": 1,
+      "key": "rates-ambassadors-1",
+      "parameters": 1825280,
+      "seed": 973013,
+      "tier": "rates",
+      "train_bytes": 60000,
+      "width": 320
+    },
+    "rates-carrie-0": {
+      "cap": 360,
+      "configs": [
+        {
+          "batch": 8,
+          "lr": 0.00024,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00115,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00225,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0057,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00062,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00145,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0035,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0045,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0004,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00088,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0018,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0028,
+          "optimizer": "adamw",
+          "wd": 0.075
+        }
+      ],
+      "dataset": "carrie",
+      "deploy_seeds": [
+        983008,
+        993008,
+        1003008
+      ],
+      "gpu": 0,
+      "key": "rates-carrie-0",
+      "parameters": 1825280,
+      "seed": 973008,
+      "tier": "rates",
+      "train_bytes": 105000,
+      "width": 320
+    },
+    "rates-carrie-1": {
+      "cap": 360,
+      "configs": [
+        {
+          "batch": 8,
+          "lr": 0.00024,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00115,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00225,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0057,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00062,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00145,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0035,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0045,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0004,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00088,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0018,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0028,
+          "optimizer": "adamw",
+          "wd": 0.075
+        }
+      ],
+      "dataset": "carrie",
+      "deploy_seeds": [
+        983009,
+        993009,
+        1003009
+      ],
+      "gpu": 1,
+      "key": "rates-carrie-1",
+      "parameters": 1825280,
+      "seed": 973009,
+      "tier": "rates",
+      "train_bytes": 105000,
+      "width": 320
+    },
+    "rates-england-0": {
+      "cap": 360,
+      "configs": [
+        {
+          "batch": 8,
+          "lr": 0.00024,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00115,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00225,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0057,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00062,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00145,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0035,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0045,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0004,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00088,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0018,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0028,
+          "optimizer": "adamw",
+          "wd": 0.075
+        }
+      ],
+      "dataset": "england",
+      "deploy_seeds": [
+        983022,
+        993022,
+        1003022
+      ],
+      "gpu": 1,
+      "key": "rates-england-0",
+      "parameters": 1825280,
+      "seed": 973022,
+      "tier": "rates",
+      "train_bytes": 180000,
+      "width": 320
+    },
+    "rates-england-1": {
+      "cap": 360,
+      "configs": [
+        {
+          "batch": 8,
+          "lr": 0.00024,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00115,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00225,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0057,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00062,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00145,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0035,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0045,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0004,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00088,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0018,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0028,
+          "optimizer": "adamw",
+          "wd": 0.075
+        }
+      ],
+      "dataset": "england",
+      "deploy_seeds": [
+        983023,
+        993023,
+        1003023
+      ],
+      "gpu": 0,
+      "key": "rates-england-1",
+      "parameters": 1825280,
+      "seed": 973023,
+      "tier": "rates",
+      "train_bytes": 180000,
+      "width": 320
+    },
+    "rates-hume-0": {
+      "cap": 360,
+      "configs": [
+        {
+          "batch": 8,
+          "lr": 0.00024,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00115,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00225,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0057,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00062,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00145,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0035,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0045,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0004,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00088,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0018,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0028,
+          "optimizer": "adamw",
+          "wd": 0.075
+        }
+      ],
+      "dataset": "hume",
+      "deploy_seeds": [
+        983010,
+        993010,
+        1003010
+      ],
+      "gpu": 1,
+      "key": "rates-hume-0",
+      "parameters": 1825280,
+      "seed": 973010,
+      "tier": "rates",
+      "train_bytes": 180000,
+      "width": 320
+    },
+    "rates-hume-1": {
+      "cap": 360,
+      "configs": [
+        {
+          "batch": 8,
+          "lr": 0.00024,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00115,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00225,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0057,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00062,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00145,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0035,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0045,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0004,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00088,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0018,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0028,
+          "optimizer": "adamw",
+          "wd": 0.075
+        }
+      ],
+      "dataset": "hume",
+      "deploy_seeds": [
+        983011,
+        993011,
+        1003011
+      ],
+      "gpu": 0,
+      "key": "rates-hume-1",
+      "parameters": 1825280,
+      "seed": 973011,
+      "tier": "rates",
+      "train_bytes": 180000,
+      "width": 320
+    },
+    "rates-jungle-0": {
+      "cap": 360,
+      "configs": [
+        {
+          "batch": 8,
+          "lr": 0.00024,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00115,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00225,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0057,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00062,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00145,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0035,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0045,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0004,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00088,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0018,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0028,
+          "optimizer": "adamw",
+          "wd": 0.075
+        }
+      ],
+      "dataset": "jungle",
+      "deploy_seeds": [
+        983000,
+        993000,
+        1003000
+      ],
+      "gpu": 0,
+      "key": "rates-jungle-0",
+      "parameters": 1825280,
+      "seed": 973000,
+      "tier": "rates",
+      "train_bytes": 60000,
+      "width": 320
+    },
+    "rates-jungle-1": {
+      "cap": 360,
+      "configs": [
+        {
+          "batch": 8,
+          "lr": 0.00024,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00115,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00225,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0057,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00062,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00145,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0035,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0045,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0004,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00088,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0018,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0028,
+          "optimizer": "adamw",
+          "wd": 0.075
+        }
+      ],
+      "dataset": "jungle",
+      "deploy_seeds": [
+        983001,
+        993001,
+        1003001
+      ],
+      "gpu": 1,
+      "key": "rates-jungle-1",
+      "parameters": 1825280,
+      "seed": 973001,
+      "tier": "rates",
+      "train_bytes": 60000,
+      "width": 320
+    },
+    "rates-marsh-0": {
+      "cap": 360,
+      "configs": [
+        {
+          "batch": 8,
+          "lr": 0.00024,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00115,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00225,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0057,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00062,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00145,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0035,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0045,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0004,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00088,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0018,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0028,
+          "optimizer": "adamw",
+          "wd": 0.075
+        }
+      ],
+      "dataset": "marsh",
+      "deploy_seeds": [
+        983018,
+        993018,
+        1003018
+      ],
+      "gpu": 1,
+      "key": "rates-marsh-0",
+      "parameters": 1825280,
+      "seed": 973018,
+      "tier": "rates",
+      "train_bytes": 60000,
+      "width": 320
+    },
+    "rates-marsh-1": {
+      "cap": 360,
+      "configs": [
+        {
+          "batch": 8,
+          "lr": 0.00024,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00115,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00225,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0057,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00062,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00145,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0035,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0045,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0004,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00088,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0018,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0028,
+          "optimizer": "adamw",
+          "wd": 0.075
+        }
+      ],
+      "dataset": "marsh",
+      "deploy_seeds": [
+        983019,
+        993019,
+        1003019
+      ],
+      "gpu": 0,
+      "key": "rates-marsh-1",
+      "parameters": 1825280,
+      "seed": 973019,
+      "tier": "rates",
+      "train_bytes": 60000,
+      "width": 320
+    },
+    "rates-native-0": {
+      "cap": 360,
+      "configs": [
+        {
+          "batch": 8,
+          "lr": 0.00024,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00115,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00225,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0057,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00062,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00145,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0035,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0045,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0004,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00088,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0018,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0028,
+          "optimizer": "adamw",
+          "wd": 0.075
+        }
+      ],
+      "dataset": "native",
+      "deploy_seeds": [
+        983016,
+        993016,
+        1003016
+      ],
+      "gpu": 0,
+      "key": "rates-native-0",
+      "parameters": 1825280,
+      "seed": 973016,
+      "tier": "rates",
+      "train_bytes": 180000,
+      "width": 320
+    },
+    "rates-native-1": {
+      "cap": 360,
+      "configs": [
+        {
+          "batch": 8,
+          "lr": 0.00024,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00115,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00225,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0057,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00062,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00145,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0035,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0045,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0004,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00088,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0018,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0028,
+          "optimizer": "adamw",
+          "wd": 0.075
+        }
+      ],
+      "dataset": "native",
+      "deploy_seeds": [
+        983017,
+        993017,
+        1003017
+      ],
+      "gpu": 1,
+      "key": "rates-native-1",
+      "parameters": 1825280,
+      "seed": 973017,
+      "tier": "rates",
+      "train_bytes": 180000,
+      "width": 320
+    },
+    "rates-rousseau-0": {
+      "cap": 360,
+      "configs": [
+        {
+          "batch": 8,
+          "lr": 0.00024,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00115,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00225,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0057,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00062,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00145,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0035,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0045,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0004,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00088,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0018,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0028,
+          "optimizer": "adamw",
+          "wd": 0.075
+        }
+      ],
+      "dataset": "rousseau",
+      "deploy_seeds": [
+        983002,
+        993002,
+        1003002
+      ],
+      "gpu": 1,
+      "key": "rates-rousseau-0",
+      "parameters": 1825280,
+      "seed": 973002,
+      "tier": "rates",
+      "train_bytes": 105000,
+      "width": 320
+    },
+    "rates-rousseau-1": {
+      "cap": 360,
+      "configs": [
+        {
+          "batch": 8,
+          "lr": 0.00024,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00115,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00225,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0057,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00062,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00145,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0035,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0045,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0004,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00088,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0018,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0028,
+          "optimizer": "adamw",
+          "wd": 0.075
+        }
+      ],
+      "dataset": "rousseau",
+      "deploy_seeds": [
+        983003,
+        993003,
+        1003003
+      ],
+      "gpu": 0,
+      "key": "rates-rousseau-1",
+      "parameters": 1825280,
+      "seed": 973003,
+      "tier": "rates",
+      "train_bytes": 105000,
+      "width": 320
+    },
+    "rates-tomjones-0": {
+      "cap": 360,
+      "configs": [
+        {
+          "batch": 8,
+          "lr": 0.00024,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00115,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00225,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0057,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00062,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00145,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0035,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0045,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0004,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00088,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0018,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0028,
+          "optimizer": "adamw",
+          "wd": 0.075
+        }
+      ],
+      "dataset": "tomjones",
+      "deploy_seeds": [
+        983004,
+        993004,
+        1003004
+      ],
+      "gpu": 0,
+      "key": "rates-tomjones-0",
+      "parameters": 1825280,
+      "seed": 973004,
+      "tier": "rates",
+      "train_bytes": 180000,
+      "width": 320
+    },
+    "rates-tomjones-1": {
+      "cap": 360,
+      "configs": [
+        {
+          "batch": 8,
+          "lr": 0.00024,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00115,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00225,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0057,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00062,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00145,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0035,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0045,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0004,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00088,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0018,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0028,
+          "optimizer": "adamw",
+          "wd": 0.075
+        }
+      ],
+      "dataset": "tomjones",
+      "deploy_seeds": [
+        983005,
+        993005,
+        1003005
+      ],
+      "gpu": 1,
+      "key": "rates-tomjones-1",
+      "parameters": 1825280,
+      "seed": 973005,
+      "tier": "rates",
+      "train_bytes": 180000,
+      "width": 320
+    },
+    "rates-travels-0": {
+      "cap": 360,
+      "configs": [
+        {
+          "batch": 8,
+          "lr": 0.00024,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00115,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00225,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0057,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00062,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00145,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0035,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0045,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0004,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00088,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0018,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0028,
+          "optimizer": "adamw",
+          "wd": 0.075
+        }
+      ],
+      "dataset": "travels",
+      "deploy_seeds": [
+        983014,
+        993014,
+        1003014
+      ],
+      "gpu": 1,
+      "key": "rates-travels-0",
+      "parameters": 1825280,
+      "seed": 973014,
+      "tier": "rates",
+      "train_bytes": 105000,
+      "width": 320
+    },
+    "rates-travels-1": {
+      "cap": 360,
+      "configs": [
+        {
+          "batch": 8,
+          "lr": 0.00024,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00115,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00225,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0057,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00062,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00145,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0035,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0045,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0004,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00088,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0018,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0028,
+          "optimizer": "adamw",
+          "wd": 0.075
+        }
+      ],
+      "dataset": "travels",
+      "deploy_seeds": [
+        983015,
+        993015,
+        1003015
+      ],
+      "gpu": 0,
+      "key": "rates-travels-1",
+      "parameters": 1825280,
+      "seed": 973015,
+      "tier": "rates",
+      "train_bytes": 105000,
+      "width": 320
+    },
+    "rates-trollope-0": {
+      "cap": 360,
+      "configs": [
+        {
+          "batch": 8,
+          "lr": 0.00024,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00115,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00225,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0057,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00062,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00145,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0035,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0045,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0004,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00088,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0018,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0028,
+          "optimizer": "adamw",
+          "wd": 0.075
+        }
+      ],
+      "dataset": "trollope",
+      "deploy_seeds": [
+        983020,
+        993020,
+        1003020
+      ],
+      "gpu": 0,
+      "key": "rates-trollope-0",
+      "parameters": 1825280,
+      "seed": 973020,
+      "tier": "rates",
+      "train_bytes": 105000,
+      "width": 320
+    },
+    "rates-trollope-1": {
+      "cap": 360,
+      "configs": [
+        {
+          "batch": 8,
+          "lr": 0.00024,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00115,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00225,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0057,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00062,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00145,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0035,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0045,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0004,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00088,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0018,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0028,
+          "optimizer": "adamw",
+          "wd": 0.075
+        }
+      ],
+      "dataset": "trollope",
+      "deploy_seeds": [
+        983021,
+        993021,
+        1003021
+      ],
+      "gpu": 1,
+      "key": "rates-trollope-1",
+      "parameters": 1825280,
+      "seed": 973021,
+      "tier": "rates",
+      "train_bytes": 105000,
+      "width": 320
+    },
+    "rates-warfare-0": {
+      "cap": 360,
+      "configs": [
+        {
+          "batch": 8,
+          "lr": 0.00024,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00115,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00225,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0057,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00062,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00145,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0035,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0045,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0004,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00088,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0018,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0028,
+          "optimizer": "adamw",
+          "wd": 0.075
+        }
+      ],
+      "dataset": "warfare",
+      "deploy_seeds": [
+        983006,
+        993006,
+        1003006
+      ],
+      "gpu": 1,
+      "key": "rates-warfare-0",
+      "parameters": 1825280,
+      "seed": 973006,
+      "tier": "rates",
+      "train_bytes": 60000,
+      "width": 320
+    },
+    "rates-warfare-1": {
+      "cap": 360,
+      "configs": [
+        {
+          "batch": 8,
+          "lr": 0.00024,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00115,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00225,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0057,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00062,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00145,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0035,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0045,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0004,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.00088,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0018,
+          "optimizer": "adamw",
+          "wd": 0.075
+        },
+        {
+          "batch": 8,
+          "lr": 0.0028,
+          "optimizer": "adamw",
+          "wd": 0.075
+        }
+      ],
+      "dataset": "warfare",
+      "deploy_seeds": [
+        983007,
+        993007,
+        1003007
+      ],
+      "gpu": 0,
+      "key": "rates-warfare-1",
+      "parameters": 1825280,
+      "seed": 973007,
+      "tier": "rates",
+      "train_bytes": 60000,
+      "width": 320
+    }
+  },
+  "live": {
+    "agent-ambassadors-0": [
+      "plan3",
+      "gp6",
+      "reuse6",
+      "live48",
+      "plan2"
+    ],
+    "agent-ambassadors-1": [
+      "plan3",
+      "reuse6",
+      "gp6",
+      "plan2",
+      "live48"
+    ],
+    "agent-carrie-0": [
+      "live48",
+      "reuse6",
+      "plan3",
+      "gp6",
+      "plan2"
+    ],
+    "agent-carrie-1": [
+      "plan2",
+      "reuse6",
+      "plan3",
+      "gp6",
+      "live48"
+    ],
+    "agent-england-0": [
+      "live48",
+      "plan2",
+      "reuse6",
+      "gp6",
+      "plan3"
+    ],
+    "agent-england-1": [
+      "gp6",
+      "plan3",
+      "live48",
+      "plan2",
+      "reuse6"
+    ],
+    "agent-hume-0": [
+      "live48",
+      "plan2",
+      "reuse6",
+      "plan3",
+      "gp6"
+    ],
+    "agent-hume-1": [
+      "plan3",
+      "plan2",
+      "reuse6",
+      "gp6",
+      "live48"
+    ],
+    "agent-jungle-0": [
+      "plan3",
+      "gp6",
+      "reuse6",
+      "live48",
+      "plan2"
+    ],
+    "agent-jungle-1": [
+      "gp6",
+      "reuse6",
+      "plan2",
+      "plan3",
+      "live48"
+    ],
+    "agent-marsh-0": [
+      "live48",
+      "plan2",
+      "plan3",
+      "reuse6",
+      "gp6"
+    ],
+    "agent-marsh-1": [
+      "live48",
+      "reuse6",
+      "gp6",
+      "plan2",
+      "plan3"
+    ],
+    "agent-native-0": [
+      "live48",
+      "gp6",
+      "plan2",
+      "reuse6",
+      "plan3"
+    ],
+    "agent-native-1": [
+      "plan2",
+      "gp6",
+      "live48",
+      "reuse6",
+      "plan3"
+    ],
+    "agent-rousseau-0": [
+      "plan3",
+      "gp6",
+      "live48",
+      "reuse6",
+      "plan2"
+    ],
+    "agent-rousseau-1": [
+      "live48",
+      "reuse6",
+      "plan2",
+      "gp6",
+      "plan3"
+    ],
+    "agent-tomjones-0": [
+      "reuse6",
+      "live48",
+      "gp6",
+      "plan3",
+      "plan2"
+    ],
+    "agent-tomjones-1": [
+      "reuse6",
+      "plan3",
+      "plan2",
+      "gp6",
+      "live48"
+    ],
+    "agent-travels-0": [
+      "gp6",
+      "plan3",
+      "live48",
+      "plan2",
+      "reuse6"
+    ],
+    "agent-travels-1": [
+      "reuse6",
+      "gp6",
+      "plan3",
+      "live48",
+      "plan2"
+    ],
+    "agent-trollope-0": [
+      "gp6",
+      "reuse6",
+      "live48",
+      "plan3",
+      "plan2"
+    ],
+    "agent-trollope-1": [
+      "live48",
+      "gp6",
+      "plan2",
+      "reuse6",
+      "plan3"
+    ],
+    "agent-warfare-0": [
+      "reuse6",
+      "plan2",
+      "plan3",
+      "live48",
+      "gp6"
+    ],
+    "agent-warfare-1": [
+      "reuse6",
+      "plan2",
+      "plan3",
+      "gp6",
+      "live48"
+    ],
+    "novel-ambassadors-0": [
+      "plan3",
+      "gp6",
+      "reuse6",
+      "plan2",
+      "live3"
+    ],
+    "novel-ambassadors-1": [
+      "live3",
+      "plan3",
+      "reuse6",
+      "plan2",
+      "gp6"
+    ],
+    "novel-carrie-0": [
+      "gp6",
+      "plan3",
+      "reuse6",
+      "live3",
+      "plan2"
+    ],
+    "novel-carrie-1": [
+      "gp6",
+      "plan3",
+      "reuse6",
+      "plan2",
+      "live3"
+    ],
+    "novel-england-0": [
+      "plan2",
+      "gp6",
+      "plan3",
+      "live3",
+      "reuse6"
+    ],
+    "novel-england-1": [
+      "plan2",
+      "live3",
+      "gp6",
+      "plan3",
+      "reuse6"
+    ],
+    "novel-hume-0": [
+      "plan3",
+      "plan2",
+      "gp6",
+      "reuse6",
+      "live3"
+    ],
+    "novel-hume-1": [
+      "plan3",
+      "live3",
+      "plan2",
+      "gp6",
+      "reuse6"
+    ],
+    "novel-jungle-0": [
+      "live3",
+      "gp6",
+      "plan2",
+      "reuse6",
+      "plan3"
+    ],
+    "novel-jungle-1": [
+      "live3",
+      "plan2",
+      "reuse6",
+      "gp6",
+      "plan3"
+    ],
+    "novel-marsh-0": [
+      "gp6",
+      "reuse6",
+      "live3",
+      "plan3",
+      "plan2"
+    ],
+    "novel-marsh-1": [
+      "reuse6",
+      "live3",
+      "plan2",
+      "plan3",
+      "gp6"
+    ],
+    "novel-native-0": [
+      "gp6",
+      "live3",
+      "plan3",
+      "reuse6",
+      "plan2"
+    ],
+    "novel-native-1": [
+      "reuse6",
+      "plan2",
+      "gp6",
+      "plan3",
+      "live3"
+    ],
+    "novel-rousseau-0": [
+      "gp6",
+      "plan3",
+      "live3",
+      "plan2",
+      "reuse6"
+    ],
+    "novel-rousseau-1": [
+      "gp6",
+      "reuse6",
+      "plan3",
+      "live3",
+      "plan2"
+    ],
+    "novel-tomjones-0": [
+      "plan3",
+      "gp6",
+      "live3",
+      "plan2",
+      "reuse6"
+    ],
+    "novel-tomjones-1": [
+      "plan3",
+      "live3",
+      "reuse6",
+      "plan2",
+      "gp6"
+    ],
+    "novel-travels-0": [
+      "reuse6",
+      "gp6",
+      "plan3",
+      "live3",
+      "plan2"
+    ],
+    "novel-travels-1": [
+      "gp6",
+      "reuse6",
+      "plan3",
+      "plan2",
+      "live3"
+    ],
+    "novel-trollope-0": [
+      "reuse6",
+      "gp6",
+      "plan2",
+      "live3",
+      "plan3"
+    ],
+    "novel-trollope-1": [
+      "plan2",
+      "gp6",
+      "reuse6",
+      "plan3",
+      "live3"
+    ],
+    "novel-warfare-0": [
+      "gp6",
+      "live3",
+      "plan2",
+      "plan3",
+      "reuse6"
+    ],
+    "novel-warfare-1": [
+      "plan3",
+      "reuse6",
+      "live3",
+      "gp6",
+      "plan2"
+    ],
+    "rates-ambassadors-0": [
+      "plan3",
+      "reuse6",
+      "live3",
+      "gp6",
+      "plan2"
+    ],
+    "rates-ambassadors-1": [
+      "gp6",
+      "plan3",
+      "reuse6",
+      "live3",
+      "plan2"
+    ],
+    "rates-carrie-0": [
+      "gp6",
+      "reuse6",
+      "plan3",
+      "live3",
+      "plan2"
+    ],
+    "rates-carrie-1": [
+      "plan3",
+      "gp6",
+      "live3",
+      "plan2",
+      "reuse6"
+    ],
+    "rates-england-0": [
+      "reuse6",
+      "plan2",
+      "gp6",
+      "plan3",
+      "live3"
+    ],
+    "rates-england-1": [
+      "gp6",
+      "reuse6",
+      "live3",
+      "plan3",
+      "plan2"
+    ],
+    "rates-hume-0": [
+      "plan3",
+      "live3",
+      "reuse6",
+      "plan2",
+      "gp6"
+    ],
+    "rates-hume-1": [
+      "gp6",
+      "live3",
+      "plan2",
+      "plan3",
+      "reuse6"
+    ],
+    "rates-jungle-0": [
+      "live3",
+      "gp6",
+      "plan2",
+      "reuse6",
+      "plan3"
+    ],
+    "rates-jungle-1": [
+      "plan2",
+      "gp6",
+      "live3",
+      "reuse6",
+      "plan3"
+    ],
+    "rates-marsh-0": [
+      "live3",
+      "plan3",
+      "reuse6",
+      "plan2",
+      "gp6"
+    ],
+    "rates-marsh-1": [
+      "reuse6",
+      "gp6",
+      "plan3",
+      "live3",
+      "plan2"
+    ],
+    "rates-native-0": [
+      "plan3",
+      "live3",
+      "plan2",
+      "gp6",
+      "reuse6"
+    ],
+    "rates-native-1": [
+      "plan3",
+      "gp6",
+      "reuse6",
+      "plan2",
+      "live3"
+    ],
+    "rates-rousseau-0": [
+      "live3",
+      "plan2",
+      "plan3",
+      "reuse6",
+      "gp6"
+    ],
+    "rates-rousseau-1": [
+      "live3",
+      "reuse6",
+      "gp6",
+      "plan2",
+      "plan3"
+    ],
+    "rates-tomjones-0": [
+      "gp6",
+      "reuse6",
+      "live3",
+      "plan3",
+      "plan2"
+    ],
+    "rates-tomjones-1": [
+      "live3",
+      "gp6",
+      "plan2",
+      "reuse6",
+      "plan3"
+    ],
+    "rates-travels-0": [
+      "gp6",
+      "plan3",
+      "reuse6",
+      "plan2",
+      "live3"
+    ],
+    "rates-travels-1": [
+      "plan3",
+      "plan2",
+      "gp6",
+      "reuse6",
+      "live3"
+    ],
+    "rates-trollope-0": [
+      "gp6",
+      "reuse6",
+      "plan3",
+      "plan2",
+      "live3"
+    ],
+    "rates-trollope-1": [
+      "gp6",
+      "live3",
+      "plan3",
+      "reuse6",
+      "plan2"
+    ],
+    "rates-warfare-0": [
+      "live3",
+      "plan2",
+      "reuse6",
+      "gp6",
+      "plan3"
+    ],
+    "rates-warfare-1": [
+      "gp6",
+      "plan3",
+      "live3",
+      "plan2",
+      "reuse6"
+    ]
+  },
+  "model": "Qwen/Qwen3-32B",
+  "price": 0.0006097222222222222,
+  "revision": "9216db5781bf21249d130ec9da846c4624c16137",
+  "source": "9afa71c050df43f3cc0fe1c5648e0442eccffca5",
+  "sources": {
+    "catalog/shortlist-text-20261230/sources.json": "69f796c5f7303af72fcf00ed1d92ac3462f8beb12b31be086f86a741919644ba",
+    "configs/branch_smoke.json": "32be4ab565bbe9e11200f6d179b97379375d3bd3c748104d68b8f9cfa64e0118",
+    "docs/shortlist-search.md": "7704be435987c741901a4c2718c160c5f1228182f180b213a66b8c74c8fb7eeb",
+    "reports/regret-2026-12-29/predictor.json": "97c22b0a079af54870f85db1730e04ee19a4cb4c6acba40cc8be6f7075dce09d",
+    "reports/retrieval-2026-12-29/pair0/freeze.json": "32e7db5289b5350788300efc2707d24c694bde9f8e752b30f8d3723543f6cb12",
+    "runs/retrieval-2026-12-29/pair0/history.json": "986a90e3601a77193d4acb14dcc79075a10342ffe94ae5a074d497df86b53261",
+    "runs/retrieval-2026-12-29/pair0/weights.json": "b4e3d25e7243791130c42b61e99fabaa08c61daa64b1b3f2a360ecbd1ab2c929",
+    "scripts/agent_bank.py": "8b177ba16009c37e2412756e1e41d5d89d266d2fa9bd79297f9c5de9ad0cd87d",
+    "scripts/agent_pipeline.py": "571f82e097b174290b010522149d874963dc7edfaeecf00d808afe79eafeae4c",
+    "scripts/agent_qwen.py": "06f09a7a59cdb43eb8d5a5bd3e8fc601ea500c5c691a78c24353e1d801d879e0",
+    "scripts/agent_results.py": "8239302c2b01a641659670ec4e5e043a52a95f5e5f1549bc414afd281bcb3a16",
+    "scripts/agent_search.py": "3e5d29e543b9a1b38a7b560900d858019b0093966164a8478948c059909732a9",
+    "scripts/agent_select.py": "ca178d1fc0930a9ae4c7710b5a4974556a9a092644024d7b52074ea8505797c3",
+    "scripts/agent_text.py": "fd7793cebbee12ba149b71fa06df184349a8ae2198847a5874bd01654920fa51",
+    "scripts/agent_train.py": "293aedf516ad51c087b42df16d44619bd04630a07908a31419f38c67717d33bc",
+    "scripts/agent_weights.py": "524ee12224af8f1b6f7d55a9d5e55d3744aac0c003b36e853c3087ce0815b0d6",
+    "scripts/exposure_bank.py": "155bfb710b80d36ba636b1d67050d782549d70edd319e4a8afb6fc8a16143e79",
+    "scripts/exposure_freeze.py": "b7b7cc615e39826c8546db31d0e403be685d397d278ae71cb8b409b11b619a6b",
+    "scripts/exposure_search.py": "d3eb6701c8612c1568d3d2d6bcecd6e03c955f8e4c62156f15f0a938e21f8998",
+    "scripts/exposure_select.py": "25e0bbdeb640650cdb6bb50aac4d63446f2aa30bf846b792b2e0c593d0cdd12e",
+    "scripts/exposure_stats.py": "49ae88b4672c5175032507f29b573c9cd8e8e2d98a5e221d93ec4bd3dccb966e",
+    "scripts/exposure_text.py": "5258d32ce3a7cba789e7d8c1425b095e3ffa7a09df06e2ca72e9635de2eb179c",
+    "scripts/gap_gate.py": "d529cb148f9456b56fb3212de327a5bcbd3a669be53b808adc2d72dd6ef17abb",
+    "scripts/long_text.py": "2d36299d7a2a70e7482a3d3885cef44dbc7a411c7115fba61258df266d800b71",
+    "scripts/portfolio_text.py": "d389e5952c98d2927159f370c047960948fd79e0cdd3dcf44786bfc2780d5e79",
+    "scripts/regret_estimators.py": "c0c45ff1910c2298d9325a7f21d626194c900fbf2a01a7307f087613f82aecba",
+    "scripts/regret_policy.py": "5648893200d4058b3f7febc3dba50b5007a4ff4784ce5d7f0179b05432b54ea2",
+    "scripts/retrieval_fast.py": "02619800968e7e3f2bd2fa1dd390be2bd86ccbfc707e69b8cf875b19f78c2901",
+    "scripts/retrieval_policies.py": "e523a63d9c737eba78ec1c6da4401b2c6a799624ebdf29e9122194abc0faea0c",
+    "scripts/retrieval_queue.py": "5d9e41dcba52761f81a1d0bafb6d8047ac42a13902938b03a7dbe31d5e85b4fe",
+    "scripts/retrieval_report.py": "d58aa5eff2ddfbfecb17880907d16044aaf4aa89765197f0ad021370dfac9e1e",
+    "scripts/retrieval_study.py": "2e37bdf103694ac4349038125fe1fc2f22ff55ff49919d9c791d3a20bacdd3e2",
+    "scripts/retrieval_text.py": "d189b2559dc04744524e0b926f167ef8e8cc759f51ffe5cca55a74f92694b9a5",
+    "scripts/scale_controls.py": "b407498c92849d976bce6ff8c0bbbc5b4579a0538b76bbae23d4ce44db7da10f",
+    "scripts/scale_kernel.py": "6f2df943576ef179f411f6971283cf01eae6b3d77d692dadb5793dfff85c5635",
+    "scripts/scale_plan.py": "8865787b9790362d8ad447fe50c6a0046f2210d8e27d6b1815b98304e5526fc1",
+    "scripts/scale_policy.py": "76902ac5c7d9229b777c5d4abb8027a04f4346e2e40edaf7228c7285434162a8",
+    "scripts/scale_queue.py": "5efb05278fd299c647cbedd19961aef9234b67427c6f7ff849f8e85f6ae2a817",
+    "scripts/scale_text.py": "3d45bd5f0bf72268c26faf2d594862fe88c20b524e617d30c91a1988dc7ee8b1",
+    "scripts/shortlist.py": "3c20e0983022f9601e76c4c06736574392d67249d1b94c91962511d01d5f772a",
+    "scripts/shortlist_analysis.py": "9694873dfc2ebc7424aa94aa0605169733fb9e689e39fa039e1f77d0dbe1330f",
+    "scripts/shortlist_fit.py": "9d0f9d9ac5f3a8ef116b7317c6ef2f75f619349a38c2d8e90e76a340bbfa88e3",
+    "scripts/shortlist_lm.py": "566182f9a00ae63f395713103238c1648b67d7554e0a6b951210aa517a602073",
+    "scripts/shortlist_policy.py": "e92522817d75e93cb4a9ea28eb1545f314accbebff100df7fea344ad6e6c6979",
+    "scripts/shortlist_profile.py": "4b3eae0f8f8464526b73082c566a046736083b7e2985abf2ad10436050c249b1",
+    "scripts/shortlist_queue.py": "2facebd9a0bfb5e6f2e64b1e2d3452155342ca917ceee4a8be5a6b97d9532030",
+    "scripts/shortlist_text.py": "64a141870f82b69e314177277375ff5cc6abe9864bc7636b8363403129fa214e",
+    "scripts/transfer_data.py": "a3ecd7435ade3faa4dc3d9350b6a47e13492b0b33260db488f491fb8b3f4cbf9",
+    "tdmodel/architecture_collect.py": "e17365b2416d6af842b2a7a2c58d168a19eb43c1ad536c4f0f991ca93abf300b",
+    "tdmodel/branching.py": "3bf08c51de2bdde82a041fb2777d1974f56a841902c05fff5d05d806a2d0e360",
+    "tdmodel/gap_forecast.py": "8f18649867e76023c061ea1b0dad89275c5a138d13851a008beee483fd528508",
+    "tdmodel/horizon_collect.py": "f0c47bb7f0b225104ee922c6ac6f61b1cbb0fa6838d1c652d4a5c63811d68ed9",
+    "tdmodel/horizon_metrics.py": "fa537a1d46133869f790f80ea0dac10e3589fbda3d965296f758375c423d0b08",
+    "tdmodel/portfolio_trajectory.py": "04918191fdc315c4ae289f86cc1400451030f219b70ced28a004d0d357f03e2c",
+    "tdmodel/rate_portfolio.py": "c55af6084b44f38531248e6f07286f057229e20765b8eed591fb80964be2cb01",
+    "tdmodel/reversal.py": "98ae9f456735418b95b11e60348d08ff42bf867ed3a2501e7f7e68ce2211db78",
+    "tdmodel/trajectory_collect.py": "bc57e11e52c4962d8edc4910be7a487f14d07f394078ba600a9b768972578560",
+    "tdmodel/transfer_engine.py": "dfdf47bd70f8c559eae7e59ce742e1a147dfb3717217d27ffd0b3ac92a5a4c39"
+  },
+  "targets_per_fit": 3276800
+}

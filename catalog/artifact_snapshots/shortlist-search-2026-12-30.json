@@ -1,0 +1,24 @@
+{
+  "archive_bytes": 32452501,
+  "archive_sha256": "4f59b7d2190e2f57785c3a352aaf9f95c0b453bae6e2882fd54de55a28199540",
+  "contents": [
+    "data",
+    "runs"
+  ],
+  "file_count": 5262,
+  "files_manifest": "shortlist-search-2026-12-30.files.json",
+  "files_manifest_sha256": "08766276fb00e7686c00824596a7276d5781dfcf3e6dd551fd0b6e7102f10aa4",
+  "parts": [
+    {
+      "bytes": 32452501,
+      "name": "experiments.tar.zst.part-0000",
+      "sha256": "4f59b7d2190e2f57785c3a352aaf9f95c0b453bae6e2882fd54de55a28199540"
+    }
+  ],
+  "publication_status": "prepared; verify release before claiming it is uploaded",
+  "release_url": "https://github.com/g4nesh/td-model/releases/tag/shortlist-search-2026-12-30",
+  "repository": "g4nesh/td-model",
+  "schema_version": 1,
+  "tag": "shortlist-search-2026-12-30",
+  "uncompressed_bytes": 91848833
+}

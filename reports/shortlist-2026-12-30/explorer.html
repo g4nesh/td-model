@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can three fits replace six? · TD Model</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f5;color:#192e39;font:15px/1.5 system-ui,sans-serif;
+font-variant-numeric:tabular-nums}main{max-width:1190px;margin:auto;padding:32px 4% 48px}header,nav,.row,.tabs,.legend{
+display:flex;align-items:center;flex-wrap:wrap;gap:8px}header,.row{justify-content:space-between}
+h1,h2,p{margin:0}h1{font:normal clamp(27px,4vw,42px)/1.22 Georgia,serif;letter-spacing:-.7px;margin:4px 0 15px}
+h2{font-size:17px;letter-spacing:-.25px}.overline{color:#41606a;font-size:11px;font-weight:750;letter-spacing:1.65px}
+button{border:0;cursor:pointer;color:inherit;font:inherit;background:none;padding:4px 0}button:hover{text-decoration:underline}
+nav,.tabs{background:#e8edeb;border-radius:9px;gap:1px;padding:3px}nav button,.tabs button{font-size:13px;
+padding:7px 11px;border-radius:7px;font-weight:600}button[aria-pressed=true]{background:#183746;color:white}
+button:focus-visible,[tabindex]:focus-visible{outline:2px solid #1f689e;outline-offset:2px}
+#context,.note,footer,.legend{color:#49616b;font-size:13px}#context{margin:6px 0 16px}
+section,aside{background:white;border:1px solid #d6e0dd;border-radius:13px;padding:18px;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 342px;gap:14px;margin:14px 0}
+.legend{font-size:12px}svg{width:100%;height:auto;display:block;overflow:visible;font:12px system-ui,sans-serif}
+svg text{fill:#516872}svg circle{cursor:pointer}#focus{min-height:36px;background:#f1f5f3;border-radius:6px;
+padding:8px 10px;font-size:13px}#focus b{margin-right:8px}.tabs button{padding:5px 10px}
+aside h2{margin:7px 0}aside table{font-size:13px}th{font-weight:600;color:#48606b}
+table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}th,td{text-align:right;
+padding:7px 8px;border-bottom:1px solid #e9eeed}th:first-child,td:first-child{text-align:left}
+aside th,aside td{padding:7px 0}.check{display:flex;justify-content:space-between;font-size:13px;gap:8px}
+#checks{margin:12px 0}.pass{color:#076951}.miss{color:#944213}#paired{margin-top:8px}
+#ledger{overflow:auto;max-height:530px;margin-top:6px}#ledger th{background:white;position:sticky;top:0}
+#ledger td{padding:4px 8px}#ledger tr.on{background:#eaf4ef}#ledger td:first-child{font-weight:600}
+#ledger td:last-child{font-size:12px;color:#455b65}.note{margin-top:8px}footer{margin:18px 0}
+@media(max-width:930px){.grid{grid-template-columns:1fr}main{padding:22px 3%}section,aside{padding:13px}}
+@media(max-width:520px){nav button{padding:6px 8px}#focus{min-height:55px}.legend{font-size:11px}}
+</style>
+<main>
+<header><div><div class="overline">TD MODEL &nbsp; / &nbsp; SEARCH PILOT</div><h1>Can three fits replace six?</h1></div>
+<nav aria-label="Search menu"><button data-view="main">Main</button><button data-view="rates">Familiar</button>
+<button data-view="novel">Novel</button><button data-view="agent">Qwen pool</button></nav></header>
+<p id="context"></p>
+<div class="grid"><section>
+<div class="row"><h2>Time and final test loss</h2><div class="legend">● Live search &nbsp; ○ Replay estimate</div></div>
+<p class="note">Lower left is better. Select any point or policy name for exact values.</p>
+<div id="plot"></div><div id="focus" aria-live="polite"></div>
+</section>
+<aside><div class="row"><span class="overline" id="kind"></span>
+<div class="tabs" aria-label="Shortlist"><button data-plan="plan3">3 fits</button><button data-plan="plan2">2 fits</button></div></div>
+<h2 id="comparison"></h2><div id="paired"></div>
+<div id="checks"></div>
+<p class="note" id="threshold"></p></aside></div>
+<section><div class="row"><h2>All policies</h2><span class="note" id="counts"></span></div>
+<div id="ledger"><table aria-label="Per-policy mean outcomes"><thead id="head"></thead><tbody id="body"></tbody></table></div>
+<p class="note">Fit equivalents count training targets. Tokens count Qwen input and output. On Qwen menus, every policy pays for the proposal.</p>
+</section>
+<footer>Times assume warm devices and exclude model loading. Total time includes search, one fresh training run and testing.
+Replay estimates use measured prefixes and inference, and may omit live overhead.
+USD estimates prorate the two-A100 rate of $4.39 per hour by single-device time.
+Each work has equal weight. Three fresh seeds enter each test mean. Only the three-fit shortlist on Main is primary.</footer>
+<noscript>Open the accompanying methods.csv and contrasts.json to review the numbers without JavaScript.</noscript>
+</main>
+<script>
+'use strict';
+const D={"views":{"main":{"rows":{"blind3":{"fits":3.0,"searches":48.0,"live_searches":0.0,"search_s":22.68586897,"total_s":30.12399139,"usd":0.01836727,"test":1.8489756,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"blind48":{"fits":4.8,"searches":48.0,"live_searches":0.0,"search_s":35.93610777,"total_s":43.36664733,"usd":0.02644161,"test":1.81800709,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"early3":{"fits":3.0,"searches":48.0,"live_searches":0.0,"search_s":22.6848327,"total_s":30.17416323,"usd":0.01839786,"test":1.85058014,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"early48":{"fits":4.8,"searches":48.0,"live_searches":0.0,"search_s":35.93512775,"total_s":43.36876321,"usd":0.0264429,"test":1.82644203,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"global3":{"fits":3.0,"searches":48.0,"live_searches":0.0,"search_s":22.3687983,"total_s":29.80978299,"usd":0.01817569,"test":1.81844859,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"gp3":{"fits":3.0,"searches":48.0,"live_searches":0.0,"search_s":22.28986233,"total_s":29.72821453,"usd":0.01812595,"test":1.86268968,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"gp6":{"fits":6.0,"searches":48.0,"live_searches":48.0,"search_s":44.76157844,"total_s":52.2047068,"usd":0.03183037,"test":1.81415319,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"grid3":{"fits":3.0,"searches":48.0,"live_searches":0.0,"search_s":22.35476678,"total_s":29.80905142,"usd":0.01817524,"test":1.83539314,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"grid6":{"fits":6.0,"searches":48.0,"live_searches":0.0,"search_s":44.60357559,"total_s":52.03715482,"usd":0.03172821,"test":1.83271747,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"half6":{"fits":6.0,"searches":48.0,"live_searches":0.0,"search_s":45.77343118,"total_s":53.21331077,"usd":0.03244534,"test":2.00404399,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"live3":{"fits":3.0,"searches":48.0,"live_searches":48.0,"search_s":22.78405392,"total_s":30.21776071,"usd":0.01842444,"test":1.82398512,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"live48":{"fits":4.8,"searches":48.0,"live_searches":0.0,"search_s":35.94100502,"total_s":43.37140356,"usd":0.02644451,"test":1.81372088,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"lower3":{"fits":3.0,"searches":48.0,"live_searches":0.0,"search_s":22.35657144,"total_s":29.79396842,"usd":0.01816604,"test":1.87380776,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"plan2":{"fits":2.0,"searches":48.0,"live_searches":48.0,"search_s":14.99043317,"total_s":22.42183174,"usd":0.01367109,"test":1.82364449,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"plan3":{"fits":3.0,"searches":48.0,"live_searches":48.0,"search_s":22.39649249,"total_s":29.82703205,"usd":0.0181862,"test":1.81800709,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"qwen3":{"fits":3.0,"searches":48.0,"live_searches":0.0,"search_s":22.95062476,"total_s":30.39321311,"usd":0.01853142,"test":2.0092712,"tokens":1574.75,"over_search":0.0,"over_deploy":0.0},"qwen6":{"fits":6.0,"searches":48.0,"live_searches":0.0,"search_s":45.8450505,"total_s":53.28823675,"usd":0.03249102,"test":1.83703718,"tokens":3221.5,"over_search":0.0,"over_deploy":0.0},"qwen_plan3":{"fits":3.0,"searches":48.0,"live_searches":0.0,"search_s":23.09757476,"total_s":30.53756092,"usd":0.01861943,"test":1.99328892,"tokens":2111.75,"over_search":0.0,"over_deploy":0.0},"qwen_plan6":{"fits":6.0,"searches":48.0,"live_searches":0.0,"search_s":46.16084993,"total_s":53.60199808,"usd":0.03268233,"test":1.85789787,"tokens":4295.5,"over_search":0.0,"over_deploy":0.0},"random3":{"fits":3.0,"searches":48.0,"live_searches":0.0,"search_s":22.34142846,"total_s":29.80269817,"usd":0.01817137,"test":1.87243495,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"random6":{"fits":6.0,"searches":48.0,"live_searches":0.0,"search_s":44.61117942,"total_s":52.08293002,"usd":0.03175612,"test":1.83286445,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"reuse3":{"fits":3.0,"searches":48.0,"live_searches":0.0,"search_s":22.33439258,"total_s":29.7692796,"usd":0.01815099,"test":1.81685773,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"reuse6":{"fits":6.0,"searches":48.0,"live_searches":48.0,"search_s":44.73643856,"total_s":52.16719841,"usd":0.0318075,"test":1.81394472,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"shuffled3":{"fits":3.0,"searches":48.0,"live_searches":0.0,"search_s":22.68959899,"total_s":30.12815844,"usd":0.01836981,"test":1.82498616,"tokens":0.0,"over_search":0.0,"over_deploy":0.0}},"pairs":{"plan3":{"reuse6":{"test_delta":0.004062370597861298,"test_upper95_t":0.010698306876092082,"search_saving":0.49936800484380783,"total_saving":0.4282416353785614},"gp6":{"test_delta":0.0038539036953917547,"test_upper95_t":0.010895143211725265,"search_saving":0.49964917962662936,"total_saving":0.4286524361310209}},"plan2":{"reuse6":{"test_delta":0.009699772208277724,"test_upper95_t":0.019961734606210847,"search_saving":0.6649167065609127,"total_saving":0.5701929100108027},"gp6":{"test_delta":0.009491305305808181,"test_upper95_t":0.020098311110343547,"search_saving":0.6651049026274276,"total_saving":0.5705017206673759}}},"decisions":{"plan2":{"all_live":true,"half_search":false,"half_total":false,"noninferior":false,"pilot_pass":false,"within_caps":true},"plan3":{"all_live":true,"half_search":false,"half_total":false,"noninferior":false,"pilot_pass":false,"within_caps":true}}},"rates":{"rows":{"blind3":{"fits":3.0,"searches":24.0,"live_searches":0.0,"search_s":22.76570991,"total_s":30.20930716,"usd":0.01841929,"test":1.83307635,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"blind48":{"fits":4.8,"searches":24.0,"live_searches":0.0,"search_s":35.99188876,"total_s":43.42326048,"usd":0.02647613,"test":1.8232222,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"early3":{"fits":3.0,"searches":24.0,"live_searches":0.0,"search_s":22.76401774,"total_s":30.30792583,"usd":0.01847942,"test":1.85686753,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"early48":{"fits":4.8,"searches":24.0,"live_searches":0.0,"search_s":35.99063553,"total_s":43.42574052,"usd":0.02647764,"test":1.83910587,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"global3":{"fits":3.0,"searches":24.0,"live_searches":0.0,"search_s":22.41804086,"total_s":29.85682431,"usd":0.01820437,"test":1.82317741,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"gp3":{"fits":3.0,"searches":24.0,"live_searches":0.0,"search_s":22.30397547,"total_s":29.74716695,"usd":0.01813751,"test":1.87624049,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"gp6":{"fits":6.0,"searches":24.0,"live_searches":24.0,"search_s":44.78943959,"total_s":52.2302013,"usd":0.03184591,"test":1.81812682,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"grid3":{"fits":3.0,"searches":24.0,"live_searches":0.0,"search_s":22.43899436,"total_s":29.9029427,"usd":0.01823249,"test":1.8281037,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"grid6":{"fits":6.0,"searches":24.0,"live_searches":0.0,"search_s":44.66747874,"total_s":52.11275547,"usd":0.03177431,"test":1.8431007,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"half6":{"fits":6.0,"searches":24.0,"live_searches":0.0,"search_s":45.89437538,"total_s":53.33462431,"usd":0.03251931,"test":2.04279637,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"live3":{"fits":3.0,"searches":24.0,"live_searches":24.0,"search_s":22.81315501,"total_s":30.24753847,"usd":0.0184426,"test":1.83369326,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"live48":{"fits":4.8,"searches":24.0,"live_searches":0.0,"search_s":35.99778051,"total_s":43.42767336,"usd":0.02647882,"test":1.8151384,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"lower3":{"fits":3.0,"searches":24.0,"live_searches":0.0,"search_s":22.44527938,"total_s":29.88814308,"usd":0.01822347,"test":1.86207498,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"plan2":{"fits":2.0,"searches":24.0,"live_searches":24.0,"search_s":15.07509914,"total_s":22.50664392,"usd":0.0137228,"test":1.82261472,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"plan3":{"fits":3.0,"searches":24.0,"live_searches":24.0,"search_s":22.36496053,"total_s":29.79633225,"usd":0.01816749,"test":1.8232222,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"qwen3":{"fits":3.0,"searches":24.0,"live_searches":0.0,"search_s":22.99545814,"total_s":30.4380019,"usd":0.01855873,"test":2.02336025,"tokens":1519.25,"over_search":0.0,"over_deploy":0.0},"qwen6":{"fits":6.0,"searches":24.0,"live_searches":0.0,"search_s":45.80117415,"total_s":53.2430789,"usd":0.03246349,"test":1.84960537,"tokens":3110.5,"over_search":0.0,"over_deploy":0.0},"qwen_plan3":{"fits":3.0,"searches":24.0,"live_searches":0.0,"search_s":23.13111587,"total_s":30.57638913,"usd":0.0186431,"test":2.02366428,"tokens":2056.25,"over_search":0.0,"over_deploy":0.0},"qwen_plan6":{"fits":6.0,"searches":24.0,"live_searches":0.0,"search_s":46.19072526,"total_s":53.63415275,"usd":0.03270193,"test":1.84694005,"tokens":4184.5,"over_search":0.0,"over_deploy":0.0},"random3":{"fits":3.0,"searches":24.0,"live_searches":0.0,"search_s":22.33865245,"total_s":29.82792258,"usd":0.01818675,"test":1.91955497,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"random6":{"fits":6.0,"searches":24.0,"live_searches":0.0,"search_s":44.60619665,"total_s":52.10326227,"usd":0.03176852,"test":1.85075546,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"reuse3":{"fits":3.0,"searches":24.0,"live_searches":0.0,"search_s":22.4108238,"total_s":29.8454785,"usd":0.01819745,"test":1.81369599,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"reuse6":{"fits":6.0,"searches":24.0,"live_searches":24.0,"search_s":44.7294357,"total_s":52.15895932,"usd":0.03180248,"test":1.81665262,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"shuffled3":{"fits":3.0,"searches":24.0,"live_searches":0.0,"search_s":22.76971298,"total_s":30.21265274,"usd":0.01842133,"test":1.83462088,"tokens":0.0,"over_search":0.0,"over_deploy":0.0}},"pairs":{"plan3":{"reuse6":{"test_delta":0.0065695846228189065,"test_upper95_t":0.0199255146632042,"search_saving":0.49999457447546714,"total_saving":0.42873990124176364},"gp6":{"test_delta":0.005095382662408794,"test_upper95_t":0.01892195213506409,"search_saving":0.500664425903588,"total_saving":0.42951909987376513}},"plan2":{"reuse6":{"test_delta":0.005962099142690506,"test_upper95_t":0.019452701615372613,"search_saving":0.6629713989724465,"total_saving":0.5684989842792074},"gp6":{"test_delta":0.004487897182280394,"test_upper95_t":0.018490193904840056,"search_saving":0.6634229122524855,"total_saving":0.5690875515568585}}},"decisions":{"plan2":{"all_live":true,"half_search":false,"half_total":false,"noninferior":false,"pilot_pass":false,"within_caps":true},"plan3":{"all_live":true,"half_search":false,"half_total":false,"noninferior":false,"pilot_pass":false,"within_caps":true}}},"novel":{"rows":{"blind3":{"fits":3.0,"searches":24.0,"live_searches":0.0,"search_s":22.60602804,"total_s":30.03867563,"usd":0.01831525,"test":1.86487485,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"blind48":{"fits":4.8,"searches":24.0,"live_searches":0.0,"search_s":35.88032677,"total_s":43.31003417,"usd":0.02640709,"test":1.81279198,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"early3":{"fits":3.0,"searches":24.0,"live_searches":0.0,"search_s":22.60564765,"total_s":30.04040062,"usd":0.0183163,"test":1.84429275,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"early48":{"fits":4.8,"searches":24.0,"live_searches":0.0,"search_s":35.87961996,"total_s":43.3117859,"usd":0.02640816,"test":1.8137782,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"global3":{"fits":3.0,"searches":24.0,"live_searches":0.0,"search_s":22.31955573,"total_s":29.76274168,"usd":0.018147,"test":1.81371976,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"gp3":{"fits":3.0,"searches":24.0,"live_searches":0.0,"search_s":22.27574919,"total_s":29.7092621,"usd":0.0181144,"test":1.84913886,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"gp6":{"fits":6.0,"searches":24.0,"live_searches":24.0,"search_s":44.73371729,"total_s":52.1792123,"usd":0.03181483,"test":1.81017956,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"grid3":{"fits":3.0,"searches":24.0,"live_searches":0.0,"search_s":22.27053921,"total_s":29.71516014,"usd":0.01811799,"test":1.84268258,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"grid6":{"fits":6.0,"searches":24.0,"live_searches":0.0,"search_s":44.53967243,"total_s":51.96155418,"usd":0.03168211,"test":1.82233423,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"half6":{"fits":6.0,"searches":24.0,"live_searches":0.0,"search_s":45.65248699,"total_s":53.09199723,"usd":0.03237137,"test":1.9652916,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"live3":{"fits":3.0,"searches":24.0,"live_searches":24.0,"search_s":22.75495283,"total_s":30.18798295,"usd":0.01840628,"test":1.81427699,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"live48":{"fits":4.8,"searches":24.0,"live_searches":0.0,"search_s":35.88422953,"total_s":43.31513376,"usd":0.0264102,"test":1.81230335,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"lower3":{"fits":3.0,"searches":24.0,"live_searches":0.0,"search_s":22.2678635,"total_s":29.69979375,"usd":0.01810862,"test":1.88554055,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"plan2":{"fits":2.0,"searches":24.0,"live_searches":24.0,"search_s":14.9057672,"total_s":22.33701956,"usd":0.01361938,"test":1.82467427,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"plan3":{"fits":3.0,"searches":24.0,"live_searches":24.0,"search_s":22.42802445,"total_s":29.85773185,"usd":0.01820492,"test":1.81279198,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"qwen3":{"fits":3.0,"searches":24.0,"live_searches":0.0,"search_s":22.90579139,"total_s":30.34842433,"usd":0.01850411,"test":1.99518216,"tokens":1630.25,"over_search":0.0,"over_deploy":0.0},"qwen6":{"fits":6.0,"searches":24.0,"live_searches":0.0,"search_s":45.88892685,"total_s":53.33339459,"usd":0.03251856,"test":1.82446899,"tokens":3332.5,"over_search":0.0,"over_deploy":0.0},"qwen_plan3":{"fits":3.0,"searches":24.0,"live_searches":0.0,"search_s":23.06403365,"total_s":30.49873271,"usd":0.01859576,"test":1.96291355,"tokens":2167.25,"over_search":0.0,"over_deploy":0.0},"qwen_plan6":{"fits":6.0,"searches":24.0,"live_searches":0.0,"search_s":46.13097461,"total_s":53.56984341,"usd":0.03266272,"test":1.86885569,"tokens":4406.5,"over_search":0.0,"over_deploy":0.0},"random3":{"fits":3.0,"searches":24.0,"live_searches":0.0,"search_s":22.34420446,"total_s":29.77747376,"usd":0.01815599,"test":1.82531493,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"random6":{"fits":6.0,"searches":24.0,"live_searches":0.0,"search_s":44.61616219,"total_s":52.06259778,"usd":0.03174372,"test":1.81497344,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"reuse3":{"fits":3.0,"searches":24.0,"live_searches":0.0,"search_s":22.25796136,"total_s":29.6930807,"usd":0.01810453,"test":1.82001947,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"reuse6":{"fits":6.0,"searches":24.0,"live_searches":24.0,"search_s":44.74344142,"total_s":52.17543751,"usd":0.03181252,"test":1.81123682,"tokens":0.0,"over_search":0.0,"over_deploy":0.0},"shuffled3":{"fits":3.0,"searches":24.0,"live_searches":0.0,"search_s":22.609485,"total_s":30.04366415,"usd":0.01831829,"test":1.81535143,"tokens":0.0,"over_search":0.0,"over_deploy":0.0}},"pairs":{"plan3":{"reuse6":{"test_delta":0.0015551565729036894,"test_upper95_t":0.0037086962960597948,"search_saving":0.49874163134272564,"total_saving":0.42774352687904493},"gp6":{"test_delta":0.0026124247283746036,"test_upper95_t":0.006565279907172266,"search_saving":0.49863266871380085,"total_saving":0.42778492549314173}},"plan2":{"reuse6":{"test_delta":0.013437445273865015,"test_upper95_t":0.03132153645234246,"search_saving":0.6668614052237618,"total_saving":0.5718863007621471},"gp6":{"test_delta":0.014494713429335929,"test_upper95_t":0.0325371875303965,"search_saving":0.6667889881643112,"total_saving":0.5719172716897938}}},"decisions":{"plan2":{"all_live":true,"half_search":false,"half_total":false,"noninferior":false,"pilot_pass":false,"within_caps":true},"plan3":{"all_live":true,"half_search":false,"half_total":false,"noninferior":false,"pilot_pass":false,"within_caps":true}}},"agent":{"rows":{"blind48":{"fits":4.8,"searches":24.0,"live_searches":0.0,"search_s":52.30393577,"total_s":63.33103684,"usd":0.03861434,"test":1.83697041,"tokens":1484.16666667,"over_search":0.0,"over_deploy":0.0},"early48":{"fits":4.8,"searches":24.0,"live_searches":0.0,"search_s":52.30500713,"total_s":63.3317543,"usd":0.03861478,"test":1.83651898,"tokens":1484.16666667,"over_search":0.0,"over_deploy":0.0},"gp3":{"fits":3.0,"searches":24.0,"live_searches":0.0,"search_s":32.67447205,"total_s":43.70511209,"usd":0.02664798,"test":1.8931084,"tokens":1484.16666667,"over_search":0.0,"over_deploy":0.0},"gp6":{"fits":6.0,"searches":24.0,"live_searches":24.0,"search_s":66.73820446,"total_s":77.76018532,"usd":0.04741211,"test":1.85669646,"tokens":1484.16666667,"over_search":0.0,"over_deploy":0.0},"grid3":{"fits":3.0,"searches":24.0,"live_searches":0.0,"search_s":32.63236996,"total_s":43.66448768,"usd":0.02662321,"test":1.85285033,"tokens":1484.16666667,"over_search":0.0,"over_deploy":0.0},"grid6":{"fits":6.0,"searches":24.0,"live_searches":0.0,"search_s":64.74981214,"total_s":75.77147184,"usd":0.04619955,"test":1.8685562,"tokens":1484.16666667,"over_search":0.0,"over_deploy":0.0},"half6":{"fits":6.0,"searches":24.0,"live_searches":0.0,"search_s":66.84852502,"total_s":77.86556504,"usd":0.04747637,"test":1.90780224,"tokens":1484.16666667,"over_search":0.0,"over_deploy":0.0},"live48":{"fits":4.8,"searches":24.0,"live_searches":24.0,"search_s":53.24211638,"total_s":64.26824868,"usd":0.03918578,"test":1.83643712,"tokens":1484.16666667,"over_search":0.0,"over_deploy":0.0},"lower3":{"fits":3.0,"searches":24.0,"live_searches":0.0,"search_s":32.65866792,"total_s":43.67908716,"usd":0.02663211,"test":2.07477786,"tokens":1484.16666667,"over_search":0.0,"over_deploy":0.0},"plan2":{"fits":2.0,"searches":24.0,"live_searches":24.0,"search_s":22.61925919,"total_s":33.64022901,"usd":0.0205112,"test":1.84827905,"tokens":1484.16666667,"over_search":0.0,"over_deploy":0.0},"plan3":{"fits":3.0,"searches":24.0,"live_searches":24.0,"search_s":33.6831808,"total_s":44.71028187,"usd":0.02726085,"test":1.83697041,"tokens":1484.16666667,"over_search":0.0,"over_deploy":0.0},"qwen3":{"fits":3.0,"searches":24.0,"live_searches":0.0,"search_s":33.29071559,"total_s":44.30881069,"usd":0.02701607,"test":1.9638311,"tokens":3070.79166667,"over_search":0.0,"over_deploy":0.0},"qwen6":{"fits":6.0,"searches":24.0,"live_searches":0.0,"search_s":66.03575891,"total_s":77.06307927,"usd":0.04698707,"test":1.87690553,"tokens":4729.41666667,"over_search":0.0,"over_deploy":0.0},"qwen_plan3":{"fits":3.0,"searches":24.0,"live_searches":0.0,"search_s":33.44419514,"total_s":44.46576406,"usd":0.02711176,"test":1.89614181,"tokens":3607.79166667,"over_search":0.0,"over_deploy":0.0},"qwen_plan6":{"fits":6.0,"searches":24.0,"live_searches":0.0,"search_s":66.32523357,"total_s":77.34781573,"usd":0.04716068,"test":1.86541846,"tokens":5803.41666667,"over_search":0.0,"over_deploy":0.0},"random3":{"fits":3.0,"searches":24.0,"live_searches":0.0,"search_s":32.66912294,"total_s":43.68672218,"usd":0.02663677,"test":1.93630901,"tokens":1484.16666667,"over_search":0.0,"over_deploy":0.0},"random6":{"fits":6.0,"searches":24.0,"live_searches":0.0,"search_s":64.75321283,"total_s":75.77450331,"usd":0.0462014,"test":1.85373715,"tokens":1484.16666667,"over_search":0.0,"over_deploy":0.0},"reuse3":{"fits":3.0,"searches":24.0,"live_searches":0.0,"search_s":32.65295439,"total_s":43.67148084,"usd":0.02662747,"test":1.91914027,"tokens":1484.16666667,"over_search":0.0,"over_deploy":0.0},"reuse6":{"fits":6.0,"searches":24.0,"live_searches":24.0,"search_s":66.6959886,"total_s":77.72322847,"usd":0.04738958,"test":1.83470408,"tokens":1484.16666667,"over_search":0.0,"over_deploy":0.0}},"pairs":{"plan3":{"reuse6":{"test_delta":0.002266332189076551,"test_upper95_t":0.005425013113060625,"search_saving":0.4949744129056156,"total_saving":0.42475006823690964},"gp6":{"test_delta":-0.019726045307703832,"test_upper95_t":0.006567056049464004,"search_saving":0.49529387145523873,"total_saving":0.425023465545158}},"plan2":{"reuse6":{"test_delta":0.013574966417110127,"test_upper95_t":0.021949321943487747,"search_saving":0.6608602756978584,"total_saving":0.5671792117998697},"gp6":{"test_delta":-0.008417411079670256,"test_upper95_t":0.021466540506235563,"search_saving":0.6610748016292444,"total_saving":0.5673849172366096}}},"decisions":{"plan2":{"all_live":true,"half_search":false,"half_total":false,"noninferior":false,"pilot_pass":false,"within_caps":true},"plan3":{"all_live":true,"half_search":false,"half_total":false,"noninferior":false,"pilot_pass":false,"within_caps":true}}}},"labels":{"plan3":"Three-fit shortlist","plan2":"Two-fit shortlist","reuse6":"Six-fit reuse","gp6":"Bayesian \u00b7 6","gp3":"Bayesian \u00b7 3","grid3":"Fixed grid \u00b7 3","grid6":"Balanced grid \u00b7 6","random3":"Random \u00b7 3","random6":"Random \u00b7 6","reuse3":"Reuse \u00b7 3","live3":"Dynamics \u00b7 3","blind3":"Static at 60% \u00b7 3","early3":"Current loss \u00b7 3","live48":"Dynamics \u00b7 4.8","early48":"Current loss \u00b7 4.8","blind48":"Static at 60% \u00b7 4.8","half6":"Successive halving","lower3":"Lowest rates","global3":"Global ranking","shuffled3":"Shuffled curves","qwen3":"Qwen \u00b7 3","qwen6":"Qwen \u00b7 6","qwen_plan3":"Qwen + scores \u00b7 3","qwen_plan6":"Qwen + scores \u00b7 6"},"margin":0.005,"books":12}, $=id=>document.getElementById(id);
+const color={plan3:'#00765a',plan2:'#ae4a0b',reuse6:'#25498a',gp6:'#724390'};
+const short={plan3:'Plan 3',plan2:'Plan 2',reuse6:'Reuse 6',gp6:'GP 6'};
+const desc={main:'Familiar and novel menus weighted equally · 1.83M parameters',
+rates:'Original 12 learning rates · 1.83M parameters',novel:'New log-spaced rates, shuffled by work · 1.83M parameters',
+agent:'Qwen3-32B proposals · 21.86M parameters · Optimizer and decay also vary'};
+let tier='main',plan='plan3',selected=plan,sort='test',dir=1;
+const view=()=>D.views[tier],label=p=>D.labels[p],ink=p=>color[p]||'#607780';
+const mode=r=>r.live_searches===r.searches?'Live':r.live_searches?'Mixed':'Replay';
+const signed=x=>(x>0?'+':'')+x.toFixed(5), pct=x=>(100*x).toFixed(2)+'%';
+function highlight(p){
+  selected=p;
+  const r=view().rows[p];
+  $('focus').innerHTML='<b style="color:'+ink(p)+'">'+label(p)+'</b>'+r.test.toFixed(6)+' nats/byte · '+
+    r.total_s.toFixed(3)+' s · $'+r.usd.toFixed(5)+' · '+mode(r);
+  document.querySelectorAll('[data-row]').forEach(e=>e.classList.toggle('on',e.dataset.row===p));
+  const marker=$('mark'),pt=$('pt-'+p);
+  marker.setAttribute('cx',pt.getAttribute('cx'));marker.setAttribute('cy',pt.getAttribute('cy'));
+  marker.setAttribute('stroke',ink(p));
+}
+function selectPolicy(p){
+  if(p==='plan3'||p==='plan2'){plan=p;compare();}
+  highlight(p);
+}
+function chart(){
+  const rows=view().rows,keys=Object.keys(rows);
+  const w=Math.max(285,$('plot').clientWidth),h=w<440?294:325,l=67,b=h-54,r=w-21,t=40;
+  function bounds(field){
+    const a=keys.map(k=>rows[k][field]),lo=Math.min(...a),hi=Math.max(...a),pad=(hi-lo)*.08||.001;
+    return [lo-pad,hi+pad];
+  }
+  const [x0,x1]=bounds('total_s'),[y0,y1]=bounds('test');
+  let html='<svg viewBox="0 0 '+w+' '+h+'" role="group" aria-label="Test loss by end-to-end seconds">';
+  function text(x,y,s,align='middle',fill='#516872'){
+    return '<text x="'+x+'" y="'+y+'" text-anchor="'+align+'" style="fill:'+fill+'">'+s+'</text>';
+  }
+  function line(x,y,X,Y,c='#dce5e3'){
+    return '<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'"/>';
+  }
+  html+=text(0,17,'Test loss · nats per byte','start')+text((l+r)/2,h-7,'Mean end-to-end time · seconds');
+  for(let i=0;i<=4;i++){
+    const y=b-i*(b-t)/4;
+    html+=line(l,y,r,y)+text(l-9,y+4,(y0+i*(y1-y0)/4).toFixed(y1-y0<.01?5:4),'end');
+  }
+  const n=w<440?3:5;
+  for(let i=0;i<=n;i++){
+    const x=l+i*(r-l)/n;
+    html+=text(x,b+20,(x0+i*(x1-x0)/n).toFixed(1));
+  }
+  const points=keys.map(p=>({p,x:l+(rows[p].total_s-x0)*(r-l)/(x1-x0),
+    y:b-(rows[p].test-y0)*(b-t)/(y1-y0)})).sort((a,b)=>Number(!!color[a.p])-Number(!!color[b.p]));
+  const occupied=[];
+  for(const {p,x,y} of points.filter(a=>color[a.p])){
+    const anchor=x>(l+r)/2?'end':'start',tx=x+(anchor==='start'?14:-14);
+    let ty=y;
+    for(let i=0;i<27;i++){
+      ty=y+Math.ceil(i/2)*(i%2?19:-19);
+      if(ty>=t&&ty<=b-4&&!occupied.some(([X,Y])=>Math.abs(X-tx)<115&&Math.abs(Y-ty)<18))break;
+    }
+    occupied.push([tx,ty]);
+    html+=line(x,y,tx,ty,ink(p))+'<g style="font-weight:700;paint-order:stroke;stroke:white;stroke-width:4;pointer-events:none">'+
+      text(tx,ty+4,short[p],anchor,ink(p))+'</g>';
+  }
+  for(const {p,x,y} of points){
+    const m=rows[p],aria=label(p)+', '+m.test.toFixed(6)+' nats per byte, '+m.total_s.toFixed(2)+' seconds, '+mode(m);
+    html+='<circle tabindex="0" role="button" aria-label="'+aria+'" data-point="'+p+'" id="pt-'+p+
+      '" cx="'+x+'" cy="'+y+'" r="'+(color[p]?5.8:3.7)+'" fill="'+(mode(m)==='Live'?ink(p):'white')+
+      '" stroke="'+ink(p)+'" stroke-width="1.8"><title>'+aria+'</title></circle>';
+  }
+  $('plot').innerHTML=html+'<circle id="mark" fill="none" r="10" stroke-width="2" pointer-events="none"/></svg>';
+  document.querySelectorAll('[data-point]').forEach(e=>{
+    e.onfocus=e.onmouseenter=()=>highlight(e.dataset.point);
+    e.onclick=()=>selectPolicy(e.dataset.point);
+    e.onkeydown=v=>{if(v.key==='Enter'||v.key===' '){v.preventDefault();e.onclick();}};
+  });
+  highlight(selected);
+}
+function compare(){
+  const pair=view().pairs[plan], d=view().decisions[plan];
+  $('kind').textContent=tier==='main'&&plan==='plan3'?'PRIMARY':'EXPLORATORY';
+  $('comparison').textContent=label(plan);
+  const row=(title,k,format)=>'<tr><td>'+title+'</td><td>'+format(pair.reuse6[k])+'</td><td>'+format(pair.gp6[k])+'</td></tr>';
+  $('paired').innerHTML='<table><thead><tr><th>vs. reference</th><th>Reuse 6</th><th>GP 6</th></tr></thead><tbody>'+
+    row('Search saved','search_saving',pct)+row('Total saved','total_saving',pct)+
+    row('Test loss Δ','test_delta',signed)+row('95% upper','test_upper95_t',signed)+'</tbody></table>';
+  const flag=(txt,key)=>'<div class="check">'+txt+'<b class="'+(d[key]?'pass':'miss')+'">'+(d[key]?'Met':'Unmet')+'</b></div>';
+  $('checks').innerHTML=flag('Pilot · 30% total savings','pilot_pass')+flag('50% search savings','half_search')+
+    flag('50% total savings','half_total');
+  $('threshold').textContent='Δ is shortlist minus reference in nats/byte. Each check requires live runs within time limits and a one-sided 95% paired t upper bound below +'+D.margin.toFixed(3)+' against both references. This allows a small loss increase.';
+  document.querySelectorAll('[data-plan]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.plan===plan));
+}
+const cols=[['policy','Policy'],['fits','Fits'],['test','Test loss'],['search_s','Search s'],['total_s','Total s'],
+  ['usd','USD'],['tokens','Tokens'],['live_searches','Timing']];
+function table(){
+  const rows=view().rows, keys=Object.keys(rows).sort((a,b)=>dir*(sort==='policy'?label(a).localeCompare(label(b)):
+    rows[a][sort]-rows[b][sort])||a.localeCompare(b));
+  $('head').innerHTML='<tr>'+cols.map(([k,s])=>'<th aria-sort="'+(sort===k?(dir===1?'ascending':'descending'):'none')+
+    '"><button data-sort="'+k+'">'+s+(k===sort?(dir===1?' ↑':' ↓'):'')+'</button></th>').join('')+'</tr>';
+  $('body').innerHTML=keys.map(p=>{
+    const m=rows[p];
+    return '<tr data-row="'+p+'"><td><button data-pick="'+p+'" style="color:'+ink(p)+'">'+label(p)+'</button></td>'+
+      [m.fits,m.test.toFixed(6),m.search_s.toFixed(2),m.total_s.toFixed(2),'$'+m.usd.toFixed(5),
+      Math.round(m.tokens).toLocaleString('en-US'),mode(m)].map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+  }).join('');
+  document.querySelectorAll('[data-sort]').forEach(e=>e.onclick=()=>{
+    dir=sort===e.dataset.sort?-dir:1;sort=e.dataset.sort;table();highlight(selected);
+  });
+  document.querySelectorAll('[data-pick]').forEach(e=>e.onclick=()=>selectPolicy(e.dataset.pick));
+}
+function render(){
+  const rows=view().rows,first=rows.plan3;
+  $('context').textContent=desc[tier]+' · '+D.books+' works · '+first.searches+' paired searches per policy';
+  $('counts').textContent=Object.keys(rows).length+' policies · Mean test loss in nats per byte';
+  document.querySelectorAll('[data-view]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.view===tier));
+  selected=plan;compare();table();chart();
+}
+document.querySelectorAll('[data-view]').forEach(e=>e.onclick=()=>{tier=e.dataset.view;render();});
+document.querySelectorAll('[data-plan]').forEach(e=>e.onclick=()=>selectPolicy(e.dataset.plan));
+window.addEventListener('resize',chart);
+render();
+</script></html>

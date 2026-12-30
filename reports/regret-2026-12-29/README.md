@@ -2,7 +2,7 @@
 
 [Interactive comparison](explorer.html) · [Paper, §12](../../paper/search-elimination-2026-12-29.pdf) · [Predictor](predictor.json) · [Frozen design](../../docs/regret-search.md) · [Private experiment archive](https://github.com/g4nesh/td-model/releases/tag/regret-search-2026-12-29)
 
-[Follow-up replay and live pilot design](shortlist.md) asks whether a three-run shortlist can recover the six-fit result. The proposed savings still need a live test.
+[Follow-up replay and live pilot design](shortlist.md) asks whether a three-run shortlist can recover the six-fit result. The [live follow-up on 12 new works](../shortlist-2026-12-30/README.md) tested the shortlist against both six-fit baselines.
 
 **Use the predictor if you already have two partially trained candidates and can finish only one.** In the rate search it corrected 44 decisions the frozen hybrid got wrong and introduced two mistakes. Starting a new search on this menu, I would use the six-fit rule. It chose the same recipe as the predictor in 32 of 36 searches and had slightly lower mean test loss and estimated cost. The study gives little evidence for replacing Bayesian search.
 

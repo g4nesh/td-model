@@ -1,0 +1,222 @@
+{
+  "results": {
+    "late_gain": {
+      "delta": 0.00791136311792795,
+      "promoted": [
+        "agent-tomjones-1",
+        "agent-warfare-1",
+        "agent-carrie-0",
+        "agent-hume-1",
+        "agent-native-0",
+        "agent-trollope-0",
+        "agent-trollope-1",
+        "agent-england-0"
+      ],
+      "saving": 0.4989939519818595,
+      "test": 1.8426154440501945,
+      "total_s": 38.939807534036746
+    },
+    "small_gap": {
+      "delta": 0.008737779195004736,
+      "promoted": [
+        "agent-rousseau-0",
+        "agent-rousseau-1",
+        "agent-carrie-1",
+        "agent-travels-0",
+        "agent-trollope-0",
+        "agent-trollope-1",
+        "agent-england-0",
+        "agent-england-1"
+      ],
+      "saving": 0.49902607242493013,
+      "test": 1.8434418601272713,
+      "total_s": 38.937311029501465
+    },
+    "train": {
+      "delta": 0.00945457325426613,
+      "promoted": [
+        "agent-tomjones-1",
+        "agent-warfare-0",
+        "agent-warfare-1",
+        "agent-hume-1",
+        "agent-native-0",
+        "agent-marsh-0",
+        "agent-trollope-0",
+        "agent-trollope-1"
+      ],
+      "saving": 0.4990160329815987,
+      "test": 1.8441586541865327,
+      "total_s": 38.93809132744921
+    },
+    "uniform": {
+      "delta": 0.009805421674432324,
+      "promoted": null,
+      "saving": 0.4988642275554853,
+      "test": 1.8445095026066989,
+      "total_s": 38.94989013526572
+    },
+    "validation": {
+      "delta": 0.0070638795258732845,
+      "promoted": [
+        "agent-tomjones-1",
+        "agent-warfare-1",
+        "agent-hume-0",
+        "agent-hume-1",
+        "agent-native-0",
+        "agent-trollope-0",
+        "agent-trollope-1",
+        "agent-england-0"
+      ],
+      "saving": 0.4989704739898828,
+      "test": 1.8417679604581398,
+      "total_s": 38.94163231937112
+    }
+  },
+  "scope": "Post hoc Qwen pool only. Equal 29.6 search fits per 12 searches including probes. Times exclude batch matching, synchronization and resume overhead. Uniform is an expectation.",
+  "signals": {
+    "agent-ambassadors-0": {
+      "late_gain": -0.005459999999999798,
+      "small_gap": -0.0018199999999999328,
+      "train": -0.0008699999999999264,
+      "validation": -0.0016400000000000858
+    },
+    "agent-ambassadors-1": {
+      "late_gain": -0.004570000000000185,
+      "small_gap": -0.010139999999999816,
+      "train": -0.0013700000000000934,
+      "validation": 0.0006900000000000794
+    },
+    "agent-carrie-0": {
+      "late_gain": 0.015339999999999687,
+      "small_gap": -0.0009799999999997588,
+      "train": -0.010460000000000136,
+      "validation": -0.009749999999999925
+    },
+    "agent-carrie-1": {
+      "late_gain": -0.005370000000000097,
+      "small_gap": 0.0046000000000003816,
+      "train": -0.020440000000000236,
+      "validation": -0.015839999999999854
+    },
+    "agent-england-0": {
+      "late_gain": 0.006310000000000038,
+      "small_gap": 0.002169999999999561,
+      "train": 0.0054800000000003735,
+      "validation": 0.007649999999999935
+    },
+    "agent-england-1": {
+      "late_gain": -0.007959999999999745,
+      "small_gap": 0.0028999999999999027,
+      "train": -0.013399999999999856,
+      "validation": -0.005549999999999944
+    },
+    "agent-hume-0": {
+      "late_gain": -0.0005899999999998684,
+      "small_gap": -0.009419999999999984,
+      "train": 0.0023900000000001143,
+      "validation": 0.0019900000000001583
+    },
+    "agent-hume-1": {
+      "late_gain": 0.040859999999999896,
+      "small_gap": -0.017580000000000595,
+      "train": 0.041220000000000034,
+      "validation": 0.042749999999999844
+    },
+    "agent-jungle-0": {
+      "late_gain": -0.0016499999999997073,
+      "small_gap": -0.009160000000000057,
+      "train": 0.0011799999999997368,
+      "validation": 8.000000000008001e-05
+    },
+    "agent-jungle-1": {
+      "late_gain": -0.006500000000000394,
+      "small_gap": -0.011600000000000055,
+      "train": 0.00034000000000000696,
+      "validation": -0.0012300000000000644
+    },
+    "agent-marsh-0": {
+      "late_gain": -0.0018800000000003259,
+      "small_gap": -0.06541000000000041,
+      "train": 0.03337000000000012,
+      "validation": -0.0047600000000000975
+    },
+    "agent-marsh-1": {
+      "late_gain": -0.016550000000000065,
+      "small_gap": -0.03770000000000007,
+      "train": -0.020379999999999843,
+      "validation": -0.005539999999999878
+    },
+    "agent-native-0": {
+      "late_gain": 0.004229999999999734,
+      "small_gap": -0.0022100000000002673,
+      "train": 0.007859999999999978,
+      "validation": 0.007919999999999927
+    },
+    "agent-native-1": {
+      "late_gain": -0.0013999999999998458,
+      "small_gap": -0.0034000000000000696,
+      "train": 0.001040000000000152,
+      "validation": -0.0005299999999999194
+    },
+    "agent-rousseau-0": {
+      "late_gain": 0.0005399999999999849,
+      "small_gap": 0.0038800000000001056,
+      "train": -0.018100000000000005,
+      "validation": -0.0142199999999999
+    },
+    "agent-rousseau-1": {
+      "late_gain": -0.014029999999999987,
+      "small_gap": 0.006810000000000205,
+      "train": -0.02344999999999997,
+      "validation": -0.016329999999999956
+    },
+    "agent-tomjones-0": {
+      "late_gain": -0.00865999999999989,
+      "small_gap": -0.0027200000000000557,
+      "train": -0.010089999999999932,
+      "validation": -0.010199999999999765
+    },
+    "agent-tomjones-1": {
+      "late_gain": 0.006810000000000205,
+      "small_gap": 0.0014099999999999113,
+      "train": 0.008030000000000204,
+      "validation": 0.009440000000000115
+    },
+    "agent-travels-0": {
+      "late_gain": -0.010099999999999998,
+      "small_gap": 0.005880000000000329,
+      "train": -0.017850000000000144,
+      "validation": -0.011179999999999968
+    },
+    "agent-travels-1": {
+      "late_gain": -0.0024399999999999977,
+      "small_gap": 0.0020700000000002383,
+      "train": -0.021780000000000133,
+      "validation": -0.01806999999999981
+    },
+    "agent-trollope-0": {
+      "late_gain": 0.09800999999999993,
+      "small_gap": 0.005209999999999937,
+      "train": 0.07800999999999991,
+      "validation": 0.08321999999999985
+    },
+    "agent-trollope-1": {
+      "late_gain": 0.06771000000000038,
+      "small_gap": 0.015030000000000321,
+      "train": 0.04139999999999988,
+      "validation": 0.05661000000000005
+    },
+    "agent-warfare-0": {
+      "late_gain": -0.003310000000000368,
+      "small_gap": -0.013890000000000402,
+      "train": 0.013110000000000177,
+      "validation": 0.0006199999999996209
+    },
+    "agent-warfare-1": {
+      "late_gain": 0.003830000000000222,
+      "small_gap": -0.022520000000000095,
+      "train": 0.008170000000000233,
+      "validation": 0.0008900000000000574
+    }
+  }
+}

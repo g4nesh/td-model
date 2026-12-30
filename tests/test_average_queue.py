@@ -39,7 +39,7 @@ class AverageStudy(unittest.TestCase):
         model=torch.nn.Linear(1,1,bias=False)
         model.register_buffer("angle",torch.tensor([.2]))
         trial=SimpleNamespace(model=model, probes=None)
-        trial._score=lambda _: model.weight.detach().expand(256)*64
+        trial._score=lambda _: model.weight.detach().reshape(-1).expand(256)*64
         recent=[]
         for value,expected in ((1,[]),(5,[(2,3.)]),(6,[(2,5.5),(3,4.)])):
             with torch.no_grad():

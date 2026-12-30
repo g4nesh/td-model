@@ -4,7 +4,7 @@
 
 ## What passed the original test
 
-In a recurring optimizer search the three-probe rule used **14.33 seconds per decision** including a new fit and a final test. Running six trials with early stopping took **33.21 seconds**. The probe saved 56.87% of time, 61.87% of training targets and 61.53% of all targets including validation and test. Counting time in the training loop alone gave 58.78% savings. The upper confidence bound on the mean loss change was below zero. Five books still had higher test loss.
+In a recurring optimizer search the three-probe rule used **14.33 seconds per decision** including a new fit and a final test. Running six trials with early stopping took **33.21 seconds**. The probe saved 56.87% of time, 61.87% of training targets and 61.53% of all targets including validation and test. Counting time in the training loop alone gave 58.78% savings. The upper confidence bound on the mean loss change was below zero. Five books still had higher test loss. Averaging within work, 17 of 24 met both half-cost thresholds and had no increase in test loss.
 
 A simpler rule gave a better result. Starting from the best historical recipe for that model family and data reuse level, then finding its stopping point, took **11.58 seconds** with mean test loss **1.68194**. That is 19.19% less time and 0.00632 better loss than buying three probes. It won on 17 books, tied four and lost three. This particular comparison was exploratory. The result supports reusing recipes and estimating a stopping point. The added value of probing several candidates is much less clear.
 
@@ -40,6 +40,27 @@ The optimizer probe saved 64.12% of time on the 3.30M GELU model and **49.74%** 
 The estimates above assume a trained controller. For N future searches with mean challenger cost A, reference cost B and setup cost D, the estimated saving is **1 − (D/N + A)/B**. The first nonnegative saving occurs at ceil(D/(B−A)). Halving cost requires ceil(D/(B/2−A)) if that denominator is positive. Apply the formula separately to seconds and training targets and take the larger threshold.
 
 Charging all 576 development fits plus both devices during controller fitting to a single use case gives D = 5,276.73 device-seconds and 1,887,436,800 training targets. The optimizer probe breaks even against six with patience after about 280 decisions. To halve both costs takes **2,313** such decisions on point estimates. The single-rate policy reaches those milestones at 266 and 1,500. A 24-search campaign built from scratch would lose money under that setup. These thresholds extrapolate observed means without an uncertainty guarantee. No historical research or data acquisition is included.
+
+## Can we keep and deploy the best checkpoint?
+
+### Transfer at 25.96M parameters
+
+A larger eight-block SwiGLU decoder made the limitation of the probe clear. We transferred the 10.82M development table unchanged, trained fresh models on the same 24 evaluation works and tested their actual best weights. Each policy got three seeds per book. We ran all six policies independently, with the cost of retaining, restoring, validating and testing the selected checkpoint included. Both references stop each recipe after two missed improvements. The broad reference includes faster AdamW choices the reuse rule sometimes drops. The comparison is conditional on the existing historical bank.
+
+| Policy | Seconds | Training targets, millions | Mean test loss | Change from broad six |
+|---|---:|---:|---:|---:|
+| Broad six | 62.73 | 9.444 | 1.66859 | — |
+| Six selected by reuse | 47.84 | 7.056 | 1.68531 | +0.01673 |
+| Three probes, primary | 14.48 | 1.977 | 1.69383 | +0.02525 |
+| Single historical choice | 13.99 | 2.082 | 1.66760 | −0.00099 |
+| Promote two of six at 10% | 24.56 | 3.302 | 1.72692 | +0.05833 |
+| Fixed AdamW at 0.00075 | 6.85 | 0.931 | 1.73680 | +0.06822 |
+
+The three probes saved **76.91%** of time and **79.06%** of training targets against the broad six. The 95% upper loss bound was +0.03632 against that reference and +0.01442 against the reuse rule. Both failed the +0.005 criterion. Only 4 of 24 books cleared both half-cost thresholds with no loss increase against both references. Even the single historical choice, which had the best mean, had an upper bound of +0.00643 against the broad six.
+
+We found a specific pattern. The probe picked Adam at 0.0002 in 69 of 72 decisions. The broad six chose AdamW at 0.0026 or 0.0031 in 65 of 72. At 180,000 training bytes the probe's loss was 1.56692 vs 1.51818. At 60,000 bytes the gap reversed, 1.83957 vs 1.84293. The broad reference's winning recipes and this interaction motivated a separate target-scale calibration and averaging test. The smaller and larger studies changed both scale and deployment, so their difference cannot be attributed to scale alone.
+
+[Protocol](../../docs/retained-checkpoint.md) · [Locked configuration](retained-freeze.json) · [432 decisions](retained-searches.csv) · [Results](retained.json)
 
 ## How to use the predictor
 

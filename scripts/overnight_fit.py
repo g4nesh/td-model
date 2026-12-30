@@ -278,6 +278,12 @@ class Live:
 
     def test(self, testbytes):
         check(not self.closed and self.step == self.row["steps"], "Test requires completed training")
+        return self.test_prefix(testbytes, 100)
+
+    def test_prefix(self, testbytes, pct):
+        """Score a previously selected deployment horizon on the original schedule."""
+        check(not self.closed and type(pct) is int and 5 <= pct <= 100 and pct % 5 == 0
+              and 100 * self.step == self.row["steps"] * pct, "Test horizon does not match live step")
         a = _array(testbytes)
         check(train._bytes_sha(a) not in self.hashes.values(), "Repeated test split")
         windows = _torch().as_tensor(a, device=self.device).unfold(0, CONTEXT+1, CONTEXT)

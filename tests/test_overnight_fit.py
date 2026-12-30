@@ -74,7 +74,16 @@ class LiveTests(unittest.TestCase):
                 a.advance(5)
             with self.assertRaises(ValueError):
                 a.test(test)
+            self.assertGreater(a.test_prefix(test, 5), 0.)
+            for pct in (0, 1, 5., 10, 100, 105, True):
+                with self.subTest(pct=pct), self.assertRaises(ValueError):
+                    a.test_prefix(test, pct)
+            for split in data.values():
+                with self.assertRaises(ValueError):
+                    a.test_prefix(split, 5)
             a.advance(35)
+            with self.assertRaises(ValueError):
+                a.test_prefix(test, 5)
             with tempfile.TemporaryDirectory() as folder:
                 p = Path(folder)/"live.pt"
                 digest = a.save(p)
@@ -84,6 +93,7 @@ class LiveTests(unittest.TestCase):
                     fit.Live.restore(p, dict(data, validation=test), "cpu")
                 b = fit.Live.restore(p, data, "cpu")
                 self.assertEqual(digest, fit.file_sha(p))
+            self.assertEqual(a.test_prefix(test, 35), b.test_prefix(test, 35))
             a.advance(60)
             b.advance(85)
             continued = a.advance(100)
@@ -103,6 +113,7 @@ class LiveTests(unittest.TestCase):
                 self.assertGreater(receipt["seconds"][-1], receipt["train_s"])
             self.assertEqual(a.test(test), b.test(test))
             self.assertEqual(b.test(test), c.test(test))
+            self.assertEqual(a.test_prefix(test, 100), c.test(test))
             with self.assertRaises(ValueError):
                 a.test(data["validation"])
             self.assertTrue(torch.equal(original, torch.get_rng_state()))
@@ -110,6 +121,8 @@ class LiveTests(unittest.TestCase):
                 fit_obj.close()
                 with self.assertRaises(ValueError):
                     fit_obj.test(test)
+                with self.assertRaises(ValueError):
+                    fit_obj.test_prefix(test, 100)
 
     def test_preflight(self):
         for arch in ("gelu", "swiglu"):

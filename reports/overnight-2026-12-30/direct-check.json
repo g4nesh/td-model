@@ -1,0 +1,73 @@
+{
+  "cold": {
+    "half_cost_no_loss_books_all_refs": 20,
+    "half_cost_no_loss_fraction_all_refs": 0.8333333333333334,
+    "primary": "paired",
+    "primary_pass": true,
+    "vs": {
+      "wide6": {
+        "half_cost_no_loss_books": 20,
+        "half_cost_no_loss_fraction": 0.8333333333333334,
+        "pass_all": true,
+        "pass_loss": true,
+        "pass_seconds": true,
+        "pass_targets": true,
+        "seconds_half_upper": -0.7490451583510329,
+        "seconds_ratio_upper": 0.46849304461310215,
+        "seconds_saving": 0.5402765018677075,
+        "targets_half_upper": -189765.98848887158,
+        "targets_ratio_upper": 0.4671004811561379,
+        "targets_saving": 0.543033577769201,
+        "test_delta": -0.00043503529272839736,
+        "test_upper": -1.3940985606337856e-05,
+        "zero_margin": true
+      }
+    },
+    "works": 24
+  },
+  "one_sided_confidence": 0.95,
+  "ratio": "Candidate over reference. A null upper bound means unbounded.",
+  "retained": {
+    "half_cost_no_loss_books_all_refs": 4,
+    "half_cost_no_loss_fraction_all_refs": 0.16666666666666666,
+    "primary": "probe3pat",
+    "primary_pass": false,
+    "vs": {
+      "patience6": {
+        "half_cost_no_loss_books": 9,
+        "half_cost_no_loss_fraction": 0.375,
+        "pass_all": false,
+        "pass_loss": false,
+        "pass_seconds": true,
+        "pass_targets": true,
+        "seconds_half_upper": -7.813687975676253,
+        "seconds_ratio_upper": 0.31926912372470834,
+        "seconds_saving": 0.6972833657579007,
+        "targets_half_upper": -1288398.4632559556,
+        "targets_ratio_upper": 0.29584819926247524,
+        "targets_saving": 0.7197678168332795,
+        "test_delta": 0.008521044451648965,
+        "test_upper": 0.014416825665418034,
+        "zero_margin": false
+      },
+      "wide6": {
+        "half_cost_no_loss_books": 4,
+        "half_cost_no_loss_fraction": 0.16666666666666666,
+        "pass_all": false,
+        "pass_loss": false,
+        "pass_seconds": true,
+        "pass_targets": true,
+        "seconds_half_upper": -14.79983601012123,
+        "seconds_ratio_upper": 0.24121980112002592,
+        "seconds_saving": 0.7691235577119192,
+        "targets_half_upper": -2409685.042188428,
+        "targets_ratio_upper": 0.2183092046414839,
+        "targets_saving": 0.7906024096385542,
+        "test_delta": 0.025248444863891394,
+        "test_upper": 0.03632364346925261,
+        "zero_margin": false
+      }
+    },
+    "works": 24
+  }
+}

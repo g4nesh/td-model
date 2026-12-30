@@ -2,6 +2,31 @@
 
 **30 December 2026 · Transformer experiments on two A100 SXM 80 GBs**
 
+**Yes for one specific job.** When tuning many similar 10.82M byte Transformers on heavily reused data, a two-recipe shortlist cut total device time by **54.03%**, including its setup. It delivered identical weights to the six-recipe search on 68 of 72 decisions and lower final test loss on the other four. A fixed pair delivered the same 72 winners even more cheaply. The evidence supports a much smaller search in this setting. It leaves open how often a predictor needs to learn that pair.
+
+## The test that included setup
+
+We focused on the hardest data-reuse condition from the original study. Each 10.82M SwiGLU model saw 60,000 training bytes. A full 1,600-step run would process 3,276,800 targets, roughly 54.6 per training byte. We used 26 additional authors with two calibration books and 24 evaluation books. We froze the algorithm before training. An exact 128-byte overlap audit of the new splits against one another and 285 earlier splits found no matches. This does not rule out shorter repetitions or establish transfer outside this source.
+
+Each of three campaigns started from scratch. We evaluated six recipes with early stopping on both calibration books and ranked recipes by mean best validation loss. We took the best Adam recipe and the best AdamW recipe. Each could run one validation interval past the later of its two calibration optima. On each new work we trained both to those limits and kept the checkpoint with lowest observed validation loss. Every policy ran independently and paid for scoring its chosen weights on the held-out test segment. The two learned methods each pay for the entire setup in this comparison. The older probe gets its historical bank for free.
+
+| Method | Seconds per job | Training targets, millions | Test loss | Time saved | Upper bound on loss change |
+|---|---:|---:|---:|---:|---:|
+| Six with early stopping, broad rates | 24.240 | 5.896 | 1.858460 | — | — |
+| **Calibrated pair, primary** | **11.144** | **2.694** | **1.858025** | **54.03%** | **−0.000014** |
+| Fixed lowest and highest rates | 9.695 | 2.357 | 1.858025 | 60.00% | −0.000014 |
+| Calibrated single | 6.530 | 1.547 | 1.856660 | 73.06% | +0.000534 |
+| Original three probes | 8.095 | 1.809 | 1.866079 | 66.60% | +0.012149 |
+| Promote two of six at 10% | 13.369 | 2.910 | 1.893010 | 44.85% | +0.038769 |
+
+**Cost.** A 24-job campaign took 267.45 summed device-seconds on average, including 50.24 seconds of calibration, versus 581.76 seconds. That allocates about $0.163 vs $0.355 of active device time. Training targets fell from 141.50M to 64.66M, a 54.30% saving. Counting validation and test targets too gave 53.80%. The one-sided 95% lower limits for time and training savings were 53.15% and 53.29% by inversion of the paired t test. Time savings by seed were 54.34%, 54.95% and 52.80%. On point estimates, 17 jobs would cover setup and halve both costs. We measured 24.
+
+**Quality.** Across books there were four wins, 20 exact ties and no losses. Twenty of 24 books individually achieved both half-cost targets and no increase in loss when averaged over seeds. The mean change was −0.000435 nats per byte. The prespecified one-sided t upper bound narrowly cleared zero. The +0.005 test still passed after dropping any one book, but the zero threshold did not always hold. An exploratory one-sided exact sign test on the four non-tied books gives 1/16 = 0.0625 under equal win and loss probabilities. The evidence for preservation is stronger than the evidence for improvement.
+
+**What actually saved time.** Every calibration chose Adam at 0.0002 with decay 0.0001 and AdamW at 0.0031 with decay 0.2. Their limits were 480 or 560 steps for Adam and 560 for AdamW. Simply running these two extremes with patience matched the calibrated pair's weight hashes in all 72 cases and used 13.00% less time after setup. The calibrated pair used less time per new job after calibration, 9.05 vs 9.69 seconds. At those means it would take 78 jobs to repay calibration relative to the fixed pair. The single-rate diagnostic had the best mean, though four books lost and its upper bound permits some degradation. A new user already confident in these two rates has little reason to calibrate over 24 jobs.
+
+[Protocol](../../docs/cold-search.md) · [Sources](../../catalog/cold-text-20261230/sources.json) · [Freeze](cold-freeze.json) · [432 decisions](cold-searches.csv) · [Paired statistics](cold.json) · [Independent checks](direct-check.json)
+
 ## What passed the original test
 
 In a recurring optimizer search the three-probe rule used **14.33 seconds per decision** including a new fit and a final test. Running six trials with early stopping took **33.21 seconds**. The probe saved 56.87% of time, 61.87% of training targets and 61.53% of all targets including validation and test. Counting time in the training loop alone gave 58.78% savings. The upper confidence bound on the mean loss change was below zero. Five books still had higher test loss. Averaging within work, 17 of 24 met both half-cost thresholds and had no increase in test loss.

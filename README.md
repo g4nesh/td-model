@@ -1,5 +1,7 @@
 # TD Model
 
+**Short white paper for review** — [When Is One Optimizer Search Enough?](paper/optimizer-search.pdf) covers the main and stress campaigns, checkpoint comparisons and earlier Qwen results. [Comment in Word](paper/optimizer-search.docx) or [edit in Overleaf](paper/optimizer-search.zip).
+
 The current research question is how to spend a fixed training budget across experiments proposed by a frontier model. We study whether early learning curves help choose which runs to finish. Accurate long-horizon forecasting across training conditions remains a longer-term goal.
 
 **Research preprint** · [Compute-Efficient Experimental Search for AI Research Agents](paper/search-elimination-2026-12-29.pdf) reports what happened when Qwen3-32B had to decide which experiments to finish under a fixed training budget. [Editable LaTeX](paper/main.tex) · [Overleaf ZIP](paper/search-elimination-2026-12-29.zip) · [Original proposal](paper/proposal.pdf)

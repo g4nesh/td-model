@@ -1,0 +1,16 @@
+# Design decisions and alternatives
+
+| Decision | Why | Alternative considered |
+|---|---|---|
+| Use one six-recipe search on the first required job | The pilot yields a deliverable and its entire cost counts. This directly tests the earlier replay. | Pay for two separate calibration works or assume calibration is free. |
+| Keep the 71.25M GELU Transformer | This was the model where the replay narrowly cleared 50% against the pair. | Split the time between two model families or scale up further, reducing the number of jobs over which calibration can pay off. |
+| Use 24 fresh works with different authors and one new seed each | Match the earlier campaign size and vary content. All methods share the same seed within each job. | Repeat fewer books at more seeds to study initialization effects. |
+| Include AdamW at 0.00075 from the previous study | A cached recipe could be cheaper and just as effective. The two original references alone would miss this. | Compare only to six fits and a pair that excludes the previous winner. |
+| Keep the raw-loss patience rule and permit checkpoint averaging in every arm | Isolate the cost of choosing a recipe while preserving the same deployment options. | Restrict the baseline to raw checkpoints or impose shorter schedules only on the pilot. |
+| Time separate runs from data loading and routing through synchronized scoring | This charges real training, discarded fits, saving the selected state in memory, averaging and test evaluation. | Estimate time from step counts or share already-computed models across arms. |
+| Assign every book to one GPU, shuffle arm order, schedule the first pilot first | Matched runs avoid cross-device timing differences. Controls on the other device can run during the initial pilot. | Run the same arm on both GPUs simultaneously or enforce one arm order for every book. |
+| Prioritize the main 24, then admit stress jobs two at a time | Keep the user’s time window and finish all admitted pairs without outcome-based truncation. | Stop mid-search at a fixed wall-clock deadline or require every stress job regardless of time. |
+| Stress the recipe on 60,000 bytes with fresh seeds and a separate first book | With more data reuse, memorization may change how long recipes train and which one wins. The reused works prevent treating this as independent replication. | Extend the step budget or change the architecture and data together. |
+| Judge the realized campaign on seconds, training targets and mean test loss with a zero margin | The requested claim requires halving cost without accepting a quality penalty. One shared calibration cannot establish population-level reliability. | Permit a small loss increase or treat the jobs as independent calibrations. |
+| Audit alternative starts and shorter pilots separately | Explore fragility and cheap alternatives without changing the live policy or exposing test scores to the selector. | Tune the active job using partial test results, or only show the most favorable cutoff. |
+| Keep research receipts, hashes, code and source text | Reproducible inputs and detailed traces fit locally. The engine uses in-memory model states for evaluation. | Write many gigabytes of additional deployment binaries or keep only aggregate numbers. |

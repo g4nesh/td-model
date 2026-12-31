@@ -1,0 +1,24 @@
+{
+  "archive_bytes": 5497265,
+  "archive_sha256": "632fbc62b466f3556be0785a92a1714564c4cf1b0e6f1b696209d24c5941f580",
+  "contents": [
+    "data",
+    "runs"
+  ],
+  "file_count": 616,
+  "files_manifest": "firstjob-search-2026-12-31.files.json",
+  "files_manifest_sha256": "24811f21662f93379976f847daccd546a47910190b1dc83c78cdf8fa24c6533c",
+  "parts": [
+    {
+      "bytes": 5497265,
+      "name": "experiments.tar.zst.part-0000",
+      "sha256": "632fbc62b466f3556be0785a92a1714564c4cf1b0e6f1b696209d24c5941f580"
+    }
+  ],
+  "publication_status": "prepared; verify release before claiming it is uploaded",
+  "release_url": "https://github.com/g4nesh/td-model/releases/tag/firstjob-search-2026-12-31",
+  "repository": "g4nesh/td-model",
+  "schema_version": 1,
+  "tag": "firstjob-search-2026-12-31",
+  "uncompressed_bytes": 29820636
+}

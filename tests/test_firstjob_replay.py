@@ -1,5 +1,6 @@
 import unittest
 from scripts.firstjob_replay import early_choice, analyze
+from scripts.firstjob_history import compare
 
 
 def panel():
@@ -22,6 +23,15 @@ class AlternativeStarts(unittest.TestCase):
         self.assertEqual(early_choice(p,10,True),(2,10*163840))
         with self.assertRaises(KeyError):
             early_choice(p,15,True)
+
+    def test_early_agreement(self):
+        p = panel()
+        result = compare([p,p])
+        self.assertEqual(result["10"], {"choices":{2:2}, "correct":0})
+        self.assertEqual(result["100"]["correct"],2)
+        p["best"][1] = 2
+        with self.assertRaises(ValueError):
+            compare([p])
 
     def test_exhaustive_first_work(self):
         s = analyze([panel(),panel()],[6*163840]*2)

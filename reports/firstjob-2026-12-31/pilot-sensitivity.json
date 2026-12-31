@@ -1,0 +1,761 @@
+{
+  "campaigns": {
+    "main": {
+      "diagnostics": [
+        {
+          "cap": 10,
+          "choices": {
+            "2": 24
+          },
+          "exact_and_half": 24,
+          "exact_panels": 24,
+          "first": {
+            "choice": 2,
+            "same": 24,
+            "saving_vs_pair": 0.6391304347826087,
+            "targets": 54394880
+          },
+          "max_saving_vs_pair": 0.6391304347826087,
+          "mean_validation_excess": 0.0,
+          "min_saving_vs_pair": 0.6391304347826087,
+          "ranking": "raw",
+          "same_max": 24,
+          "same_min": 24,
+          "starts": 24,
+          "worst_validation_excess": 0.0
+        },
+        {
+          "cap": 20,
+          "choices": {
+            "2": 24
+          },
+          "exact_and_half": 24,
+          "exact_panels": 24,
+          "first": {
+            "choice": 2,
+            "same": 24,
+            "saving_vs_pair": 0.6282608695652174,
+            "targets": 56033280
+          },
+          "max_saving_vs_pair": 0.6282608695652174,
+          "mean_validation_excess": 0.0,
+          "min_saving_vs_pair": 0.6282608695652174,
+          "ranking": "raw",
+          "same_max": 24,
+          "same_min": 24,
+          "starts": 24,
+          "worst_validation_excess": 0.0
+        },
+        {
+          "cap": 30,
+          "choices": {
+            "2": 24
+          },
+          "exact_and_half": 24,
+          "exact_panels": 24,
+          "first": {
+            "choice": 2,
+            "same": 24,
+            "saving_vs_pair": 0.6173913043478261,
+            "targets": 57671680
+          },
+          "max_saving_vs_pair": 0.6173913043478261,
+          "mean_validation_excess": 0.0,
+          "min_saving_vs_pair": 0.6173913043478261,
+          "ranking": "raw",
+          "same_max": 24,
+          "same_min": 24,
+          "starts": 24,
+          "worst_validation_excess": 0.0
+        },
+        {
+          "cap": 40,
+          "choices": {
+            "2": 24
+          },
+          "exact_and_half": 24,
+          "exact_panels": 24,
+          "first": {
+            "choice": 2,
+            "same": 24,
+            "saving_vs_pair": 0.6065217391304347,
+            "targets": 59310080
+          },
+          "max_saving_vs_pair": 0.6086956521739131,
+          "mean_validation_excess": 0.0,
+          "min_saving_vs_pair": 0.6065217391304347,
+          "ranking": "raw",
+          "same_max": 24,
+          "same_min": 24,
+          "starts": 24,
+          "worst_validation_excess": 0.0
+        },
+        {
+          "cap": 50,
+          "choices": {
+            "2": 24
+          },
+          "exact_and_half": 24,
+          "exact_panels": 24,
+          "first": {
+            "choice": 2,
+            "same": 24,
+            "saving_vs_pair": 0.5956521739130435,
+            "targets": 60948480
+          },
+          "max_saving_vs_pair": 0.6,
+          "mean_validation_excess": 0.0,
+          "min_saving_vs_pair": 0.5956521739130435,
+          "ranking": "raw",
+          "same_max": 24,
+          "same_min": 24,
+          "starts": 24,
+          "worst_validation_excess": 0.0
+        },
+        {
+          "cap": 60,
+          "choices": {
+            "1": 1,
+            "2": 23
+          },
+          "exact_and_half": 23,
+          "exact_panels": 23,
+          "first": {
+            "choice": 2,
+            "same": 24,
+            "saving_vs_pair": 0.5847826086956522,
+            "targets": 62586880
+          },
+          "max_saving_vs_pair": 0.5913043478260869,
+          "mean_validation_excess": 0.0011116948257412222,
+          "min_saving_vs_pair": 0.4902173913043478,
+          "ranking": "raw",
+          "same_max": 24,
+          "same_min": 0,
+          "starts": 24,
+          "worst_validation_excess": 0.04892282214636556
+        },
+        {
+          "cap": 80,
+          "choices": {
+            "0": 5,
+            "1": 8,
+            "2": 11
+          },
+          "exact_and_half": 11,
+          "exact_panels": 11,
+          "first": {
+            "choice": 0,
+            "same": 0,
+            "saving_vs_pair": 0.4097826086956522,
+            "targets": 88965120
+          },
+          "max_saving_vs_pair": 0.5739130434782609,
+          "mean_validation_excess": 0.01739074469793483,
+          "min_saving_vs_pair": 0.4097826086956522,
+          "ranking": "raw",
+          "same_max": 24,
+          "same_min": 0,
+          "starts": 24,
+          "worst_validation_excess": 0.05919332939010258
+        },
+        {
+          "cap": 100,
+          "choices": {
+            "0": 9,
+            "1": 5,
+            "2": 6,
+            "4": 4
+          },
+          "exact_and_half": 6,
+          "exact_panels": 6,
+          "first": {
+            "choice": 0,
+            "same": 0,
+            "saving_vs_pair": 0.39456521739130435,
+            "targets": 91258880
+          },
+          "max_saving_vs_pair": 0.5489130434782609,
+          "mean_validation_excess": 0.02994190228890584,
+          "min_saving_vs_pair": 0.3793478260869565,
+          "ranking": "raw",
+          "same_max": 24,
+          "same_min": 0,
+          "starts": 24,
+          "worst_validation_excess": 0.10157164068864599
+        },
+        {
+          "cap": 10,
+          "choices": {
+            "2": 24
+          },
+          "exact_and_half": 24,
+          "exact_panels": 24,
+          "first": {
+            "choice": 2,
+            "same": 24,
+            "saving_vs_pair": 0.6391304347826087,
+            "targets": 54394880
+          },
+          "max_saving_vs_pair": 0.6391304347826087,
+          "mean_validation_excess": 0.0,
+          "min_saving_vs_pair": 0.6391304347826087,
+          "ranking": "averaged",
+          "same_max": 24,
+          "same_min": 24,
+          "starts": 24,
+          "worst_validation_excess": 0.0
+        },
+        {
+          "cap": 20,
+          "choices": {
+            "2": 24
+          },
+          "exact_and_half": 24,
+          "exact_panels": 24,
+          "first": {
+            "choice": 2,
+            "same": 24,
+            "saving_vs_pair": 0.6282608695652174,
+            "targets": 56033280
+          },
+          "max_saving_vs_pair": 0.6282608695652174,
+          "mean_validation_excess": 0.0,
+          "min_saving_vs_pair": 0.6282608695652174,
+          "ranking": "averaged",
+          "same_max": 24,
+          "same_min": 24,
+          "starts": 24,
+          "worst_validation_excess": 0.0
+        },
+        {
+          "cap": 30,
+          "choices": {
+            "2": 24
+          },
+          "exact_and_half": 24,
+          "exact_panels": 24,
+          "first": {
+            "choice": 2,
+            "same": 24,
+            "saving_vs_pair": 0.6173913043478261,
+            "targets": 57671680
+          },
+          "max_saving_vs_pair": 0.6173913043478261,
+          "mean_validation_excess": 0.0,
+          "min_saving_vs_pair": 0.6173913043478261,
+          "ranking": "averaged",
+          "same_max": 24,
+          "same_min": 24,
+          "starts": 24,
+          "worst_validation_excess": 0.0
+        },
+        {
+          "cap": 40,
+          "choices": {
+            "2": 24
+          },
+          "exact_and_half": 24,
+          "exact_panels": 24,
+          "first": {
+            "choice": 2,
+            "same": 24,
+            "saving_vs_pair": 0.6065217391304347,
+            "targets": 59310080
+          },
+          "max_saving_vs_pair": 0.6086956521739131,
+          "mean_validation_excess": 0.0,
+          "min_saving_vs_pair": 0.6065217391304347,
+          "ranking": "averaged",
+          "same_max": 24,
+          "same_min": 24,
+          "starts": 24,
+          "worst_validation_excess": 0.0
+        },
+        {
+          "cap": 50,
+          "choices": {
+            "2": 24
+          },
+          "exact_and_half": 24,
+          "exact_panels": 24,
+          "first": {
+            "choice": 2,
+            "same": 24,
+            "saving_vs_pair": 0.5956521739130435,
+            "targets": 60948480
+          },
+          "max_saving_vs_pair": 0.6,
+          "mean_validation_excess": 0.0,
+          "min_saving_vs_pair": 0.5956521739130435,
+          "ranking": "averaged",
+          "same_max": 24,
+          "same_min": 24,
+          "starts": 24,
+          "worst_validation_excess": 0.0
+        },
+        {
+          "cap": 60,
+          "choices": {
+            "2": 24
+          },
+          "exact_and_half": 24,
+          "exact_panels": 24,
+          "first": {
+            "choice": 2,
+            "same": 24,
+            "saving_vs_pair": 0.5847826086956522,
+            "targets": 62586880
+          },
+          "max_saving_vs_pair": 0.5913043478260869,
+          "mean_validation_excess": 0.0,
+          "min_saving_vs_pair": 0.5847826086956522,
+          "ranking": "averaged",
+          "same_max": 24,
+          "same_min": 24,
+          "starts": 24,
+          "worst_validation_excess": 0.0
+        },
+        {
+          "cap": 80,
+          "choices": {
+            "2": 24
+          },
+          "exact_and_half": 24,
+          "exact_panels": 24,
+          "first": {
+            "choice": 2,
+            "same": 24,
+            "saving_vs_pair": 0.5630434782608695,
+            "targets": 65863680
+          },
+          "max_saving_vs_pair": 0.5739130434782609,
+          "mean_validation_excess": 0.0,
+          "min_saving_vs_pair": 0.5630434782608695,
+          "ranking": "averaged",
+          "same_max": 24,
+          "same_min": 24,
+          "starts": 24,
+          "worst_validation_excess": 0.0
+        },
+        {
+          "cap": 100,
+          "choices": {
+            "2": 24
+          },
+          "exact_and_half": 24,
+          "exact_panels": 24,
+          "first": {
+            "choice": 2,
+            "same": 24,
+            "saving_vs_pair": 0.5445652173913044,
+            "targets": 68648960
+          },
+          "max_saving_vs_pair": 0.5619565217391305,
+          "mean_validation_excess": 0.0,
+          "min_saving_vs_pair": 0.5413043478260869,
+          "ranking": "averaged",
+          "same_max": 24,
+          "same_min": 24,
+          "starts": 24,
+          "worst_validation_excess": 0.0
+        }
+      ],
+      "fixed_targets": 150732800,
+      "jobs": 24,
+      "validation_winners": {
+        "2": 24
+      }
+    },
+    "stress": {
+      "diagnostics": [
+        {
+          "cap": 10,
+          "choices": {
+            "2": 12
+          },
+          "exact_and_half": 0,
+          "exact_panels": 0,
+          "first": {
+            "choice": 2,
+            "same": 6,
+            "saving_vs_pair": 0.6915254237288135,
+            "targets": 14909440
+          },
+          "max_saving_vs_pair": 0.6915254237288135,
+          "mean_validation_excess": 0.0025505862536444415,
+          "min_saving_vs_pair": 0.6915254237288135,
+          "ranking": "raw",
+          "same_max": 6,
+          "same_min": 6,
+          "starts": 12,
+          "worst_validation_excess": 0.009450745284210305
+        },
+        {
+          "cap": 20,
+          "choices": {
+            "2": 12
+          },
+          "exact_and_half": 0,
+          "exact_panels": 0,
+          "first": {
+            "choice": 2,
+            "same": 6,
+            "saving_vs_pair": 0.6576271186440679,
+            "targets": 16547840
+          },
+          "max_saving_vs_pair": 0.6576271186440679,
+          "mean_validation_excess": 0.0025505862536444415,
+          "min_saving_vs_pair": 0.6576271186440679,
+          "ranking": "raw",
+          "same_max": 6,
+          "same_min": 6,
+          "starts": 12,
+          "worst_validation_excess": 0.009450745284210305
+        },
+        {
+          "cap": 30,
+          "choices": {
+            "0": 2,
+            "1": 7,
+            "2": 3
+          },
+          "exact_and_half": 0,
+          "exact_panels": 0,
+          "first": {
+            "choice": 1,
+            "same": 2,
+            "saving_vs_pair": 0.5830508474576271,
+            "targets": 20152320
+          },
+          "max_saving_vs_pair": 0.623728813559322,
+          "mean_validation_excess": 0.010981249036585863,
+          "min_saving_vs_pair": 0.535593220338983,
+          "ranking": "raw",
+          "same_max": 6,
+          "same_min": 1,
+          "starts": 12,
+          "worst_validation_excess": 0.051611068296630425
+        },
+        {
+          "cap": 40,
+          "choices": {
+            "0": 8,
+            "1": 4
+          },
+          "exact_and_half": 0,
+          "exact_panels": 0,
+          "first": {
+            "choice": 1,
+            "same": 2,
+            "saving_vs_pair": 0.5593220338983051,
+            "targets": 21299200
+          },
+          "max_saving_vs_pair": 0.5728813559322035,
+          "mean_validation_excess": 0.020939102439218867,
+          "min_saving_vs_pair": 0.5050847457627119,
+          "ranking": "raw",
+          "same_max": 2,
+          "same_min": 1,
+          "starts": 12,
+          "worst_validation_excess": 0.051611068296630425
+        },
+        {
+          "cap": 50,
+          "choices": {
+            "0": 6,
+            "1": 3,
+            "4": 3
+          },
+          "exact_and_half": 0,
+          "exact_panels": 0,
+          "first": {
+            "choice": 4,
+            "same": 3,
+            "saving_vs_pair": 0.30847457627118646,
+            "targets": 33423360
+          },
+          "max_saving_vs_pair": 0.5627118644067797,
+          "mean_validation_excess": 0.018933334039493557,
+          "min_saving_vs_pair": 0.2915254237288135,
+          "ranking": "raw",
+          "same_max": 3,
+          "same_min": 1,
+          "starts": 12,
+          "worst_validation_excess": 0.051611068296630425
+        },
+        {
+          "cap": 60,
+          "choices": {
+            "0": 5,
+            "1": 1,
+            "4": 6
+          },
+          "exact_and_half": 0,
+          "exact_panels": 0,
+          "first": {
+            "choice": 4,
+            "same": 3,
+            "saving_vs_pair": 0.3016949152542373,
+            "targets": 33751040
+          },
+          "max_saving_vs_pair": 0.5559322033898305,
+          "mean_validation_excess": 0.0182677467288281,
+          "min_saving_vs_pair": 0.2779661016949152,
+          "ranking": "raw",
+          "same_max": 3,
+          "same_min": 1,
+          "starts": 12,
+          "worst_validation_excess": 0.051611068296630425
+        },
+        {
+          "cap": 80,
+          "choices": {
+            "0": 4,
+            "1": 1,
+            "4": 7
+          },
+          "exact_and_half": 0,
+          "exact_panels": 0,
+          "first": {
+            "choice": 4,
+            "same": 3,
+            "saving_vs_pair": 0.288135593220339,
+            "targets": 34406400
+          },
+          "max_saving_vs_pair": 0.5423728813559322,
+          "mean_validation_excess": 0.017152430232566383,
+          "min_saving_vs_pair": 0.2508474576271187,
+          "ranking": "raw",
+          "same_max": 3,
+          "same_min": 1,
+          "starts": 12,
+          "worst_validation_excess": 0.051611068296630425
+        },
+        {
+          "cap": 100,
+          "choices": {
+            "0": 4,
+            "1": 1,
+            "4": 6,
+            "5": 1
+          },
+          "exact_and_half": 0,
+          "exact_panels": 0,
+          "first": {
+            "choice": 4,
+            "same": 3,
+            "saving_vs_pair": 0.2745762711864407,
+            "targets": 35061760
+          },
+          "max_saving_vs_pair": 0.5389830508474576,
+          "mean_validation_excess": 0.028239003421479284,
+          "min_saving_vs_pair": 0.2067796610169491,
+          "ranking": "raw",
+          "same_max": 3,
+          "same_min": 0,
+          "starts": 12,
+          "worst_validation_excess": 0.4008438515223065
+        },
+        {
+          "cap": 10,
+          "choices": {
+            "2": 12
+          },
+          "exact_and_half": 0,
+          "exact_panels": 0,
+          "first": {
+            "choice": 2,
+            "same": 6,
+            "saving_vs_pair": 0.6915254237288135,
+            "targets": 14909440
+          },
+          "max_saving_vs_pair": 0.6915254237288135,
+          "mean_validation_excess": 0.0025505862536444415,
+          "min_saving_vs_pair": 0.6915254237288135,
+          "ranking": "averaged",
+          "same_max": 6,
+          "same_min": 6,
+          "starts": 12,
+          "worst_validation_excess": 0.009450745284210305
+        },
+        {
+          "cap": 20,
+          "choices": {
+            "2": 12
+          },
+          "exact_and_half": 0,
+          "exact_panels": 0,
+          "first": {
+            "choice": 2,
+            "same": 6,
+            "saving_vs_pair": 0.6576271186440679,
+            "targets": 16547840
+          },
+          "max_saving_vs_pair": 0.6576271186440679,
+          "mean_validation_excess": 0.0025505862536444415,
+          "min_saving_vs_pair": 0.6576271186440679,
+          "ranking": "averaged",
+          "same_max": 6,
+          "same_min": 6,
+          "starts": 12,
+          "worst_validation_excess": 0.009450745284210305
+        },
+        {
+          "cap": 30,
+          "choices": {
+            "2": 12
+          },
+          "exact_and_half": 0,
+          "exact_panels": 0,
+          "first": {
+            "choice": 2,
+            "same": 6,
+            "saving_vs_pair": 0.623728813559322,
+            "targets": 18186240
+          },
+          "max_saving_vs_pair": 0.6305084745762712,
+          "mean_validation_excess": 0.0025505862536444415,
+          "min_saving_vs_pair": 0.623728813559322,
+          "ranking": "averaged",
+          "same_max": 6,
+          "same_min": 6,
+          "starts": 12,
+          "worst_validation_excess": 0.009450745284210305
+        },
+        {
+          "cap": 40,
+          "choices": {
+            "0": 1,
+            "1": 2,
+            "2": 9
+          },
+          "exact_and_half": 0,
+          "exact_panels": 0,
+          "first": {
+            "choice": 2,
+            "same": 6,
+            "saving_vs_pair": 0.5966101694915253,
+            "targets": 19496960
+          },
+          "max_saving_vs_pair": 0.6033898305084746,
+          "mean_validation_excess": 0.005807534210978197,
+          "min_saving_vs_pair": 0.5084745762711864,
+          "ranking": "averaged",
+          "same_max": 6,
+          "same_min": 1,
+          "starts": 12,
+          "worst_validation_excess": 0.051611068296630425
+        },
+        {
+          "cap": 50,
+          "choices": {
+            "0": 1,
+            "1": 2,
+            "2": 9
+          },
+          "exact_and_half": 0,
+          "exact_panels": 0,
+          "first": {
+            "choice": 2,
+            "same": 6,
+            "saving_vs_pair": 0.5796610169491525,
+            "targets": 20316160
+          },
+          "max_saving_vs_pair": 0.5898305084745763,
+          "mean_validation_excess": 0.005807534210978197,
+          "min_saving_vs_pair": 0.4915254237288136,
+          "ranking": "averaged",
+          "same_max": 6,
+          "same_min": 1,
+          "starts": 12,
+          "worst_validation_excess": 0.051611068296630425
+        },
+        {
+          "cap": 60,
+          "choices": {
+            "0": 1,
+            "1": 2,
+            "2": 7,
+            "4": 2
+          },
+          "exact_and_half": 0,
+          "exact_panels": 0,
+          "first": {
+            "choice": 4,
+            "same": 3,
+            "saving_vs_pair": 0.3016949152542373,
+            "targets": 33751040
+          },
+          "max_saving_vs_pair": 0.5830508474576271,
+          "mean_validation_excess": 0.007535107975423731,
+          "min_saving_vs_pair": 0.2779661016949152,
+          "ranking": "averaged",
+          "same_max": 6,
+          "same_min": 1,
+          "starts": 12,
+          "worst_validation_excess": 0.051611068296630425
+        },
+        {
+          "cap": 80,
+          "choices": {
+            "0": 1,
+            "1": 2,
+            "2": 6,
+            "4": 3
+          },
+          "exact_and_half": 0,
+          "exact_panels": 0,
+          "first": {
+            "choice": 4,
+            "same": 3,
+            "saving_vs_pair": 0.288135593220339,
+            "targets": 34406400
+          },
+          "max_saving_vs_pair": 0.5728813559322035,
+          "mean_validation_excess": 0.008398894857646498,
+          "min_saving_vs_pair": 0.2508474576271187,
+          "ranking": "averaged",
+          "same_max": 6,
+          "same_min": 1,
+          "starts": 12,
+          "worst_validation_excess": 0.051611068296630425
+        },
+        {
+          "cap": 100,
+          "choices": {
+            "0": 1,
+            "1": 2,
+            "2": 6,
+            "4": 3
+          },
+          "exact_and_half": 0,
+          "exact_panels": 0,
+          "first": {
+            "choice": 4,
+            "same": 3,
+            "saving_vs_pair": 0.2745762711864407,
+            "targets": 35061760
+          },
+          "max_saving_vs_pair": 0.5728813559322035,
+          "mean_validation_excess": 0.008398894857646498,
+          "min_saving_vs_pair": 0.22372881355932206,
+          "ranking": "averaged",
+          "same_max": 6,
+          "same_min": 1,
+          "starts": 12,
+          "worst_validation_excess": 0.051611068296630425
+        }
+      ],
+      "fixed_targets": 48332800,
+      "jobs": 12,
+      "validation_winners": {
+        "0": 1,
+        "1": 2,
+        "2": 6,
+        "4": 3
+      }
+    }
+  },
+  "scope": "Exploratory. Validation and training targets only. Alternative orders overlap. Exact means same rate, hence same checkpoint under deterministic continuation. No new measured seconds or test losses."
+}

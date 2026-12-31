@@ -1,0 +1,96 @@
+% Compile with neurips_2025.sty from this directory.
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\PassOptionsToPackage{numbers,sort&compress}{natbib}
+\usepackage[preprint]{neurips_2025}
+\usepackage{amsmath,booktabs,xcolor}
+\definecolor{ocean}{HTML}{006C70}
+\usepackage[colorlinks=true,linkcolor=ocean,urlcolor=ocean]{hyperref}
+\hypersetup{pdftitle={When Should a Research Agent Reuse an Optimizer Recipe?},pdfauthor={Ganesh Talluri}}
+\title{When Should a Research Agent\\Reuse an Optimizer Recipe?}
+\author{Ganesh Talluri\\TD Model}
+\newcommand{\repo}{https://github.com/g4nesh/td-model/blob/main}
+\begin{document}
+\maketitle
+\begin{abstract}
+A research agent must train a sequence of related models. Can it tune the first one and reuse the winning recipe?
+In a prospective campaign of 24 byte Transformers, this policy saved 54.14\% of active GPU time against a fixed pair and 83.50\% against six recipes. It matched all 24 six-recipe checkpoints exactly. A previously known default did the same with 178 fewer GPU-seconds. On a second campaign with heavier data reuse, the first job favored a different recipe that lost to the default on 11 of 12 books. These results identify when a simple search policy pays for itself and why a strong default matters.
+\end{abstract}
+
+\section{A pilot that also delivers a model}
+
+A wide optimizer search can consume most of an experiment budget before a research agent compares its scientific ideas. We isolate the decision of which optimizer recipes to run. In our \href{\repo/reports/matched-2026-12-30/README.md}{previous study}, the same recipe won 48 of 48 searches on one model family. A retrospective analysis suggested that using the first required job for calibration might halve total search cost. We froze that policy and the controls before training on new authors.
+
+On the first book, train all six recipes and deploy the checkpoint with the lowest validation loss.
+Lock its optimizer, decay and learning rate before scoring the test split.
+On every later book, train only that recipe from a fresh initialization and select a new checkpoint.
+The agent transfers a recipe, never the trained weights. For $n$ requested models the policy pays for $n+5$ fits, including the five discarded trials. Fit durations can vary substantially.
+
+\section{What the first 24 jobs cost}
+
+Each policy runs separately on the same seed and GPU for each book. Our primary test requires at most half the active seconds, at most half the training targets and no increase in mean test loss against \emph{both} the fixed pair and six recipes. We also run the previously successful default as a diagnostic. All policies can deploy raw weights or the mean of two or three consecutive checkpoints.
+
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+180,000 bytes per book & Fits & GPU seconds & Targets (M) & Cost (\$) & Test loss\\
+\midrule
+Six recipes per job & 144 & 4,767.3 & 422.71 & 2.91 & 1.61196\\
+Fixed pair & 48 & 1,715.7 & 150.73 & 1.05 & 1.64788\\
+\textbf{First-job pilot} & 29 & 786.8 & 68.65 & 0.48 & 1.61196\\
+Known default & 24 & 608.9 & 52.76 & 0.37 & 1.61196\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\noindent
+The pilot chose AdamW at 0.00075 with decay 0.075. It matched all six-recipe winners by weight digest and improved on the fixed pair on 23 books. On \emph{Meditations} its test loss rose by 0.02769 nats per byte against the pair. The pilot cleared both cost thresholds against the pair at job 19. The known default was already using the same recipe and avoided the initial search entirely.
+
+\newpage
+\section{How a good first result can mislead the agent}
+
+We repeated the protocol with 60,000 training bytes per book, fresh seeds and a new first book. The 12 books overlap the main campaign. This stress test changes several factors together, so it cannot identify the causal effect of data reuse. Treat it as a separate campaign.
+
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+60,000 bytes per book & Fits & GPU seconds & Targets (M) & Cost (\$) & Test loss\\
+\midrule
+Six recipes per job & 72 & 1,463.1 & 128.45 & 0.89 & 1.79375\\
+Fixed pair & 24 & 555.7 & 48.33 & 0.34 & 1.81113\\
+\textbf{First-job pilot} & 17 & 421.9 & 35.06 & 0.26 & 1.80636\\
+Known default & 12 & 168.0 & 13.27 & 0.10 & 1.79001\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\noindent
+On \emph{Wild Flowers}, AdamW at 0.00175 with decay 0.2 won on validation, 1.82814 versus 1.83211 for the default. On test, the ordering reversed, 2.01281 versus 1.99304. The controller had already committed to the validation winner. Six-recipe search chose it on only three books, with four different recipes winning across the twelve. The pilot saved 24.07\% of time against the pair and lost 0.01261 nats per byte on average against six. The known default achieved the lowest mean loss and used the least time.
+
+\section{Can a shorter pilot resolve the problem?}
+
+We replayed early decisions on the recorded validation curves. At 10\% of the schedule, all 24 main and all 12 stress books favored the known default. That shortcut looks attractive until we check another architecture. The table shows how often a prefix picked the eventual six-recipe winner on each individual job. Only validation enters this analysis.
+
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Checkpoint selection with averaging & 10\% & 20\% & 40\% & 60\%\\
+\midrule
+Previous 39.99M SwiGLU, two seeds & 0/48 & 0/48 & 2/48 & 48/48\\
+Previous 71.25M GELU, two seeds & 48/48 & 48/48 & 48/48 & 48/48\\
+New 71.25M GELU, main & 24/24 & 24/24 & 24/24 & 24/24\\
+New 71.25M GELU, stress & 6/12 & 6/12 & 9/12 & 11/12\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\noindent
+Early agreement can reflect a common fast starter. The practical next test is to predict when a new architecture warrants spending extra on a challenger. Freeze a default per known configuration, require evidence before switching, and compare with keeping that default on entirely new configurations. The new policy has to recover the cost of every probe.
+
+\section{Measurement and scope}
+We trained 10-block, width-768 GELU Transformers on disjoint positional splits of Project Gutenberg works. Each update predicts $32\times64$ bytes. We checked every 80 updates for up to 1,600 steps and stopped after two checks without raw validation improvement. The fixed pair uses rates 0.0002 and 0.0031. The \href{\repo/docs/firstjob.md}{locked plan} specifies all six recipes. Each book contributes equally to test cross-entropy in nats per byte. Tables report training targets and charge active time from routing through final scoring at \$4.39 per two A100s per hour, divided across devices. The 92.8-minute measured window cost about \$6.79 across all arms.
+
+These are observed campaign totals. Each campaign shares one pilot, so its books cannot establish the reliability of independent calibrations. No language model proposed these recipes. The study measures repeated search, leaving single-run acceleration and frontier-agent savings untested. The \href{\repo/reports/firstjob-2026-12-31/README.md}{report} links the results and replication code.
+\end{document}

@@ -1,0 +1,3088 @@
+{
+  "created_at_utc": "2026-12-31T20:02:03.122886+00:00",
+  "file_count": 616,
+  "files": [
+    {
+      "bytes": 412,
+      "path": "data/firstjob-text-20261231/bob/ATTRIBUTION.txt",
+      "sha256": "aa1c7e0dceeb3563710965c578b650d502e0731c2b0cff59f23e59e8c3485a48"
+    },
+    {
+      "bytes": 18905,
+      "path": "data/firstjob-text-20261231/bob/LICENSE.txt",
+      "sha256": "9bee5af9648f3c23fcff5a144d11ec9b2d01d409370cd4b8e8c0ff1cb574814d"
+    },
+    {
+      "bytes": 2346,
+      "path": "data/firstjob-text-20261231/bob/manifest.json",
+      "sha256": "670e4cc45ac0364c34319f3364355e7cd1e597dea13bbf80a0987354f716cfcc"
+    },
+    {
+      "bytes": 448461,
+      "path": "data/firstjob-text-20261231/bob/source.txt",
+      "sha256": "1d501d94760456dca982fe5bc756365f01a93be6b04650e3b32a0956a662add1"
+    },
+    {
+      "bytes": 42866,
+      "path": "data/firstjob-text-20261231/bob/test.txt",
+      "sha256": "cb718061a8d6d110a729623ca640b9d064e44617b4032d4de21d14a48b4a3352"
+    },
+    {
+      "bytes": 342928,
+      "path": "data/firstjob-text-20261231/bob/train.txt",
+      "sha256": "99c561d688524a2dcf1bf38b1e374783b687cda8d50bbe6699e12472896721be"
+    },
+    {
+      "bytes": 42866,
+      "path": "data/firstjob-text-20261231/bob/validation.txt",
+      "sha256": "905adb8f01c5b89106114bd26e93d978f92aa649e5e09db69dcee5993712fea2"
+    },
+    {
+      "bytes": 430,
+      "path": "data/firstjob-text-20261231/burns/ATTRIBUTION.txt",
+      "sha256": "fbeb5fe8f4cedf793c69db0d89cc8431364e29f231ae5fe681759fecff5ab322"
+    },
+    {
+      "bytes": 18903,
+      "path": "data/firstjob-text-20261231/burns/LICENSE.txt",
+      "sha256": "0af320febb00462b1e385652163e6b404ac6f522a257735ad2a654f953789b72"
+    },
+    {
+      "bytes": 2366,
+      "path": "data/firstjob-text-20261231/burns/manifest.json",
+      "sha256": "b2bd2029e4ed12509f2e3f5f0204bdfc74661c49b270495687df44368b256193"
+    },
+    {
+      "bytes": 263956,
+      "path": "data/firstjob-text-20261231/burns/source.txt",
+      "sha256": "8189ca0d26501258099f2342097d1916e91725d9b987d1860b53a293639eff67"
+    },
+    {
+      "bytes": 24415,
+      "path": "data/firstjob-text-20261231/burns/test.txt",
+      "sha256": "a478b2dda11910da55f63f650be9cae2399de550b318438875f2f4d725f410a3"
+    },
+    {
+      "bytes": 195320,
+      "path": "data/firstjob-text-20261231/burns/train.txt",
+      "sha256": "ca4173734fde7f87eeffa45aa10b8807092a4c4445b2074590f0f9c80e3928fb"
+    },
+    {
+      "bytes": 24415,
+      "path": "data/firstjob-text-20261231/burns/validation.txt",
+      "sha256": "0673d59e8102f34a234275daff0ff2ef0278a55c290aa1f2bc300d7abeefb2b0"
+    },
+    {
+      "bytes": 399,
+      "path": "data/firstjob-text-20261231/cabbages/ATTRIBUTION.txt",
+      "sha256": "b8cc5b0b793f3f994e4ef9adf566fc28299b912bcf75c3f12660551298c93a6c"
+    },
+    {
+      "bytes": 18905,
+      "path": "data/firstjob-text-20261231/cabbages/LICENSE.txt",
+      "sha256": "17917d93a564c425994a0964324e49743a19797bf91173f289f2b3f94752e7ca"
+    },
+    {
+      "bytes": 2338,
+      "path": "data/firstjob-text-20261231/cabbages/manifest.json",
+      "sha256": "fda4e42fe32e11497e0f5700fc65a6f64f2550efd575a98d3eca2979e751724a"
+    },
+    {
+      "bytes": 393110,
+      "path": "data/firstjob-text-20261231/cabbages/source.txt",
+      "sha256": "2fbf0eea39adb00fda490263d94a32fdb2f6a500420c82b593a67c76198af325"
+    },
+    {
+      "bytes": 37333,
+      "path": "data/firstjob-text-20261231/cabbages/test.txt",
+      "sha256": "0efba4230d61c75a052046119d8844df9566aec8ade329c0d36050c705894c2d"
+    },
+    {
+      "bytes": 298658,
+      "path": "data/firstjob-text-20261231/cabbages/train.txt",
+      "sha256": "ba4f087be187d7ad6fb3696a26ce6ca0ec39ae3441d068190ae0e17316ceb879"
+    },
+    {
+      "bytes": 37332,
+      "path": "data/firstjob-text-20261231/cabbages/validation.txt",
+      "sha256": "b51c70ceeb11fe045db8d20ecf737a6a435c19d521253f2072aaff644bfac861"
+    },
+    {
+      "bytes": 508,
+      "path": "data/firstjob-text-20261231/captains/ATTRIBUTION.txt",
+      "sha256": "fb0fd70a38e3a92343d49757aaca33b90d2ab28461e7402a7d14dc2b71a6b6d7"
+    },
+    {
+      "bytes": 18950,
+      "path": "data/firstjob-text-20261231/captains/LICENSE.txt",
+      "sha256": "daa32cf385456b991b7a2f49e5cf5ec28d8e9ae7fb306d7a11d36289ad7821a2"
+    },
+    {
+      "bytes": 2449,
+      "path": "data/firstjob-text-20261231/captains/manifest.json",
+      "sha256": "6557228826a3e5d1f722730847dff5aba4eed524b98d831822e1878c44dc231f"
+    },
+    {
+      "bytes": 556347,
+      "path": "data/firstjob-text-20261231/captains/source.txt",
+      "sha256": "f6d8dd3b1a398b4b6381babc7008685cbebc7b808e778765b6765a001c4bc917"
+    },
+    {
+      "bytes": 53632,
+      "path": "data/firstjob-text-20261231/captains/test.txt",
+      "sha256": "2f9a73481c300b8a357311f21e8759e355db7baf07eda54212d7c05d2edac562"
+    },
+    {
+      "bytes": 429048,
+      "path": "data/firstjob-text-20261231/captains/train.txt",
+      "sha256": "0cc6671f4598dcb4eb5991d26623239a79aef786e5ef66a3f98cdbe2dfe6bfd0"
+    },
+    {
+      "bytes": 53631,
+      "path": "data/firstjob-text-20261231/captains/validation.txt",
+      "sha256": "c0cc222a63d3a455b46e6516c952d1fb65f1f61233bf2a4be40d6d635a63bbca"
+    },
+    {
+      "bytes": 433,
+      "path": "data/firstjob-text-20261231/devils/ATTRIBUTION.txt",
+      "sha256": "20c31c2e26b5a26089b45267c3c39c5a4c5e945140f2227e9c51940c3eba7e26"
+    },
+    {
+      "bytes": 18902,
+      "path": "data/firstjob-text-20261231/devils/LICENSE.txt",
+      "sha256": "cafd37e3a5637a3aba0338ae242e79351a39c67a72081eb81d68a88180fc64eb"
+    },
+    {
+      "bytes": 2370,
+      "path": "data/firstjob-text-20261231/devils/manifest.json",
+      "sha256": "2bdf01cf6790e52c912b1b4c62f8f21c1b81b82063f92cfae542983eb254c9bf"
+    },
+    {
+      "bytes": 402839,
+      "path": "data/firstjob-text-20261231/devils/source.txt",
+      "sha256": "c0119e5910236026495b1b8e9b77e7e6bc90ecf1f1c3a1c0417689ffe6c5e6fc"
+    },
+    {
+      "bytes": 38303,
+      "path": "data/firstjob-text-20261231/devils/test.txt",
+      "sha256": "5365010fb38a2062a4c0d6297e0e8279980974eb9e3793a38ff8001822a1ce7e"
+    },
+    {
+      "bytes": 306421,
+      "path": "data/firstjob-text-20261231/devils/train.txt",
+      "sha256": "ada435fa129ecd1dcc28cb3e8a247940ac61a51539eda418691b5ed7e0658b81"
+    },
+    {
+      "bytes": 38303,
+      "path": "data/firstjob-text-20261231/devils/validation.txt",
+      "sha256": "4cbccd163aa11952dfdc1cd2c7691f2321562ee0833f14fdc87c98fc2087dc14"
+    },
+    {
+      "bytes": 384,
+      "path": "data/firstjob-text-20261231/flowers/ATTRIBUTION.txt",
+      "sha256": "a25943431c0a932801d6b800a1c89fa35384915abc4a8e786a7767e988cf5717"
+    },
+    {
+      "bytes": 18899,
+      "path": "data/firstjob-text-20261231/flowers/LICENSE.txt",
+      "sha256": "a9a8fccca845fd80bd7f9347ea2ae76aaff3a833b372b16c66a257758d316a52"
+    },
+    {
+      "bytes": 2329,
+      "path": "data/firstjob-text-20261231/flowers/manifest.json",
+      "sha256": "c0094454af592cb6bad238ba071226955a4896c8238db71ad306bb7ae903fea5"
+    },
+    {
+      "bytes": 1031474,
+      "path": "data/firstjob-text-20261231/flowers/source.txt",
+      "sha256": "9bc605975b8c4f79e39fd7c4ece3a9b3094ade0808583aa8f5bbf9e91a098380"
+    },
+    {
+      "bytes": 101172,
+      "path": "data/firstjob-text-20261231/flowers/test.txt",
+      "sha256": "dfb293b5bb165f45cb1dbed723f4b11b24f53cd92445546ac803e780c9db1c43"
+    },
+    {
+      "bytes": 809376,
+      "path": "data/firstjob-text-20261231/flowers/train.txt",
+      "sha256": "348a611a00145ed302961d38fc754c0ca15939629e5d1939fc32fad8e7db6308"
+    },
+    {
+      "bytes": 101172,
+      "path": "data/firstjob-text-20261231/flowers/validation.txt",
+      "sha256": "aae0eb5059c6c372bd2e2725b5cd2a1e1523da23f98e80cd5daacd151df20357"
+    },
+    {
+      "bytes": 398,
+      "path": "data/firstjob-text-20261231/goldendog/ATTRIBUTION.txt",
+      "sha256": "0d1b12b79392add2ab031897bb64b5d1e10d32d2874570281ade9e7e4d990a46"
+    },
+    {
+      "bytes": 18901,
+      "path": "data/firstjob-text-20261231/goldendog/LICENSE.txt",
+      "sha256": "f3a3b2090d4a672041fd4a2c7b16b0682e74cd0e8b238dfc64876a42031e321e"
+    },
+    {
+      "bytes": 2350,
+      "path": "data/firstjob-text-20261231/goldendog/manifest.json",
+      "sha256": "df667c30ba3bb60de4e3d0d33e11755c5cb26b265abdd606dbf28c1aac410f14"
+    },
+    {
+      "bytes": 1335269,
+      "path": "data/firstjob-text-20261231/goldendog/source.txt",
+      "sha256": "5518321eae5b6a0ee05c386cf40c5ac64041716f760b07be0206589d75b36c72"
+    },
+    {
+      "bytes": 131550,
+      "path": "data/firstjob-text-20261231/goldendog/test.txt",
+      "sha256": "a89e0bcc33b71ba5b1672f1e7c9ec17baf17605a44d10763ad0ba68103f42e1d"
+    },
+    {
+      "bytes": 1052399,
+      "path": "data/firstjob-text-20261231/goldendog/train.txt",
+      "sha256": "add7ec548d2d4a0eb544538f9d950e786e928be0ff9840d0c465e8b4011d5117"
+    },
+    {
+      "bytes": 131550,
+      "path": "data/firstjob-text-20261231/goldendog/validation.txt",
+      "sha256": "5fe59ef285ed1dc0e907e0dc87a1514e61eb5a0dde23817208ef31ecc116f391"
+    },
+    {
+      "bytes": 412,
+      "path": "data/firstjob-text-20261231/greyfriars/ATTRIBUTION.txt",
+      "sha256": "cf1d618b1629fd55369cda77518c84fba37047398bbfe4b4556538c06ba4b424"
+    },
+    {
+      "bytes": 18903,
+      "path": "data/firstjob-text-20261231/greyfriars/LICENSE.txt",
+      "sha256": "d7d5dd744dc942682923ed7e2e287a6df4fdc529db78d0db1a16f85589438fbd"
+    },
+    {
+      "bytes": 2353,
+      "path": "data/firstjob-text-20261231/greyfriars/manifest.json",
+      "sha256": "7f8861ea1f49cf91e188601e35f0b1ead970566047f4e2f55fb2c0a550cb2436"
+    },
+    {
+      "bytes": 377768,
+      "path": "data/firstjob-text-20261231/greyfriars/source.txt",
+      "sha256": "a8668c74bdc2e6a60340c18f2fe6257b0a097c2d8e272b64ab3c062178a92fa7"
+    },
+    {
+      "bytes": 35798,
+      "path": "data/firstjob-text-20261231/greyfriars/test.txt",
+      "sha256": "cf1697f7056f5b56b57844f49644cc78c015f519327a93da38ed072e124c307c"
+    },
+    {
+      "bytes": 286382,
+      "path": "data/firstjob-text-20261231/greyfriars/train.txt",
+      "sha256": "0eec6bbc4fdb8432b28e2b526a32c968e0b0a90b77c1f0239b175d3a6e50c418"
+    },
+    {
+      "bytes": 35798,
+      "path": "data/firstjob-text-20261231/greyfriars/validation.txt",
+      "sha256": "0b73156d5e93ef08a5eaf13c043585234dfa9e119cdc11a3569b67a5851001da"
+    },
+    {
+      "bytes": 426,
+      "path": "data/firstjob-text-20261231/hazlitt/ATTRIBUTION.txt",
+      "sha256": "ee0ab021ecd26752481fcbc26ada5347b959949d3748a78c4623930002699ae1"
+    },
+    {
+      "bytes": 18924,
+      "path": "data/firstjob-text-20261231/hazlitt/LICENSE.txt",
+      "sha256": "3f9a1ee562132445c72d781f23fa9893e39edcb4f0b02e350e3f472e712222f5"
+    },
+    {
+      "bytes": 2364,
+      "path": "data/firstjob-text-20261231/hazlitt/manifest.json",
+      "sha256": "29f30eedd269d099cc0498035cec1670adca03682496f02430a98099a4de8bae"
+    },
+    {
+      "bytes": 932134,
+      "path": "data/firstjob-text-20261231/hazlitt/source.txt",
+      "sha256": "ed6589e2d22d6e19cd325179d0e96b31f2d8528be80399f356daea4b9fd01edb"
+    },
+    {
+      "bytes": 91227,
+      "path": "data/firstjob-text-20261231/hazlitt/test.txt",
+      "sha256": "ecae9141e966393c69012a313a895693aef5d03db3496ad85cb3dbe71c7ed084"
+    },
+    {
+      "bytes": 729808,
+      "path": "data/firstjob-text-20261231/hazlitt/train.txt",
+      "sha256": "8c85ba8686a2284e2eb604a881d18d46f29b62fbc6fee81070069bc11a922502"
+    },
+    {
+      "bytes": 91226,
+      "path": "data/firstjob-text-20261231/hazlitt/validation.txt",
+      "sha256": "f7ffd762ba44e484eaae364ab5d7a17f1ea93420026968261e5b647e75cdcb04"
+    },
+    {
+      "bytes": 448,
+      "path": "data/firstjob-text-20261231/holden/ATTRIBUTION.txt",
+      "sha256": "0c241410a8160b61b582e8af00579266587d67e5c924b4c2cb3abba2d5157fd5"
+    },
+    {
+      "bytes": 18927,
+      "path": "data/firstjob-text-20261231/holden/LICENSE.txt",
+      "sha256": "84de95b3e5ad9c04b38e7cf035073f51ae4adf30f86e67ccc37126d0b0415555"
+    },
+    {
+      "bytes": 2385,
+      "path": "data/firstjob-text-20261231/holden/manifest.json",
+      "sha256": "1bf89ecc91f4b2a37ba89ccca40daf5dc432cf09b629ce090a931577a17fbdd1"
+    },
+    {
+      "bytes": 492707,
+      "path": "data/firstjob-text-20261231/holden/source.txt",
+      "sha256": "025a789501d730bbe7a2fc3f879f1fafb75a759d5503838389f4eb3901b6dc01"
+    },
+    {
+      "bytes": 47281,
+      "path": "data/firstjob-text-20261231/holden/test.txt",
+      "sha256": "fb402b63df52a36357058bc9b1b28add604e70f6afe2e49cf4855cc164f2afd3"
+    },
+    {
+      "bytes": 378243,
+      "path": "data/firstjob-text-20261231/holden/train.txt",
+      "sha256": "8e89d23f5c5fb36e778c0997f91159b9ae788e4d1313eb6bb04f583bac4092c4"
+    },
+    {
+      "bytes": 47280,
+      "path": "data/firstjob-text-20261231/holden/validation.txt",
+      "sha256": "46ec6122601b46a2feecd0d8f41d0c6607ace3ace6e0d696261030b00bfc293e"
+    },
+    {
+      "bytes": 523,
+      "path": "data/firstjob-text-20261231/howland/ATTRIBUTION.txt",
+      "sha256": "a5ed5fad5d6c55aec2847f90ca3cc2f98f7ad2a3d9e15fcd079c9d7debd44260"
+    },
+    {
+      "bytes": 18960,
+      "path": "data/firstjob-text-20261231/howland/LICENSE.txt",
+      "sha256": "5c4e0ec6dc3f9d9710612b4b79f24ba068a43271bb6977d70f41373e78d2c668"
+    },
+    {
+      "bytes": 2463,
+      "path": "data/firstjob-text-20261231/howland/manifest.json",
+      "sha256": "3b7bb5ab40991c8ae197fd0b41a431b9aa21091170bca795a66d137f907ab85f"
+    },
+    {
+      "bytes": 366611,
+      "path": "data/firstjob-text-20261231/howland/source.txt",
+      "sha256": "61692b6b0cdc451f281779ddcce90b7fbfecd19c65ec2540b19cd3e6810f87d6"
+    },
+    {
+      "bytes": 34653,
+      "path": "data/firstjob-text-20261231/howland/test.txt",
+      "sha256": "64523478a38f13d9e2871915f52a9190f152c9536493a2e729a2c35b644ba71c"
+    },
+    {
+      "bytes": 277224,
+      "path": "data/firstjob-text-20261231/howland/train.txt",
+      "sha256": "0c8f17addbe4bcf324d85d80689fb61094d75646809d80373681a9664d69bcf0"
+    },
+    {
+      "bytes": 34653,
+      "path": "data/firstjob-text-20261231/howland/validation.txt",
+      "sha256": "cea42405b71ebf561bb2b50de45a4337b13a3e3adb924debe0abd26ae4125824"
+    },
+    {
+      "bytes": 508,
+      "path": "data/firstjob-text-20261231/inventions/ATTRIBUTION.txt",
+      "sha256": "2d368c9489184c06ef7830320649ebe6932e2477a21431b3d12733cb08d2736d"
+    },
+    {
+      "bytes": 18943,
+      "path": "data/firstjob-text-20261231/inventions/LICENSE.txt",
+      "sha256": "92cabf15ae2806e530355c9641c4db5b9339079557ee19d7cd268b252afe6519"
+    },
+    {
+      "bytes": 2451,
+      "path": "data/firstjob-text-20261231/inventions/manifest.json",
+      "sha256": "8f1f285abfecb98eac4d09a9a7b6b64104580edd762400062adef25124c9ff1d"
+    },
+    {
+      "bytes": 334789,
+      "path": "data/firstjob-text-20261231/inventions/source.txt",
+      "sha256": "d0c01888853c9af0f3597f7da4f97792265f539ae0e8f6d0aac5e02a81fa9bd4"
+    },
+    {
+      "bytes": 31477,
+      "path": "data/firstjob-text-20261231/inventions/test.txt",
+      "sha256": "1e66d8347727ac3963319b851e3a4a16dfeecc36932d279db4b78874629fc7ae"
+    },
+    {
+      "bytes": 251813,
+      "path": "data/firstjob-text-20261231/inventions/train.txt",
+      "sha256": "6c3ceb18362bdbba17d040283e77e3dc6d5f38d9a55c8eed4fa57f040149dad7"
+    },
+    {
+      "bytes": 31477,
+      "path": "data/firstjob-text-20261231/inventions/validation.txt",
+      "sha256": "930ad26dafcc6ea48640f56bb71ebb075b869473d5cf1f521f9b6bd056a12fa9"
+    },
+    {
+      "bytes": 437,
+      "path": "data/firstjob-text-20261231/king/ATTRIBUTION.txt",
+      "sha256": "fc504dea4cfd4a6f9994ac99d16bcc239774ba506aafe0f51ab670b36d17145b"
+    },
+    {
+      "bytes": 18906,
+      "path": "data/firstjob-text-20261231/king/LICENSE.txt",
+      "sha256": "7d1f1fa09b0582fe8b6884adb2d6646f23a0df337ee2b0a4bd7d15b7cc883978"
+    },
+    {
+      "bytes": 2372,
+      "path": "data/firstjob-text-20261231/king/manifest.json",
+      "sha256": "fd69d8ef2cfbde8fd86a4403828fa77bd7964ead537a71ad16a43b38cc0662df"
+    },
+    {
+      "bytes": 668465,
+      "path": "data/firstjob-text-20261231/king/source.txt",
+      "sha256": "1291745e9d487d5a313ea910ca605c6b072b01525b696c1e281a553e186bf7a3"
+    },
+    {
+      "bytes": 64864,
+      "path": "data/firstjob-text-20261231/king/test.txt",
+      "sha256": "dc2980d445e3f8b94609ca7b732b556a240a77d94a3e78641cc99db526b1b097"
+    },
+    {
+      "bytes": 518911,
+      "path": "data/firstjob-text-20261231/king/train.txt",
+      "sha256": "5425d648d2cdbdd6e05f2dfa9167d74fcb798f4af4e1da74497e7fdc55430feb"
+    },
+    {
+      "bytes": 64864,
+      "path": "data/firstjob-text-20261231/king/validation.txt",
+      "sha256": "1db6a6543da4810325b789c13fa43143b37fdce79f01eef3283c185b4ccdda1d"
+    },
+    {
+      "bytes": 397,
+      "path": "data/firstjob-text-20261231/medical/ATTRIBUTION.txt",
+      "sha256": "a19df169e176921056fe2fe8fd0f6884c2f96e8df5fd36dffaaaeeb5c763a230"
+    },
+    {
+      "bytes": 18912,
+      "path": "data/firstjob-text-20261231/medical/LICENSE.txt",
+      "sha256": "2ea75ad89007fc4fee96e53f2e825b3cabb51a4881f64ae46280c0003c482ee9"
+    },
+    {
+      "bytes": 2335,
+      "path": "data/firstjob-text-20261231/medical/manifest.json",
+      "sha256": "64dec0c86ca60391fd5b333cdd4adde4389a1953992bc6ea5aa1032daad2ad65"
+    },
+    {
+      "bytes": 800872,
+      "path": "data/firstjob-text-20261231/medical/source.txt",
+      "sha256": "0a91821cf9fde7204fa84cdce430d98239ea5c667c8fe0e78267a71608b65ea0"
+    },
+    {
+      "bytes": 78107,
+      "path": "data/firstjob-text-20261231/medical/test.txt",
+      "sha256": "95e3a8c94e929e79278b44c3c93fe92115c6c95a0bb9e24ef5dfd4d57d2f6917"
+    },
+    {
+      "bytes": 624850,
+      "path": "data/firstjob-text-20261231/medical/train.txt",
+      "sha256": "4766d16198b0f8ddd424bdf392a22b95c272c4ed05726b7c21d2daeb4cb6348a"
+    },
+    {
+      "bytes": 78106,
+      "path": "data/firstjob-text-20261231/medical/validation.txt",
+      "sha256": "ab86c6ddac2cd6daa8e6369385070a3ca32290761ac4da3a2c170f5df089296f"
+    },
+    {
+      "bytes": 396,
+      "path": "data/firstjob-text-20261231/meditations/ATTRIBUTION.txt",
+      "sha256": "e34fd5e0264256eaefcb93b709f77311f40d03bf238db62563fc0efedc3307f8"
+    },
+    {
+      "bytes": 18898,
+      "path": "data/firstjob-text-20261231/meditations/LICENSE.txt",
+      "sha256": "acd21bbe98276cd5ba356315264cd55010bfd78c26cd18466e6cf61f2c1fe3ad"
+    },
+    {
+      "bytes": 2338,
+      "path": "data/firstjob-text-20261231/meditations/manifest.json",
+      "sha256": "f67cf65d867b9566cf7a893e5b4267b93d933ac876be509958de367541eae217"
+    },
+    {
+      "bytes": 425304,
+      "path": "data/firstjob-text-20261231/meditations/source.txt",
+      "sha256": "6977474f82a39dd88a4af31a59504821658174d33c177732c54357e4d680b96c"
+    },
+    {
+      "bytes": 40555,
+      "path": "data/firstjob-text-20261231/meditations/test.txt",
+      "sha256": "c74ae5ba91f4a603bb46ff00bbdf611ca68ae7350d54ad545e63435db714564c"
+    },
+    {
+      "bytes": 324436,
+      "path": "data/firstjob-text-20261231/meditations/train.txt",
+      "sha256": "27578c5e0b65b306de1666a1262c5fe2826cc6e639ddf57fc63ef953f7adee5e"
+    },
+    {
+      "bytes": 40555,
+      "path": "data/firstjob-text-20261231/meditations/validation.txt",
+      "sha256": "f6de48e8f0f3466820f4a274d7b20ca771ea6b648bfec3f7f1db70982f447638"
+    },
+    {
+      "bytes": 439,
+      "path": "data/firstjob-text-20261231/nile/ATTRIBUTION.txt",
+      "sha256": "563746fd639d5ad689899d1916a9485625d529b50baa9ad37cc164db075273d0"
+    },
+    {
+      "bytes": 18926,
+      "path": "data/firstjob-text-20261231/nile/LICENSE.txt",
+      "sha256": "00af5ff257a5dac23070c89e8f6902c123e4e0fe3ba14ae703b5764d3798ec61"
+    },
+    {
+      "bytes": 2383,
+      "path": "data/firstjob-text-20261231/nile/manifest.json",
+      "sha256": "c5161f5c8adbb22f976588b06a8c03e1fb0fe42e70d5ddcdfc0bda8275507a17"
+    },
+    {
+      "bytes": 1185818,
+      "path": "data/firstjob-text-20261231/nile/source.txt",
+      "sha256": "0f1e50f0a5aa8d63e5496f8e953218287ecb7f6869a0119ccbb239b1bc3ea1e7"
+    },
+    {
+      "bytes": 116593,
+      "path": "data/firstjob-text-20261231/nile/test.txt",
+      "sha256": "e9a3104123c84c91bd9253b0e4f38b87eb8506ead3ace2fffb92d4661337c5fa"
+    },
+    {
+      "bytes": 932744,
+      "path": "data/firstjob-text-20261231/nile/train.txt",
+      "sha256": "fb8f9a53c0e4b8d865f72e7e5de0128d5e33309ea509ab9caeda5c0c0ccc805d"
+    },
+    {
+      "bytes": 116593,
+      "path": "data/firstjob-text-20261231/nile/validation.txt",
+      "sha256": "a19f049a7c34ba088d0178105ed607110368be48d5500ac7a5e816802362be93"
+    },
+    {
+      "bytes": 419,
+      "path": "data/firstjob-text-20261231/peppers/ATTRIBUTION.txt",
+      "sha256": "b557316ca37e9b3a35bd278e44233b9a72886905e09435547facd1550638a6c0"
+    },
+    {
+      "bytes": 18924,
+      "path": "data/firstjob-text-20261231/peppers/LICENSE.txt",
+      "sha256": "9645a9eab79e54a887a3e23bcf6a72d50bb2a546d78110472297a074b24099b6"
+    },
+    {
+      "bytes": 2357,
+      "path": "data/firstjob-text-20261231/peppers/manifest.json",
+      "sha256": "fba4726fb4819b75ac53e42bf6ba4fb6cd04282fe37987c7c366926db262c7a3"
+    },
+    {
+      "bytes": 433439,
+      "path": "data/firstjob-text-20261231/peppers/source.txt",
+      "sha256": "15c56071fc56990b2e44eb42b3ce94f1d1df84e4b8e5d015e0c01371505b7959"
+    },
+    {
+      "bytes": 41358,
+      "path": "data/firstjob-text-20261231/peppers/test.txt",
+      "sha256": "1261bd9b4f09408e2f55a185018f45f553deadcd2590d2085c7a4902c3d90904"
+    },
+    {
+      "bytes": 330859,
+      "path": "data/firstjob-text-20261231/peppers/train.txt",
+      "sha256": "dc77cdb1b3d7f1dbe7a97312f2f4d37b6a3a76748da2fd6a27257f5f5adec8ab"
+    },
+    {
+      "bytes": 41357,
+      "path": "data/firstjob-text-20261231/peppers/validation.txt",
+      "sha256": "3a1506384501338ad2e21d2cd70c3c52034bbd946f9d4273134103a0ec8b27ec"
+    },
+    {
+      "bytes": 383,
+      "path": "data/firstjob-text-20261231/saunterings/ATTRIBUTION.txt",
+      "sha256": "253f4cc1ced417048077bd1c729c9b139bdf475fa2d735c001eff3259c2e3ef3"
+    },
+    {
+      "bytes": 18898,
+      "path": "data/firstjob-text-20261231/saunterings/LICENSE.txt",
+      "sha256": "8bd817e126fad566cc8b8311ab7e0e37cc4d461ffebbb900e95e865fd790c8d3"
+    },
+    {
+      "bytes": 2325,
+      "path": "data/firstjob-text-20261231/saunterings/manifest.json",
+      "sha256": "f99e80cbdf162e29983436e638d94a17928a79fb838a076028aa3b662adaa4bd"
+    },
+    {
+      "bytes": 510240,
+      "path": "data/firstjob-text-20261231/saunterings/source.txt",
+      "sha256": "6a8c4c091a8bb2aa8ecdd136e78ae8527f0e6b4ce0a3b6ea4b1978df86354415"
+    },
+    {
+      "bytes": 49049,
+      "path": "data/firstjob-text-20261231/saunterings/test.txt",
+      "sha256": "bc5de7da17cb45ba02c39ae5aac43cf6860269d8c7182dc49eadba40830c35dd"
+    },
+    {
+      "bytes": 392391,
+      "path": "data/firstjob-text-20261231/saunterings/train.txt",
+      "sha256": "2f425c669f26e36395a17dbc475a048371bfb78945ee82e6c4c6011ddceee7de"
+    },
+    {
+      "bytes": 49049,
+      "path": "data/firstjob-text-20261231/saunterings/validation.txt",
+      "sha256": "6750cbf257865c988597b1a79b8b73a18620681feb07a206c2c2a3c39fdae9cf"
+    },
+    {
+      "bytes": 429,
+      "path": "data/firstjob-text-20261231/signs/ATTRIBUTION.txt",
+      "sha256": "a83ff5c3342607cf791ab1a85acba0fdac216458f2a329f116879a3e7697aa14"
+    },
+    {
+      "bytes": 18902,
+      "path": "data/firstjob-text-20261231/signs/LICENSE.txt",
+      "sha256": "a78534cefca01aea7d1b4aea8e056c9e43a4a36b3a72f21ccdd3977c125c529e"
+    },
+    {
+      "bytes": 2365,
+      "path": "data/firstjob-text-20261231/signs/manifest.json",
+      "sha256": "3a398ed94adafff48cc3bf9fccedc24b63fabf8b374c9bb8607083d892b4a0a3"
+    },
+    {
+      "bytes": 313261,
+      "path": "data/firstjob-text-20261231/signs/source.txt",
+      "sha256": "4ca2b6cce4cebf98ae051597185acdcbd59236bb6ea8d7f2aa76e95dc76e63ee"
+    },
+    {
+      "bytes": 29345,
+      "path": "data/firstjob-text-20261231/signs/test.txt",
+      "sha256": "857f4853fb2819e1932696de7860f0dd6b7a1f2a0904ef3358e61032d60512d4"
+    },
+    {
+      "bytes": 234759,
+      "path": "data/firstjob-text-20261231/signs/train.txt",
+      "sha256": "99799dab829fbb808d4cad9e08437a27dbc8fa284b48fa2f3e85d6fb25324a0f"
+    },
+    {
+      "bytes": 29345,
+      "path": "data/firstjob-text-20261231/signs/validation.txt",
+      "sha256": "c6ad7e6ec8621ffa81d8ce892a63f3430d110d770fd2761e555a74ea95261d69"
+    },
+    {
+      "bytes": 410,
+      "path": "data/firstjob-text-20261231/soldier/ATTRIBUTION.txt",
+      "sha256": "1707fd815b736e30fe2edfc768f151e64ed00536225cea41f3345881c2406a27"
+    },
+    {
+      "bytes": 18903,
+      "path": "data/firstjob-text-20261231/soldier/LICENSE.txt",
+      "sha256": "60e94e05af1969cdf717ef70a4e8d3d7079f13119ca96fefb118f291a328e988"
+    },
+    {
+      "bytes": 2348,
+      "path": "data/firstjob-text-20261231/soldier/manifest.json",
+      "sha256": "4505bd093b25448e240113a57652f16f7b6ae078502c96f8e3bc34c33bf37242"
+    },
+    {
+      "bytes": 438510,
+      "path": "data/firstjob-text-20261231/soldier/source.txt",
+      "sha256": "cfd0a9db33e36bb3f65c52acd11dc7d4ee1abe23e754a3bd88f26f32dc9635d1"
+    },
+    {
+      "bytes": 41872,
+      "path": "data/firstjob-text-20261231/soldier/test.txt",
+      "sha256": "6e218e9b3c94bb5f24b4cddf6f73f2e5b42a7083cce72c14a6c90afe90f27ce3"
+    },
+    {
+      "bytes": 334976,
+      "path": "data/firstjob-text-20261231/soldier/train.txt",
+      "sha256": "222fad5bdbe73a48abebaab864ff9d863389c703538fe3173e8e7a6eaa0c1019"
+    },
+    {
+      "bytes": 41872,
+      "path": "data/firstjob-text-20261231/soldier/validation.txt",
+      "sha256": "6b2e9d619ad5d1b47ffd6914fdab626d184d7a671337dbb6f4da471b786aff39"
+    },
+    {
+      "bytes": 428,
+      "path": "data/firstjob-text-20261231/tench/ATTRIBUTION.txt",
+      "sha256": "bd20b257ffe30440bdcbec1dcff80aa096ef3b3c53e1ef70800a75ba43ae905a"
+    },
+    {
+      "bytes": 18939,
+      "path": "data/firstjob-text-20261231/tench/LICENSE.txt",
+      "sha256": "8cdb283cf7887daf3b9d8240da6d70a33e89d2aa7890a0d9adbb5d46f1c15564"
+    },
+    {
+      "bytes": 2364,
+      "path": "data/firstjob-text-20261231/tench/manifest.json",
+      "sha256": "1c525cee11a58bc2c3f6c701cb1dff85758ffb8ccd635e1509e26e0123ad6579"
+    },
+    {
+      "bytes": 414538,
+      "path": "data/firstjob-text-20261231/tench/source.txt",
+      "sha256": "3620c0ed522baa33e00685f044275e6d959fe07a8265d4092d56ea313c97fbc9"
+    },
+    {
+      "bytes": 39468,
+      "path": "data/firstjob-text-20261231/tench/test.txt",
+      "sha256": "91b21c66c9761754b4a1bcd2c95f20f1276b3634c92fa3e2e173366c54071b50"
+    },
+    {
+      "bytes": 315744,
+      "path": "data/firstjob-text-20261231/tench/train.txt",
+      "sha256": "57683768aab76c13a5c8dd073479577b74f499de4b6b054d164f2afb6351cf78"
+    },
+    {
+      "bytes": 39468,
+      "path": "data/firstjob-text-20261231/tench/validation.txt",
+      "sha256": "d71a81a282230fba30d87e3b1ace2ab1261da9201f47d4b9578c6d6638bb373f"
+    },
+    {
+      "bytes": 435,
+      "path": "data/firstjob-text-20261231/trevelyan/ATTRIBUTION.txt",
+      "sha256": "56699ef87d240d8317d0e7f20f7f4ab50cd50f092d10ffe12d446c74e39f74a8"
+    },
+    {
+      "bytes": 18930,
+      "path": "data/firstjob-text-20261231/trevelyan/LICENSE.txt",
+      "sha256": "17fa8cc0f6d2a2fbaf8539839292a256e61ff983d41ee8483170de4483509ec8"
+    },
+    {
+      "bytes": 2375,
+      "path": "data/firstjob-text-20261231/trevelyan/manifest.json",
+      "sha256": "a90b943391e3ffeac396eaa1b1aca7b4dbf3a6061dd495de5eb3d38b3071eb36"
+    },
+    {
+      "bytes": 907788,
+      "path": "data/firstjob-text-20261231/trevelyan/source.txt",
+      "sha256": "1afe510a85179be2ebe12dd5de951b627d01f1fedb2fa883150d57844ba08250"
+    },
+    {
+      "bytes": 88790,
+      "path": "data/firstjob-text-20261231/trevelyan/test.txt",
+      "sha256": "d8364e78854d3fcd4ed56523a8057776b7688bf9ffeb5014b4834cf6b17d60fe"
+    },
+    {
+      "bytes": 710313,
+      "path": "data/firstjob-text-20261231/trevelyan/train.txt",
+      "sha256": "228b84f87d00d7dbf9f67e3ac5a0c4c3aa15e4eed3816b3b6b1b663e5c41d8cb"
+    },
+    {
+      "bytes": 88789,
+      "path": "data/firstjob-text-20261231/trevelyan/validation.txt",
+      "sha256": "0dfb454a11a037ab7d8aff075cfc2485a9299c459c815584b35bd131ac8b9a38"
+    },
+    {
+      "bytes": 440,
+      "path": "data/firstjob-text-20261231/twisted/ATTRIBUTION.txt",
+      "sha256": "5e8f54db40a9bea99776ba9337c77dfc822a4a2fd4c1fe00d1a5f4079378ee1b"
+    },
+    {
+      "bytes": 18917,
+      "path": "data/firstjob-text-20261231/twisted/LICENSE.txt",
+      "sha256": "2f7d01566ee41301984da2aac75a1c26328dec17034a139814d856e4e2af0081"
+    },
+    {
+      "bytes": 2378,
+      "path": "data/firstjob-text-20261231/twisted/manifest.json",
+      "sha256": "b1c12cb3893ea5f40754646990351f515958949f76e466ce64e363a000f3f760"
+    },
+    {
+      "bytes": 352930,
+      "path": "data/firstjob-text-20261231/twisted/source.txt",
+      "sha256": "2c4aa9b225da8c6a819d925ac01e7a0ffb17ecc66b2f3926a75d02b595669aa5"
+    },
+    {
+      "bytes": 33307,
+      "path": "data/firstjob-text-20261231/twisted/test.txt",
+      "sha256": "86660b5dab519bc2e4e62a8d88193e8732c50378f4561cff59baf7a0e836d91c"
+    },
+    {
+      "bytes": 266456,
+      "path": "data/firstjob-text-20261231/twisted/train.txt",
+      "sha256": "ab43a5b47a8ef6eb85280c4ca8ea0fbe6c86185d8412dee68f83315c5f0b0274"
+    },
+    {
+      "bytes": 33307,
+      "path": "data/firstjob-text-20261231/twisted/validation.txt",
+      "sha256": "a1d1170af904fb6fa2e39edcf9bb5fe80ae8d73e20d70862ceb7d56107ab4cb4"
+    },
+    {
+      "bytes": 397,
+      "path": "data/firstjob-text-20261231/villa/ATTRIBUTION.txt",
+      "sha256": "03b19a7825a2418c438904130e214da4182b168e33beb13fc5446e47e88c2fe9"
+    },
+    {
+      "bytes": 18918,
+      "path": "data/firstjob-text-20261231/villa/LICENSE.txt",
+      "sha256": "073f98238385bc7ac0fb9f46dc407e456b2fd2efb7fc88077fce6d9856f0079a"
+    },
+    {
+      "bytes": 2333,
+      "path": "data/firstjob-text-20261231/villa/manifest.json",
+      "sha256": "793edf9579e9f794307728642875436fce922d390bc41f4ded1fff746a1a4b3e"
+    },
+    {
+      "bytes": 563001,
+      "path": "data/firstjob-text-20261231/villa/source.txt",
+      "sha256": "c4eb6f303b535ccd5e93cc5f26c9e7c299338f289405ed7549068e6df3b6e5d6"
+    },
+    {
+      "bytes": 54318,
+      "path": "data/firstjob-text-20261231/villa/test.txt",
+      "sha256": "77bd8081f1201c4b89662473bd65839b6630581ea25ec6e90a990bc2717e520f"
+    },
+    {
+      "bytes": 434541,
+      "path": "data/firstjob-text-20261231/villa/train.txt",
+      "sha256": "bec7b63e3653fbde8f4a0ea1945196559641c800a2c0d3924b59e4aeba3288c7"
+    },
+    {
+      "bytes": 54318,
+      "path": "data/firstjob-text-20261231/villa/validation.txt",
+      "sha256": "49a258781be44e5bec101953b131f4b8507ecc22e35451722c06ca121c656201"
+    },
+    {
+      "bytes": 188,
+      "path": "runs/firstjob-2026-12-31/completion.json",
+      "sha256": "332a6fcf8423cea8f8a2cdd6330b071e1c620b9005f1b8ff8c9d534c1b452252"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/firstjob-2026-12-31/controller.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 11339,
+      "path": "runs/firstjob-2026-12-31/freeze.json",
+      "sha256": "b3b5374f781dadd186cdff6b5ac096a2a24d3e6199b7a6e095e83ab5a501319e"
+    },
+    {
+      "bytes": 1090,
+      "path": "runs/firstjob-2026-12-31/launch.json",
+      "sha256": "bebf12c8562b5a2eb29004e0123b7eb47e92e9b93fd5a841d99308c392e74da4"
+    },
+    {
+      "bytes": 190,
+      "path": "runs/firstjob-2026-12-31/main-route.json",
+      "sha256": "3af7d7b59d8c669a15d1217593de2b105e7ba9ab64c8e5cb8a5eebccdeec36f9"
+    },
+    {
+      "bytes": 4284,
+      "path": "runs/firstjob-2026-12-31/picks/main-bob/default.json",
+      "sha256": "82dfae9b87f29432d8925c889ea467d3beb2478393c65bbfc7f4ef60421c46cb"
+    },
+    {
+      "bytes": 11574,
+      "path": "runs/firstjob-2026-12-31/picks/main-bob/fixed2.json",
+      "sha256": "07ebac0991053888b00bd13061af95f26552abeffd0f4a47e05d7dd5ddbfbc83"
+    },
+    {
+      "bytes": 4281,
+      "path": "runs/firstjob-2026-12-31/picks/main-bob/pilot.json",
+      "sha256": "0f3e793be2da7977159052b3c2a801fb98153ccfa42ae17ca5f9f76013beb50c"
+    },
+    {
+      "bytes": 31681,
+      "path": "runs/firstjob-2026-12-31/picks/main-bob/wide6.json",
+      "sha256": "1474ae43861b2ffa6edc44976582585e90c344126a9255e34ef4777de3feedc3"
+    },
+    {
+      "bytes": 4764,
+      "path": "runs/firstjob-2026-12-31/picks/main-burns/default.json",
+      "sha256": "37ef3d85d610a49e03c9095eded49588c785603449d6673be4573ce2ba4dc502"
+    },
+    {
+      "bytes": 11592,
+      "path": "runs/firstjob-2026-12-31/picks/main-burns/fixed2.json",
+      "sha256": "31e1f05ea6fe9eb6ea1ec09a1e679623a4e6f0d36313448477ad177e83f2108c"
+    },
+    {
+      "bytes": 4763,
+      "path": "runs/firstjob-2026-12-31/picks/main-burns/pilot.json",
+      "sha256": "55c72bb9af50ea53c6b1db6f3987bc7e54d5187b4beccc34d40af2499b863849"
+    },
+    {
+      "bytes": 32229,
+      "path": "runs/firstjob-2026-12-31/picks/main-burns/wide6.json",
+      "sha256": "9d541f64202be5bf0454e02883eae303a14be4221bb63b3c20f349ab7b04027b"
+    },
+    {
+      "bytes": 4291,
+      "path": "runs/firstjob-2026-12-31/picks/main-cabbages/default.json",
+      "sha256": "69460aff3a2f0428c0cbed95d5a730466e8209534b4ac252730fefca286df654"
+    },
+    {
+      "bytes": 11603,
+      "path": "runs/firstjob-2026-12-31/picks/main-cabbages/fixed2.json",
+      "sha256": "3974806f52dbd57b726e8b481ed5ca91263875be6a36078a62c88f46643b512f"
+    },
+    {
+      "bytes": 4285,
+      "path": "runs/firstjob-2026-12-31/picks/main-cabbages/pilot.json",
+      "sha256": "5d4a8b2ddd1bcc89701dc7395e1922f744835e96e5eeac9f6c99834740193b70"
+    },
+    {
+      "bytes": 31724,
+      "path": "runs/firstjob-2026-12-31/picks/main-cabbages/wide6.json",
+      "sha256": "cc367ddc70bdf845c035c6b9540332a5829f09362c247e98ffbe0b90d41d5d93"
+    },
+    {
+      "bytes": 4290,
+      "path": "runs/firstjob-2026-12-31/picks/main-captains/default.json",
+      "sha256": "8e8820e6c619baace4020546fcbcd6194c642c1608dee309d7d348af63109228"
+    },
+    {
+      "bytes": 11599,
+      "path": "runs/firstjob-2026-12-31/picks/main-captains/fixed2.json",
+      "sha256": "2c7ef246d3ffdf41bb41716173d909ee80386e2508c18817a0d4140b0edda356"
+    },
+    {
+      "bytes": 4292,
+      "path": "runs/firstjob-2026-12-31/picks/main-captains/pilot.json",
+      "sha256": "b4bd88f376a287224fe4d59c102240d9e371e76d04806fa6c4e56f6ef4aeeb71"
+    },
+    {
+      "bytes": 31274,
+      "path": "runs/firstjob-2026-12-31/picks/main-captains/wide6.json",
+      "sha256": "03d530669b1c3a0ad0807fcf3cdbc9bd25e004f7951e1ba3e11941ab50587810"
+    },
+    {
+      "bytes": 4763,
+      "path": "runs/firstjob-2026-12-31/picks/main-devils/default.json",
+      "sha256": "66055486907f71c1d55a7751b85ac88b30d99fface26be9cc2db71293fb04966"
+    },
+    {
+      "bytes": 11603,
+      "path": "runs/firstjob-2026-12-31/picks/main-devils/fixed2.json",
+      "sha256": "1e120acf5306f553fbe900fb3dd823efc280582a85fa8de98b459e1b10cb815f"
+    },
+    {
+      "bytes": 4765,
+      "path": "runs/firstjob-2026-12-31/picks/main-devils/pilot.json",
+      "sha256": "7e8213807d2a502c0ae4a3e38d6e5ce2bb918cba4e1b1dd89942b93dd4ad1f18"
+    },
+    {
+      "bytes": 32231,
+      "path": "runs/firstjob-2026-12-31/picks/main-devils/wide6.json",
+      "sha256": "f6c76d9ac9b24d3c6b181827c5e3b820640b065b3696f272c06387692881746f"
+    },
+    {
+      "bytes": 4295,
+      "path": "runs/firstjob-2026-12-31/picks/main-flowers/default.json",
+      "sha256": "2853187af978c39f531d4f446029f899481fcc32c44fadb6f232cae38f9ae2c8"
+    },
+    {
+      "bytes": 11579,
+      "path": "runs/firstjob-2026-12-31/picks/main-flowers/fixed2.json",
+      "sha256": "07aeaab8bd30722cdf2446ab98248f5c45577e5479219e995dec3c3bac58d562"
+    },
+    {
+      "bytes": 4291,
+      "path": "runs/firstjob-2026-12-31/picks/main-flowers/pilot.json",
+      "sha256": "e907916d8dbecbab3869d9d248751fcceafc7e3e85e6809e4e14f12a27e5cdce"
+    },
+    {
+      "bytes": 30778,
+      "path": "runs/firstjob-2026-12-31/picks/main-flowers/wide6.json",
+      "sha256": "68e7ce2b5a259968d11f8c1efd5e480d143cb36039cbec4a54e5913fdf34beb9"
+    },
+    {
+      "bytes": 4064,
+      "path": "runs/firstjob-2026-12-31/picks/main-goldendog/default.json",
+      "sha256": "53c7a768b319bc289f29d4b86b4cb2a762e42fd5c29d113557af4d235bd7b432"
+    },
+    {
+      "bytes": 11601,
+      "path": "runs/firstjob-2026-12-31/picks/main-goldendog/fixed2.json",
+      "sha256": "05a9908082a7530b5f09af8177debd6e0b98f48d8a853af153c41c6817e45edf"
+    },
+    {
+      "bytes": 4063,
+      "path": "runs/firstjob-2026-12-31/picks/main-goldendog/pilot.json",
+      "sha256": "4f3e1640b91ffa50b92b436ce8f24c9fcf10874ba7101de969717dcf1b14bcac"
+    },
+    {
+      "bytes": 31529,
+      "path": "runs/firstjob-2026-12-31/picks/main-goldendog/wide6.json",
+      "sha256": "df09e1dd757945db33866753498128a3ec354f04d8a84e3f8e00d374d7eece1f"
+    },
+    {
+      "bytes": 4534,
+      "path": "runs/firstjob-2026-12-31/picks/main-greyfriars/default.json",
+      "sha256": "3b576fb81bea6300c0a291ebffb56e2f74f0e28c90a7729b551fbaa2fea3df4f"
+    },
+    {
+      "bytes": 11329,
+      "path": "runs/firstjob-2026-12-31/picks/main-greyfriars/fixed2.json",
+      "sha256": "dbdce63d47f9706226feb298c1e0245ff029a4c896420cac5a6ed3a00376893b"
+    },
+    {
+      "bytes": 4534,
+      "path": "runs/firstjob-2026-12-31/picks/main-greyfriars/pilot.json",
+      "sha256": "357d1b4ae25c15f9076f0d21f0cf86995da50c578629fc8973c8d89b1b9ef08f"
+    },
+    {
+      "bytes": 31970,
+      "path": "runs/firstjob-2026-12-31/picks/main-greyfriars/wide6.json",
+      "sha256": "13ae95edc0b72821d7a05b58f7dc67ab9835501cc194ae285a787000e031788c"
+    },
+    {
+      "bytes": 4291,
+      "path": "runs/firstjob-2026-12-31/picks/main-hazlitt/default.json",
+      "sha256": "73813682d51a69e1062ecaf463e1f2207a28501438659b53e3c7a6c096a87710"
+    },
+    {
+      "bytes": 11582,
+      "path": "runs/firstjob-2026-12-31/picks/main-hazlitt/fixed2.json",
+      "sha256": "5920d7b3115818a3b4d6abb49e0b0abf344d065a68549ccf875762f2c9c2801a"
+    },
+    {
+      "bytes": 4286,
+      "path": "runs/firstjob-2026-12-31/picks/main-hazlitt/pilot.json",
+      "sha256": "4386bce14b317b8343c1b80f9d55de55b36fa36c6f47d0c48f914d0b8f0fe2b4"
+    },
+    {
+      "bytes": 32249,
+      "path": "runs/firstjob-2026-12-31/picks/main-hazlitt/wide6.json",
+      "sha256": "58fcd6f11d6e6b60101fde191c6f99e620e29eeaa6205aed32493b78179fc361"
+    },
+    {
+      "bytes": 4289,
+      "path": "runs/firstjob-2026-12-31/picks/main-holden/default.json",
+      "sha256": "8a8e3e768dfaffb6e7b76d9079ad93e4c5d088c2ab2bd943a924de07ca56accf"
+    },
+    {
+      "bytes": 11580,
+      "path": "runs/firstjob-2026-12-31/picks/main-holden/fixed2.json",
+      "sha256": "587ae277fcc267827b012f717364af58acb1cfa184983a6ba8f72a9eeef11b72"
+    },
+    {
+      "bytes": 4289,
+      "path": "runs/firstjob-2026-12-31/picks/main-holden/pilot.json",
+      "sha256": "0f04dc9790cb5b4df88d07b27e5866d6047f26dddddfb91f55997000dcf0b718"
+    },
+    {
+      "bytes": 29064,
+      "path": "runs/firstjob-2026-12-31/picks/main-holden/wide6.json",
+      "sha256": "4f4f6e0e88a38bf62147034903fb095e734802abf9b6ea10efbfbb1d2501ca23"
+    },
+    {
+      "bytes": 4288,
+      "path": "runs/firstjob-2026-12-31/picks/main-howland/default.json",
+      "sha256": "7d53ee715c18435dd7b52ac7b368c4ed835c6bb51fb4f9ddedb7fa9428e3be49"
+    },
+    {
+      "bytes": 11295,
+      "path": "runs/firstjob-2026-12-31/picks/main-howland/fixed2.json",
+      "sha256": "a329c73222779c1a4b5dc8ebce6b6598fe34c78b5f4d46d5c3d224d88ee0b112"
+    },
+    {
+      "bytes": 4282,
+      "path": "runs/firstjob-2026-12-31/picks/main-howland/pilot.json",
+      "sha256": "791b7d3d7258dd960115593577f29d6bf59b0c32b1b87dbeadc37f0cde9a0684"
+    },
+    {
+      "bytes": 30945,
+      "path": "runs/firstjob-2026-12-31/picks/main-howland/wide6.json",
+      "sha256": "8c37d5a070c18b10fe7870b1f75835983c53e6054ce76f9c698f4357a51392eb"
+    },
+    {
+      "bytes": 4304,
+      "path": "runs/firstjob-2026-12-31/picks/main-inventions/default.json",
+      "sha256": "9dbab9d0a3453dad1ca20755c7e48ee6079937f71008c5cd81b16cb0472b79b1"
+    },
+    {
+      "bytes": 10131,
+      "path": "runs/firstjob-2026-12-31/picks/main-inventions/fixed2.json",
+      "sha256": "38051dfbe5c4dd12c94f25008e2fab0bbb89856fed351bc06a0c485d79341c97"
+    },
+    {
+      "bytes": 4298,
+      "path": "runs/firstjob-2026-12-31/picks/main-inventions/pilot.json",
+      "sha256": "d34b2e6360dc50e13c0dfe981bfb1a02f454892a8413b2fc40a1c659b3c533ff"
+    },
+    {
+      "bytes": 27645,
+      "path": "runs/firstjob-2026-12-31/picks/main-inventions/wide6.json",
+      "sha256": "1c601ac357bb98af1a48a6c3b944ce298da605eabbf6eda2636cf680d6cf84ec"
+    },
+    {
+      "bytes": 4277,
+      "path": "runs/firstjob-2026-12-31/picks/main-king/default.json",
+      "sha256": "c58e4e77b84a16f69cafcc9624ee5efba6d12bc03e99b2f7d010e04fba547a42"
+    },
+    {
+      "bytes": 11054,
+      "path": "runs/firstjob-2026-12-31/picks/main-king/fixed2.json",
+      "sha256": "7d0d6bba5ab68b0f113c2d3f0f77ae31172b68d8c10081ab236f775d66358ece"
+    },
+    {
+      "bytes": 4273,
+      "path": "runs/firstjob-2026-12-31/picks/main-king/pilot.json",
+      "sha256": "101c2e2238a5743cb4fe82ddde41e7f346d2d0cd8ffdc154096597799daa5834"
+    },
+    {
+      "bytes": 31193,
+      "path": "runs/firstjob-2026-12-31/picks/main-king/wide6.json",
+      "sha256": "11550a1be5864987b8388a8f54a00b36a6be4d658adef3b902c2315420ed325e"
+    },
+    {
+      "bytes": 4524,
+      "path": "runs/firstjob-2026-12-31/picks/main-medical/default.json",
+      "sha256": "3f11e384ae05994eb6e6e2a7db400694969f74a2d7bc30b10f116c3710a3ea9c"
+    },
+    {
+      "bytes": 11599,
+      "path": "runs/firstjob-2026-12-31/picks/main-medical/fixed2.json",
+      "sha256": "d785f8556ca24a64f299aabe78791e594de0947f0e4d831ed0f527b19bdbd5c3"
+    },
+    {
+      "bytes": 4518,
+      "path": "runs/firstjob-2026-12-31/picks/main-medical/pilot.json",
+      "sha256": "52f8cf879b0ab07250fe587bc5cb3b985c88cf03b582a7a438f4f5b41db3e9a1"
+    },
+    {
+      "bytes": 28376,
+      "path": "runs/firstjob-2026-12-31/picks/main-medical/wide6.json",
+      "sha256": "2b9378c324eb285bf16c29531bfc12c17db4e19f78f5983b94f83757a2423f9f"
+    },
+    {
+      "bytes": 4769,
+      "path": "runs/firstjob-2026-12-31/picks/main-meditations/default.json",
+      "sha256": "2905b0cdb6d06c719694372a9c92df35c66c6168f1535cf48a8b4ad4fb68c885"
+    },
+    {
+      "bytes": 10859,
+      "path": "runs/firstjob-2026-12-31/picks/main-meditations/fixed2.json",
+      "sha256": "fd1c34d78faab21bf2088ef634a3b982b7da9b5d107f2b2816228c732dfdea3c"
+    },
+    {
+      "bytes": 4773,
+      "path": "runs/firstjob-2026-12-31/picks/main-meditations/pilot.json",
+      "sha256": "ab861539aaab93ac8f5e0b0aa406eb6789f8dbbfb3f6899c358711e4f8e21723"
+    },
+    {
+      "bytes": 30803,
+      "path": "runs/firstjob-2026-12-31/picks/main-meditations/wide6.json",
+      "sha256": "b5d91b8df7de15200c3f2a58db5464ae00eda395f03cf6c79bce1351204c7d09"
+    },
+    {
+      "bytes": 4514,
+      "path": "runs/firstjob-2026-12-31/picks/main-nile/default.json",
+      "sha256": "06af384c4d39b5b3f13a9d0f7c1a0d282539a8d05bac52f1d317748f10e69e87"
+    },
+    {
+      "bytes": 11570,
+      "path": "runs/firstjob-2026-12-31/picks/main-nile/fixed2.json",
+      "sha256": "4b2c60422fafcc734cc3eaf8bd0fbdffa533fb8efdfc6bf4050da854d22a6860"
+    },
+    {
+      "bytes": 4506,
+      "path": "runs/firstjob-2026-12-31/picks/main-nile/pilot.json",
+      "sha256": "462981c8d935fda75cad10d9de81c7aaaafa3a7dfff93f315615aeb65e664afd"
+    },
+    {
+      "bytes": 30966,
+      "path": "runs/firstjob-2026-12-31/picks/main-nile/wide6.json",
+      "sha256": "524c883570cbfc2a965f7688cdba74c456a306d535033cafd1d8b40c1cf1f539"
+    },
+    {
+      "bytes": 4288,
+      "path": "runs/firstjob-2026-12-31/picks/main-peppers/default.json",
+      "sha256": "e26a832405bec18a6e7788e82767b4f7bbe40c991d57c7e82137f800f7de60e2"
+    },
+    {
+      "bytes": 11612,
+      "path": "runs/firstjob-2026-12-31/picks/main-peppers/fixed2.json",
+      "sha256": "891e9f8826e57b5c2ffc198b0011f1779a4715b0e9e6f71786f09d132ed77b96"
+    },
+    {
+      "bytes": 4290,
+      "path": "runs/firstjob-2026-12-31/picks/main-peppers/pilot.json",
+      "sha256": "e421e4107e38a5daed9b28178cd8df676aee02883baa9ae221e01a7e0f56699c"
+    },
+    {
+      "bytes": 30817,
+      "path": "runs/firstjob-2026-12-31/picks/main-peppers/wide6.json",
+      "sha256": "de5c7abede977d9608debc9f1d3f64c607a69587318d66f7bf8c52ed7be59f8e"
+    },
+    {
+      "bytes": 4303,
+      "path": "runs/firstjob-2026-12-31/picks/main-saunterings/default.json",
+      "sha256": "e048b5dc7b07a69be213c9f4d5045443bbf8b5892dc4675094ce3ab4db245000"
+    },
+    {
+      "bytes": 11620,
+      "path": "runs/firstjob-2026-12-31/picks/main-saunterings/fixed2.json",
+      "sha256": "a5129cff1eb28a987c2a375c5ee7a19d0b2a9686a90ad4f01c97019a6a106e1d"
+    },
+    {
+      "bytes": 4306,
+      "path": "runs/firstjob-2026-12-31/picks/main-saunterings/pilot.json",
+      "sha256": "fe899ac188ee772b99290a475aed2ce20f3668d1acd3da4c7cea609a7bd0ed29"
+    },
+    {
+      "bytes": 31994,
+      "path": "runs/firstjob-2026-12-31/picks/main-saunterings/wide6.json",
+      "sha256": "bc062eca219f390c22e5cb03a087c4ed7b90f1abd92048e10c2cf60739608ffc"
+    },
+    {
+      "bytes": 4278,
+      "path": "runs/firstjob-2026-12-31/picks/main-signs/default.json",
+      "sha256": "7d9bb7fe297d8858bbeace17fd929bb77484d46ab133051c9274132feed36d9a"
+    },
+    {
+      "bytes": 11585,
+      "path": "runs/firstjob-2026-12-31/picks/main-signs/fixed2.json",
+      "sha256": "4bd5e16c8a777807d14b0d795bfed1c24bdb5042a4e3282f182c4cde27602093"
+    },
+    {
+      "bytes": 4277,
+      "path": "runs/firstjob-2026-12-31/picks/main-signs/pilot.json",
+      "sha256": "d113034a4e263656ea65cc76c1b313aa2b015fef230d35e109eb620d8476f99a"
+    },
+    {
+      "bytes": 32236,
+      "path": "runs/firstjob-2026-12-31/picks/main-signs/wide6.json",
+      "sha256": "588fe75e2dfb73daa026837cccacc9486916b21f7e3a9a57910b08873f9f7c04"
+    },
+    {
+      "bytes": 4522,
+      "path": "runs/firstjob-2026-12-31/picks/main-soldier/default.json",
+      "sha256": "f12102834d2a43cdfa920d22d29f1e85d6cd17fd96dd263cc042a38fbed9ea0a"
+    },
+    {
+      "bytes": 8234,
+      "path": "runs/firstjob-2026-12-31/picks/main-soldier/fixed2.json",
+      "sha256": "9839ccccaed35dd3165d67c14e2fe889eb0d896e5ba302324cc3191e1a97328d"
+    },
+    {
+      "bytes": 4522,
+      "path": "runs/firstjob-2026-12-31/picks/main-soldier/pilot.json",
+      "sha256": "22d321a000904b432004d81040bd4fd957e9b0e134cb1e8e08c259ff5bddac3f"
+    },
+    {
+      "bytes": 28356,
+      "path": "runs/firstjob-2026-12-31/picks/main-soldier/wide6.json",
+      "sha256": "16d80ea7b63abc883d7f053bb9f1e40b5bb142f553c48faf00dc203cba97ae37"
+    },
+    {
+      "bytes": 4522,
+      "path": "runs/firstjob-2026-12-31/picks/main-tench/default.json",
+      "sha256": "1aa6d1832b7638ed30c8ffe184b9267b3d0d9d5521b8449e4fba7c43548b96f4"
+    },
+    {
+      "bytes": 11596,
+      "path": "runs/firstjob-2026-12-31/picks/main-tench/fixed2.json",
+      "sha256": "0ef4de0309fa4dcfec5254d00fa6b82732890b0971c37cbb9ab6587bba413c60"
+    },
+    {
+      "bytes": 4520,
+      "path": "runs/firstjob-2026-12-31/picks/main-tench/pilot.json",
+      "sha256": "53b46c5f06c77f79affb46f173dc95ffa6b81a2edf028821794083b2de0ba79a"
+    },
+    {
+      "bytes": 30717,
+      "path": "runs/firstjob-2026-12-31/picks/main-tench/wide6.json",
+      "sha256": "6a86ac48404971e012e1a6146b1f85c930b26c109149e6fd8b421fce711b765b"
+    },
+    {
+      "bytes": 4310,
+      "path": "runs/firstjob-2026-12-31/picks/main-trevelyan/default.json",
+      "sha256": "858c29ab8c7dd0860ce177253a33e3a35bfdc934fefd5269c46ed85c5cec1af4"
+    },
+    {
+      "bytes": 8706,
+      "path": "runs/firstjob-2026-12-31/picks/main-trevelyan/fixed2.json",
+      "sha256": "1c23e546137477353629862c61630de3025aa0f1403f354653546ea84ef57364"
+    },
+    {
+      "bytes": 4303,
+      "path": "runs/firstjob-2026-12-31/picks/main-trevelyan/pilot.json",
+      "sha256": "c511f653a6c5e24ca29130b6c2d82970a51839571bd4426ee6723b42d805c726"
+    },
+    {
+      "bytes": 29408,
+      "path": "runs/firstjob-2026-12-31/picks/main-trevelyan/wide6.json",
+      "sha256": "1c41fa402dd60265c398bd92ea86bf5c4a1bea4c8144ececc106d83f3c29a6d7"
+    },
+    {
+      "bytes": 4285,
+      "path": "runs/firstjob-2026-12-31/picks/main-twisted/default.json",
+      "sha256": "b87d3417e59b44bc575697004b5b366f91fa6ffc722a6696c8574565f0096cde"
+    },
+    {
+      "bytes": 11594,
+      "path": "runs/firstjob-2026-12-31/picks/main-twisted/fixed2.json",
+      "sha256": "6ccd2adc67ac798c4415e9a00f11e736fdc26c18589d0abbf3aa161eaeb4d67e"
+    },
+    {
+      "bytes": 4285,
+      "path": "runs/firstjob-2026-12-31/picks/main-twisted/pilot.json",
+      "sha256": "51b2b6d1744335af1b8f6b8e8ee1ba883273ef97365bd5f011550c9600539eaf"
+    },
+    {
+      "bytes": 31730,
+      "path": "runs/firstjob-2026-12-31/picks/main-twisted/wide6.json",
+      "sha256": "e6c2afa6c35eb0334afe5b6a70a800c7210217b267e3e50edf690ca8af4f9eaf"
+    },
+    {
+      "bytes": 4292,
+      "path": "runs/firstjob-2026-12-31/picks/main-villa/default.json",
+      "sha256": "c68b6bb9f05981eba9bafb1cd7e775f636e41393590d11cbe6cb833f3f2216c6"
+    },
+    {
+      "bytes": 11282,
+      "path": "runs/firstjob-2026-12-31/picks/main-villa/fixed2.json",
+      "sha256": "574eede9b647a7b7a7cb15687e797c4b78533b783ddf5b7094cdd0eaa3f5e371"
+    },
+    {
+      "bytes": 31416,
+      "path": "runs/firstjob-2026-12-31/picks/main-villa/pilot.json",
+      "sha256": "36dbb37f445b5e85f62fd1c884421aa8cd821eb2fba9cd343492e0b92ae59292"
+    },
+    {
+      "bytes": 31402,
+      "path": "runs/firstjob-2026-12-31/picks/main-villa/wide6.json",
+      "sha256": "da90d5d659597adc6861ffec119a193ddd827866f9fb53c8e4a3d80ade287971"
+    },
+    {
+      "bytes": 2640,
+      "path": "runs/firstjob-2026-12-31/picks/stress-bob/default.json",
+      "sha256": "005af8cf83d6b8f6a7d9143c98670b37b99a502b12e6f4645a36dd9ffc1ee8c6"
+    },
+    {
+      "bytes": 8923,
+      "path": "runs/firstjob-2026-12-31/picks/stress-bob/fixed2.json",
+      "sha256": "56b2cd929f546dfa82974773610f51198528b5b3f7f6ff53f9fce57c87cd2996"
+    },
+    {
+      "bytes": 4034,
+      "path": "runs/firstjob-2026-12-31/picks/stress-bob/pilot.json",
+      "sha256": "2ffbed6553df604a42aec5c6c3f873bc3015c5ca182ceda4a38130878a40124a"
+    },
+    {
+      "bytes": 23091,
+      "path": "runs/firstjob-2026-12-31/picks/stress-bob/wide6.json",
+      "sha256": "935569f3b441de6988570a49ffa6f1b7bd55365600b8bebc53f998b5b8203714"
+    },
+    {
+      "bytes": 2896,
+      "path": "runs/firstjob-2026-12-31/picks/stress-cabbages/default.json",
+      "sha256": "b17864503bbc0eec0452284daf8f3889cae6eb0e9278fc5b4c2eb27af213f92d"
+    },
+    {
+      "bytes": 8953,
+      "path": "runs/firstjob-2026-12-31/picks/stress-cabbages/fixed2.json",
+      "sha256": "aa0bdec4f44f7bc61fc463172f06cdbc96b60067d45349489a316aeea4cad1e7"
+    },
+    {
+      "bytes": 3354,
+      "path": "runs/firstjob-2026-12-31/picks/stress-cabbages/pilot.json",
+      "sha256": "edf295b32510468243045f62ebe7d3ff1e48fdabd727c521a493dac265d12909"
+    },
+    {
+      "bytes": 21926,
+      "path": "runs/firstjob-2026-12-31/picks/stress-cabbages/wide6.json",
+      "sha256": "2fc4eaa03bd0570e72c0713bd113aba1b37ed7f1661d2acade4019480db81d5e"
+    },
+    {
+      "bytes": 2888,
+      "path": "runs/firstjob-2026-12-31/picks/stress-devils/default.json",
+      "sha256": "bf9f0e28034b936593c20364e4fefcc87bf427db5cecdbbb0c25d7eb1fd87575"
+    },
+    {
+      "bytes": 8930,
+      "path": "runs/firstjob-2026-12-31/picks/stress-devils/fixed2.json",
+      "sha256": "895c8a1e58c2f20b5454424d2a9d477f92fe70ec759ee677e040453f09d141da"
+    },
+    {
+      "bytes": 4988,
+      "path": "runs/firstjob-2026-12-31/picks/stress-devils/pilot.json",
+      "sha256": "106cf3fe33717a366d8d05d59c26a9b076cd7db661610ac3d18f5c0ef9a39460"
+    },
+    {
+      "bytes": 24527,
+      "path": "runs/firstjob-2026-12-31/picks/stress-devils/wide6.json",
+      "sha256": "18be85857735b6c558ba3611f37c4330cdf9110f6b7ed981b401730011b1f6b3"
+    },
+    {
+      "bytes": 2889,
+      "path": "runs/firstjob-2026-12-31/picks/stress-flowers/default.json",
+      "sha256": "e535d2f0006a3d6079775ace23d7055a31292533998608b713a544e99decc187"
+    },
+    {
+      "bytes": 8943,
+      "path": "runs/firstjob-2026-12-31/picks/stress-flowers/fixed2.json",
+      "sha256": "c0f6d57c0b8781d396bec1b830da47e0a6171d5435cea8113edb4680e964186a"
+    },
+    {
+      "bytes": 20741,
+      "path": "runs/firstjob-2026-12-31/picks/stress-flowers/pilot.json",
+      "sha256": "27c0589bd92c30aecd8f0aef0db8b3318b44b9f264d92734a4c318909fbfaca2"
+    },
+    {
+      "bytes": 20734,
+      "path": "runs/firstjob-2026-12-31/picks/stress-flowers/wide6.json",
+      "sha256": "bc703fb61ee6a35182027bd2d4a5bcbd29c8a21c09fe5bfde89ed5b957be988e"
+    },
+    {
+      "bytes": 2655,
+      "path": "runs/firstjob-2026-12-31/picks/stress-hazlitt/default.json",
+      "sha256": "5fe09b5c0945da914ea155fff19fe06ba4e1e3db4341b14a7a5250a950d44430"
+    },
+    {
+      "bytes": 5833,
+      "path": "runs/firstjob-2026-12-31/picks/stress-hazlitt/fixed2.json",
+      "sha256": "8eae5d4cbdffc213de6630ed300e3253edd40df7ec6946893dd2c8617785ac41"
+    },
+    {
+      "bytes": 4992,
+      "path": "runs/firstjob-2026-12-31/picks/stress-hazlitt/pilot.json",
+      "sha256": "fc848cd1b516f68fcf3d88fd10bf525f20149f665ce88129fc172a2c64dab50f"
+    },
+    {
+      "bytes": 20970,
+      "path": "runs/firstjob-2026-12-31/picks/stress-hazlitt/wide6.json",
+      "sha256": "17c13cfea6eee9ce80ede7511d59271f59242ca119c45d8c475e9c92172fe03e"
+    },
+    {
+      "bytes": 2889,
+      "path": "runs/firstjob-2026-12-31/picks/stress-holden/default.json",
+      "sha256": "c0e33dd1495e87ac6fa3705a477f16eef41707c3e96d17c8c3ccc1e26d73a2a0"
+    },
+    {
+      "bytes": 8926,
+      "path": "runs/firstjob-2026-12-31/picks/stress-holden/fixed2.json",
+      "sha256": "31e580cd221ade7bde8a75498a8e584adbff4f029c25bcc8cb2d3be37b716acb"
+    },
+    {
+      "bytes": 4531,
+      "path": "runs/firstjob-2026-12-31/picks/stress-holden/pilot.json",
+      "sha256": "244af04464f603b54d1812c2a099fee474f2a4b9a6f55eeb9e5ccbca2f890867"
+    },
+    {
+      "bytes": 20952,
+      "path": "runs/firstjob-2026-12-31/picks/stress-holden/wide6.json",
+      "sha256": "42b04e2eb523a0bd5badc66bb981f05976c95fbfc73b22ef45125c726286a665"
+    },
+    {
+      "bytes": 2881,
+      "path": "runs/firstjob-2026-12-31/picks/stress-nile/default.json",
+      "sha256": "79515cff383da9ad8b4e11d30423e65c6f42be120822643c24fb31711d05cf76"
+    },
+    {
+      "bytes": 8918,
+      "path": "runs/firstjob-2026-12-31/picks/stress-nile/fixed2.json",
+      "sha256": "02ff549c075f5ae8db958d6f9541f953c83a806d79bd8e8aaad275f25c7d622d"
+    },
+    {
+      "bytes": 3340,
+      "path": "runs/firstjob-2026-12-31/picks/stress-nile/pilot.json",
+      "sha256": "50c4094a10f3c8319de258c5d57f3bccd7a366a99dec834a7fdbbf132e5f97ec"
+    },
+    {
+      "bytes": 19277,
+      "path": "runs/firstjob-2026-12-31/picks/stress-nile/wide6.json",
+      "sha256": "c2becfd4d28cb298e0d10c7135e2106b7df7430930a01728844d7cb6aaca94da"
+    },
+    {
+      "bytes": 2652,
+      "path": "runs/firstjob-2026-12-31/picks/stress-peppers/default.json",
+      "sha256": "cf1497f2f6f68b1085c2b81986b5e99b69c3caa9635036f45dcd0bafc99b42db"
+    },
+    {
+      "bytes": 8962,
+      "path": "runs/firstjob-2026-12-31/picks/stress-peppers/fixed2.json",
+      "sha256": "c72042aab5ce21b86d14f02aab332db206a75e16daecc0ad27d9e84f49e852fe"
+    },
+    {
+      "bytes": 4523,
+      "path": "runs/firstjob-2026-12-31/picks/stress-peppers/pilot.json",
+      "sha256": "72cf5888ffb6be157bc8c36fb56ae3f186631c86f3c8a5022df75661ff0fe262"
+    },
+    {
+      "bytes": 20296,
+      "path": "runs/firstjob-2026-12-31/picks/stress-peppers/wide6.json",
+      "sha256": "bfee78869a3efe18b9d04e1103afcca61a45fc8cb7c97dac4eaf995dbf35d762"
+    },
+    {
+      "bytes": 3146,
+      "path": "runs/firstjob-2026-12-31/picks/stress-saunterings/default.json",
+      "sha256": "568a38f804aae83e276038b82ad4cf64bf9eb4db5d1adfcfdd312b72f749ca31"
+    },
+    {
+      "bytes": 7253,
+      "path": "runs/firstjob-2026-12-31/picks/stress-saunterings/fixed2.json",
+      "sha256": "7f5c34ed071cd5a851b58951108ec1d118e7fea5edecc8cf06f2573e0ec91b8a"
+    },
+    {
+      "bytes": 4296,
+      "path": "runs/firstjob-2026-12-31/picks/stress-saunterings/pilot.json",
+      "sha256": "5b3534c58fd3abf7f474cc6519102f7cd5b8ffd1149b2d9147a07693b7f99c63"
+    },
+    {
+      "bytes": 22187,
+      "path": "runs/firstjob-2026-12-31/picks/stress-saunterings/wide6.json",
+      "sha256": "5f4a64910e1f3ec8a8ada55964a560a06e3f66f9c387424e9cc743dbb5eb80f9"
+    },
+    {
+      "bytes": 2886,
+      "path": "runs/firstjob-2026-12-31/picks/stress-signs/default.json",
+      "sha256": "6e6504e9ffd8eedf80abe68d0ee8943efccbd716c71503ff8934f3cff6b18324"
+    },
+    {
+      "bytes": 5123,
+      "path": "runs/firstjob-2026-12-31/picks/stress-signs/fixed2.json",
+      "sha256": "0765f4b83860e5957e843ad6305c054f2af3222eb999a82287ec2bce9c810308"
+    },
+    {
+      "bytes": 5228,
+      "path": "runs/firstjob-2026-12-31/picks/stress-signs/pilot.json",
+      "sha256": "ecd311014bd0860b7437c5fd0b6579cdbfcdd9e0bf9cadde837b94bdd9aed732"
+    },
+    {
+      "bytes": 17384,
+      "path": "runs/firstjob-2026-12-31/picks/stress-signs/wide6.json",
+      "sha256": "aa3ef4ce60c35a34d1107ae2328ecf381e820aa3429364883b837d234262cb76"
+    },
+    {
+      "bytes": 2655,
+      "path": "runs/firstjob-2026-12-31/picks/stress-soldier/default.json",
+      "sha256": "65e1e543a35adad22cacd5efc2f7b0ed52f10ee8074765da7cd687f6181ac1e5"
+    },
+    {
+      "bytes": 8414,
+      "path": "runs/firstjob-2026-12-31/picks/stress-soldier/fixed2.json",
+      "sha256": "cc805621261ecde7ce3cc00fabdcd1ed6364bf55ac6eaca8c9d4ef3884d2c461"
+    },
+    {
+      "bytes": 4528,
+      "path": "runs/firstjob-2026-12-31/picks/stress-soldier/pilot.json",
+      "sha256": "e9872213a8d8775e94815d8ac9701fa79cb985b78b47ec8c222543f8de0e9ccc"
+    },
+    {
+      "bytes": 20665,
+      "path": "runs/firstjob-2026-12-31/picks/stress-soldier/wide6.json",
+      "sha256": "a0f074da69f613c418785d2fb33011306702a09d0378411e1bfa7554eaedca7a"
+    },
+    {
+      "bytes": 2881,
+      "path": "runs/firstjob-2026-12-31/picks/stress-tench/default.json",
+      "sha256": "e424999f0443c44cced9944e962921a784891272c29b784727969cc9e865300b"
+    },
+    {
+      "bytes": 5357,
+      "path": "runs/firstjob-2026-12-31/picks/stress-tench/fixed2.json",
+      "sha256": "b209287c1d6b6a1bd34da92b9ea9a9d4175c043a9341251a1ff181a5b03a4925"
+    },
+    {
+      "bytes": 4760,
+      "path": "runs/firstjob-2026-12-31/picks/stress-tench/pilot.json",
+      "sha256": "046cb95162c1829614de8d637a2b462461ef4a8fe26dd412e007717c72d11693"
+    },
+    {
+      "bytes": 17597,
+      "path": "runs/firstjob-2026-12-31/picks/stress-tench/wide6.json",
+      "sha256": "bb1eec5257627050153cb0f7f0c91dafdd92158bf38bbdf882db50960c82235a"
+    },
+    {
+      "bytes": 857,
+      "path": "runs/firstjob-2026-12-31/profile/g768-0-adam.json",
+      "sha256": "e8f2a040814166bc85be7a5ea2a10d5269e085363716038dcd136122be7adfb9"
+    },
+    {
+      "bytes": 858,
+      "path": "runs/firstjob-2026-12-31/profile/g768-0-adamw.json",
+      "sha256": "71c038abb81a47a988b32cfeeb967f206feeeedb4d6b0a632ee3a7776b44682a"
+    },
+    {
+      "bytes": 857,
+      "path": "runs/firstjob-2026-12-31/profile/g768-1-adam.json",
+      "sha256": "ffc960eee93c5d731b9ab2589b8e4e836a697712ef81428588e914a736837ad1"
+    },
+    {
+      "bytes": 857,
+      "path": "runs/firstjob-2026-12-31/profile/g768-1-adamw.json",
+      "sha256": "c4dddfc6c983d9106db135e8bfb22979cd4afcf590c1cac50b0d34c071f70fa8"
+    },
+    {
+      "bytes": 17617,
+      "path": "runs/firstjob-2026-12-31/queue.log",
+      "sha256": "7312102eda53b6c66a4dc9639db7dd5c315165a9bbb4f9996a353c492a888c93"
+    },
+    {
+      "bytes": 234,
+      "path": "runs/firstjob-2026-12-31/scores/main-bob/default.json",
+      "sha256": "571c55f36a236b98bb21a88e8d5a727bdb2978eeba0b2c03f45b55255b279613"
+    },
+    {
+      "bytes": 232,
+      "path": "runs/firstjob-2026-12-31/scores/main-bob/fixed2.json",
+      "sha256": "4b80fe95743c69f276eec4b1db1fac005c0a5f0aeb7e273ed7425324712997ba"
+    },
+    {
+      "bytes": 234,
+      "path": "runs/firstjob-2026-12-31/scores/main-bob/pilot.json",
+      "sha256": "3493e03ca4718c346fb59e689884a6e913bd1fa35d0156247c427bb112caf43c"
+    },
+    {
+      "bytes": 234,
+      "path": "runs/firstjob-2026-12-31/scores/main-bob/wide6.json",
+      "sha256": "cf40d8198fc2b9586c3b623a9a00726ca2438680fa0e3b0c162848f7f2a5989e"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/main-burns/default.json",
+      "sha256": "e430f2da4907ccbcddc49cf6daad70b71858106b6d1746242219970633ec2e51"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/main-burns/fixed2.json",
+      "sha256": "f6f5f68ac3746a9d9dfff634e342ca7d74b04ffb498b6656d8ccd21ccc72dcc5"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/main-burns/pilot.json",
+      "sha256": "c6e0ce358b0eeab84aadd44226647732ee58d434cf9b0f4ca4456b4de9179eed"
+    },
+    {
+      "bytes": 232,
+      "path": "runs/firstjob-2026-12-31/scores/main-burns/wide6.json",
+      "sha256": "72b3999a4db6ac92ec46025dede050acf39faa43b7a4f6af4126d5b25f0a08b3"
+    },
+    {
+      "bytes": 234,
+      "path": "runs/firstjob-2026-12-31/scores/main-cabbages/default.json",
+      "sha256": "78a6b9cab351f20c2de302ebfd25859da7583161ae0592d3386302a55460bd89"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/main-cabbages/fixed2.json",
+      "sha256": "80792a873764700bb6168d427afa7b20b2d415262dc6adea96014a7ef2a8cabe"
+    },
+    {
+      "bytes": 234,
+      "path": "runs/firstjob-2026-12-31/scores/main-cabbages/pilot.json",
+      "sha256": "7124755c5484509be9e9bc7c87320cf4fa08d018715a4b8ade9d34c7738e5179"
+    },
+    {
+      "bytes": 234,
+      "path": "runs/firstjob-2026-12-31/scores/main-cabbages/wide6.json",
+      "sha256": "3bfee036e7da44e29f92e7f2a4b6ace355ff76f34b42daee1b8313ed73285e86"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/main-captains/default.json",
+      "sha256": "4693953aa13f0ee0a4462d979b9cf6ac60242357dc8bfb395cf629ebd985eec6"
+    },
+    {
+      "bytes": 232,
+      "path": "runs/firstjob-2026-12-31/scores/main-captains/fixed2.json",
+      "sha256": "e2ea1ce13c3eddfdc0508dabf20380b18afaa1c3cfd99bb2d30e85e45ab30e22"
+    },
+    {
+      "bytes": 234,
+      "path": "runs/firstjob-2026-12-31/scores/main-captains/pilot.json",
+      "sha256": "a7292cea9b974d30220aff389b916db053bc7acb999ad15ffd13aa254afb9140"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/main-captains/wide6.json",
+      "sha256": "69f85b5fbe5cc938dff451f84ce2a2a3bc0dcbe8c27b1660fb11cd30fc67867e"
+    },
+    {
+      "bytes": 234,
+      "path": "runs/firstjob-2026-12-31/scores/main-devils/default.json",
+      "sha256": "790be7428f6cde60593ad71eeff0d57d5bc530a6067cf56ecec7e9e1951a8f14"
+    },
+    {
+      "bytes": 230,
+      "path": "runs/firstjob-2026-12-31/scores/main-devils/fixed2.json",
+      "sha256": "55363e8b45bc28c39f0b40af04754b75a675500eb385686c60a6015290cb5dd7"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/main-devils/pilot.json",
+      "sha256": "49ccc072479f6d963ba0dd0c05798dec4297fd71284ae452ebf83e5f41419852"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/main-devils/wide6.json",
+      "sha256": "46ce3021c090e85a03cd3175195dc0de9698fb48e87d27b42db47552ded14205"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/main-flowers/default.json",
+      "sha256": "367c7ed173c92e958f28411c35b0cabe39e6d24c63424d61330598accb07fceb"
+    },
+    {
+      "bytes": 231,
+      "path": "runs/firstjob-2026-12-31/scores/main-flowers/fixed2.json",
+      "sha256": "2326d0c37ddd3c3dd24d55a74377e994fdf018cdafda5f96ed06331f04db8fe8"
+    },
+    {
+      "bytes": 234,
+      "path": "runs/firstjob-2026-12-31/scores/main-flowers/pilot.json",
+      "sha256": "9dfad2689defba0e6cfbda4f2fb919d3129ba6801b94ad987dd470515e478408"
+    },
+    {
+      "bytes": 234,
+      "path": "runs/firstjob-2026-12-31/scores/main-flowers/wide6.json",
+      "sha256": "b94134aceaa3376b17f2f055441e4ac0f7e152ab6a854008b37b6b6d8c448dd1"
+    },
+    {
+      "bytes": 234,
+      "path": "runs/firstjob-2026-12-31/scores/main-goldendog/default.json",
+      "sha256": "3eacf5cba68bfec1bb5a64452f9ae80beedf707791eb66adaba55c6e6ce851b9"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/main-goldendog/fixed2.json",
+      "sha256": "538b23b0419596965c81d0d1ec7ed2a9a58775bb9b9737995042076c85e472d1"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/main-goldendog/pilot.json",
+      "sha256": "52e0b82e17518ef94618e40d78dd8fdd134a204c3bcf616b43701a5d6a7eef8c"
+    },
+    {
+      "bytes": 232,
+      "path": "runs/firstjob-2026-12-31/scores/main-goldendog/wide6.json",
+      "sha256": "2d5eca8b4ccb44bd2c45f43776196b5fd1e4eec8cafe676ef1ac076634b69cc1"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/main-greyfriars/default.json",
+      "sha256": "e5bad5a6530f8c43651908dd9ea036150150c526a8ecf669ae799eceafcd6068"
+    },
+    {
+      "bytes": 232,
+      "path": "runs/firstjob-2026-12-31/scores/main-greyfriars/fixed2.json",
+      "sha256": "240d0226a244912f23f982328030b7dda56eccb81d991c27a94d6af499724f65"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/main-greyfriars/pilot.json",
+      "sha256": "c34f06d7aab37a83ddee436d7184d926b66f9730c5e9cd6628c3e409537fe858"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/main-greyfriars/wide6.json",
+      "sha256": "3aabd18a3e08dae93b8cddcae9d8930ebe6bd5e2659f6612d42b2cc9f90b6f35"
+    },
+    {
+      "bytes": 234,
+      "path": "runs/firstjob-2026-12-31/scores/main-hazlitt/default.json",
+      "sha256": "6e9a1d6c67379df0f0a12941345b300ec7900caf5fa58546f21947d6b31e8dc8"
+    },
+    {
+      "bytes": 232,
+      "path": "runs/firstjob-2026-12-31/scores/main-hazlitt/fixed2.json",
+      "sha256": "78feaf186684ec3d91f2a887e33cba0be092ee57c0bc68c4bfb872274fe0bebf"
+    },
+    {
+      "bytes": 234,
+      "path": "runs/firstjob-2026-12-31/scores/main-hazlitt/pilot.json",
+      "sha256": "21e7a04a14fae8923637963154f66f60b9dbfb9f458b3af51b2c0c6159c1911e"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/main-hazlitt/wide6.json",
+      "sha256": "af4985f52830de982aebfcbd117ce82421b96c049020d27b36d718f85c93975c"
+    },
+    {
+      "bytes": 234,
+      "path": "runs/firstjob-2026-12-31/scores/main-holden/default.json",
+      "sha256": "4969675719004113de1d2736e1cd6daf1ea355335488945d93d2d917aad88880"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/main-holden/fixed2.json",
+      "sha256": "0b73ec4cdb8223de3dbb84d7a1835694f8952e29e5fd1d784ca47d337b7dc272"
+    },
+    {
+      "bytes": 234,
+      "path": "runs/firstjob-2026-12-31/scores/main-holden/pilot.json",
+      "sha256": "a37e02d78919f4be41ecf2235cdeb1a65591f4d4994c690251c9a7709de0cff3"
+    },
+    {
+      "bytes": 234,
+      "path": "runs/firstjob-2026-12-31/scores/main-holden/wide6.json",
+      "sha256": "594b2e3f2196cf1a9e8493037f8e2941e03da8d6d099f91a3999d7f53c7556f5"
+    },
+    {
+      "bytes": 234,
+      "path": "runs/firstjob-2026-12-31/scores/main-howland/default.json",
+      "sha256": "bd348907983338c645a23858c2cdb311296a635251f713d762f632a36078df38"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/main-howland/fixed2.json",
+      "sha256": "515c167d20f1a845a96518d431695dac4cc4730f0ab0a6fb573e71fd68902b7c"
+    },
+    {
+      "bytes": 234,
+      "path": "runs/firstjob-2026-12-31/scores/main-howland/pilot.json",
+      "sha256": "bc6f75050c09c3c7406ac661b40a8b3ee7bdab5dd1473cd6ab3700749f3f5f4c"
+    },
+    {
+      "bytes": 234,
+      "path": "runs/firstjob-2026-12-31/scores/main-howland/wide6.json",
+      "sha256": "99e53e8638bf7caf718d1bd9027536ba583e3afacae12a6fd03be52d1e3f4cfa"
+    },
+    {
+      "bytes": 232,
+      "path": "runs/firstjob-2026-12-31/scores/main-inventions/default.json",
+      "sha256": "f3d8b3551f074a7159b33992b7cfdcffb592245d8d86ec728f3cef7c80744411"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/main-inventions/fixed2.json",
+      "sha256": "a890ba340fab238c27645d4e8c07ab90d8dd46baa84f5e3ac99565b3370a55d1"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/main-inventions/pilot.json",
+      "sha256": "0a13cad9f16727c92c08df9f0b76590a830d9d9f2d270764ae221d966dd18ff3"
+    },
+    {
+      "bytes": 234,
+      "path": "runs/firstjob-2026-12-31/scores/main-inventions/wide6.json",
+      "sha256": "66c596d67b507558faeaff754d5b1c2fecc9d8c0a9124806fd6f8eca7583b45e"
+    },
+    {
+      "bytes": 232,
+      "path": "runs/firstjob-2026-12-31/scores/main-king/default.json",
+      "sha256": "de5189b1152759eea534286f2c9b3cf08355a00557e616b27d7af909a96fc328"
+    },
+    {
+      "bytes": 232,
+      "path": "runs/firstjob-2026-12-31/scores/main-king/fixed2.json",
+      "sha256": "43e7c5c72cec2b142f14da9e5f55cd167ba49515b9736435dc4747de27fe2fce"
+    },
+    {
+      "bytes": 232,
+      "path": "runs/firstjob-2026-12-31/scores/main-king/pilot.json",
+      "sha256": "07a5460c7396f3a4c13d97cab918d16ef2c1567b2d3044966d9c81d102fb389f"
+    },
+    {
+      "bytes": 231,
+      "path": "runs/firstjob-2026-12-31/scores/main-king/wide6.json",
+      "sha256": "082833b45ec3c838028e1e31c922584d80a2844adea36a7adbfa78aa9192f1f9"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/main-medical/default.json",
+      "sha256": "780ab4e9f59aff0250d0fa6c9f15170bebab89164f936d1cd9e23524665de713"
+    },
+    {
+      "bytes": 232,
+      "path": "runs/firstjob-2026-12-31/scores/main-medical/fixed2.json",
+      "sha256": "5b612f7f7083d11d72c2d3e1cb1827ecd2c3dfc562e168383212d2825cf1340e"
+    },
+    {
+      "bytes": 231,
+      "path": "runs/firstjob-2026-12-31/scores/main-medical/pilot.json",
+      "sha256": "3301a13fe374153708cd411afae0fec4483c70b4c34efd6f663e2d1b773437d0"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/main-medical/wide6.json",
+      "sha256": "f63818b884780e8c2ca204b849184243782ce6a1abf7fddd9391ab33c4c4b930"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/main-meditations/default.json",
+      "sha256": "9b2cfeb570299fdb417b832e2be6196f82d3ed038f415f9a0a3397ed407825fd"
+    },
+    {
+      "bytes": 232,
+      "path": "runs/firstjob-2026-12-31/scores/main-meditations/fixed2.json",
+      "sha256": "88a1850b85283d9113f01ce481f87c2c4135fc6ed061839ad14aa1d6860cdded"
+    },
+    {
+      "bytes": 232,
+      "path": "runs/firstjob-2026-12-31/scores/main-meditations/pilot.json",
+      "sha256": "c5a5a0245e2364c9e46ece3faa18ae27b0151c7187ecb19a6af254094b958fb6"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/main-meditations/wide6.json",
+      "sha256": "c2f024405986836db6a7d9114b648c78bbace6dfa1461df458456f65cac3199b"
+    },
+    {
+      "bytes": 232,
+      "path": "runs/firstjob-2026-12-31/scores/main-nile/default.json",
+      "sha256": "a7ca8a388bdb658ae4e21f103e72559c01fafe3b7c3565a02042cd780d5874d9"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/main-nile/fixed2.json",
+      "sha256": "e5a35acd4de2acb8c577851c2a9d07016899e5e6fee5ed1f7fd0f79a2f4debe2"
+    },
+    {
+      "bytes": 234,
+      "path": "runs/firstjob-2026-12-31/scores/main-nile/pilot.json",
+      "sha256": "5428be784b56dc8ec8658598773c2b7226424977d84c5c025dad3488c3879a49"
+    },
+    {
+      "bytes": 232,
+      "path": "runs/firstjob-2026-12-31/scores/main-nile/wide6.json",
+      "sha256": "ae7fc851cb46be1c3180e3b804376560a776e0e6e53ef6206ac069f2497461db"
+    },
+    {
+      "bytes": 234,
+      "path": "runs/firstjob-2026-12-31/scores/main-peppers/default.json",
+      "sha256": "2be8dd51988124c57e4474ebb9baa2fa06874aa767fd8282669f79c966ca50e4"
+    },
+    {
+      "bytes": 232,
+      "path": "runs/firstjob-2026-12-31/scores/main-peppers/fixed2.json",
+      "sha256": "b32384dab570475b42dce029446cc90c895d5f90664135a208812d62c93775f0"
+    },
+    {
+      "bytes": 232,
+      "path": "runs/firstjob-2026-12-31/scores/main-peppers/pilot.json",
+      "sha256": "2cbfd177f518d51afc0c562e93adaa8a18a9382c3183f9b64566ea2e04c26864"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/main-peppers/wide6.json",
+      "sha256": "8940d3518a02a485eef6cafe0db3cfb37026fb672cf38adde9f82464c4c07014"
+    },
+    {
+      "bytes": 234,
+      "path": "runs/firstjob-2026-12-31/scores/main-saunterings/default.json",
+      "sha256": "5838bc8e2ad00330d7f3306cfc016fa53652348dac0ce0f16009b2885cc9fdd9"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/main-saunterings/fixed2.json",
+      "sha256": "c7be8ddf6eaa1f43cade74693ef661995e96e4282e567b1a42c0e617539f073c"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/main-saunterings/pilot.json",
+      "sha256": "8484e2a93ee260cdd2de267e0a03959c894d6a766ed8482d820dd75feb30048e"
+    },
+    {
+      "bytes": 232,
+      "path": "runs/firstjob-2026-12-31/scores/main-saunterings/wide6.json",
+      "sha256": "1d52820cfb4269a927470e2dee0173217b48dcd4d1f490998fca011941462ca3"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/main-signs/default.json",
+      "sha256": "f82500307113ed5aa9551cf6594f6caaa644bcbf70931b38e46cada123d613ce"
+    },
+    {
+      "bytes": 232,
+      "path": "runs/firstjob-2026-12-31/scores/main-signs/fixed2.json",
+      "sha256": "4b4d9a17eff3a3144c7c2e9e1afeeb0886c781c599a356e6bbaf638b898f5567"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/main-signs/pilot.json",
+      "sha256": "5198568a3e0601e2cc458300bc288d37d48055f6b692d0e47b3e5a398bcc2cf7"
+    },
+    {
+      "bytes": 234,
+      "path": "runs/firstjob-2026-12-31/scores/main-signs/wide6.json",
+      "sha256": "dbd9a8cbdfdffd10d5dc7b802f923d737176bafc9fbb4ec4f0d7ad17a1ba2e39"
+    },
+    {
+      "bytes": 232,
+      "path": "runs/firstjob-2026-12-31/scores/main-soldier/default.json",
+      "sha256": "6a63a8f1d68a96b9f73f4b983332fc5ccc42885d89c4e06604df44d8c981c852"
+    },
+    {
+      "bytes": 232,
+      "path": "runs/firstjob-2026-12-31/scores/main-soldier/fixed2.json",
+      "sha256": "236f5c0e553220b9faf08c6de7e502579abbc683f89ac4a43ba64fb1f4a716c9"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/main-soldier/pilot.json",
+      "sha256": "fb42425f37abcde787a57d6450816ce8033381b87dbd6d2a20f117fe74f7e58d"
+    },
+    {
+      "bytes": 231,
+      "path": "runs/firstjob-2026-12-31/scores/main-soldier/wide6.json",
+      "sha256": "e368b4843f22f0f25103c9677dc82fd93b0c90c6b521ed202fcb7c77a24c4a41"
+    },
+    {
+      "bytes": 232,
+      "path": "runs/firstjob-2026-12-31/scores/main-tench/default.json",
+      "sha256": "f79db3a8db1045c22992a3bfe03f8b536ff1e6ea62bc86bd457ea3df266d0e13"
+    },
+    {
+      "bytes": 231,
+      "path": "runs/firstjob-2026-12-31/scores/main-tench/fixed2.json",
+      "sha256": "480fb4dc2323c6abdecb1c153cb2cdafc70e909a7c06e0767559c23c6cae2e67"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/main-tench/pilot.json",
+      "sha256": "c785dd960d424d5641cb7ade1149a423f2185a2ceec62a1af001b7e14f18a058"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/main-tench/wide6.json",
+      "sha256": "26e67dd1699d1bf45ef48468bf4bca8eb8f166c089b65b1c30cdb63837750a1b"
+    },
+    {
+      "bytes": 234,
+      "path": "runs/firstjob-2026-12-31/scores/main-trevelyan/default.json",
+      "sha256": "cf38ed4cca7698b9aa5004b5a57c327a5829ee0d69692bdbf9ce2c355e0f55ef"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/main-trevelyan/fixed2.json",
+      "sha256": "fd517da4460dc824d5ff58bc1161fe3b48590adbe7c68c213c769344fcb1c2b2"
+    },
+    {
+      "bytes": 234,
+      "path": "runs/firstjob-2026-12-31/scores/main-trevelyan/pilot.json",
+      "sha256": "c4b0e5bd72be2cafc37721c021c6ce665555e309d5dcbceeff68eca96bf0d633"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/main-trevelyan/wide6.json",
+      "sha256": "5d5b80c1ca9102b912c6af4a6fa72b761fd422cb173831d00640f9f7bd138771"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/main-twisted/default.json",
+      "sha256": "9df23fda721c311c26c37fc7dd0ea6d6c11316765ee6c8752c7a792b889a0c55"
+    },
+    {
+      "bytes": 231,
+      "path": "runs/firstjob-2026-12-31/scores/main-twisted/fixed2.json",
+      "sha256": "ce8f1b7e68556fa9c35b5b23539893f6f7c65e509b1d988c17e127b5ed46f71d"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/main-twisted/pilot.json",
+      "sha256": "7047231b301fce041ff6e518e3fc7bae83504c3931d447bcf63295e0e8414aa7"
+    },
+    {
+      "bytes": 232,
+      "path": "runs/firstjob-2026-12-31/scores/main-twisted/wide6.json",
+      "sha256": "75d743587220c9c10f1323e665704c975c771fb2f706f6bee074b31e101076d9"
+    },
+    {
+      "bytes": 234,
+      "path": "runs/firstjob-2026-12-31/scores/main-villa/default.json",
+      "sha256": "0ccbe1c75dbaf3ddc33dd42530d635a45f22c90c0324502a7d96c954580a451c"
+    },
+    {
+      "bytes": 231,
+      "path": "runs/firstjob-2026-12-31/scores/main-villa/fixed2.json",
+      "sha256": "7fcdc1f29f95e77877b3dcba67ff565929e94b1ed2676b4fd510f6d4c98e7853"
+    },
+    {
+      "bytes": 234,
+      "path": "runs/firstjob-2026-12-31/scores/main-villa/pilot.json",
+      "sha256": "b2842a20257b2da16ceb3babfd90bdb1df2aec933e49c6e2aa738231d75cacb6"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/main-villa/wide6.json",
+      "sha256": "c1f9ae3e84163c487650a378303f87fb07ddbb8803d44ca3f942c5371d88159f"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/stress-bob/default.json",
+      "sha256": "3d26675818a86ac161243a27770555885000b628b61f2443bf8b287562066f60"
+    },
+    {
+      "bytes": 232,
+      "path": "runs/firstjob-2026-12-31/scores/stress-bob/fixed2.json",
+      "sha256": "24a8c9bc4410d6b251f4075158ddee60621eaefea9635306191a69db79a64ead"
+    },
+    {
+      "bytes": 232,
+      "path": "runs/firstjob-2026-12-31/scores/stress-bob/pilot.json",
+      "sha256": "44fa68df9c39d46c80bedabd6b3874af4660de85b85ef2e64e740d17921fad38"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/stress-bob/wide6.json",
+      "sha256": "0eff16eaf40b8c6facecf15040b5cd074fb12e298969b6cf23b741fa9bfd913b"
+    },
+    {
+      "bytes": 232,
+      "path": "runs/firstjob-2026-12-31/scores/stress-cabbages/default.json",
+      "sha256": "10e85c3bb59d689e996474a4d9c66eb399bba77f9136fdbf5d20923cf7951abc"
+    },
+    {
+      "bytes": 232,
+      "path": "runs/firstjob-2026-12-31/scores/stress-cabbages/fixed2.json",
+      "sha256": "9be2f51f2ab9cf1c1850b5d759f1ddaf1f44f10b5c8025f71ca1ac88cb58e03b"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/stress-cabbages/pilot.json",
+      "sha256": "26bbd733e62ea86a06ee4a6275fcf21d75db19462c100368dfc32626ce6c411a"
+    },
+    {
+      "bytes": 232,
+      "path": "runs/firstjob-2026-12-31/scores/stress-cabbages/wide6.json",
+      "sha256": "39ef5e39643096ca741a10de4f0880650b48137d95a38b90728155918d372549"
+    },
+    {
+      "bytes": 232,
+      "path": "runs/firstjob-2026-12-31/scores/stress-devils/default.json",
+      "sha256": "ceca616d580d625fa4d827cb3035ff5442788bdf16ca7d0e4b3c03cdeb71fc14"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/stress-devils/fixed2.json",
+      "sha256": "e319088da2c9e971f80616e3d6f8fbf09f19e8c3a83c4cdb4e1804b87ce9a5ee"
+    },
+    {
+      "bytes": 234,
+      "path": "runs/firstjob-2026-12-31/scores/stress-devils/pilot.json",
+      "sha256": "c6cc37e7f78da6e79a45606feb3b878366d9ed43f06fe52c48bf4fed21ca1672"
+    },
+    {
+      "bytes": 234,
+      "path": "runs/firstjob-2026-12-31/scores/stress-devils/wide6.json",
+      "sha256": "78b39d314ecf6c28ef00e70fc87659d068a50400a32a8c0d2fd9812097e95dc6"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/stress-flowers/default.json",
+      "sha256": "0839cf7750e0f1369c2fc0e6dd504ef95bfb8d766571925caefa82694a3a818d"
+    },
+    {
+      "bytes": 232,
+      "path": "runs/firstjob-2026-12-31/scores/stress-flowers/fixed2.json",
+      "sha256": "c98b3ad0850103ae2c3e4cbc1e63e40e740dd1982d8c627f74c8c2a809babec1"
+    },
+    {
+      "bytes": 229,
+      "path": "runs/firstjob-2026-12-31/scores/stress-flowers/pilot.json",
+      "sha256": "a579a7ab11cae2880cf0d235500bb8d2076c0078bfdf0e89a26c40036da2add3"
+    },
+    {
+      "bytes": 232,
+      "path": "runs/firstjob-2026-12-31/scores/stress-flowers/wide6.json",
+      "sha256": "2dce10cff4815f2fb7e2fdd73097e89de9b7704f72e565be04ca1e4e97cc935c"
+    },
+    {
+      "bytes": 231,
+      "path": "runs/firstjob-2026-12-31/scores/stress-hazlitt/default.json",
+      "sha256": "7b9afabb9739367124cf667b0d4bc862602359ec02ec3b2b9cedda58d5b20f6e"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/stress-hazlitt/fixed2.json",
+      "sha256": "ec5c631090ebc3d4ba9e8ed8932c309ad8486ed93d6f6bd26a2dd21ab91f9d97"
+    },
+    {
+      "bytes": 232,
+      "path": "runs/firstjob-2026-12-31/scores/stress-hazlitt/pilot.json",
+      "sha256": "526a8a46c02d4b299623fc9288842e5e569b0cae2ec1b8e02fb6ac6a11f022f2"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/stress-hazlitt/wide6.json",
+      "sha256": "60c217fc5409694ede8e3c07b055ffc0b4ca2e133bb879d0fad36799b6184460"
+    },
+    {
+      "bytes": 232,
+      "path": "runs/firstjob-2026-12-31/scores/stress-holden/default.json",
+      "sha256": "aeea393468403cd4cfbc4dced9c99368d4e3a824010c4418aa51d2b4e73c4209"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/stress-holden/fixed2.json",
+      "sha256": "a3f2ec9c471b5cfe61f05598519f534e66431c1f5a990c56b1eb751a9f0fa0e5"
+    },
+    {
+      "bytes": 234,
+      "path": "runs/firstjob-2026-12-31/scores/stress-holden/pilot.json",
+      "sha256": "7aea95313877df73ece81924b8c6203ffbdce85388fd3f7a9f4b743693846cbd"
+    },
+    {
+      "bytes": 234,
+      "path": "runs/firstjob-2026-12-31/scores/stress-holden/wide6.json",
+      "sha256": "39433bddeed5f7fb381acb3d93371292d2b42b7d11eb0756274b23b0d8ffed07"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/stress-nile/default.json",
+      "sha256": "8e2e944e9bfee9cb0a7d4abf522918430d0c602b13a0c27e0002261dcd328581"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/stress-nile/fixed2.json",
+      "sha256": "33103b205958ea6ac4a80a79273854fd1a31ff837a475f8947ef44c061a3d247"
+    },
+    {
+      "bytes": 234,
+      "path": "runs/firstjob-2026-12-31/scores/stress-nile/pilot.json",
+      "sha256": "3d0f38c7a4a64b536210f39d1b034a7e5b610ccbdd1ec139d8deb8d861a2d0ca"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/stress-nile/wide6.json",
+      "sha256": "56fd1c5b1dd6272a75d0b3a7fc27044005f231fdb3514b554955ca26eb19a2e3"
+    },
+    {
+      "bytes": 234,
+      "path": "runs/firstjob-2026-12-31/scores/stress-peppers/default.json",
+      "sha256": "95ca4961b174ddf600de6bffa4c70c2c0a86c31a196c7e9d316259fc8d669254"
+    },
+    {
+      "bytes": 231,
+      "path": "runs/firstjob-2026-12-31/scores/stress-peppers/fixed2.json",
+      "sha256": "93b9cf79f56ba11b2a4e6156f21f0c8df4b78435c45c9f872e7c19cca89ddf87"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/stress-peppers/pilot.json",
+      "sha256": "3426d1fd7aaae137173cab4291ba403f614530bbdfab47971268321e1d0bc01c"
+    },
+    {
+      "bytes": 232,
+      "path": "runs/firstjob-2026-12-31/scores/stress-peppers/wide6.json",
+      "sha256": "3ea6b9ac2c99cdb8847b7f7585f89eaf6a6f8c76b3603234cde9d8ffaade5272"
+    },
+    {
+      "bytes": 234,
+      "path": "runs/firstjob-2026-12-31/scores/stress-saunterings/default.json",
+      "sha256": "071a58b58a0f3ac1a04322a2081e60f90676133b23a7c2f04e708a1e9a002d19"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/stress-saunterings/fixed2.json",
+      "sha256": "af5c22f7f6754208b8db763a382f2ce2ba75d8f9bf2d77c55d73847c9e655025"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/stress-saunterings/pilot.json",
+      "sha256": "9ded6e9e1c4d506ace89b803779dcd3013c03dd222ed1196752660ba05e071a2"
+    },
+    {
+      "bytes": 234,
+      "path": "runs/firstjob-2026-12-31/scores/stress-saunterings/wide6.json",
+      "sha256": "06ce8d24f9c87b0035561ea7c475fe474a55dfa5579b6c042318d7df709bb03a"
+    },
+    {
+      "bytes": 231,
+      "path": "runs/firstjob-2026-12-31/scores/stress-signs/default.json",
+      "sha256": "9433abf532810ed74939cf0015e76fb32028c9cc17697a62e7a724955a0a2033"
+    },
+    {
+      "bytes": 234,
+      "path": "runs/firstjob-2026-12-31/scores/stress-signs/fixed2.json",
+      "sha256": "1c7de4e7b3dab049691e04530beef94aee89fac093522840a25fb58dcfe44a79"
+    },
+    {
+      "bytes": 232,
+      "path": "runs/firstjob-2026-12-31/scores/stress-signs/pilot.json",
+      "sha256": "b8b830e72fdda7aef4ca3e060385dff7eaf868da7bb091523909a4f4562a011b"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/stress-signs/wide6.json",
+      "sha256": "730bda328c39e68a02d2dcb461e5f639b03eac2e1167f365dc3c001266a017ff"
+    },
+    {
+      "bytes": 234,
+      "path": "runs/firstjob-2026-12-31/scores/stress-soldier/default.json",
+      "sha256": "bafde91806b75cdc24619215d19133ffccffa8588f487229d014294d80bd9a4f"
+    },
+    {
+      "bytes": 231,
+      "path": "runs/firstjob-2026-12-31/scores/stress-soldier/fixed2.json",
+      "sha256": "0e93c0df1bdc640123f3556efcea2799460b77d81c2f438c2ca1b7e73019f06b"
+    },
+    {
+      "bytes": 234,
+      "path": "runs/firstjob-2026-12-31/scores/stress-soldier/pilot.json",
+      "sha256": "ea7727d54e3796580c59d600fe24c66b6bb538f7886d426400b2e7280a08fede"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/firstjob-2026-12-31/scores/stress-soldier/wide6.json",
+      "sha256": "e7a1ed5092e228eb82f5bb00dbb8427f283c643ce03383c886613b84b7b3e49c"
+    },
+    {
+      "bytes": 234,
+      "path": "runs/firstjob-2026-12-31/scores/stress-tench/default.json",
+      "sha256": "fe0e908224cef7be06558d97209942affc74d38e3f62ec82a835fa9b4cc5e4ba"
+    },
+    {
+      "bytes": 234,
+      "path": "runs/firstjob-2026-12-31/scores/stress-tench/fixed2.json",
+      "sha256": "c61a57061d90a5184d829eaf5525bcd6472a94c0f5be1808fd6e9aa1705b8bef"
+    },
+    {
+      "bytes": 234,
+      "path": "runs/firstjob-2026-12-31/scores/stress-tench/pilot.json",
+      "sha256": "db4f0bee6991133cc661be34a28bef3ee4eaa31ef0a53a65c851592744c8668a"
+    },
+    {
+      "bytes": 232,
+      "path": "runs/firstjob-2026-12-31/scores/stress-tench/wide6.json",
+      "sha256": "bb9205759063fec5387e780cd28121efb36aa340074892a0bad6f9b359598a2d"
+    },
+    {
+      "bytes": 44466,
+      "path": "runs/firstjob-2026-12-31/sealed.json",
+      "sha256": "0fd44345dcdebdccb83849c0599f1727fb3d7d0518ef5147ae2013cc1f6855f3"
+    },
+    {
+      "bytes": 141,
+      "path": "runs/firstjob-2026-12-31/selectors.json",
+      "sha256": "71aca54803ac6ddb41103ee8495144df96e7f2ecbf6477ddbe01917dd2dfd92b"
+    },
+    {
+      "bytes": 29,
+      "path": "runs/firstjob-2026-12-31/started.json",
+      "sha256": "b22aa2526f2c32a65e40698924a43c0a45dc171f409e319b691f021662627109"
+    },
+    {
+      "bytes": 189,
+      "path": "runs/firstjob-2026-12-31/stress-route.json",
+      "sha256": "aba421efb12e1672a912cd73c186ce3b66fe848aba4af8bb830e032c1f292ef1"
+    },
+    {
+      "bytes": 39737,
+      "path": "runs/firstjob-2026-12-31/telemetry.csv",
+      "sha256": "410cf0bc9b2dfea8967aa5570b7e38f67119f8eaf7574b94dc6a07f8b886f637"
+    },
+    {
+      "bytes": 187,
+      "path": "runs/firstjob-2026-12-31/timing/main-bob/default.json",
+      "sha256": "b0a17a998d28ef47dc73eb4e84109830fc6822ba2f73d10fdf7f65ac1c4b30a0"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/main-bob/fixed2.json",
+      "sha256": "c8827336eaee6397676bb388b490ed77a2b97d9de72178ee77d407f02b3f8a2a"
+    },
+    {
+      "bytes": 266,
+      "path": "runs/firstjob-2026-12-31/timing/main-bob/pilot.json",
+      "sha256": "9702966dcff0e2955fb2c4fb5b5b6924b2c26ce1d71839df066e2beda2e8e760"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/main-bob/wide6.json",
+      "sha256": "c022af386968d4f0c0eb1d52f8732cf64cda5c7cc37e932b1cf4c1cd664be437"
+    },
+    {
+      "bytes": 185,
+      "path": "runs/firstjob-2026-12-31/timing/main-burns/default.json",
+      "sha256": "aa90a903b5a55cdbd76d42dfa144e0c4d10e1ea0a89ed949060497e9590e140a"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/main-burns/fixed2.json",
+      "sha256": "35254cc82ee694078beeef14ef0144ca361f3b993a6ad37015a29aa047b138de"
+    },
+    {
+      "bytes": 266,
+      "path": "runs/firstjob-2026-12-31/timing/main-burns/pilot.json",
+      "sha256": "4ca38463df34a04eabafbc51ecbed03f728623fcc30600c8fe1d8e5e6a225f1c"
+    },
+    {
+      "bytes": 187,
+      "path": "runs/firstjob-2026-12-31/timing/main-burns/wide6.json",
+      "sha256": "7f6dc67eb9343f48080715c6b070a156bfa2bf5b23446658d7f5e9f884c5fae6"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/main-cabbages/default.json",
+      "sha256": "5a2c08cc8d29736d8abb9287237c60960e1a382c8fc68fd318602662b06f57ce"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/main-cabbages/fixed2.json",
+      "sha256": "a8413fc0707d77542c1d3617a9553e53830680ef427701a0fc7be977e3f6c87c"
+    },
+    {
+      "bytes": 266,
+      "path": "runs/firstjob-2026-12-31/timing/main-cabbages/pilot.json",
+      "sha256": "2bd89585b5f0b56c00ea4a7e2bba627d1bd9f78932e4e1851fc10ad9963a0267"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/main-cabbages/wide6.json",
+      "sha256": "d02c88e1f7b443283f26ebfc3600ec87b264468e12b1238fb40d19a96e48d647"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/main-captains/default.json",
+      "sha256": "bba7e5d33464d5620853fc0dc27d3c5b0d25e13638020c5f1b421dfc44b942dd"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/main-captains/fixed2.json",
+      "sha256": "c49519ee9ddc36a8acabcb7675c37172e0aef35dd12ac24fe54e032cdf002541"
+    },
+    {
+      "bytes": 266,
+      "path": "runs/firstjob-2026-12-31/timing/main-captains/pilot.json",
+      "sha256": "e0d1f4a62e70ff1394b84ecc415c11cbbdf15ff27f1107ccc7b98b97ad3b72d3"
+    },
+    {
+      "bytes": 185,
+      "path": "runs/firstjob-2026-12-31/timing/main-captains/wide6.json",
+      "sha256": "81eacf4924854b4f30b56d4f341532d3a61fb69b8ca8069361e948ff542456d3"
+    },
+    {
+      "bytes": 187,
+      "path": "runs/firstjob-2026-12-31/timing/main-devils/default.json",
+      "sha256": "a8002fe6a287a18a84d0fe2cd30f15e83416c708af3a5cc39590e38a5ecabb97"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/main-devils/fixed2.json",
+      "sha256": "2e06b100dc7dca823e261b66b880fae2f9f83fe65d1a887b705df751fcfe56b8"
+    },
+    {
+      "bytes": 263,
+      "path": "runs/firstjob-2026-12-31/timing/main-devils/pilot.json",
+      "sha256": "0d4e44880d1bc0a041443a26cf88343f1e82ebbb875cf54a9acb45aa19685134"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/main-devils/wide6.json",
+      "sha256": "356416fbdc766ff1d6e15c0b016d1edbdc60a0e61870ef1489a53000779a7f42"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/main-flowers/default.json",
+      "sha256": "29ecc1adf9ceb955420d3e3667539a281eadcfb278508d232e9e09bb6c69a289"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/main-flowers/fixed2.json",
+      "sha256": "1d0ad765877213afa3b39df49e481e7ccbc13ab8ece206aa88923384a9e248c0"
+    },
+    {
+      "bytes": 265,
+      "path": "runs/firstjob-2026-12-31/timing/main-flowers/pilot.json",
+      "sha256": "bb31d1904801c593cae624f5e5137b9492650ef4503c161f104b74807c2e8549"
+    },
+    {
+      "bytes": 187,
+      "path": "runs/firstjob-2026-12-31/timing/main-flowers/wide6.json",
+      "sha256": "891e4695e253943492a65fab339cb7511c7095f0078594dec59f2130039f1345"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/main-goldendog/default.json",
+      "sha256": "fe398b2d4eb954933d5f9b69c1e77eadf55d5d83bed0eb5def95c27412a74ed9"
+    },
+    {
+      "bytes": 184,
+      "path": "runs/firstjob-2026-12-31/timing/main-goldendog/fixed2.json",
+      "sha256": "8fd60d5887b0c5275961e644d03f1a139716b40b04ef18ffcc8dda5799a99500"
+    },
+    {
+      "bytes": 263,
+      "path": "runs/firstjob-2026-12-31/timing/main-goldendog/pilot.json",
+      "sha256": "d0515e82b812b62b0cc081ace112cc1e8072bd4f430a284e5075ebc211c65193"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/main-goldendog/wide6.json",
+      "sha256": "ec7e683cabb23a192ba7214d2007a00459dd8f0a47c830aa43c3e874013b9fa4"
+    },
+    {
+      "bytes": 187,
+      "path": "runs/firstjob-2026-12-31/timing/main-greyfriars/default.json",
+      "sha256": "cb291277c188bd59ffb03b4a34de7284b8f599be4c74fa74765f18d401648f96"
+    },
+    {
+      "bytes": 185,
+      "path": "runs/firstjob-2026-12-31/timing/main-greyfriars/fixed2.json",
+      "sha256": "778b44bbe2c8da0c5bfd0acd174f85ba38d06d464932d9706ccd091bc7b07889"
+    },
+    {
+      "bytes": 266,
+      "path": "runs/firstjob-2026-12-31/timing/main-greyfriars/pilot.json",
+      "sha256": "114ea6867231bb693e1441672bb367d7f45be5d5588eba2718887ef76b02a740"
+    },
+    {
+      "bytes": 184,
+      "path": "runs/firstjob-2026-12-31/timing/main-greyfriars/wide6.json",
+      "sha256": "c8a629b3dbfef9c4bdb37df9b9c336e4b4019dbfd14a5382a011913eee8b00b7"
+    },
+    {
+      "bytes": 187,
+      "path": "runs/firstjob-2026-12-31/timing/main-hazlitt/default.json",
+      "sha256": "4828fe2a9ec6ddf1b5e2fe0892251e624a34aad32ba4d29eb543c41e841d7841"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/main-hazlitt/fixed2.json",
+      "sha256": "f7b6ca3f09ee291e6e0ee7a6e82cb258540ce3f88578eefe71ef7012ad254614"
+    },
+    {
+      "bytes": 267,
+      "path": "runs/firstjob-2026-12-31/timing/main-hazlitt/pilot.json",
+      "sha256": "362012f537f4b05ebb36f4513e824106aff09f98eed0a326cd4f07640b14f638"
+    },
+    {
+      "bytes": 185,
+      "path": "runs/firstjob-2026-12-31/timing/main-hazlitt/wide6.json",
+      "sha256": "da7f35c0418f55bea2b88bf108ae83c929c4e863fcfb3b74ee6f344eac0f6fd6"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/main-holden/default.json",
+      "sha256": "0827d2edae4dd4916125f9f2df32b2b09234c0818f026ddf2c0970477033d81e"
+    },
+    {
+      "bytes": 185,
+      "path": "runs/firstjob-2026-12-31/timing/main-holden/fixed2.json",
+      "sha256": "279043724b6634d27215be4fecdeb2ea7da4856ba808c910617b0c719cae926a"
+    },
+    {
+      "bytes": 265,
+      "path": "runs/firstjob-2026-12-31/timing/main-holden/pilot.json",
+      "sha256": "e04374d99aa7065940bbd07d10247a66e12e619ed1982838b7e84a9320a24454"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/main-holden/wide6.json",
+      "sha256": "4a2810dabd84b977c292c2dca363307557857f3b73b2fd9669486f385ad69859"
+    },
+    {
+      "bytes": 187,
+      "path": "runs/firstjob-2026-12-31/timing/main-howland/default.json",
+      "sha256": "8f660501bcac7b02efc5d1bc523733939bee81dee484eb34b0e4e672de75fe3d"
+    },
+    {
+      "bytes": 184,
+      "path": "runs/firstjob-2026-12-31/timing/main-howland/fixed2.json",
+      "sha256": "bee806e2485f0625d70b777d00c238456665b5bcef7dc28c52a7cbb3529637f8"
+    },
+    {
+      "bytes": 267,
+      "path": "runs/firstjob-2026-12-31/timing/main-howland/pilot.json",
+      "sha256": "9045d084762aee802599a75d1085cdc1e4ccd5fb3af2e2afa287c26faf9f3f90"
+    },
+    {
+      "bytes": 185,
+      "path": "runs/firstjob-2026-12-31/timing/main-howland/wide6.json",
+      "sha256": "61c4cc3443f35f161151b30d514852bfce04a253f3e447591b7b0701b03f3f4d"
+    },
+    {
+      "bytes": 187,
+      "path": "runs/firstjob-2026-12-31/timing/main-inventions/default.json",
+      "sha256": "021a5ad77f4c5ef5567765090a7fcbd5e9f8677a47569e1c23eea83807238af0"
+    },
+    {
+      "bytes": 185,
+      "path": "runs/firstjob-2026-12-31/timing/main-inventions/fixed2.json",
+      "sha256": "2bd71611db8db95d1a19a5f817512563159344f909094a9b00c9025d8ee19503"
+    },
+    {
+      "bytes": 266,
+      "path": "runs/firstjob-2026-12-31/timing/main-inventions/pilot.json",
+      "sha256": "c381a279ae73732610b6474a5acc0d8555a67eb9da468fa1d292ad780000c576"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/main-inventions/wide6.json",
+      "sha256": "db0404f1ed15e635bfbf3cfc19c869ad2fe7d9ebfc523232e8cb1497b0937c8f"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/main-king/default.json",
+      "sha256": "77e6cc356cfce17dcf09cad27339ebacd8ac8505e656706637ff7f6e602b02dd"
+    },
+    {
+      "bytes": 185,
+      "path": "runs/firstjob-2026-12-31/timing/main-king/fixed2.json",
+      "sha256": "2bba3208b361d05cfa1644cc0d2edf19c02282066cd081723b2dcb1e813c99e9"
+    },
+    {
+      "bytes": 265,
+      "path": "runs/firstjob-2026-12-31/timing/main-king/pilot.json",
+      "sha256": "3c378cd66c5fd67dd79b4dcc07c453b5bdd50c2f80f7aced85c83bff4c779234"
+    },
+    {
+      "bytes": 187,
+      "path": "runs/firstjob-2026-12-31/timing/main-king/wide6.json",
+      "sha256": "fdd330159d7b1362c58fc450adf1943f35d7de629212c035ef0c6db1babe4dcf"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/main-medical/default.json",
+      "sha256": "6ae1c102ba21d68c86cdc8cd2431e999831f544569a5d0962465bfad48e934c4"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/main-medical/fixed2.json",
+      "sha256": "3a3d12dee5b40349034fe5e7ea4e64f1fcedeb08bf3fdd32f56961f081f95d06"
+    },
+    {
+      "bytes": 266,
+      "path": "runs/firstjob-2026-12-31/timing/main-medical/pilot.json",
+      "sha256": "402162062e71091ba83bc2e211c5f929896eca2b0924caaa87c25804818c1b76"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/main-medical/wide6.json",
+      "sha256": "44ccab6a888877dccd78fe24ea022b50d51884cd4e5fb1ab0dcdbcec2f541e55"
+    },
+    {
+      "bytes": 187,
+      "path": "runs/firstjob-2026-12-31/timing/main-meditations/default.json",
+      "sha256": "2db78ed25b04a50541037f0207e6f2629f54c549708450c03db685e17ddc0ba1"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/main-meditations/fixed2.json",
+      "sha256": "04463fc0e2700f2cf7b55e3a0082cbf624f7065e4abbd4fcadd0974101d99468"
+    },
+    {
+      "bytes": 267,
+      "path": "runs/firstjob-2026-12-31/timing/main-meditations/pilot.json",
+      "sha256": "135417b4ee803438aa0880f8b0e84fa8e5317aa49b74b67a8530bdc8378fd1c9"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/main-meditations/wide6.json",
+      "sha256": "22aed6f16b81a7acac869a7a254ca1eb6ea60498e13dda4be3aa234ba5be195a"
+    },
+    {
+      "bytes": 187,
+      "path": "runs/firstjob-2026-12-31/timing/main-nile/default.json",
+      "sha256": "bd3fa3d4efe110c484c940edad440d822ba1e93fe384c34b6f90af8a22350c43"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/main-nile/fixed2.json",
+      "sha256": "5fb9df8c605981e17e4cf54802e5ab7fe73729340599ba6cf7cc1a36b3798f38"
+    },
+    {
+      "bytes": 265,
+      "path": "runs/firstjob-2026-12-31/timing/main-nile/pilot.json",
+      "sha256": "d8913bd654c3dadf09f04613cca187ec6f1807a8f8999d3fd30c68a5b7c527b8"
+    },
+    {
+      "bytes": 187,
+      "path": "runs/firstjob-2026-12-31/timing/main-nile/wide6.json",
+      "sha256": "52e762effd83dbeb90c692bd2963ed37f6d3e6338b77ebe6b8be214f3128c7f4"
+    },
+    {
+      "bytes": 185,
+      "path": "runs/firstjob-2026-12-31/timing/main-peppers/default.json",
+      "sha256": "64ba1b0926dee164e138761492adee9fa21ab7bea62af470c4f30140b9042102"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/main-peppers/fixed2.json",
+      "sha256": "2186f85662e409abd809397688c095e43a74ae54cc7ee4dce10d211563dcc2e3"
+    },
+    {
+      "bytes": 264,
+      "path": "runs/firstjob-2026-12-31/timing/main-peppers/pilot.json",
+      "sha256": "c35c2ab1d075107638a32e8ce1ce55db6c0a09b1effea5ecdc0b09e18d9773d5"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/main-peppers/wide6.json",
+      "sha256": "60608513e4453bbbbae057f859d0718788483a09ae453410437f828762bd56c1"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/main-saunterings/default.json",
+      "sha256": "726900fbdb8a8ac58cf3843d81f85505725425daa9fee98442d1fc19605a896c"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/main-saunterings/fixed2.json",
+      "sha256": "d79ef426a8931e893bcf40ad8c567b73a7b13e3c6613baca1dd74c85ce515ac0"
+    },
+    {
+      "bytes": 265,
+      "path": "runs/firstjob-2026-12-31/timing/main-saunterings/pilot.json",
+      "sha256": "70ca35c210081be255a5b9bc30badde67d1a2bb5a41c159227f0751a32304c68"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/main-saunterings/wide6.json",
+      "sha256": "d8a1f20e99d9ba2cb2762de7dd665005ae7a039761166bdeb7f6a39dba8eedec"
+    },
+    {
+      "bytes": 187,
+      "path": "runs/firstjob-2026-12-31/timing/main-signs/default.json",
+      "sha256": "5abd3f21509ffe6deffb68f3e8b059a7983856ca939fa3716e2a7fc66358c443"
+    },
+    {
+      "bytes": 185,
+      "path": "runs/firstjob-2026-12-31/timing/main-signs/fixed2.json",
+      "sha256": "5d2d773d1d5f2d70fe809421adede0b8f55582a8266319eb6eb9edfd898ca598"
+    },
+    {
+      "bytes": 266,
+      "path": "runs/firstjob-2026-12-31/timing/main-signs/pilot.json",
+      "sha256": "5e3cd62cca83ae83d7f65d17defba94f1d5c2554f2a2e2b9fde7a3319d71590c"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/main-signs/wide6.json",
+      "sha256": "ea2272f0824afa0d0833055eb9c7bb34868aa18dc645e7059cdbeef8049f7c8b"
+    },
+    {
+      "bytes": 187,
+      "path": "runs/firstjob-2026-12-31/timing/main-soldier/default.json",
+      "sha256": "52b995b4cbc70404a0f9c3c322f29a72a184c0acac4f830ce4fea7dc6e0c8632"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/main-soldier/fixed2.json",
+      "sha256": "c0a8947356e983f1b98d07bd3ff3445d18204f443c3038b83beff945e0f5ae51"
+    },
+    {
+      "bytes": 267,
+      "path": "runs/firstjob-2026-12-31/timing/main-soldier/pilot.json",
+      "sha256": "058e668459f3239cd4aea87f77f1804b0663bcdd0155fcf8864f67186aee3e7f"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/main-soldier/wide6.json",
+      "sha256": "54dfe167669ebca7f8dd682c2303f322878fb0228626fa7b8d900074bdca39ba"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/main-tench/default.json",
+      "sha256": "eb76f0d3391088049cb59d6da4580d04b87769250abbff75907db343fc88589b"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/main-tench/fixed2.json",
+      "sha256": "84f876b4bdd2dd8b37325312a2abeef4998c561262f0a21a07a6939f6bf9ba7a"
+    },
+    {
+      "bytes": 267,
+      "path": "runs/firstjob-2026-12-31/timing/main-tench/pilot.json",
+      "sha256": "61dbc1a83ed2f30a0671f0aef4062f6ac847ab31161e6eef2ae3dbcd4cd1cf6a"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/main-tench/wide6.json",
+      "sha256": "294637a2423b6c1158604a007485ad2b61328c4bc6f8b157f4cd44a8303034cc"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/main-trevelyan/default.json",
+      "sha256": "151659132589a23a955fc65f534b9bfa76890de22183eb6a2ffce69192f09cf2"
+    },
+    {
+      "bytes": 185,
+      "path": "runs/firstjob-2026-12-31/timing/main-trevelyan/fixed2.json",
+      "sha256": "edb416c840c2cb37cd38b1b73b63374fd43e137414006b51b8652b46baf6ddda"
+    },
+    {
+      "bytes": 267,
+      "path": "runs/firstjob-2026-12-31/timing/main-trevelyan/pilot.json",
+      "sha256": "fbf7e4be2aaec5917c9b0099fa00f07c45a3733ce164a19dcc09813ae1e010c1"
+    },
+    {
+      "bytes": 185,
+      "path": "runs/firstjob-2026-12-31/timing/main-trevelyan/wide6.json",
+      "sha256": "8ee941d3999c055b10e7577a96eed82a1f2ce37b95eade2ef5a3f77e28fa2c91"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/main-twisted/default.json",
+      "sha256": "9921e69a27c7d167517b9cb7b0f37cb3f8fa76114aef70b1d7fcdf2743971f76"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/main-twisted/fixed2.json",
+      "sha256": "237d55cffba6f4fe4d8c2da0cfb5af3aaea61b0d60fa12c53201502ad0312418"
+    },
+    {
+      "bytes": 266,
+      "path": "runs/firstjob-2026-12-31/timing/main-twisted/pilot.json",
+      "sha256": "2f5fcfab6e265025a49b58cb8c8313fc3c4c5b58f3b4f37bb08fcaa8a292e1e6"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/main-twisted/wide6.json",
+      "sha256": "106a42e44b4f1c3ed21ae1a780b66b89f7a3680e7a451b21dd734e5f4326563a"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/main-villa/default.json",
+      "sha256": "4d5112248081e2a0dc0f94d66fa8c8dbb2ad5a6525c1c0ae95860a19b1a8d4e8"
+    },
+    {
+      "bytes": 185,
+      "path": "runs/firstjob-2026-12-31/timing/main-villa/fixed2.json",
+      "sha256": "44274b53107579c4d7f0cb4c3107960b3640c60527eea2c35298ae89700f32ac"
+    },
+    {
+      "bytes": 265,
+      "path": "runs/firstjob-2026-12-31/timing/main-villa/pilot.json",
+      "sha256": "6badf4b9e291f16b1c88098760f3aef49f6a21145dfe8038715be080b6c33530"
+    },
+    {
+      "bytes": 187,
+      "path": "runs/firstjob-2026-12-31/timing/main-villa/wide6.json",
+      "sha256": "0945fa579f3b78dfc261e5028ea39f5db69750dccf1ad26363525a324d89257d"
+    },
+    {
+      "bytes": 187,
+      "path": "runs/firstjob-2026-12-31/timing/stress-bob/default.json",
+      "sha256": "c1940e29bf60127368ded4ee86aaef397a7c2a18e44619dfb2697accb637d90e"
+    },
+    {
+      "bytes": 185,
+      "path": "runs/firstjob-2026-12-31/timing/stress-bob/fixed2.json",
+      "sha256": "d57e38bdb889aefc371722e8024c6fe9b87119cc6d2ef94afd39e6d2cae3c3ac"
+    },
+    {
+      "bytes": 266,
+      "path": "runs/firstjob-2026-12-31/timing/stress-bob/pilot.json",
+      "sha256": "c4a4042322e3a87114866d7ebbf5a015f4d35db5d2e55af7cbfa05922d22073c"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/stress-bob/wide6.json",
+      "sha256": "862a77a0e7df13ce127cdfd31b0da20cbbad1fc1f6c16a0649fd2766a9d4db94"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/stress-cabbages/default.json",
+      "sha256": "035be5d6154ed9c8abcced38cc2af471b13821901cace20befaa6fb44828609d"
+    },
+    {
+      "bytes": 187,
+      "path": "runs/firstjob-2026-12-31/timing/stress-cabbages/fixed2.json",
+      "sha256": "651f5dcc6694454f25f2902bd2144b5c198dfc5beecab09d5c889a1c1cf0ec2c"
+    },
+    {
+      "bytes": 266,
+      "path": "runs/firstjob-2026-12-31/timing/stress-cabbages/pilot.json",
+      "sha256": "d9c52d0f819d5e13056ceb26ef4c71b20efd0e3fe01c15fb90341353d1bbb207"
+    },
+    {
+      "bytes": 185,
+      "path": "runs/firstjob-2026-12-31/timing/stress-cabbages/wide6.json",
+      "sha256": "92ce366502114a45699ef756d06a23e2fc1bd68b307184838bb1ecd9211f43a2"
+    },
+    {
+      "bytes": 185,
+      "path": "runs/firstjob-2026-12-31/timing/stress-devils/default.json",
+      "sha256": "decaece6aede9ea6f30b23284c82f83c506e7ff0c59cf33fd46a5d9ce936f224"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/stress-devils/fixed2.json",
+      "sha256": "8c6a201ddfd18ba54b46169a752e97663b66886399e59b5b373c7f0983f101f8"
+    },
+    {
+      "bytes": 266,
+      "path": "runs/firstjob-2026-12-31/timing/stress-devils/pilot.json",
+      "sha256": "afcb7cb03be7bd6c5311efb4821c390195f063e5633f481cc2c2f25c958a62eb"
+    },
+    {
+      "bytes": 187,
+      "path": "runs/firstjob-2026-12-31/timing/stress-devils/wide6.json",
+      "sha256": "2eca114ee11043a1782e49a5ac2cc89882a086e507d30ca90c9245f87cd22d2e"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/stress-flowers/default.json",
+      "sha256": "0f1504777e8d645fa56312ce18c27db2add5cff005c428dab21c2ec5fe10cb13"
+    },
+    {
+      "bytes": 183,
+      "path": "runs/firstjob-2026-12-31/timing/stress-flowers/fixed2.json",
+      "sha256": "71b79f66edc49b5cf95534b7fa72b91a94f9c0a5260646f5dccf4b381ba17e5a"
+    },
+    {
+      "bytes": 267,
+      "path": "runs/firstjob-2026-12-31/timing/stress-flowers/pilot.json",
+      "sha256": "dfc247f8cf436d19e4c771ce4b7e2d0b4713d2d0e8ea25df49155760983096c2"
+    },
+    {
+      "bytes": 187,
+      "path": "runs/firstjob-2026-12-31/timing/stress-flowers/wide6.json",
+      "sha256": "bfba2dbd205ee5549105055798ee35582fae3127985d44d19c020cf9c83269bf"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/stress-hazlitt/default.json",
+      "sha256": "b1aa8471721fbca1b9c34e06ed6f3be8bf41b529e2882262471f3a765f4218e2"
+    },
+    {
+      "bytes": 187,
+      "path": "runs/firstjob-2026-12-31/timing/stress-hazlitt/fixed2.json",
+      "sha256": "0589deb500be8334c9475defe10057772336a534fdd731c1b5d270b0de70387f"
+    },
+    {
+      "bytes": 267,
+      "path": "runs/firstjob-2026-12-31/timing/stress-hazlitt/pilot.json",
+      "sha256": "e3c5cb703f259f38a46bd7e6005f8cfe259aff12311b67518b25032ded1f17bd"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/stress-hazlitt/wide6.json",
+      "sha256": "e9e82be31c70a694e5d4246fe0961a5667a9acd11e21708d700a861570f157e4"
+    },
+    {
+      "bytes": 187,
+      "path": "runs/firstjob-2026-12-31/timing/stress-holden/default.json",
+      "sha256": "41e5fdc72a7293a7b3d2d7149539c7bb602c738bc7d14b4ef8a73dc51173d758"
+    },
+    {
+      "bytes": 184,
+      "path": "runs/firstjob-2026-12-31/timing/stress-holden/fixed2.json",
+      "sha256": "26eb8d3e8a82128df2cbd4b3dfa4d8da2f51fc0cb0ee797fb2079b3612cec68c"
+    },
+    {
+      "bytes": 267,
+      "path": "runs/firstjob-2026-12-31/timing/stress-holden/pilot.json",
+      "sha256": "5c6116dbdbb940cd9391b74dfb556a8e01d252f00173f3e0d178590b83ffa159"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/stress-holden/wide6.json",
+      "sha256": "cbdd88502c6a8823f908c05af1b6f5be66808450e7543ce81cc265aa0850827f"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/stress-nile/default.json",
+      "sha256": "3b51ea8e645163263830428bb68f07493fa27c17b6cab6cf8a306828c03c7d64"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/stress-nile/fixed2.json",
+      "sha256": "381f8dd194b3e99d8192adec7ba720b4c3d369fe0116b6ef241b6ee8745f8125"
+    },
+    {
+      "bytes": 265,
+      "path": "runs/firstjob-2026-12-31/timing/stress-nile/pilot.json",
+      "sha256": "da167da1e22ce9e8ebbcb1272718e8339712089f9914f64959a19002a0a8028f"
+    },
+    {
+      "bytes": 187,
+      "path": "runs/firstjob-2026-12-31/timing/stress-nile/wide6.json",
+      "sha256": "e8c415cb355dc83e7f244170727147ec5c699e7f23abcd7689a984cd0a38403f"
+    },
+    {
+      "bytes": 187,
+      "path": "runs/firstjob-2026-12-31/timing/stress-peppers/default.json",
+      "sha256": "28685c4ebfcd3a853fa84ceb880899fe350872b2c7dfbf710c7f96400b4999b0"
+    },
+    {
+      "bytes": 185,
+      "path": "runs/firstjob-2026-12-31/timing/stress-peppers/fixed2.json",
+      "sha256": "4640023e99a1bf40fa475e2a1dd1fb7f7fe68c31128def04ee9ac083164bfb57"
+    },
+    {
+      "bytes": 266,
+      "path": "runs/firstjob-2026-12-31/timing/stress-peppers/pilot.json",
+      "sha256": "f3ba21fdf8f9b4d14aa8894459b83a13405ffa2b23f6d949db5afc8f85795a4b"
+    },
+    {
+      "bytes": 185,
+      "path": "runs/firstjob-2026-12-31/timing/stress-peppers/wide6.json",
+      "sha256": "0c6ec5b9aa52095efd0ad615c9432a661253948bde58d005a872cbb6c4bdbfa9"
+    },
+    {
+      "bytes": 187,
+      "path": "runs/firstjob-2026-12-31/timing/stress-saunterings/default.json",
+      "sha256": "7a32923e9341805289701f79eda7d55414b93a919e4e0610f195457e970d5548"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/stress-saunterings/fixed2.json",
+      "sha256": "414e320d2183f8a487741ea169c884c7b541113b683f1497910cef61e0199f74"
+    },
+    {
+      "bytes": 267,
+      "path": "runs/firstjob-2026-12-31/timing/stress-saunterings/pilot.json",
+      "sha256": "f660f61b35d1956864d0489026a1d008ccab89e0b6f37a52e5147222cbaed144"
+    },
+    {
+      "bytes": 187,
+      "path": "runs/firstjob-2026-12-31/timing/stress-saunterings/wide6.json",
+      "sha256": "8886b7a68dde1104b184e1232c84558ffe34020c1f79216af39b397c2cd8e50f"
+    },
+    {
+      "bytes": 187,
+      "path": "runs/firstjob-2026-12-31/timing/stress-signs/default.json",
+      "sha256": "55e1b17eb1303dd2bb8abfaded747cbe49fba139b2c9e0c1327fffa683d88a85"
+    },
+    {
+      "bytes": 187,
+      "path": "runs/firstjob-2026-12-31/timing/stress-signs/fixed2.json",
+      "sha256": "db0a82a1cbe5ab48267b90400a25384f4a1570f86f47ff20e2f5ebb8b6006b53"
+    },
+    {
+      "bytes": 265,
+      "path": "runs/firstjob-2026-12-31/timing/stress-signs/pilot.json",
+      "sha256": "0633fd1ccfb534887684e23ef585efbf5d12db9fcaa17afb1a8bca9de9baf923"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/stress-signs/wide6.json",
+      "sha256": "58153f60e17f038aa76550668441f05b912fd07721c18479352b37b1af8bc944"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/stress-soldier/default.json",
+      "sha256": "9fcf16e594ae42f4832fbf8e8942502fb68bd4e12f32e0adf04e3f73b800e958"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/stress-soldier/fixed2.json",
+      "sha256": "371188272f95b666c3d8ebdf080b06ee65ee03a82b771f74ce7c79aaeab8a989"
+    },
+    {
+      "bytes": 267,
+      "path": "runs/firstjob-2026-12-31/timing/stress-soldier/pilot.json",
+      "sha256": "1b915acfcdb25860833c693d9dea7463cbdcb9e55dd937650abb996952b9fd01"
+    },
+    {
+      "bytes": 187,
+      "path": "runs/firstjob-2026-12-31/timing/stress-soldier/wide6.json",
+      "sha256": "a9f5cb25dc42b9db4a30f9206e513cd1cfd1cb67f76656d01a9271aa7ed964ce"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/stress-tench/default.json",
+      "sha256": "2114350d544deb53f2b8b282356916e2c3f1a323c6106ef386118e1051a97f6d"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/stress-tench/fixed2.json",
+      "sha256": "72abcd590c89e38274f22c31f67e6da5b07641b2b6b4a63bc0f5f1550ce64416"
+    },
+    {
+      "bytes": 264,
+      "path": "runs/firstjob-2026-12-31/timing/stress-tench/pilot.json",
+      "sha256": "49250b9223ce3f135d001cec4bc62ac6ce9ae28630daee9c2edf018df60856dd"
+    },
+    {
+      "bytes": 186,
+      "path": "runs/firstjob-2026-12-31/timing/stress-tench/wide6.json",
+      "sha256": "54d4610a44331d35f10eda955b187fac47b489bf2a5bc5e05345e503545d4fc7"
+    },
+    {
+      "bytes": 154,
+      "path": "runs/firstjob-2026-12-31/verified.json",
+      "sha256": "dda649e7bdb98810ff9b17959d8b99010f02d4116d41875c0f8f8b4ea425af4e"
+    }
+  ],
+  "schema_version": 1,
+  "total_bytes": 29820636
+}

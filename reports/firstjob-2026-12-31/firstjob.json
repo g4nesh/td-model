@@ -1,0 +1,612 @@
+{
+  "campaigns": {
+    "main": {
+      "complete": true,
+      "jobs": 24,
+      "methods": {
+        "default": {
+          "per_job": {
+            "all_targets": 2897362.6666666665,
+            "eval_targets": 699176.0,
+            "fits": 1.0,
+            "routing_s": 0.0,
+            "seconds": 25.370744934674196,
+            "targets": 2198186.6666666665,
+            "usd": 0.015469106981002739
+          },
+          "test_loss": 1.6119599297866432,
+          "total": {
+            "all_targets": 69536704,
+            "eval_targets": 16780224,
+            "fits": 24,
+            "routing_s": 0.0,
+            "seconds": 608.8978784321807,
+            "targets": 52756480,
+            "usd": 0.3712585675440657
+          },
+          "vs": {
+            "fixed2": {
+              "all_targets_saving": 0.6454370511103924,
+              "better": 23,
+              "first_cumulative_job": {
+                "half_cost": 1,
+                "half_cost_no_loss": 1,
+                "parity": 1
+              },
+              "pass_loss": true,
+              "pass_seconds": true,
+              "pass_targets": true,
+              "pass_zero": true,
+              "same_weights": 0,
+              "seconds_saving": 0.6450924361636097,
+              "targets_saving": 0.65,
+              "test_delta": -0.03591763716845801,
+              "ties": 0,
+              "worse": 1,
+              "worst_delta": 0.027689654563401334
+            },
+            "wide6": {
+              "all_targets_saving": 0.872769343635809,
+              "better": 0,
+              "first_cumulative_job": {
+                "half_cost": 1,
+                "half_cost_no_loss": 1,
+                "parity": 1
+              },
+              "pass_loss": true,
+              "pass_seconds": true,
+              "pass_targets": true,
+              "pass_zero": true,
+              "same_weights": 24,
+              "seconds_saving": 0.8722762013020442,
+              "targets_saving": 0.8751937984496124,
+              "test_delta": 0.0,
+              "ties": 24,
+              "worse": 0,
+              "worst_delta": 0.0
+            }
+          }
+        },
+        "fixed2": {
+          "per_job": {
+            "all_targets": 8171645.333333333,
+            "eval_targets": 1891112.0,
+            "fits": 2.0,
+            "routing_s": 0.0,
+            "seconds": 71.48550078907283,
+            "targets": 6280533.333333333,
+            "usd": 0.04358629839778191
+          },
+          "test_loss": 1.6478775669551011,
+          "total": {
+            "all_targets": 196119488,
+            "eval_targets": 45386688,
+            "fits": 48,
+            "routing_s": 0.0,
+            "seconds": 1715.652018937748,
+            "targets": 150732800,
+            "usd": 1.0460711615467657
+          },
+          "vs": {
+            "default": {
+              "all_targets_saving": -1.8203736547536105,
+              "better": 1,
+              "first_cumulative_job": {
+                "half_cost": null,
+                "half_cost_no_loss": null,
+                "parity": null
+              },
+              "pass_loss": false,
+              "pass_seconds": false,
+              "pass_targets": false,
+              "pass_zero": false,
+              "same_weights": 0,
+              "seconds_saving": -1.8176350743006209,
+              "targets_saving": -1.8571428571428572,
+              "test_delta": 0.03591763716845801,
+              "ties": 0,
+              "worse": 23,
+              "worst_delta": 0.05877452482545609
+            },
+            "wide6": {
+              "all_targets_saving": 0.641162008713426,
+              "better": 1,
+              "first_cumulative_job": {
+                "half_cost": 1,
+                "half_cost_no_loss": null,
+                "parity": 1
+              },
+              "pass_loss": false,
+              "pass_seconds": true,
+              "pass_targets": true,
+              "pass_zero": false,
+              "same_weights": 0,
+              "seconds_saving": 0.6401209449657279,
+              "targets_saving": 0.6434108527131783,
+              "test_delta": 0.03591763716845801,
+              "ties": 0,
+              "worse": 23,
+              "worst_delta": 0.05877452482545609
+            }
+          }
+        },
+        "pilot": {
+          "per_job": {
+            "all_targets": 3751378.6666666665,
+            "eval_targets": 891005.3333333334,
+            "fits": 1.2083333333333333,
+            "routing_s": 0.0014459671607861917,
+            "seconds": 32.78482149227057,
+            "targets": 2860373.3333333335,
+            "usd": 0.01998963421542608
+          },
+          "test_loss": 1.6119599297866432,
+          "total": {
+            "all_targets": 90033088,
+            "eval_targets": 21384128,
+            "fits": 29,
+            "routing_s": 0.0347032118588686,
+            "seconds": 786.8357158144936,
+            "targets": 68648960,
+            "usd": 0.4797512211702259
+          },
+          "vs": {
+            "default": {
+              "all_targets_saving": -0.29475633472647766,
+              "better": 0,
+              "first_cumulative_job": {
+                "half_cost": null,
+                "half_cost_no_loss": null,
+                "parity": null
+              },
+              "pass_loss": true,
+              "pass_seconds": false,
+              "pass_targets": false,
+              "pass_zero": false,
+              "same_weights": 24,
+              "seconds_saving": -0.29222936010300393,
+              "targets_saving": -0.3012422360248448,
+              "test_delta": 0.0,
+              "ties": 24,
+              "worse": 0,
+              "worst_delta": 0.0
+            },
+            "fixed2": {
+              "all_targets_saving": 0.5409273758658804,
+              "better": 23,
+              "first_cumulative_job": {
+                "half_cost": 19,
+                "half_cost_no_loss": 19,
+                "parity": 5
+              },
+              "pass_loss": true,
+              "pass_seconds": true,
+              "pass_targets": true,
+              "pass_zero": true,
+              "same_weights": 0,
+              "seconds_saving": 0.5413780258879852,
+              "targets_saving": 0.5445652173913044,
+              "test_delta": -0.03591763716845801,
+              "ties": 0,
+              "worse": 1,
+              "worst_delta": 0.027689654563401334
+            },
+            "wide6": {
+              "all_targets_saving": 0.8352673017010561,
+              "better": 0,
+              "first_cumulative_job": {
+                "half_cost": 3,
+                "half_cost_no_loss": 3,
+                "parity": 2
+              },
+              "pass_loss": true,
+              "pass_seconds": true,
+              "pass_targets": true,
+              "pass_zero": true,
+              "same_weights": 24,
+              "seconds_saving": 0.8349515573386157,
+              "targets_saving": 0.8375968992248062,
+              "test_delta": 0.0,
+              "ties": 24,
+              "worse": 0,
+              "worst_delta": 0.0
+            }
+          }
+        },
+        "wide6": {
+          "per_job": {
+            "all_targets": 22772520.0,
+            "eval_targets": 5159720.0,
+            "fits": 6.0,
+            "routing_s": 0.0,
+            "seconds": 198.6375694530628,
+            "targets": 17612800.0,
+            "usd": 0.12111374026374244
+          },
+          "test_loss": 1.6119599297866432,
+          "total": {
+            "all_targets": 546540480,
+            "eval_targets": 123833280,
+            "fits": 144,
+            "routing_s": 0.0,
+            "seconds": 4767.301666873507,
+            "targets": 422707200,
+            "usd": 2.9067297663298186
+          },
+          "vs": {
+            "default": {
+              "all_targets_saving": -6.85974095062084,
+              "better": 0,
+              "first_cumulative_job": {
+                "half_cost": null,
+                "half_cost_no_loss": null,
+                "parity": null
+              },
+              "pass_loss": true,
+              "pass_seconds": false,
+              "pass_targets": false,
+              "pass_zero": false,
+              "same_weights": 24,
+              "seconds_saving": -6.8293944448428405,
+              "targets_saving": -7.012422360248447,
+              "test_delta": 0.0,
+              "ties": 24,
+              "worse": 0,
+              "worst_delta": 0.0
+            },
+            "fixed2": {
+              "all_targets_saving": -1.7867729289605325,
+              "better": 23,
+              "first_cumulative_job": {
+                "half_cost": null,
+                "half_cost_no_loss": null,
+                "parity": null
+              },
+              "pass_loss": true,
+              "pass_seconds": false,
+              "pass_targets": false,
+              "pass_zero": false,
+              "same_weights": 0,
+              "seconds_saving": -1.7787113087333402,
+              "targets_saving": -1.8043478260869565,
+              "test_delta": -0.03591763716845801,
+              "ties": 0,
+              "worse": 1,
+              "worst_delta": 0.027689654563401334
+            }
+          }
+        }
+      },
+      "passes_both_references": true,
+      "pilot": {
+        "choice": 2,
+        "dataset": "villa",
+        "lr": 0.00075
+      },
+      "planned": 24,
+      "status": "complete"
+    },
+    "stress": {
+      "complete": true,
+      "jobs": 12,
+      "methods": {
+        "default": {
+          "per_job": {
+            "all_targets": 1477600.0,
+            "eval_targets": 371680.0,
+            "fits": 1.0,
+            "routing_s": 0.0,
+            "seconds": 13.999590670651136,
+            "targets": 1105920.0,
+            "usd": 0.008535861533910899
+          },
+          "test_loss": 1.7900071351562108,
+          "total": {
+            "all_targets": 17731200,
+            "eval_targets": 4460160,
+            "fits": 12,
+            "routing_s": 0.0,
+            "seconds": 167.99508804781362,
+            "targets": 13271040,
+            "usd": 0.10243033840693079
+          },
+          "vs": {
+            "fixed2": {
+              "all_targets_saving": 0.7181867931782997,
+              "better": 12,
+              "first_cumulative_job": {
+                "half_cost": 1,
+                "half_cost_no_loss": 1,
+                "parity": 1
+              },
+              "pass_loss": true,
+              "pass_seconds": true,
+              "pass_targets": true,
+              "pass_zero": true,
+              "same_weights": 0,
+              "seconds_saving": 0.6977019245800034,
+              "targets_saving": 0.7254237288135593,
+              "test_delta": -0.021122878817446067,
+              "ties": 0,
+              "worse": 0,
+              "worst_delta": -0.010468256124252617
+            },
+            "wide6": {
+              "all_targets_saving": 0.8928618662492256,
+              "better": 5,
+              "first_cumulative_job": {
+                "half_cost": 1,
+                "half_cost_no_loss": 1,
+                "parity": 1
+              },
+              "pass_loss": true,
+              "pass_seconds": true,
+              "pass_targets": true,
+              "pass_zero": true,
+              "same_weights": 6,
+              "seconds_saving": 0.8851778590024137,
+              "targets_saving": 0.8966836734693877,
+              "test_delta": -0.003746957735553521,
+              "ties": 6,
+              "worse": 1,
+              "worst_delta": 0.012009125231524198
+            }
+          }
+        },
+        "fixed2": {
+          "per_job": {
+            "all_targets": 5243189.333333333,
+            "eval_targets": 1215456.0,
+            "fits": 2.0,
+            "routing_s": 0.0,
+            "seconds": 46.31055176650019,
+            "targets": 4027733.3333333335,
+            "usd": 0.02823657253540775
+          },
+          "test_loss": 1.8111300139736566,
+          "total": {
+            "all_targets": 62918272,
+            "eval_targets": 14585472,
+            "fits": 24,
+            "routing_s": 0.0,
+            "seconds": 555.7266211980022,
+            "targets": 48332800,
+            "usd": 0.338838870424893
+          },
+          "vs": {
+            "default": {
+              "all_targets_saving": -2.5484497383143836,
+              "better": 0,
+              "first_cumulative_job": {
+                "half_cost": null,
+                "half_cost_no_loss": null,
+                "parity": null
+              },
+              "pass_loss": false,
+              "pass_seconds": false,
+              "pass_targets": false,
+              "pass_zero": false,
+              "same_weights": 0,
+              "seconds_saving": -2.307993273230912,
+              "targets_saving": -2.6419753086419755,
+              "test_delta": 0.021122878817446067,
+              "ties": 0,
+              "worse": 12,
+              "worst_delta": 0.0400998184246486
+            },
+            "wide6": {
+              "all_targets_saving": 0.6198257173285732,
+              "better": 1,
+              "first_cumulative_job": {
+                "half_cost": 1,
+                "half_cost_no_loss": 1,
+                "parity": 1
+              },
+              "pass_loss": false,
+              "pass_seconds": true,
+              "pass_targets": true,
+              "pass_zero": false,
+              "same_weights": 1,
+              "seconds_saving": 0.6201691299620131,
+              "targets_saving": 0.6237244897959184,
+              "test_delta": 0.017375921081892547,
+              "ties": 1,
+              "worse": 10,
+              "worst_delta": 0.03554680965408341
+            }
+          }
+        },
+        "pilot": {
+          "per_job": {
+            "all_targets": 3824608.0,
+            "eval_targets": 902794.6666666666,
+            "fits": 1.4166666666666667,
+            "routing_s": 0.0010075515213732917,
+            "seconds": 35.16130487717843,
+            "targets": 2921813.3333333335,
+            "usd": 0.02143862894594629
+          },
+          "test_loss": 1.8063641713458705,
+          "total": {
+            "all_targets": 45895296,
+            "eval_targets": 10833536,
+            "fits": 17,
+            "routing_s": 0.012090618256479502,
+            "seconds": 421.9356585261412,
+            "targets": 35061760,
+            "usd": 0.2572635473513555
+          },
+          "vs": {
+            "default": {
+              "all_targets_saving": -1.5883919870059557,
+              "better": 1,
+              "first_cumulative_job": {
+                "half_cost": null,
+                "half_cost_no_loss": null,
+                "parity": null
+              },
+              "pass_loss": false,
+              "pass_seconds": false,
+              "pass_targets": false,
+              "pass_zero": false,
+              "same_weights": 0,
+              "seconds_saving": -1.511595210486468,
+              "targets_saving": -1.6419753086419755,
+              "test_delta": 0.01635703618965993,
+              "ties": 0,
+              "worse": 11,
+              "worst_delta": 0.047229521201010316
+            },
+            "fixed2": {
+              "all_targets_saving": 0.27055695363025867,
+              "better": 7,
+              "first_cumulative_job": {
+                "half_cost": null,
+                "half_cost_no_loss": null,
+                "parity": 6
+              },
+              "pass_loss": true,
+              "pass_seconds": false,
+              "pass_targets": false,
+              "pass_zero": false,
+              "same_weights": 0,
+              "seconds_saving": 0.24074960163585912,
+              "targets_saving": 0.2745762711864407,
+              "test_delta": -0.004765842627786139,
+              "ties": 0,
+              "worse": 5,
+              "worst_delta": 0.0131122697462005
+            },
+            "wide6": {
+              "all_targets_saving": 0.7226845130967232,
+              "better": 0,
+              "first_cumulative_job": {
+                "half_cost": 3,
+                "half_cost_no_loss": null,
+                "parity": 2
+              },
+              "pass_loss": false,
+              "pass_seconds": true,
+              "pass_targets": true,
+              "pass_zero": false,
+              "same_weights": 3,
+              "seconds_saving": 0.7116132606126603,
+              "targets_saving": 0.7270408163265306,
+              "test_delta": 0.012610078454106407,
+              "ties": 3,
+              "worse": 9,
+              "worst_delta": 0.047229521201010316
+            }
+          }
+        },
+        "wide6": {
+          "per_job": {
+            "all_targets": 13791541.333333334,
+            "eval_targets": 3087328.0,
+            "fits": 6.0,
+            "routing_s": 0.0,
+            "seconds": 121.92413892496067,
+            "targets": 10704213.333333334,
+            "usd": 0.07433985692785795
+          },
+          "test_loss": 1.7937540928917641,
+          "total": {
+            "all_targets": 165498496,
+            "eval_targets": 37047936,
+            "fits": 72,
+            "routing_s": 0.0,
+            "seconds": 1463.089667099528,
+            "targets": 128450560,
+            "usd": 0.8920782831342955
+          },
+          "vs": {
+            "default": {
+              "all_targets_saving": -8.333744811405884,
+              "better": 1,
+              "first_cumulative_job": {
+                "half_cost": null,
+                "half_cost_no_loss": null,
+                "parity": null
+              },
+              "pass_loss": false,
+              "pass_seconds": false,
+              "pass_targets": false,
+              "pass_zero": false,
+              "same_weights": 6,
+              "seconds_saving": -7.709121701719715,
+              "targets_saving": -8.679012345679013,
+              "test_delta": 0.003746957735553521,
+              "ties": 6,
+              "worse": 5,
+              "worst_delta": 0.01976207094515292
+            },
+            "fixed2": {
+              "all_targets_saving": -1.630372556957699,
+              "better": 10,
+              "first_cumulative_job": {
+                "half_cost": null,
+                "half_cost_no_loss": null,
+                "parity": null
+              },
+              "pass_loss": true,
+              "pass_seconds": false,
+              "pass_targets": false,
+              "pass_zero": false,
+              "same_weights": 1,
+              "seconds_saving": -1.6327507290283965,
+              "targets_saving": -1.6576271186440676,
+              "test_delta": -0.017375921081892547,
+              "ties": 1,
+              "worse": 1,
+              "worst_delta": 0.007877636609175287
+            }
+          }
+        }
+      },
+      "passes_both_references": false,
+      "pilot": {
+        "choice": 4,
+        "dataset": "flowers",
+        "lr": 0.00175
+      },
+      "planned": 12,
+      "status": "complete"
+    }
+  },
+  "cost_basis": "Active seconds include routing once. USD allocates half the two-GPU hourly rate per active worker. Telemetry estimates rental over the sampled window.",
+  "criterion": "Require at most half the seconds and training targets and no increase in mean test loss per reference. Counts to parity and half cost use both resources. First crossings need not persist. Means give each job equal weight.",
+  "estimated_window_usd": 6.791560475,
+  "failed_attempts": [],
+  "freeze": "b3b5374f781dadd186cdff6b5ac096a2a24d3e6199b7a6e095e83ab5a501319e",
+  "pod_usd_per_hour": 4.39,
+  "primary": "pilot",
+  "primary_pass_zero": true,
+  "references": [
+    "fixed2",
+    "wide6"
+  ],
+  "requires_cost_reconciliation": false,
+  "scope": "Observed campaign totals only. The first job pays six fits and delivers its winner. Stress is a separate prefix. Default is a diagnostic. No inference.",
+  "study_window_seconds": 5569.389,
+  "telemetry": {
+    "0": {
+      "mean_utilization": 92.02412868632707,
+      "n": 373
+    },
+    "1": {
+      "mean_utilization": 85.89812332439678,
+      "n": 373
+    }
+  },
+  "total": {
+    "all_targets": 1194273024,
+    "eval_targets": 274311424,
+    "fits": 370,
+    "routing_s": 0.0467938301153481,
+    "searches": 144,
+    "seconds": 10487.434314929415,
+    "targets": 919961600,
+    "usd": 6.3944217559083505
+  },
+  "verified": "dda649e7bdb98810ff9b17959d8b99010f02d4116d41875c0f8f8b4ea425af4e"
+}

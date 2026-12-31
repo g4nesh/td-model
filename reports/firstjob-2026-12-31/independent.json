@@ -1,0 +1,286 @@
+{
+  "campaigns": {
+    "main": {
+      "jobs": 24,
+      "methods": {
+        "default": {
+          "all_targets": 69536704,
+          "eval_targets": 16780224,
+          "evaluation_breakdown": {
+            "averaged": 9371648,
+            "raw": 5668864,
+            "test": 1346496,
+            "winner_recheck": 393216
+          },
+          "fits": 24,
+          "routing_s": 0.0,
+          "seconds": 608.8978784321807,
+          "targets": 52756480,
+          "test_loss": 1.6119599297866432,
+          "usd": 0.3712585675440657
+        },
+        "fixed2": {
+          "all_targets": 196119488,
+          "eval_targets": 45386688,
+          "evaluation_breakdown": {
+            "averaged": 27787264,
+            "raw": 15859712,
+            "test": 1346496,
+            "winner_recheck": 393216
+          },
+          "fits": 48,
+          "routing_s": 0.0,
+          "seconds": 1715.652018937748,
+          "targets": 150732800,
+          "test_loss": 1.6478775669551011,
+          "usd": 1.0460711615467657
+        },
+        "pilot": {
+          "all_targets": 90033088,
+          "eval_targets": 21384128,
+          "evaluation_breakdown": {
+            "averaged": 12304384,
+            "raw": 7340032,
+            "test": 1346496,
+            "winner_recheck": 393216
+          },
+          "fits": 29,
+          "routing_s": 0.0347032118588686,
+          "seconds": 786.8357158144936,
+          "targets": 68648960,
+          "test_loss": 1.6119599297866432,
+          "usd": 0.4797512211702259
+        },
+        "wide6": {
+          "all_targets": 546540480,
+          "eval_targets": 123833280,
+          "evaluation_breakdown": {
+            "averaged": 77463552,
+            "raw": 44630016,
+            "test": 1346496,
+            "winner_recheck": 393216
+          },
+          "fits": 144,
+          "routing_s": 0.0,
+          "seconds": 4767.301666873507,
+          "targets": 422707200,
+          "test_loss": 1.6119599297866432,
+          "usd": 2.9067297663298186
+        }
+      },
+      "passes_both_references": true,
+      "pilot": {
+        "choice": 2,
+        "dataset": "villa",
+        "lr": 0.00075
+      },
+      "status": "complete",
+      "vs": {
+        "default": {
+          "all_targets_saving": -0.29475633472647766,
+          "better": 0,
+          "first_cumulative_job": {
+            "half_cost": null,
+            "half_cost_no_loss": null,
+            "parity": null
+          },
+          "pass_loss": true,
+          "pass_seconds": false,
+          "pass_targets": false,
+          "pass_zero": false,
+          "same_weights": 24,
+          "seconds_saving": -0.29222936010300393,
+          "targets_saving": -0.3012422360248448,
+          "test_delta": 0.0,
+          "ties": 24,
+          "worse": 0,
+          "worst_delta": 0.0
+        },
+        "fixed2": {
+          "all_targets_saving": 0.5409273758658804,
+          "better": 23,
+          "first_cumulative_job": {
+            "half_cost": 19,
+            "half_cost_no_loss": 19,
+            "parity": 5
+          },
+          "pass_loss": true,
+          "pass_seconds": true,
+          "pass_targets": true,
+          "pass_zero": true,
+          "same_weights": 0,
+          "seconds_saving": 0.5413780258879852,
+          "targets_saving": 0.5445652173913044,
+          "test_delta": -0.03591763716845801,
+          "ties": 0,
+          "worse": 1,
+          "worst_delta": 0.027689654563401334
+        },
+        "wide6": {
+          "all_targets_saving": 0.8352673017010561,
+          "better": 0,
+          "first_cumulative_job": {
+            "half_cost": 3,
+            "half_cost_no_loss": 3,
+            "parity": 2
+          },
+          "pass_loss": true,
+          "pass_seconds": true,
+          "pass_targets": true,
+          "pass_zero": true,
+          "same_weights": 24,
+          "seconds_saving": 0.8349515573386157,
+          "targets_saving": 0.8375968992248062,
+          "test_delta": 0.0,
+          "ties": 24,
+          "worse": 0,
+          "worst_delta": 0.0
+        }
+      }
+    },
+    "stress": {
+      "jobs": 12,
+      "methods": {
+        "default": {
+          "all_targets": 17731200,
+          "eval_targets": 4460160,
+          "evaluation_breakdown": {
+            "averaged": 2064384,
+            "raw": 1523712,
+            "test": 675456,
+            "winner_recheck": 196608
+          },
+          "fits": 12,
+          "routing_s": 0.0,
+          "seconds": 167.99508804781362,
+          "targets": 13271040,
+          "test_loss": 1.7900071351562108,
+          "usd": 0.10243033840693079
+        },
+        "fixed2": {
+          "all_targets": 62918272,
+          "eval_targets": 14585472,
+          "evaluation_breakdown": {
+            "averaged": 8486912,
+            "raw": 5226496,
+            "test": 675456,
+            "winner_recheck": 196608
+          },
+          "fits": 24,
+          "routing_s": 0.0,
+          "seconds": 555.7266211980022,
+          "targets": 48332800,
+          "test_loss": 1.8111300139736566,
+          "usd": 0.338838870424893
+        },
+        "pilot": {
+          "all_targets": 45895296,
+          "eval_targets": 10833536,
+          "evaluation_breakdown": {
+            "averaged": 6176768,
+            "raw": 3784704,
+            "test": 675456,
+            "winner_recheck": 196608
+          },
+          "fits": 17,
+          "routing_s": 0.012090618256479502,
+          "seconds": 421.9356585261412,
+          "targets": 35061760,
+          "test_loss": 1.8063641713458705,
+          "usd": 0.2572635473513555
+        },
+        "wide6": {
+          "all_targets": 165498496,
+          "eval_targets": 37047936,
+          "evaluation_breakdown": {
+            "averaged": 22151168,
+            "raw": 14024704,
+            "test": 675456,
+            "winner_recheck": 196608
+          },
+          "fits": 72,
+          "routing_s": 0.0,
+          "seconds": 1463.089667099528,
+          "targets": 128450560,
+          "test_loss": 1.7937540928917641,
+          "usd": 0.8920782831342955
+        }
+      },
+      "passes_both_references": false,
+      "pilot": {
+        "choice": 4,
+        "dataset": "flowers",
+        "lr": 0.00175
+      },
+      "status": "complete",
+      "vs": {
+        "default": {
+          "all_targets_saving": -1.5883919870059557,
+          "better": 1,
+          "first_cumulative_job": {
+            "half_cost": null,
+            "half_cost_no_loss": null,
+            "parity": null
+          },
+          "pass_loss": false,
+          "pass_seconds": false,
+          "pass_targets": false,
+          "pass_zero": false,
+          "same_weights": 0,
+          "seconds_saving": -1.511595210486468,
+          "targets_saving": -1.6419753086419755,
+          "test_delta": 0.01635703618965993,
+          "ties": 0,
+          "worse": 11,
+          "worst_delta": 0.047229521201010316
+        },
+        "fixed2": {
+          "all_targets_saving": 0.27055695363025867,
+          "better": 7,
+          "first_cumulative_job": {
+            "half_cost": null,
+            "half_cost_no_loss": null,
+            "parity": 6
+          },
+          "pass_loss": true,
+          "pass_seconds": false,
+          "pass_targets": false,
+          "pass_zero": false,
+          "same_weights": 0,
+          "seconds_saving": 0.24074960163585912,
+          "targets_saving": 0.2745762711864407,
+          "test_delta": -0.004765842627786139,
+          "ties": 0,
+          "worse": 5,
+          "worst_delta": 0.0131122697462005
+        },
+        "wide6": {
+          "all_targets_saving": 0.7226845130967232,
+          "better": 0,
+          "first_cumulative_job": {
+            "half_cost": 3,
+            "half_cost_no_loss": null,
+            "parity": 2
+          },
+          "pass_loss": false,
+          "pass_seconds": true,
+          "pass_targets": true,
+          "pass_zero": false,
+          "same_weights": 3,
+          "seconds_saving": 0.7116132606126603,
+          "targets_saving": 0.7270408163265306,
+          "test_delta": 0.012610078454106407,
+          "ties": 3,
+          "worse": 9,
+          "worst_delta": 0.047229521201010316
+        }
+      }
+    }
+  },
+  "checked_rows": 144,
+  "freeze": "b3b5374f781dadd186cdff6b5ac096a2a24d3e6199b7a6e095e83ab5a501319e",
+  "ledger": "ac77eee092cd80321a4eee6c7eaabac76c6a32210f06321dc55391fd527679d5",
+  "primary_pass_zero": true,
+  "report": "b5178fe70eb61e77c5eaac1dcd7d4b890fc59715da2baf26478b033b9b022aaa",
+  "scope": "Receipt reconstruction. Each probe count includes train and validation. Weight digests and test losses are recorded measurements."
+}

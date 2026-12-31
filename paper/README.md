@@ -1,5 +1,7 @@
 # Compute-Efficient Experimental Search for AI Research Agents
 
+**When should a research agent reuse an optimizer recipe?** · [Two-page PDF](firstjob.pdf) · [Editable LaTeX](firstjob.tex) · [Overleaf ZIP](firstjob.zip) · [Report](../reports/firstjob-2026-12-31/README.md). The prospective one-pilot test clears the main 50% hurdle and exposes the value of a default selected on previous data. Compile with `cd paper && tectonic firstjob.tex` from the repository root.
+
 **Follow-up on optimizer search** · [Two-page PDF](overnight.pdf) · [Editable LaTeX](overnight.tex) · [Overleaf ZIP](overnight.zip) · [Results, decisions and replication](../reports/overnight-2026-12-30/README.md). Four live studies examine which training recipes to run, how long to run them and whether the cost of calibration pays off. These tests isolate the training controller and make no claims about API savings. Compile with `cd paper && tectonic overnight.tex` from the repository root.
 
 [Main paper PDF](search-elimination-2026-12-29.pdf) · [Editable LaTeX](main.tex) · [Overleaf upload](search-elimination-2026-12-29.zip) · [Cost and loss explorer](../reports/regret-2026-12-29/explorer.html)

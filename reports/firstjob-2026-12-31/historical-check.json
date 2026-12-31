@@ -1,0 +1,269 @@
+{
+  "current_verified": "dda649e7bdb98810ff9b17959d8b99010f02d4116d41875c0f8f8b4ea425af4e",
+  "models": {
+    "g768": {
+      "caps": {
+        "10": {
+          "choices": {
+            "2": 48
+          },
+          "correct": 48
+        },
+        "100": {
+          "choices": {
+            "2": 48
+          },
+          "correct": 48
+        },
+        "20": {
+          "choices": {
+            "2": 48
+          },
+          "correct": 48
+        },
+        "30": {
+          "choices": {
+            "2": 48
+          },
+          "correct": 48
+        },
+        "40": {
+          "choices": {
+            "2": 48
+          },
+          "correct": 48
+        },
+        "5": {
+          "choices": {
+            "2": 1,
+            "3": 16,
+            "4": 24,
+            "5": 7
+          },
+          "correct": 1
+        },
+        "50": {
+          "choices": {
+            "2": 48
+          },
+          "correct": 48
+        },
+        "60": {
+          "choices": {
+            "2": 48
+          },
+          "correct": 48
+        },
+        "80": {
+          "choices": {
+            "2": 48
+          },
+          "correct": 48
+        }
+      },
+      "jobs": 48
+    },
+    "main": {
+      "caps": {
+        "10": {
+          "choices": {
+            "2": 24
+          },
+          "correct": 24
+        },
+        "100": {
+          "choices": {
+            "2": 24
+          },
+          "correct": 24
+        },
+        "20": {
+          "choices": {
+            "2": 24
+          },
+          "correct": 24
+        },
+        "30": {
+          "choices": {
+            "2": 24
+          },
+          "correct": 24
+        },
+        "40": {
+          "choices": {
+            "2": 24
+          },
+          "correct": 24
+        },
+        "5": {
+          "choices": {
+            "3": 6,
+            "4": 14,
+            "5": 4
+          },
+          "correct": 0
+        },
+        "50": {
+          "choices": {
+            "2": 24
+          },
+          "correct": 24
+        },
+        "60": {
+          "choices": {
+            "2": 24
+          },
+          "correct": 24
+        },
+        "80": {
+          "choices": {
+            "2": 24
+          },
+          "correct": 24
+        }
+      },
+      "jobs": 24
+    },
+    "s640": {
+      "caps": {
+        "10": {
+          "choices": {
+            "2": 48
+          },
+          "correct": 0
+        },
+        "100": {
+          "choices": {
+            "4": 48
+          },
+          "correct": 48
+        },
+        "20": {
+          "choices": {
+            "2": 48
+          },
+          "correct": 0
+        },
+        "30": {
+          "choices": {
+            "1": 1,
+            "2": 47
+          },
+          "correct": 0
+        },
+        "40": {
+          "choices": {
+            "0": 9,
+            "1": 3,
+            "2": 34,
+            "4": 2
+          },
+          "correct": 2
+        },
+        "5": {
+          "choices": {
+            "2": 3,
+            "4": 45
+          },
+          "correct": 45
+        },
+        "50": {
+          "choices": {
+            "2": 8,
+            "4": 40
+          },
+          "correct": 40
+        },
+        "60": {
+          "choices": {
+            "4": 48
+          },
+          "correct": 48
+        },
+        "80": {
+          "choices": {
+            "4": 48
+          },
+          "correct": 48
+        }
+      },
+      "jobs": 48
+    },
+    "stress": {
+      "caps": {
+        "10": {
+          "choices": {
+            "2": 12
+          },
+          "correct": 6
+        },
+        "100": {
+          "choices": {
+            "0": 1,
+            "1": 2,
+            "2": 6,
+            "4": 3
+          },
+          "correct": 12
+        },
+        "20": {
+          "choices": {
+            "2": 12
+          },
+          "correct": 6
+        },
+        "30": {
+          "choices": {
+            "2": 12
+          },
+          "correct": 6
+        },
+        "40": {
+          "choices": {
+            "0": 1,
+            "1": 2,
+            "2": 9
+          },
+          "correct": 9
+        },
+        "5": {
+          "choices": {
+            "3": 8,
+            "4": 3,
+            "5": 1
+          },
+          "correct": 1
+        },
+        "50": {
+          "choices": {
+            "0": 1,
+            "1": 2,
+            "2": 9
+          },
+          "correct": 9
+        },
+        "60": {
+          "choices": {
+            "0": 1,
+            "1": 2,
+            "2": 7,
+            "4": 2
+          },
+          "correct": 11
+        },
+        "80": {
+          "choices": {
+            "0": 1,
+            "1": 2,
+            "2": 6,
+            "4": 3
+          },
+          "correct": 12
+        }
+      },
+      "jobs": 12
+    }
+  },
+  "scope": "Validation-only replay of prefix choice against eventual six-fit recipe. Two seeds per historical work, one per new job. No cost or test estimate.",
+  "verified": "3cf6d8e078fdc23188f12c00582feedeccfe1c563a6dc34638987fd35a64b57b"
+}

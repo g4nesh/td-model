@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Checkpoint averaging · TD Model</title>
+<style>
+*{box-sizing:border-box}
+:root{--text:#142a39;--muted:#526674;--line:#d4dddf;--green:#006451;--red:#a13d19;--tint:#e5f3ed}
+body{margin:0;background:#f7f8f6;color:var(--text);font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:auto;padding:32px clamp(14px,4vw,48px)}
+header,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-top:3px solid var(--text);padding-top:16px}
+small,label{font-size:12px;letter-spacing:.06em;font-weight:680;text-transform:uppercase}
+h1{font:normal clamp(32px,4.6vw,49px)/1.08 Georgia,serif;letter-spacing:-.035em;margin:18px 0 12px}
+h2{font-size:18px;margin:0}#comparison{margin-top:14px}p{margin:5px 0;color:var(--muted)}
+#verdict{font-size:20px}#rule{max-width:86ch}
+.ok{color:var(--green)}.miss{color:var(--red)}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button{border:0;background:none;padding:0;text-align:left}
+:focus-visible{outline:3px solid #315adc;outline-offset:2px}
+#checks,.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}
+#checks button,.cards div,select{border:1px solid var(--line);border-radius:8px;background:white;padding:12px}
+#checks button{font-size:14px}#checks span,.cards span{display:block}
+#checks [aria-pressed=true]{background:var(--tint);box-shadow:inset 0 0 0 1px var(--green);border-color:var(--green)}
+#checks button:hover,tbody button:hover{color:var(--green);text-decoration:underline}
+#checks b{display:block;margin-top:6px}
+section{background:white;padding:18px;border:1px solid var(--line);border-radius:10px;margin:24px 0}
+select{max-width:100%;padding:9px;font-size:16px}
+.cards{grid-template-columns:repeat(3,1fr);margin:12px 0}
+.cards div{background:#f7f8f6;font-size:13px}
+.cards strong{display:block;font-size:24px;font-weight:600}
+.cards span{color:var(--muted)}
+#note,#detail,footer,.legend{font-size:13px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:14px;margin:14px 0}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line)}
+thead th{font-size:12px;font-weight:600;color:var(--muted)}
+th:first-child{text-align:left}
+tbody button{font-weight:670;min-height:30px}
+tbody small{display:block;font-weight:500;text-transform:none;letter-spacing:0;color:var(--muted)}
+tr.focus{background:var(--tint)}tr.base{background:#e7edf3}
+.bar{position:relative;height:5px;border-radius:2px;background:#dce3e7;margin-top:4px}
+.bar i,.bar b{position:absolute;top:0;height:100%;background:var(--green)}
+.bar i.neg{background:var(--red)}.bar b{top:-2px;height:9px;width:1px;background:var(--text)}
+footer{border-top:1px solid var(--line);margin-top:24px;padding-top:12px;overflow-wrap:anywhere}
+@media(max-width:760px){
+ main{padding-top:18px}#checks{grid-template-columns:repeat(2,1fr)}
+ section{padding:12px}.cards{grid-template-columns:1fr}
+ .cards strong{font-size:21px}.cards div{padding:9px}
+ select{width:100%}table,tbody{display:block}thead{display:none}
+ tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid var(--line);padding:8px 0}
+ th,td{border:0;padding:4px 8px}tbody th{grid-column:1/-1}tbody small{display:inline;margin-left:8px}
+ td{text-align:left}td:before{display:block;content:attr(data-label);color:var(--muted);font-size:12px}
+}
+</style></head>
+<body><main>
+<header><small>TD Model &nbsp; / &nbsp; Checkpoint averaging</small><span id="sample"></span></header>
+<h1>Can two recipes halve the search cost?</h1>
+<strong id="verdict"></strong>
+<p id="rule">The frozen predictor ranks six recipes by their best validation losses on two calibration books,
+considering raw and averaged checkpoints. Its top two must halve GPU time and training targets without
+raising mean test loss in all four comparisons. Each decision uses one-sided 95% upper bounds.</p>
+<p id="margin"></p>
+<nav id="checks" aria-label="Choose a model and reference. Each verdict is for the frozen primary."></nav>
+<p class="legend">Choose a comparison above. Model dimensions show width × blocks. Both references use checkpoint averaging.
+The fixed pair uses learning rates 0.0002 and 0.0031.</p>
+<section aria-label="Selected comparison">
+<div class="line"><label for="pick">Compare a method</label><select id="pick"></select></div>
+<div aria-live="polite"><h2 id="comparison"></h2><p id="detail"></p>
+<div id="metrics" class="cards"></div><p id="note"></p></div>
+</section>
+<h2>Cost and quality per search</h2>
+<p class="legend">Select a policy name to inspect its bounds. The ticks mark 50% savings.
+Negative savings mean extra cost. Loss changes are in nats per byte. Lower is better.</p>
+<table aria-label="All policies against the selected baseline"><thead><tr>
+<th scope="col">Policy</th><th>GPU seconds</th><th>Time saved</th><th>Training targets saved</th>
+<th>Test loss</th><th>Loss change</th><th>95% upper</th></tr></thead><tbody id="rows"></tbody></table>
+<footer><p id="basis"></p>
+<p>Two paired seeds are averaged within each work before inference. Bounds are conditional on the calibration books.
+Only the joint primary test supports the main claim. Individual comparisons and other policies are exploratory.</p>
+<p>GPU time covers trials, scoring, selection and test evaluation on a ready device. Provisioning, preflight, auditing
+and archiving are outside these estimates. These are means, so an individual search can still lose quality.</p>
+<p id="source"></p></footer>
+<noscript>Enable JavaScript to view these local comparisons.</noscript>
+</main><script type="application/json" id="data">{"models":{"s640":"SwiGLU \u00b7 640 \u00d7 8","g768":"GELU \u00b7 768 \u00d7 10"},"arms":{"matched2":"Top two from calibration","matched1":"Top one from calibration","capped1":"Top one with a step cap","capped2":"Top two with step caps","raw2":"Top two by raw validation","prior1":"Fixed rate 0.00175","prior2":"Fixed rates 0.00175 and 0.0031","early1":"Fixed rate 0.00175 at half budget","fixed2":"Fixed pair","wide6":"All six recipes"},"panels":{"s640":{"capped1":{"seconds":31.087003158725565,"targets":3413333.3333333335,"all_targets":4454976.0,"test_loss":1.495393764784233,"vs":{"fixed2":{"delta":-0.036338555061923655,"upper":-0.033972690262253996,"seconds":0.271535216705988,"seconds_bound":10.452326631760599,"targets":0.271137026239067,"targets_bound":1149088.518858498,"all_targets":0.2683903515686583,"all_targets_bound":1511790.8690279243,"strict":false,"margin":false},"wide6":{"delta":0.0,"upper":0.0,"seconds":0.7346831155621878,"seconds_bound":-26.385860114954436,"targets":0.7363564460848933,"targets_bound":-2938942.791293762,"all_targets":0.7332508152809127,"all_targets_bound":-3736465.333146545,"strict":true,"margin":true}}},"capped2":{"seconds":52.112408701408036,"targets":5758293.333333333,"all_targets":7470655.999999999,"test_loss":1.495393764784233,"vs":{"fixed2":{"delta":-0.036338555061923655,"upper":-0.033972690262253996,"seconds":-0.2211551662851401,"seconds_bound":31.469647428985525,"targets":-0.22959183673469385,"targets_bound":3495223.3718568045,"all_targets":-0.22685374954017523,"all_targets_bound":4527456.747387554,"strict":false,"margin":false},"wide6":{"delta":0.0,"upper":0.0,"seconds":0.5552385076614655,"seconds_bound":-5.820775808619482,"targets":0.5552333245452149,"targets_bound":-642151.5089358212,"all_targets":0.5526819005721337,"all_targets_bound":-783978.826440336,"strict":true,"margin":true}}},"early1":{"seconds":15.373849960791025,"targets":1638400.0,"all_targets":2163946.6666666665,"test_loss":1.5157630663536106,"vs":{"fixed2":{"delta":-0.01596925349254613,"upper":-0.013181142623712006,"seconds":0.6397430713118178,"seconds_bound":-5.273064622276989,"targets":0.6501457725947521,"targets_bound":-634143.6564413899,"all_targets":0.6446301259481143,"all_targets_bound":-789503.9200667583,"strict":true,"margin":true},"wide6":{"delta":0.020369301569377524,"upper":0.023253024286822882,"seconds":0.868789476020413,"seconds_bound":-42.01242701948023,"targets":0.8734510941207487,"targets_bound":-4711467.483738013,"all_targets":0.870430051899512,"all_targets_bound":-6024165.441943092,"strict":false,"margin":false}}},"fixed2":{"seconds":42.67468225183742,"targets":4683093.333333333,"all_targets":6089280.0,"test_loss":1.5317323198461565,"vs":{"wide6":{"delta":0.036338555061923655,"upper":0.038704419861593314,"seconds":0.6357862582758115,"seconds_bound":-15.410408343039279,"targets":0.6382810440284735,"targets_bound":-1734637.929982399,"all_targets":0.635394113116155,"all_targets_bound":-2188412.125414144,"strict":false,"margin":false}}},"matched1":{"seconds":32.224174230029654,"targets":3549866.6666666665,"all_targets":4632469.333333333,"test_loss":1.495393764784233,"vs":{"fixed2":{"delta":-0.036338555061923655,"upper":-0.033972690262253996,"seconds":0.2448877758511676,"seconds_bound":11.618240246653901,"targets":0.2419825072886297,"targets_bound":1291625.2397803888,"all_targets":0.2392418589170915,"all_targets_bound":1696314.933805764,"strict":false,"margin":false},"wide6":{"delta":0.0,"upper":0.0,"seconds":0.7249777514210796,"seconds_bound":-25.34745829844777,"targets":0.7258107039282891,"targets_bound":-2811444.8597158915,"all_targets":0.7226231032663608,"all_targets_bound":-3571110.9043076877,"strict":true,"margin":true}}},"matched2":{"seconds":53.35944680527124,"targets":5898240.0,"all_targets":7652586.666666665,"test_loss":1.495393764784233,"vs":{"fixed2":{"delta":-0.036338555061923655,"upper":-0.033972690262253996,"seconds":-0.25037713205172785,"seconds_bound":32.82522783976419,"targets":-0.2594752186588922,"targets_bound":3647518.176935782,"all_targets":-0.2567309545080314,"all_targets_bound":4724821.48298499,"strict":false,"margin":false},"wide6":{"delta":0.0,"upper":0.0,"seconds":0.5445954661690804,"seconds_bound":-4.6650142343638334,"targets":0.5444239388346955,"targets_bound":-511508.572680556,"all_targets":0.5417884957572181,"all_targets_bound":-614973.6366446402,"strict":true,"margin":true}}},"prior1":{"seconds":22.64995620577247,"targets":2471253.3333333335,"all_targets":3246656.0,"test_loss":1.495393764784233,"vs":{"fixed2":{"delta":-0.036338555061923655,"upper":-0.033972690262253996,"seconds":0.46924136254588644,"seconds_bound":2.0683507409512876,"targets":0.4723032069970845,"targets_bound":213011.9064470557,"all_targets":0.4668243207735562,"all_targets_bound":310501.60047243105,"strict":false,"margin":false},"wide6":{"delta":0.0,"upper":0.0,"seconds":0.8066904107004053,"seconds_bound":-34.94139217386022,"targets":0.8091220669654626,"targets_bound":-3890058.193049225,"all_targets":0.805601008610746,"all_targets_bound":-4956924.237641021,"strict":true,"margin":true}}},"prior2":{"seconds":50.760883939287545,"targets":5611520.0,"all_targets":7296234.666666667,"test_loss":1.495393764784233,"vs":{"fixed2":{"delta":-0.036338555061923655,"upper":-0.033972690262253996,"seconds":-0.1894847544436482,"seconds_bound":30.258105772270103,"targets":-0.1982507288629738,"targets_bound":3365462.1312605594,"all_targets":-0.198209750030655,"all_targets_bound":4373579.377528396,"strict":false,"margin":false},"wide6":{"delta":0.0,"upper":0.0,"seconds":0.5667733068602012,"seconds_bound":-7.327371136091379,"targets":0.5665699973635645,"targets_bound":-803701.3088721499,"all_targets":0.5631256714172028,"all_targets_bound":-980073.8253522068,"strict":true,"margin":true}}},"raw2":{"seconds":60.4532897399331,"targets":6690133.333333333,"all_targets":8682047.999999998,"test_loss":1.495393764784233,"vs":{"fixed2":{"delta":-0.036338555061923655,"upper":-0.033972690262253996,"seconds":-0.41660784685350993,"seconds_bound":39.9524666711076,"targets":-0.4285714285714286,"targets_bound":4444075.464593893,"all_targets":-0.42579221188711935,"all_targets_bound":5759392.7108617285,"strict":false,"margin":false},"wide6":{"delta":0.0,"upper":0.0,"seconds":0.48405195554163694,"seconds_bound":2.3656452581350544,"targets":0.4832586343263908,"targets_bound":274912.02446118306,"all_targets":0.48014776607281784,"all_targets_bound":405739.50798112515,"strict":false,"margin":false}}},"wide6":{"seconds":117.1693359229539,"targets":12946773.333333334,"all_targets":16700992.0,"test_loss":1.495393764784233,"vs":{"fixed2":{"delta":-0.036338555061923655,"upper":-0.033972690262253996,"seconds":-1.745640500179917,"seconds_bound":97.50722000180086,"targets":-1.7645772594752192,"targets_bound":10791195.059991427,"all_targets":-1.7426874770087761,"all_targets_bound":13896282.111557104,"strict":false,"margin":false}}}},"g768":{"capped1":{"seconds":38.92631138282014,"targets":3392853.3333333335,"all_targets":4428352.000000001,"test_loss":1.5414041591761551,"vs":{"fixed2":{"delta":-0.038848747187371586,"upper":-0.03643197033234933,"seconds":0.43262270912045664,"seconds_bound":6.0043800110190375,"targets":0.4352272727272727,"targets_bound":511070.7420082949,"all_targets":0.4330595757348984,"all_targets_bound":681154.3556537123,"strict":false,"margin":false},"wide6":{"delta":-0.00032928686244088995,"upper":6.710352843666666e-05,"seconds":0.7984579941179983,"seconds_bound":-55.6626687864364,"targets":0.8012397520495901,"targets_bound":-4966086.34916899,"all_targets":0.799270492968438,"all_targets_bound":-6373090.530030785,"strict":false,"margin":true}}},"capped2":{"seconds":65.6998265531244,"targets":5816320.0,"all_targets":7546090.666666667,"test_loss":1.5414041591761551,"vs":{"fixed2":{"delta":-0.038848747187371586,"upper":-0.03643197033234933,"seconds":0.04238063467222386,"seconds_bound":32.8182173246617,"targets":0.03181818181818186,"targets_bound":2941650.659549771,"all_targets":0.03391061864483158,"all_targets_bound":3808060.3055127324,"strict":false,"margin":false},"wide6":{"delta":-0.00032928686244088995,"upper":6.710352843666666e-05,"seconds":0.6598374117856893,"seconds_bound":-29.009899657826132,"targets":0.6592681463707258,"targets_bound":-2551504.4502767483,"all_targets":0.6579488126654179,"all_targets_bound":-3266959.7949754386,"strict":false,"margin":true}}},"early1":{"seconds":19.40130388693069,"targets":1638400.0,"all_targets":2163946.6666666665,"test_loss":1.6835004914151692,"vs":{"fixed2":{"delta":0.10324758505164223,"upper":0.10923505496498628,"seconds":0.717212886403726,"seconds_bound":-13.633460560805634,"targets":0.7272727272727273,"targets_bound":-1250722.885335178,"all_targets":0.7229604057475439,"all_targets_bound":-1592629.3554419929,"strict":false,"margin":false},"wide6":{"delta":0.14176704537657295,"upper":0.14890346495038123,"seconds":0.8995492364112359,"seconds_bound":-75.30406392703982,"targets":0.9040191961607679,"targets_bound":-6727416.5799837895,"all_targets":0.9019120549489761,"all_targets_bound":-8646303.130224211,"strict":false,"margin":false}}},"fixed2":{"seconds":68.60745399675216,"targets":6007466.666666667,"all_targets":7810965.333333333,"test_loss":1.5802529063635269,"vs":{"wide6":{"delta":0.0385194603249307,"upper":0.04110089995951279,"seconds":0.6447830938570471,"seconds_bound":-25.643739299617465,"targets":0.6480703859228154,"targets_bound":-2323847.3137508137,"all_targets":0.6459425039381195,"all_targets_bound":-2954366.5045100846,"strict":false,"margin":false}}},"matched1":{"seconds":40.40422253145759,"targets":3529386.6666666665,"all_targets":4605845.333333334,"test_loss":1.5417334460385963,"vs":{"fixed2":{"delta":-0.0385194603249307,"upper":-0.035938020690348606,"seconds":0.4110811555057806,"seconds_bound":7.453237294126303,"targets":0.4125000000000001,"targets_bound":646081.626443018,"all_targets":0.4103359653027948,"all_targets_bound":856440.5895059207,"strict":false,"margin":false},"wide6":{"delta":0.0,"upper":0.0,"seconds":0.7908060700894807,"seconds_bound":-54.359600941964864,"targets":0.793241351729654,"targets_bound":-4845445.240486359,"all_targets":0.7912250283573617,"all_targets_bound":-6216398.471584673,"strict":true,"margin":true}}},"matched2":{"seconds":70.36710468514744,"targets":6249813.333333333,"all_targets":8109632.0,"test_loss":1.5417334460385963,"vs":{"fixed2":{"delta":-0.0385194603249307,"upper":-0.035938020690348606,"seconds":-0.025648097777809742,"seconds_bound":38.04062233243462,"targets":-0.04034090909090904,"targets_bound":3419825.140259372,"all_targets":-0.03823684447709752,"all_targets_bound":4429438.074724142,"strict":false,"margin":false},"wide6":{"delta":0.0,"upper":0.0,"seconds":0.6356724559159617,"seconds_bound":-24.412050041124694,"targets":0.6338732253549291,"targets_bound":-2125195.134756388,"all_targets":0.6324044625252508,"all_targets_bound":-2713110.2202747446,"strict":true,"margin":true}}},"prior1":{"seconds":37.97817817239169,"targets":3273386.6666666665,"all_targets":4289429.333333333,"test_loss":1.5877782786974273,"vs":{"fixed2":{"delta":0.007525372333900558,"upper":0.011903834845597448,"seconds":0.44644239131524166,"seconds_bound":4.968314563395569,"targets":0.45511363636363644,"targets_bound":383266.27104538237,"all_targets":0.4508451708231027,"all_targets_bound":531482.5042675213,"strict":false,"margin":false},"wide6":{"delta":0.046044832658831254,"upper":0.050949755315234456,"seconds":0.8033669788711089,"seconds_bound":-56.69514864567836,"targets":0.8082383523295341,"targets_bound":-5092685.096000121,"all_targets":0.8055676162313381,"all_targets_bound":-6521200.736424717,"strict":false,"margin":false}}},"prior2":{"seconds":69.24847044967464,"targets":6051840.0,"all_targets":7868650.666666667,"test_loss":1.5877782786974273,"vs":{"fixed2":{"delta":0.007525372333900558,"upper":0.011903834845597448,"seconds":-0.009343247935608145,"seconds_bound":36.24619356222982,"targets":-0.00738636363636358,"targets_bound":3163280.473463495,"all_targets":-0.0073851733904337635,"all_targets_bound":4113303.23787224,"strict":false,"margin":false},"wide6":{"delta":0.046044832658831254,"upper":0.050949755315234456,"seconds":0.6414642142320339,"seconds_bound":-24.884366203249517,"targets":0.6454709058188363,"targets_bound":-2269284.581933195,"all_targets":0.6433277279395198,"all_targets_bound":-2883317.259746013,"strict":false,"margin":false}}},"raw2":{"seconds":77.10030547710872,"targets":6782293.333333333,"all_targets":8801856.0,"test_loss":1.5417334460385963,"vs":{"fixed2":{"delta":-0.0385194603249307,"upper":-0.035938020690348606,"seconds":-0.12378904893859799,"seconds_bound":44.150927642128465,"targets":-0.12897727272727266,"targets_bound":3899463.041069526,"all_targets":-0.1268589251623018,"all_targets_bound":5052924.853569132,"strict":false,"margin":false},"wide6":{"delta":0.0,"upper":0.0,"seconds":0.6008111308786999,"seconds_bound":-17.707496056907612,"targets":0.6026794641071787,"targets_bound":-1597874.9191029991,"all_targets":0.6010271505420535,"all_targets_bound":-2027433.6575851263,"strict":true,"margin":true}}},"wide6":{"seconds":193.14242315128408,"targets":17070080.0,"all_targets":22061290.666666668,"test_loss":1.5417334460385963,"vs":{"fixed2":{"delta":-0.0385194603249307,"upper":-0.035938020690348606,"seconds":-1.815181323598269,"seconds_bound":162.17314582814888,"targets":-1.8414772727272726,"targets_bound":14363006.95104911,"all_targets":-1.8244000229421067,"all_targets_bound":18540994.308541283,"strict":false,"margin":false}}}}},"primary":"matched2","refs":["fixed2","wide6"],"charged":["matched2","matched1","capped1","capped2","raw2"],"works":24,"margin":0.005,"strict":false,"relaxed":false,"hold":false,"sha":"38dc205ed87cf9210e9c8562d85dbd3867290a579692c156b66143bc555bfcd6"}</script>
+<script>
+const el=id=>document.getElementById(id), d=JSON.parse(el('data').textContent);
+const names=Object.keys(d.arms), refs=d.refs, primary=d.primary;
+let model=Object.keys(d.models)[0], ref=refs[0], name=primary;
+const fmt=(x,n=2)=>x!==0&&Math.abs(x)<.5*10**(-n)?x.toExponential(2):x.toFixed(n);
+const signed=(x,n=5)=>(x>0?'+':'')+fmt(x,n);
+const pct=x=>fmt(100*x,1)+'%';
+const count=x=>x.toLocaleString('en-US',{maximumFractionDigits:1});
+const status=ok=>d.hold?'Cost review pending':ok?'Pass':'Miss';
+const role=k=>k===primary?'Frozen primary':refs.includes(k)?'Reference':'Exploratory';
+el('sample').textContent=d.works+' works · 2 seeds · 2 Transformers';
+el('verdict').className=d.strict&&!d.hold?'ok':'miss';
+el('verdict').textContent=d.hold?'Cost review pending · no savings claim':
+    d.strict?'Strict test passed across both models':'Strict test failed to establish 50% savings without a loss increase';
+el('margin').textContent=d.hold?'Failed attempts require cost reconciliation before interpreting the results.':
+    'Separate test with a loss bound below +'+d.margin+' nats per byte · '+status(d.relaxed);
+el('basis').textContent='Calibration and fitting included for '+d.charged.join(', ')+
+    '. Each pays for two calibration books across '+d.works+' searches per model and seed. The other policies use fixed recipes.';
+el('source').textContent='matched.json · SHA-256 '+d.sha;
+function draw(){
+    const panel=d.panels[model], a=panel[name], b=panel[ref], v=a.vs[ref];
+    el('checks').innerHTML=Object.keys(d.models).flatMap(m=>refs.map(r=>{
+        const pass=d.panels[m][primary].vs[r].strict;
+        return `<button data-model="${m}" data-ref="${r}" aria-pressed="${m===model&&r===ref}">
+            ${d.models[m]}<span>${d.arms[r]}</span><b class="${pass&&!d.hold?'ok':'miss'}">${primary} · ${status(pass)}</b></button>`;
+    })).join('');
+    el('pick').innerHTML=names.filter(k=>k!==ref).map(k=>`<option value="${k}">${k} · ${d.arms[k]}</option>`).join('');
+    el('pick').value=name;
+    el('comparison').textContent=`${name} vs ${ref} · ${d.models[model]}`;
+    el('detail').textContent=role(name)+' · '+(d.charged.includes(name)?'Calibration included':'No calibration')+
+        ' · Strict comparison · '+status(v.strict);
+    const card=(title,value,pair,bound,ok)=>`<div>${title}<strong class="${ok?'ok':'miss'}">${value}</strong>
+        <span>${pair}</span>Upper bound ${bound}</div>`;
+    el('metrics').innerHTML=card('GPU time saved',pct(v.seconds),fmt(a.seconds)+' vs '+fmt(b.seconds)+' s',
+        signed(v.seconds_bound,3)+' s',v.seconds_bound<=0)+
+        card('Training targets saved',pct(v.targets),count(a.targets)+' vs '+count(b.targets),
+        signed(v.targets_bound,1)+' targets',v.targets_bound<=0)+
+        card('Test loss change',signed(v.delta),fmt(a.test_loss,5)+' vs '+fmt(b.test_loss,5),
+        signed(v.upper)+' nats/byte',v.upper<=0);
+    el('note').textContent='Each upper bound must be ≤ 0. Cost bounds subtract half the reference. Loss subtracts the full reference. '+
+        'Counting evaluation too, total target savings are '+pct(v.all_targets)+' (upper bound '+signed(v.all_targets_bound,1)+' targets).';
+    const lo=Math.min(0,...names.flatMap(k=>k===ref?[]:[panel[k].vs[ref].seconds,panel[k].vs[ref].targets]));
+    const pos=x=>100*(x-lo)/(1-lo);
+    const bar=x=>`${pct(x)}<div class="bar" aria-hidden="true"><i class="${x<0?'neg':''}"
+        style="left:${pos(Math.min(0,x))}%;width:${Math.abs(pos(x)-pos(0))}%"></i><b style="left:${pos(.5)}%"></b></div>`;
+    el('rows').innerHTML=names.map(k=>{
+        const row=panel[k], u=row.vs[ref];
+        const id=u?`<button data-id="${k}" aria-pressed="${k===name}">${k}</button>`:k;
+        return `<tr class="${k===ref?'base':k===name?'focus':''}"><th scope="row">${id}<small>${k===ref?'Selected reference':role(k)}</small></th>
+        <td data-label="GPU seconds">${fmt(row.seconds)}</td><td data-label="Time saved">${u?bar(u.seconds):'—'}</td>
+        <td data-label="Training targets saved">${u?bar(u.targets):'—'}</td><td data-label="Test loss">${fmt(row.test_loss,5)}</td>
+        <td data-label="Loss change">${u?signed(u.delta):'—'}</td><td data-label="95% upper">${u?signed(u.upper):'—'}</td></tr>`;
+    }).join('');
+}
+el('checks').onclick=e=>{
+    const btn=e.target.closest('button');
+    if(!btn)return;
+    model=btn.dataset.model;ref=btn.dataset.ref;
+    if(name===ref)name=primary;
+    draw();el('checks').querySelector('[aria-pressed=true]').focus();
+};
+el('pick').onchange=()=>{name=el('pick').value;draw()};
+el('rows').onclick=e=>{
+    if(!e.target.dataset.id)return;
+    name=e.target.dataset.id;draw();el('pick').focus();
+};
+draw();
+</script></body></html>

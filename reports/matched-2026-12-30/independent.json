@@ -1,0 +1,134 @@
+{
+  "checked_rows": 960,
+  "primary_pass_zero": false,
+  "training_floors": {
+    "g768": {
+      "campaigns": [
+        {
+          "pair": {
+            "constant": 117637120,
+            "indices": [
+              1,
+              2
+            ],
+            "per_work": 108462080
+          },
+          "rep": 0,
+          "setup": 30146560,
+          "single": {
+            "constant": 51609600,
+            "indices": [
+              2
+            ],
+            "per_work": 45383680
+          }
+        },
+        {
+          "pair": {
+            "constant": 113704960,
+            "indices": [
+              2,
+              5
+            ],
+            "per_work": 97648640
+          },
+          "rep": 1,
+          "setup": 34897920,
+          "single": {
+            "constant": 52756480,
+            "indices": [
+              2
+            ],
+            "per_work": 40796160
+          }
+        }
+      ],
+      "max_training_saving": {
+        "fixed2": {
+          "pair_constant_charged": -0.027840909090909083,
+          "pair_constant_warm": 0.19772727272727275,
+          "pair_per_work_charged": 0.05965909090909094,
+          "pair_per_work_warm": 0.2852272727272728,
+          "single_constant_charged": 0.4125,
+          "single_constant_warm": 0.6380681818181818,
+          "single_per_work_charged": 0.47556818181818183,
+          "single_per_work_warm": 0.7011363636363637
+        },
+        "wide6": {
+          "pair_constant_charged": 0.6382723455308938,
+          "pair_constant_warm": 0.7176564687062588,
+          "pair_per_work_charged": 0.6690661867626475,
+          "pair_per_work_warm": 0.7484503099380124,
+          "single_constant_charged": 0.793241351729654,
+          "single_constant_warm": 0.872625474905019,
+          "single_per_work_charged": 0.8154369126174765,
+          "single_per_work_warm": 0.8948210357928414
+        }
+      }
+    },
+    "s640": {
+      "campaigns": [
+        {
+          "pair": {
+            "constant": 61603840,
+            "indices": [
+              1,
+              2
+            ],
+            "per_work": 60293120
+          },
+          "rep": 0,
+          "setup": 26378240,
+          "single": {
+            "constant": 29818880,
+            "indices": [
+              2
+            ],
+            "per_work": 28672000
+          }
+        },
+        {
+          "pair": {
+            "constant": 61931520,
+            "indices": [
+              1,
+              2
+            ],
+            "per_work": 61440000
+          },
+          "rep": 1,
+          "setup": 25395200,
+          "single": {
+            "constant": 30638080,
+            "indices": [
+              1
+            ],
+            "per_work": 29655040
+          }
+        }
+      ],
+      "max_training_saving": {
+        "fixed2": {
+          "pair_constant_charged": 0.22011661807580174,
+          "pair_constant_warm": 0.45043731778425655,
+          "pair_per_work_charged": 0.22813411078717205,
+          "pair_per_work_warm": 0.45845481049562686,
+          "single_constant_charged": 0.500728862973761,
+          "single_constant_warm": 0.7310495626822158,
+          "single_per_work_charged": 0.5102040816326531,
+          "single_per_work_warm": 0.7405247813411079
+        },
+        "wide6": {
+          "pair_constant_charged": 0.7179013973108357,
+          "pair_constant_warm": 0.8012127603480095,
+          "pair_per_work_charged": 0.7208014764039019,
+          "pair_per_work_warm": 0.8041128394410757,
+          "single_constant_charged": 0.8194041655681519,
+          "single_constant_warm": 0.9027155286053256,
+          "single_per_work_charged": 0.8228315317690482,
+          "single_per_work_warm": 0.906142894806222
+        }
+      }
+    }
+  }
+}

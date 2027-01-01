@@ -33,3 +33,47 @@ Compare Qwen alone with Qwen receiving projected losses for the four alternative
 ## Stability check
 
 In addition to the locked fresh fit (search seed + 100,000), retrain every distinct finalist once more (search seed + 200,000) without changing the selections. Evaluate on the same test text. Preserve first-seed results, report the second separately and average both within task as a sensitivity check. The second fit is an evaluation expense for each arm, outside the one-deployment replay budget. It measures sensitivity to retraining the recommendation. The search itself is still performed only once per context.
+
+## Reproduction notes
+
+The [report directory](../reports/recipe-2027-01-01/) contains the frozen model and compact tables. Retain the primary and companion results separately. Restore the private data bundle into a clean checkout to verify the existing run. The source catalog contains each Gutenberg URL and the byte offsets and hashes of the texts used here. The [Qwen weight manifest](../reports/agent-2026-12-28/weights.json) identifies the external model. The verification tools read these artifacts without fitting new models.
+
+```sh
+d=runs/recipe-2027-01-01
+python -m scripts.experiment_archive restore --tag recipe-design-2027-01-01
+python -m scripts.recipe_verify "$d"
+python -m scripts.recipe_revision audit "$d"
+out=$(mktemp -d)
+python -m scripts.recipe_results "$d" "$out"
+python -m scripts.recipe_companion report "$d" "$out"
+python -m scripts.recipe_stability report "$d" "$out"
+python -m scripts.recipe_diagnosis "$d" "$out"
+```
+
+To replay tokenization as well, add `--tokenizer model` to recipe_verify and `--model model` to recipe_revision audit, using the pinned Qwen directory. The study uses local weights and offline inference. Regenerating frozen.json from scratch also requires the historical archives named by recipe_forecast.py. Use the saved coefficients to avoid numerical differences across libraries. Check source and data hashes before running.
+
+For a new collection use a separate working directory with the source, data, verified weights and just the input plans. Start with a clean output directory to keep attempts distinct. In this study bank.json is the stable concatenation of core.json and large.json, with all four P probes for every task moved to the front. For the preflight the first card tests GELU and the second tests SwiGLU. Both cards run the pilot first. Inspect those receipts before launching the bank. Only run the following on the dedicated two-device host with a compatible Python environment.
+
+```sh
+set -e
+d=runs/recipe-2027-01-01
+mkdir -p work
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+for i in 0 1; do
+  CUDA_VISIBLE_DEVICES=$i python -m scripts.recipe_train "$d/profile.json" "$d/initial" --preflight --worker "$i" --workers 2
+  CUDA_VISIBLE_DEVICES=$i python -m scripts.recipe_train "$d/pilot.json" "$d/pilot" --worker "$i" --workers 2
+done
+```
+
+After inspection, run the following under a durable process supervisor. The collectors, Qwen and the continuation process each write progress. Monitor the logs for errors. If a producer fails, repair or resume it before proceeding. File locks protect each fit. A partial cohort is insufficient to make a final comparison.
+
+```sh
+for i in 0 1; do
+  CUDA_VISIBLE_DEVICES=$i python -u -m scripts.recipe_train "$d/bank.json" "$d/bank" --worker "$i" --workers 2 >"work/bank$i.log" 2>&1 &
+done
+CUDA_VISIBLE_DEVICES=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python -u -m scripts.recipe_search "$d" model --batch-size 2 >work/search.log 2>&1 &
+python -u -m scripts.recipe_finish "$d" model >work/finish.log 2>&1
+wait
+```
+
+The coordinator uses GPU 1 for revisions after its assigned bank rows finish. It can take later rows from the other shard. While Qwen shares GPU 0 with the first collector, measured wall times include contention. Do not interpret a sum of individual durations as a rental bill. Test refits run after the choices are locked. The 480 complete curves are an auditing expense. A real agent following the same decision rule could stop the discarded trials earlier.

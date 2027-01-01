@@ -1,10 +1,10 @@
 # TD Model
 
-**Short white paper for review** — [When Is One Optimizer Search Enough?](paper/optimizer-search.pdf) covers the main and stress campaigns, checkpoint comparisons and earlier Qwen results. [Comment in Word](paper/optimizer-search.docx) or [edit in Overleaf](paper/optimizer-search.zip).
+**Short white paper for review** — [Compute-Efficient Experimental Search for AI Research Agents](paper/agent-search.pdf). Which experiments should an agent finish, and when can it reuse an earlier result? Optimizer search lets us check what the agent missed by completing the trials it rejected. [Comment in Word](paper/agent-search.docx) or [edit in Overleaf](paper/agent-search.zip).
 
 The current research question is how to spend a fixed training budget across experiments proposed by a frontier model. We study whether early learning curves help choose which runs to finish. Accurate long-horizon forecasting across training conditions remains a longer-term goal.
 
-**Research preprint** · [Compute-Efficient Experimental Search for AI Research Agents](paper/search-elimination-2026-12-29.pdf) reports what happened when Qwen3-32B had to decide which experiments to finish under a fixed training budget. [Editable LaTeX](paper/main.tex) · [Overleaf ZIP](paper/search-elimination-2026-12-29.zip) · [Original proposal](paper/proposal.pdf)
+**Detailed Qwen study** · [Compute-Efficient Experimental Search for AI Research Agents](paper/search-elimination-2026-12-29.pdf) reports what happened when Qwen3-32B had to decide which experiments to finish under a fixed training budget. [Editable LaTeX](paper/main.tex) · [Overleaf ZIP](paper/search-elimination-2026-12-29.zip) · [Original proposal](paper/proposal.pdf)
 
 **Latest study** · [When should a research agent reuse an optimizer recipe?](reports/firstjob-2026-12-31/README.md) One paid search followed by 23 single fits saved 54.14% of active GPU time against the fixed pair and 83.50% against six. The known default matched all 24 winners more cheaply. Under heavier reuse the pilot lost to that default on 11 of 12 books. [Two-page note](paper/firstjob.pdf) · [Explore the break-even point](reports/firstjob-2026-12-31/explorer.html) · [Private archive](https://github.com/g4nesh/td-model/releases/tag/firstjob-search-2026-12-31)
 

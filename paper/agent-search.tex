@@ -1,0 +1,274 @@
+% Editable preprint. Compile with neurips_2025.sty beside this file.
+
+% Tables 1 and 2 use retrieval-2026-12-29 and regret-2026-12-29.
+% Tables 3-6 use firstjob-2026-12-31 and matched-2026-12-30.
+
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\PassOptionsToPackage{numbers,sort&compress}{natbib}
+\usepackage[preprint]{neurips_2025}
+\usepackage{booktabs,tikz}
+\definecolor{teal}{HTML}{006D70}
+\definecolor{slate}{HTML}{35455E}
+\definecolor{clay}{HTML}{A24C24}
+\definecolor{rulegray}{HTML}{CAD2D7}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal]{hyperref}
+
+\hypersetup{pdftitle={Compute-Efficient Experimental Search for AI Research Agents},pdfauthor={Ganesh Talluri},pdfsubject={Allocating training compute across experiments proposed by an AI research agent}}
+
+\title{Compute-Efficient Experimental Search\\for AI Research Agents}
+
+\author{Ganesh Talluri\\TD Model}
+\raggedbottom
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Which experiments should an AI research agent finish? In our approach, a language model proposes experiments. A predictor uses past runs and early learning curves to decide which ones get more time. We chose optimizer search as a proof of concept because we could finish rejected runs and see what the agent missed. Replacing Qwen's ranking lowered test loss and cut token use by 79.2\%, yet estimated cost fell just 3.6\%. In a separate test without Qwen, reusing one search across 24 jobs saved 54.14\% of active GPU time against two trials per job. A known default matched the result for less.
+\end{abstract}
+
+\section{What is the next experiment worth?}
+
+In \href{https://github.com/g4nesh/td-model/blob/128582cc79d7d9d268fa4865baa6b5c06fb28258/reports/agent-2026-12-28/README.md}{an early trial}, Qwen dropped a run on \emph{Dream of the Red Chamber} after a fifth of training. Another run led on validation loss, 2.362 to 2.481. We checked both complete curves. The leader's training loss kept falling while its validation loss rose to 2.798. The discarded run finished at 2.152.
+
+Why risk stopping early? An agent with the training budget for twelve runs can try \textbf{twenty ideas} if it finishes only ten. In each of five rounds it trains four candidates to 20\% and finishes two. The trade is worthwhile if those extra rounds uncover a better model.
+
+\section{Who should rank the proposals?}
+
+On \href{https://github.com/g4nesh/td-model/blob/128582cc79d7d9d268fa4865baa6b5c06fb28258/reports/retrieval-2026-12-29/README.md}{six new books}, Qwen3-32B proposed four learning rates at a time from 24 options for a 1.83M-parameter model. Either Qwen or our predictor picked two to finish. Each search fed its own results back to Qwen, so later proposals could differ.
+
+We froze the predictor before testing. It averages two rankings. One draws on similar past runs. The other forecasts final training loss and adds the predicted gap between validation and training loss.
+
+{\small \textbf{Table 1.} Means across six books, two seeds and two text lengths. Each search used 39.32M training targets. We retrained the validation winner on a fresh seed. Lower test loss (nats per byte) is better.\par}
+
+\begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.02}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+\textbf{Selection rule} & \textbf{Qwen tokens} & \textbf{USD} & \textbf{Test loss}\\
+\midrule
+Qwen ranks its proposals & 16,689 & 0.07782 & 1.87540\\
+\textcolor{teal}{\textbf{Qwen proposes, blend ranks}} & 3,465 & 0.07503 & 1.80362\\
+Grid of twelve rates & 0 & 0.07023 & 1.80387\\
+\bottomrule
+\end{tabular*}\par\endgroup
+
+The blend beat Qwen's ranking on each book's mean test loss. It cut 20 ranking calls and kept five proposal calls. The grid came within 0.00026 nats per byte and cost less. In a \href{https://github.com/g4nesh/td-model/blob/128582cc79d7d9d268fa4865baa6b5c06fb28258/reports/scale-2026-12-29/README.md}{broader search} over optimizer, batch size and weight decay on two nonfiction books, Qwen choosing directly did best.
+
+{\small Tokens include prompts and replies. We estimated costs from shared runs. Each policy paid in full for its training, evaluation, local Qwen calls, checkpoint handling and retraining.\par}
+
+\newpage
+
+\section{Which run should the agent finish?}
+
+If two runs would finish neck and neck, picking the wrong one barely matters. Our second predictor uses training and validation curves through 60\% to estimate \textbf{the loss penalty for dropping each run}. It keeps the candidate with the larger predicted penalty.
+
+We \href{https://github.com/g4nesh/td-model/blob/128582cc79d7d9d268fa4865baa6b5c06fb28258/reports/regret-2026-12-29/README.md}{replayed 36 searches} on six other books. The blend chose two finalists per group at 20\%. At 60\%, the validation leader went on to win 59 of 108 pairs. Our second predictor picked 101 winners from those same pairs. After retraining on fresh seeds, mean test loss fell by 0.01288 relative to picking the leader.
+
+{\small \textbf{Table 2.} The 1.83M model had a budget of six full training runs per search plus a fresh fit. Both finalist rules started twelve runs, kept six at 20\% and finished three. Costs use shared runs as in Table 1.\par}
+
+\begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.02}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+\textbf{Selection rule} & \textbf{Qwen tokens} & \textbf{USD} & \textbf{Test loss}\\
+\midrule
+Qwen picks six sequentially & 2,816 & 0.03224 & 1.73256\\
+Keep the validation leader & 0 & 0.03230 & 1.68337\\
+\textcolor{teal}{\textbf{Predict loss from dropping a run}} & 0 & 0.03232 & 1.67049\\
+Six trials based on data reuse & 0 & 0.03165 & 1.66996\\
+Bayesian optimization & 0 & 0.03165 & 1.67069\\
+Fixed grid & 0 & 0.03164 & 1.67191\\
+\bottomrule
+\end{tabular*}\par\endgroup
+
+Choosing six runs up front based on how often the training text would repeat cost less and scored slightly better. On a different menu with a 21.86M model, our predictor got all 36 finalist pairs right. It still couldn't recover the 12 group winners dropped at 20\%.
+
+\section{When can the agent skip a search?}
+
+In a \href{https://github.com/g4nesh/td-model/blob/128582cc79d7d9d268fa4865baa6b5c06fb28258/reports/firstjob-2026-12-31/README.md}{separate live test} without Qwen, we trained a fresh 71.25M-parameter Transformer on each of 24 books. We tried six combinations of optimizer, learning rate and weight decay on the first book. We reused the recipe with the lowest validation loss on the next 23 books. Each book got its own checkpoint.
+
+We \href{https://github.com/g4nesh/td-model/blob/128582cc79d7d9d268fa4865baa6b5c06fb28258/docs/firstjob.md}{set our goal in advance}. Reuse had to halve active GPU time and training predictions without raising mean test loss against either baseline. One tried six recipes per book. The other tried a fixed pair. We also tested a default from an earlier study.
+
+{\small \textbf{Table 3.} Each policy ran independently. Totals include discarded runs. Train and All count millions of next-byte predictions. \textbf{All} includes evaluation. Test loss is the mean across books.\par}
+
+\begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.14}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+\textbf{Policy} & \textbf{Fits} & \textbf{GPU s} & \textbf{Train (M)} & \textbf{All (M)} & \textbf{USD} & \textbf{Test loss}\\
+\midrule
+\multicolumn{7}{@{}l}{\textcolor{slate}{\textit{Main campaign, 24 books with 180,000 training bytes each}}}\\
+Six recipes & 144 & 4,767.3 & 422.71 & 546.54 & 2.91 & 1.611960\\
+Fixed pair & 48 & 1,715.7 & 150.73 & 196.12 & 1.05 & 1.647878\\
+\textcolor{teal}{\textbf{Tune once}} & 29 & 786.8 & 68.65 & 90.03 & 0.48 & 1.611960\\
+Known default & 24 & 608.9 & 52.76 & 69.54 & 0.37 & 1.611960\\
+\midrule
+\multicolumn{7}{@{}l}{\textcolor{slate}{\textit{Stress test, 12 books with 60,000 training bytes each}}}\\
+Six recipes & 72 & 1,463.1 & 128.45 & 165.50 & 0.89 & 1.793754\\
+Fixed pair & 24 & 555.7 & 48.33 & 62.92 & 0.34 & 1.811130\\
+\textcolor{teal}{\textbf{Tune once}} & 17 & 421.9 & 35.06 & 45.90 & 0.26 & 1.806364\\
+Known default & 12 & 168.0 & 13.27 & 17.73 & 0.10 & 1.790007\\
+\bottomrule
+\end{tabular*}\par\endgroup
+
+\textbf{Reuse met the target on 24 books.} Against the pair, GPU time fell 54.14\% and training predictions fell 54.46\%. Against six, the savings were 83.50\% and 83.76\%. Reuse, the full search and the default produced identical weights on every book.
+
+\newpage
+
+\section{When does the first search pay for itself?}
+
+Trying six recipes on book one took 206 GPU-seconds against 72 for the fixed pair. Reuse broke even by book five. It met the full 50\% target by book 19 against the pair and book three against six.
+
+\noindent\makebox[\linewidth][c]{%
+% Cumulative GPU-seconds in frozen book order from firstjob-searches.csv.
+\begin{tikzpicture}[x=1pt,y=0.91pt,font=\footnotesize,text=slate,inner sep=1pt]
+\draw[teal,line width=1.7pt] (39,127)--(55,127) node[right=3pt] {Tune once};
+\draw[slate,line width=1.2pt] (124,127)--(140,127) node[right=3pt] {Known default};
+\draw[clay,dashed,line width=1.15pt] (232,127)--(248,127) node[right=3pt] {Half the fixed pair's time};
+
+\begin{scope}[xshift=22pt]
+\node[anchor=west,font=\bfseries\small] at (-1,109) {Main campaign};
+\draw[rulegray,thin] (0,0) -- (157,0); \node[anchor=east] at (-3,0) {0};
+\draw[rulegray,thin] (0,30) -- (157,30); \node[anchor=east] at (-3,30) {300};
+\draw[rulegray,thin] (0,60) -- (157,60); \node[anchor=east] at (-3,60) {600};
+\draw[rulegray,thin] (0,90) -- (157,90); \node[anchor=east] at (-3,90) {900};
+\node at (0.00,-9) {1};
+\node at (27.30,-9) {5};
+\node at (61.43,-9) {10};
+\node at (95.57,-9) {15};
+\node at (122.87,-9) {19};
+\node at (157.00,-9) {24};
+\draw[clay,dashed,line width=1.1pt,line join=round] plot coordinates {(0.00,3.598) (6.83,6.278) (13.65,10.005) (20.48,13.741) (27.30,17.323) (34.13,20.738) (40.96,24.245) (47.78,27.985) (54.61,31.705) (61.43,35.291) (68.26,39.056) (75.09,42.197) (81.91,45.931) (88.74,49.684) (95.57,53.420) (102.39,57.176) (109.22,59.614) (116.04,63.346) (122.87,67.073) (129.70,70.824) (136.52,74.558) (143.35,78.314) (150.17,82.053) (157.00,85.783)};
+\fill[clay] (157.00,85.783) circle(1.85pt);
+\draw[slate,line width=1.25pt,line join=round] plot coordinates {(0.00,2.437) (6.83,5.272) (13.65,7.694) (20.48,10.142) (27.30,12.734) (34.13,15.531) (40.96,17.975) (47.78,20.615) (54.61,23.389) (61.43,25.815) (68.26,28.148) (75.09,30.607) (81.91,33.383) (88.74,35.883) (95.57,38.317) (102.39,40.794) (109.22,43.419) (116.04,45.853) (122.87,48.280) (129.70,50.715) (136.52,53.152) (143.35,55.836) (150.17,58.266) (157.00,60.890)};
+\fill[slate] (157.00,60.890) circle(1.85pt);
+\draw[teal,line width=1.8pt,line join=round] plot coordinates {(0.00,20.588) (6.83,23.073) (13.65,25.529) (20.48,27.980) (27.30,30.587) (34.13,33.375) (40.96,35.834) (47.78,38.480) (54.61,41.258) (61.43,43.696) (68.26,46.041) (75.09,48.461) (81.91,51.236) (88.74,53.717) (95.57,56.144) (102.39,58.632) (109.22,61.246) (116.04,63.661) (122.87,66.083) (129.70,68.530) (136.52,70.965) (143.35,73.649) (150.17,76.079) (157.00,78.684)};
+\fill[teal] (157.00,78.684) circle(1.85pt);
+\fill[teal] (122.87,66.083) circle(2.7pt); \draw[teal,thin] (122.87,66.083) -- ++(-16,16) node[anchor=east,font=\bfseries\footnotesize] {Job 19};
+\end{scope}
+\begin{scope}[xshift=220pt]
+\node[anchor=west,font=\bfseries\small] at (-1,109) {Stress test};
+\draw[rulegray,thin] (0,0) -- (157,0); \node[anchor=east] at (-3,0) {0};
+\draw[rulegray,thin] (0,30) -- (157,30); \node[anchor=east] at (-3,30) {150};
+\draw[rulegray,thin] (0,60) -- (157,60); \node[anchor=east] at (-3,60) {300};
+\draw[rulegray,thin] (0,90) -- (157,90); \node[anchor=east] at (-3,90) {450};
+\node at (0.00,-9) {1};
+\node at (28.55,-9) {3};
+\node at (71.36,-9) {6};
+\node at (114.18,-9) {9};
+\node at (157.00,-9) {12};
+\draw[clay,dashed,line width=1.1pt,line join=round] plot coordinates {(0.00,5.457) (14.27,10.854) (28.55,13.928) (42.82,18.884) (57.09,21.737) (71.36,27.131) (85.64,31.222) (99.91,36.609) (114.18,42.079) (128.45,47.503) (142.73,50.165) (157.00,55.573)};
+\fill[clay] (157.00,55.573) circle(1.85pt);
+\draw[slate,line width=1.25pt,line join=round] plot coordinates {(0.00,2.862) (14.27,5.926) (28.55,8.401) (42.82,11.485) (57.09,14.206) (71.36,16.957) (85.64,20.124) (99.91,22.509) (114.18,25.401) (128.45,28.138) (142.73,30.875) (157.00,33.599)};
+\fill[slate] (157.00,33.599) circle(1.85pt);
+\draw[teal,line width=1.8pt,line join=round] plot coordinates {(0.00,24.801) (14.27,30.020) (28.55,36.054) (42.82,41.272) (57.09,47.562) (71.36,51.750) (85.64,56.652) (99.91,61.160) (114.18,65.478) (128.45,71.465) (142.73,77.765) (157.00,84.387)};
+\fill[teal] (157.00,84.387) circle(1.85pt);
+\end{scope}
+\node at (198,-23) {Completed jobs};
+\end{tikzpicture}%
+}\par
+
+{\small \textbf{Figure 1.} Cumulative active GPU-seconds in the planned order. The dashed line marks half the fixed pair's time. Each plot has its own scale.\par}
+
+Our first search rediscovered the known default, AdamW at 0.00075 with weight decay 0.075. We spent 178 extra GPU-seconds (29.22\% more) for that answer. The fixed pair omitted it, trying rates of 0.0002 and 0.0031. Reuse beat the pair on 23 books but raised loss by 0.02769 on \emph{Meditations}.
+
+\textbf{The risk of reuse.} We repeated the search on 12 of the same books with less text. The validation winner on \emph{Wild Flowers} lost to the default on test there and on ten more books. Reuse saved 24.07\% of GPU time against the pair. Against six it saved 71.16\% but raised mean test loss by 0.01261. Only two first books determined the recipes for all 36 jobs. Seeds, order and text length changed together.
+
+\section{Can the agent trust an early lead?}
+
+At 10\% of training, all 132 searches we replayed favored 0.00075. That would have worked in all 48 earlier GELU searches and failed in every SwiGLU search. Size, depth and activation changed together.
+
+{\small \textbf{Table 4.} \href{https://github.com/g4nesh/td-model/blob/128582cc79d7d9d268fa4865baa6b5c06fb28258/reports/firstjob-2026-12-31/historical-check.json}{Early picks} matching the final validation winner. We used scores through each fraction of 1,600 steps or the earlier stop. The earlier study used two seeds per book. Main and stress used one.\par}
+
+\begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.18}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+\textbf{Model and panel} & \textbf{5\%} & \textbf{10\%} & \textbf{20\%} & \textbf{30\%} & \textbf{40\%} & \textbf{50\%} & \textbf{60\%} & \textbf{80\%}\\
+\midrule
+40M SwiGLU, earlier & 45/48 & 0/48 & 0/48 & 0/48 & 2/48 & 40/48 & 48/48 & 48/48\\
+71M GELU, earlier & 1/48 & 48/48 & 48/48 & 48/48 & 48/48 & 48/48 & 48/48 & 48/48\\
+71M GELU, main & 0/24 & 24/24 & 24/24 & 24/24 & 24/24 & 24/24 & 24/24 & 24/24\\
+71M GELU, stress & 1/12 & 6/12 & 6/12 & 6/12 & 9/12 & 9/12 & 11/12 & 12/12\\
+\bottomrule
+\end{tabular*}\par\endgroup
+
+\textbf{Retraining matters.} Table 3 uses the chosen checkpoint. In a \href{https://github.com/g4nesh/td-model/blob/128582cc79d7d9d268fa4865baa6b5c06fb28258/reports/shortlist-2026-12-30/README.md}{12-book test with retraining}, cutting six trials to three saved 42.82\% overall. Two saved 57.02\% but raised mean test loss by 0.00970.
+
+\section{How we'd test the whole agent}
+
+We'd use the predictor when only one of two runs can finish. For the 71M model, we'd keep the default. Neither result tells us how much compute a full research agent could save. Our next test would let the same agent propose code changes [1] or data mixtures, with and without screening. Both versions would pay for every attempt and could spend any time saved on new ideas. Under the same GPU budget, which reaches a preset quality target sooner? Which delivers a better model by the deadline?
+
+\newpage
+
+\appendix
+
+\setlength{\parskip}{3pt}
+
+\section{Cost and quality in the reuse study}
+
+We ran 370 fits in 144 searches on Project Gutenberg books by 24 authors. Policies shared each job's seed, text splits and GPU. Runs ended at 1,600 steps or after two checks 80 steps apart without a new low in raw validation loss. We chose single checkpoints or averages of two or three by validation loss.
+
+Setup, discarded runs and scoring count. At \$4.39 per hour for two A100s, the 92.8 minutes including waits cost about \$6.79. Table 3 charges half the hourly rate per active GPU and excludes prior tuning.
+
+\section{Do different books favor the same recipe?}
+
+{\small \textbf{Table 5.} Book pairs with the same winner. We scored raw and averaged weights at matching steps from step 240. The common cutoff is each book's shortest run, known only in hindsight. Pairs overlap.\par}
+
+\begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.17}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{\textbf{Observed stops}} & \multicolumn{2}{c}{\textbf{Common cutoff}}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+\textbf{Model and panel} & \textbf{Raw} & \textbf{Mean of three} & \textbf{Raw} & \textbf{Mean of three}\\
+\midrule
+40M SwiGLU, seed 1 & 112/276 & 276/276 & 276/276 & 143/276\\
+40M SwiGLU, seed 2 & 127/276 & 276/276 & 253/276 & 147/276\\
+71M GELU, seed 1 & 64/276 & 276/276 & 253/276 & 276/276\\
+71M GELU, seed 2 & 88/276 & 276/276 & 213/276 & 276/276\\
+\midrule
+71M GELU, main & 67/276 & 276/276 & 232/276 & 276/276\\
+71M GELU, stress & 21/66 & 19/66 & 19/66 & 66/66\\
+\bottomrule
+\end{tabular*}\par\endgroup
+
+Averaging raised agreement on the 24 main books but lowered it in the stress test. The common cutoff reversed the stress result. This replay measures validation agreement alone.
+
+{\small \textbf{Table 6.} \href{https://github.com/g4nesh/td-model/blob/128582cc79d7d9d268fa4865baa6b5c06fb28258/reports/matched-2026-12-30/README.md}{Earlier study} of 960 searches. Each cell averages 24 other books and two seeds. Calibrated policies paid for two extra books to rank recipes.\par}
+
+\begingroup\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.05}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{\textbf{40M SwiGLU}} & \multicolumn{3}{c}{\textbf{71M GELU}}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+\textbf{Policy} & \textbf{GPU s} & \textbf{Train (M)} & \textbf{Loss} & \textbf{GPU s} & \textbf{Train (M)} & \textbf{Loss}\\
+\midrule
+Six recipes & 117.17 & 12.947 & 1.495394 & 193.14 & 17.070 & 1.541733\\
+Fixed pair & 42.67 & 4.683 & 1.531732 & 68.61 & 6.007 & 1.580253\\
+\textcolor{teal}{\textbf{Calibrated pair}} & 53.36 & 5.898 & 1.495394 & 70.37 & 6.250 & 1.541733\\
+Calibrated single & 32.22 & 3.550 & 1.495394 & 40.40 & 3.529 & 1.541733\\
+Capped pair & 52.11 & 5.758 & 1.495394 & 65.70 & 5.816 & 1.541404\\
+Capped single & 31.09 & 3.413 & 1.495394 & 38.93 & 3.393 & 1.541404\\
+Raw-ranked pair & 60.45 & 6.690 & 1.495394 & 77.10 & 6.782 & 1.541733\\
+Alternate pair & 50.76 & 5.612 & 1.495394 & 69.25 & 6.052 & 1.587778\\
+Fixed 0.00175 & 22.65 & 2.471 & 1.495394 & 37.98 & 3.273 & 1.587778\\
+Fixed, half schedule & 15.37 & 1.638 & 1.515763 & 19.40 & 1.638 & 1.683500\\
+\bottomrule
+\end{tabular*}\par\endgroup
+
+{\small The calibrated pair matched all 96 full-search winners but took 25.04\% longer than the fixed pair on SwiGLU and 2.56\% longer on GELU. In \href{https://github.com/g4nesh/td-model/blob/128582cc79d7d9d268fa4865baa6b5c06fb28258/reports/overnight-2026-12-30/README.md}{earlier tests} at 10.82M, a fixed pair matched all 72 calibrated choices for less. At 25.96M, one tuned recipe lost by 0.01977 when all six trials could also average checkpoints.\par}
+
+\section{Related work and data}
+
+{\small AIDE searches over code [1]. We study how to allocate compute [2] using early curves [3] and past results [4]. We account for tuning costs [5], averaging [6] and ranking reversals [7].\par}
+
+{\footnotesize\setlength{\parskip}{1pt}
+[1] Jiang et al. \href{https://arxiv.org/abs/2502.13138}{AIDE: AI-Driven Exploration in the Space of Code}. 2025.\par
+[2] Li et al. \href{https://jmlr.org/papers/v18/16-558.html}{Hyperband: A Novel Bandit-Based Approach to Hyperparameter Optimization}. JMLR, 2018.\par
+[3] Wistuba and Pedapati. \href{https://proceedings.mlr.press/v119/wistuba20a.html}{Learning to Rank Learning Curves}. ICML, 2020.\par
+[4] Metz et al. \href{https://arxiv.org/abs/2002.11887}{Using a Thousand Optimization Tasks to Learn Hyperparameter Search Strategies}. 2020.\par
+[5] Sivaprasad et al. \href{https://proceedings.mlr.press/v119/sivaprasad20a.html}{Optimizer Benchmarking Needs to Account for Hyperparameter Tuning}. ICML, 2020.\par
+[6] Sanyal et al. \href{https://arxiv.org/abs/2306.03241}{Early Weight Averaging Meets High Learning Rates for LLM Pre-training}. 2023.\par
+[7] Wen et al. \href{https://arxiv.org/abs/2509.02046}{Fantastic Pretraining Optimizers and Where to Find Them}. 2025.\par
+}
+
+{\small \textbf{Study records} (private repository)\quad \href{https://github.com/g4nesh/td-model/blob/128582cc79d7d9d268fa4865baa6b5c06fb28258/reports/firstjob-2026-12-31/firstjob-searches.csv}{144 searches}\quad \href{https://github.com/g4nesh/td-model/blob/128582cc79d7d9d268fa4865baa6b5c06fb28258/reports/matched-2026-12-30/matched-searches.csv}{960 searches}\quad \href{https://github.com/g4nesh/td-model/blob/128582cc79d7d9d268fa4865baa6b5c06fb28258/reports/firstjob-2026-12-31/novelty.md}{Validation replay}\quad \href{https://github.com/g4nesh/td-model/blob/128582cc79d7d9d268fa4865baa6b5c06fb28258/paper/README.md}{Full study index}\par}
+
+\end{document}

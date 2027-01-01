@@ -1,0 +1,222 @@
+[
+  {
+    "author": "Jane Austen",
+    "corpus": "data/recipe-20270101/pg161.txt",
+    "ebook": 161,
+    "length": 524288,
+    "offset": 12871,
+    "sha256": "831a212eec757d56b313ba23d50b891c2e59091a377a57ce9194952de5a9c7b8",
+    "source_sha256": "e66d3bbcff632ec027bede16e427784909cfe902b7a7b4d81d08caad1b8e6419",
+    "test": "048de0cd50eeb2563b21a8c2521762a54b05810be4e63bf30193296fbe64d4f1",
+    "title": "Sense and Sensibility",
+    "train": {
+      "393216": "e146b451d2b55551cefb33a28dce846e193d5c3ee5429b4044fbe47c77a65f33",
+      "65536": "d7f45e47472f99216a732d6631ef7d63a56c59cb27583225e4178ee6262ac8ad"
+    },
+    "url": "https://www.gutenberg.org/cache/epub/161/pg161.txt",
+    "validation": "5a68b7801985281db9d76727108927dde8acbb78883eb8c34600357c02b383dc"
+  },
+  {
+    "author": "Charles Dickens",
+    "corpus": "data/recipe-20270101/pg821.txt",
+    "ebook": 821,
+    "length": 524288,
+    "offset": 12904,
+    "sha256": "a382e675c389512889e59a3bb093c7e361dc970338a2c77c3ab56917cebe7f12",
+    "source_sha256": "b08d75b0ac8dc684400e0ff3425ae8ae89a2357f6937c97f001d55bd5825cc04",
+    "test": "e17fa21975f18c40b9770ee7c9104b0992ef3ed74a7b911b916647320d720e03",
+    "title": "Dombey and Son",
+    "train": {
+      "393216": "ed0c7a9a50da307c85c86d56acecc5493bcfd73ddb7427400d5cae55a3c7b4ad",
+      "65536": "e2de9ee29797bd95e466615f036489cf58988fed6d517850d190d962c18c5740"
+    },
+    "url": "https://www.gutenberg.org/cache/epub/821/pg821.txt",
+    "validation": "31a2d7b83472493ca74d31baef8b0a0bf37d89675438fdc59fda64c5f07b23f6"
+  },
+  {
+    "author": "Mark Twain",
+    "corpus": "data/recipe-20270101/pg3177.txt",
+    "ebook": 3177,
+    "length": 524288,
+    "offset": 12801,
+    "sha256": "d0ecc2efcaa6d18e1da5d24d91a0d1ab19e798f525a38947b30166d830f11131",
+    "source_sha256": "510fbf11300ad9daefa93e4c85cbc8fafc93d1fba0f586fa1a022eb8ba7ef45d",
+    "test": "15290201d819622c11c3778ac42277815bb2c807c54947fa7ca170a4ffcde026",
+    "title": "Roughing It",
+    "train": {
+      "393216": "fd59150e16c4d869b48aed9659bb6061e993ade908483550284264092bc2f6db",
+      "65536": "de47def96519d38f1adc7ce0a86eac76df27a88adc4f66b473a61edf40502c3c"
+    },
+    "url": "https://www.gutenberg.org/cache/epub/3177/pg3177.txt",
+    "validation": "8a10de658fb232de8ec818fe03954f39e4d76478ac349d2979e56fb607cc485d"
+  },
+  {
+    "author": "Alexandre Dumas",
+    "corpus": "data/recipe-20270101/pg1259.txt",
+    "ebook": 1259,
+    "length": 524288,
+    "offset": 12940,
+    "sha256": "59cb208d2ca0297ccb51f8d3a9102c441fd84ec6a82e0eaa1377d59dc4882ebf",
+    "source_sha256": "e7b78f849beb4f79702b94ef67c8579219c0fb63b7547af8560abd35f4fc8316",
+    "test": "d5dcb9c5a54b1cb6f546e1dfab1f20332af0fa43402a7ff35aaddde7f9e4a70d",
+    "title": "Twenty years after",
+    "train": {
+      "393216": "6ac07156116a3c9678726c61c0e74f2736431b7f7252736c375cc7275688301f",
+      "65536": "50cba8e6c746817e0ac27c98c7cb1adac08abd691a200ca05c8ced6c3bde9a03"
+    },
+    "url": "https://www.gutenberg.org/cache/epub/1259/pg1259.txt",
+    "validation": "809a21e0144e26e680933e710f302ae5d9c78a47b4ca8b024f2e1ee9f4154dde"
+  },
+  {
+    "author": "Zane Grey",
+    "corpus": "data/recipe-20270101/pg3457.txt",
+    "ebook": 3457,
+    "length": 524288,
+    "offset": 12890,
+    "sha256": "934b1a6f799b3d727760341c599da761f6b96c4f33764120f9703d64fc979dd8",
+    "source_sha256": "6de6acf05c45d4dfab06ea5d112c743764c1f4362a29e0468c2e4afb94d079ff",
+    "test": "9d130292342d49558c28c033ed82025bd754cf87a8821bdc0b538a40b58b047e",
+    "title": "The Man of the Forest",
+    "train": {
+      "393216": "5f7e5e3600006941bdd4fba9768ae06b16eec9ecf9ab2343044a6dd4641ac4fc",
+      "65536": "141b9ce8219a790acb568310b4cebb36d2db17c52f72dc2a5b89a0f3b4526564"
+    },
+    "url": "https://www.gutenberg.org/cache/epub/3457/pg3457.txt",
+    "validation": "a3a1caaa4bde16cf5a79888ac6208af9bf7161ed0e1961fb7305b957336d4716"
+  },
+  {
+    "author": "Thomas Hardy",
+    "corpus": "data/recipe-20270101/pg143.txt",
+    "ebook": 143,
+    "length": 524288,
+    "offset": 12920,
+    "sha256": "43f0e0e32a93ae5e8acc38ccb452560b3801fa6d625dc1866d963a070fb049f6",
+    "source_sha256": "ad9031cc365016d08430225ba19dac7d6550a24beb6bf2be2d89b91ae1ccfcee",
+    "test": "b07d6710116954603ecb34a9e99d526d889be246293197468e928fbf8ebec560",
+    "title": "The Mayor of Casterbridge",
+    "train": {
+      "393216": "3ff9961a39e39ece95177dff963a22386858b7923657fefb4b3e440236e67c9c",
+      "65536": "ebeb29636200050d555533714dc62ff94385f26b6bb515b15d3b64d1ec68346f"
+    },
+    "url": "https://www.gutenberg.org/cache/epub/143/pg143.txt",
+    "validation": "e89232f10995d58bbe62e3c895c74e8f1ecd57f750c739b086a9873cd7f4a6f5"
+  },
+  {
+    "author": "Johann David Wyss",
+    "corpus": "data/recipe-20270101/pg3836.txt",
+    "ebook": 3836,
+    "length": 524288,
+    "offset": 13026,
+    "sha256": "9ca70960c8d5b8963a85fca95ce6bfd3aa9edffb5f4dca862dd9c751949c3dda",
+    "source_sha256": "353a8e4b5106e6132617d4af511347789386457b63b78335fc7ece122ff8ad28",
+    "test": "ba9c1ccf7745cbf67f080e704dc89060193b9bee72dbdc245fbb5079d024695a",
+    "title": "Swiss Family Robinson",
+    "train": {
+      "393216": "71a0b64603d7cb0fd8041c6183732cc555cc9e01cfa81999de7d3d787a3053c0",
+      "65536": "4ff7632d1bdc6782cb719bafb0314033f1395544d65e08d962e3b0b7e98928ae"
+    },
+    "url": "https://www.gutenberg.org/cache/epub/3836/pg3836.txt",
+    "validation": "03811a1662ff4e6520390449e314a43cc36adc7680eb3773bd61d36c98c6fe04"
+  },
+  {
+    "author": "Wilkie Collins",
+    "corpus": "data/recipe-20270101/pg155.txt",
+    "ebook": 155,
+    "length": 524288,
+    "offset": 12888,
+    "sha256": "471afe8492033cfff60016fb03039bb3c9867a05e324c7e118d030f016840e3a",
+    "source_sha256": "4cf45b2bdd138bd5882f00290ec6919aa93edca6f77368f599c8bd901f48db03",
+    "test": "27f795964417fbc2851d2fef869133827e3cdce8cbef59c9034eca1ea9cd382a",
+    "title": "The Moonstone",
+    "train": {
+      "393216": "65db035dc1677335237cd4b66cc963595eae5d577e43424b98fdd0325b22b428",
+      "65536": "115bb723117729a54e7a1f6c6aa480cd6af88d80a8f84dd0f354706ad3b751ec"
+    },
+    "url": "https://www.gutenberg.org/cache/epub/155/pg155.txt",
+    "validation": "aeae445aea4f039246131cf8d46c9f3ee58c8e632ada18b98e0e95fd240caaf3"
+  },
+  {
+    "author": "Gene Stratton-Porter",
+    "corpus": "data/recipe-20270101/pg286.txt",
+    "ebook": 286,
+    "length": 524288,
+    "offset": 12885,
+    "sha256": "5d776b9fa8963b3243f870c28b4b2f9c9c71968a55572f3d4e6fab3a9bbfb386",
+    "source_sha256": "0a598a960ffa7ac6b4423be061cbb5c95052e50a20aa33648c955af416c99ca5",
+    "test": "f45b7a4bca9761e001a5f9a7e16a7baa54d1f9213715bec89bee7de20d1a5523",
+    "title": "Laddie: A True Blue Story",
+    "train": {
+      "393216": "d5045ee96b08fda55453e2901a7f0c5a614251e33bc93aad541431e953e0fe92",
+      "65536": "75957c068749171fcb7cbb3a186682a7b45e5f062e7387cbc8f8c27953683867"
+    },
+    "url": "https://www.gutenberg.org/cache/epub/286/pg286.txt",
+    "validation": "f1ab795da6b1206a630cac9027311c7c15da6e29babc66d57090bf14d4ba5040"
+  },
+  {
+    "author": "Emily Bront\u00eb",
+    "corpus": "data/recipe-20270101/pg768.txt",
+    "ebook": 768,
+    "length": 524288,
+    "offset": 12879,
+    "sha256": "8496b647977fef23ae23327b7ddeac569376174e4f670a05bc23e82ae6cf7607",
+    "source_sha256": "6ac9527f07ae39179e1c5446c3ac84ca4bec221d6d36b3527cad21b80a2f3cd0",
+    "test": "8b5d715146f73a1cd18baccbde18a7ba42d03057a12d2bc01cbfae14dc87789b",
+    "title": "Wuthering Heights",
+    "train": {
+      "393216": "a7e1e3f20ba225841084e1ad03df48d11c7d83b44c38acecb90ce14e2b984726",
+      "65536": "31fdd84873a9794317b56bd631a89a902f58fbb1d0fc05a3ec11f36d1ac47bc0"
+    },
+    "url": "https://www.gutenberg.org/cache/epub/768/pg768.txt",
+    "validation": "5005232890694b8f299cf82dff22fb4b8ace9d3d1c1edbf4db0a6ebc814e582b"
+  },
+  {
+    "author": "Charles Lamb",
+    "corpus": "data/recipe-20270101/pg573.txt",
+    "ebook": 573,
+    "length": 524288,
+    "offset": 12914,
+    "sha256": "6244a096bfc3f00567dd1aee7fa8488e7941d111fdbbf56d74e2249de6905f1d",
+    "source_sha256": "4b292984389a93df186b1aaeb6a5c4d6324bf652936f266f1918044bcd6d194a",
+    "test": "c1833f0a275604eaebb7d8817436c24d1beefb515f9768ab4bfbb9d7e8ef3938",
+    "title": "Tales from Shakespeare",
+    "train": {
+      "393216": "efaec439bdbb5e4a2f265474a25a3767d8216a885388ba00d41e931135bf1b87",
+      "65536": "47a37d0e6c8875d39c18d28dd79ba35a27d181f227c7e47806a2b0a79d2e608e"
+    },
+    "url": "https://www.gutenberg.org/cache/epub/573/pg573.txt",
+    "validation": "f5e7e7ba188b14438be5d82dd4ccb778b78140add45a87518e6b066cc538f886"
+  },
+  {
+    "author": "Arthur Conan Doyle",
+    "corpus": "data/recipe-20270101/pg1661.txt",
+    "ebook": 1661,
+    "length": 524288,
+    "offset": 12983,
+    "sha256": "8276d84616b7f17b3c50046374183c22dfc15f51f165d14cc34a7735639b1157",
+    "source_sha256": "8417d4bcf8c291e91523e0c54b1e968a997070e3259673a86e7563b2faff8070",
+    "test": "4efc7d45a120b36ba0da9ef43dde62b8bd6f6e9d7f02bd99a20acac902cc4fd8",
+    "title": "The Adventures of Sherlock Holmes",
+    "train": {
+      "393216": "e6afc450bfc4c863391b8f8d2e75386f3b223c724c045c51ff35f87187e3e0c0",
+      "65536": "586a85998978870855e4abe9e46a586d49f4f5c3f4ff24327dd4eee4ec96c555"
+    },
+    "url": "https://www.gutenberg.org/cache/epub/1661/pg1661.txt",
+    "validation": "fce425eb96be02ab01ec39e5ec7fabc16f8150018c2de5b725faa40599e7817c"
+  },
+  {
+    "author": "Agatha Christie",
+    "corpus": "data/recipe-20270101/pg1155.txt",
+    "ebook": 1155,
+    "length": 196608,
+    "offset": 12916,
+    "sha256": "d5777b79716ec910ad458c9c8d2e869a66e54e1f1574b9299a0aa5bf2d89c3c3",
+    "source_sha256": "832b6bb68655904ff207676b61943b44b58d792db703aa11b2cdcc498c5db767",
+    "test": "32b71a974591d031c2acbd475bbfa1b87ab26cb6d5a55e7a63d6af1e8e89548a",
+    "title": "The Secret Adversary",
+    "train": {
+      "65536": "ebcf735172d0a41664d759c4498b24c0135e940c153a0481a7f3a1a8188eae49"
+    },
+    "url": "https://www.gutenberg.org/cache/epub/1155/pg1155.txt",
+    "validation": "02977baa7b324eb7e02214e6b9ed0f862b7fb9aeebba965d8701f4f28fe65ef2"
+  }
+]

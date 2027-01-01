@@ -1,8 +1,12 @@
 # TD Model
 
-**Short white paper for review** — [Compute-Efficient Experimental Search for AI Research Agents](paper/agent-search.pdf). Which experiments should an agent finish, and when can it reuse an earlier result? Optimizer search lets us check what the agent missed by completing the trials it rejected. [Comment in Word](paper/agent-search.docx) or [edit in Overleaf](paper/agent-search.zip).
+**Two-page paper for review** — [Can a training dynamics model help an LLM choose better training recipes?](paper/trace-forecast.pdf) [Suggest edits in Word](paper/trace-forecast.docx), [read on GitHub](paper/trace-forecast.md) or [edit the LaTeX](paper/trace-forecast.tex).
 
-The current research question is how to spend a fixed training budget across experiments proposed by a frontier model. We study whether early learning curves help choose which runs to finish. Accurate long-horizon forecasting across training conditions remains a longer-term goal.
+We train a predictor on past runs and use the first 20% of a new run to forecast its final validation loss. Our goal is to find out whether an LLM with those forecasts can design better training recipes than the same LLM working alone on the same budget.
+
+We tested [giving predictions to Qwen](reports/gap-match-2026-12-27/README.md), [forecasting on new books](reports/reversal-2026-12-27/README.md) and [ranking Qwen’s proposals](reports/retrieval-2026-12-29/README.md). The clearest gains came from shortlisting learning rates. A cheaper grid nearly matched the combined ranking. Whether the forecasts help the agent propose better recipes is still open.
+
+**Earlier paper on experiment budgets** — [Compute-Efficient Experimental Search for AI Research Agents](paper/agent-search.pdf) covers optimizer search and the separate tests of reusing a recipe across jobs. [Word](paper/agent-search.docx) · [Overleaf](paper/agent-search.zip)
 
 **Detailed Qwen study** · [Compute-Efficient Experimental Search for AI Research Agents](paper/search-elimination-2026-12-29.pdf) reports what happened when Qwen3-32B had to decide which experiments to finish under a fixed training budget. [Editable LaTeX](paper/main.tex) · [Overleaf ZIP](paper/search-elimination-2026-12-29.zip) · [Original proposal](paper/proposal.pdf)
 

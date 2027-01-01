@@ -1,4 +1,14 @@
-# Compute-Efficient Experimental Search for AI Research Agents
+# Can a training dynamics model help an LLM choose better training recipes?
+
+**Current two-page draft** — [Read the paper](trace-forecast.pdf), [suggest edits in Word](trace-forecast.docx), [read the Markdown](trace-forecast.md) or [edit the standalone LaTeX](trace-forecast.tex). Track Changes is enabled in Word. Rebuild the PDF with `cd paper && tectonic trace-forecast.tex`. The Word and Markdown copies are separate, so carry accepted changes into each format.
+
+The paper follows the training traces from the first Qwen study into a second predictor, then asks what the predictor adds to a larger LLM. The final section describes a proposed test of recipe design.
+
+- **Forecasts in the prompt.** Compare `llm_advice` with `llm` in the [32 decisions](../reports/gap-match-2026-12-27/paired-1.json) and [16 decisions with higher reuse](../reports/gap-reuse-2026-12-27/paired-1.json). These are exploratory comparisons. The preselected 50/50 hybrid combined scores outside Qwen. In example G021, compare G021b and G021c in the [predictions](../reports/gap-match-2026-12-27/issued.json), [locked rankings](../reports/gap-match-2026-12-27/gate.json) and [completed runs](../reports/gap-match-2026-12-27/trajectories.json).
+- **Forecast accuracy and shortlists.** The [192-trace model](../tdmodel/reversal.py) uses the two studies above as training data. The [128-run evaluation](../reports/reversal-2026-12-27/tables.md) reports the separate training loss and gap forecasts under “train plus gap” and the input control under “recipe only.” These experiments used validation loss.
+- **Test loss on fresh fits.** The [six-book search](../reports/retrieval-2026-12-29/README.md) compared Qwen3-32B with two ways to rank its proposals. The [32-recipe search](../reports/scale-2026-12-29/README.md) changed both the tasks and the search procedure. It cannot isolate the effect of adding more recipe choices.
+
+## Earlier paper on experiment budgets
 
 **Four-page white paper** — [Read the PDF](agent-search.pdf), [suggest edits in Word](agent-search.docx), [edit the LaTeX](agent-search.tex) or [upload the source bundle to Overleaf](agent-search.zip). The paper asks how an AI research agent should divide its training budget among competing ideas. Optimizer search is the proof of concept. The [Qwen comparison](../reports/retrieval-2026-12-29/README.md) tests who should rank proposals. A [replay with fresh final fits](../reports/regret-2026-12-29/README.md) tests which runs to finish. The [live campaigns](../reports/firstjob-2026-12-31/README.md) measure the cost of reusing a result without an LLM. Section 7 proposes a test of the full agent.
 

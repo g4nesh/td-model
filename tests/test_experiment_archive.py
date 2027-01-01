@@ -170,6 +170,8 @@ def test_draft_publication_requires_remote_checksums(tmp_path, monkeypatch, corr
     monkeypatch.setattr(archive.subprocess, "run", lambda *args, **kwargs: SimpleNamespace(returncode=0, stdout=json.dumps({"apiUrl": api_url, "isDraft": True})))
 
     def fake_gh(*args):
+        if args[:2] == ("repo", "view"):
+            return json.dumps({"nameWithOwner": args[2], "isPrivate": True, "defaultBranchRef": {"name":"main"}})
         if args[0] == "api":
             assert "/tags/" not in args[1], "Drafts must be fetched by release ID"
             return json.dumps(release)
@@ -192,3 +194,16 @@ def test_draft_publication_requires_remote_checksums(tmp_path, monkeypatch, corr
         receipt = archive.publish(output, "test-snapshot")
         assert receipt["published"]
         assert receipt["verified_assets"] == len(snapshot["parts"]) + 2
+
+
+def test_store_separates_code_and_raw_data(tmp_path, monkeypatch):
+    source, output = tmp_path/"root", tmp_path/"output"
+    (source/"runs").mkdir(parents=True)
+    (source/"runs"/"test.json").write_text("{}")
+    snap = archive.pack(source, output, "test-store", repository=archive.PRIVATE_STORE)
+    assert snap["repository"] == archive.PRIVATE_STORE and archive.PRIVATE_STORE in snap["release_url"]
+    monkeypatch.setattr(archive, "gh", lambda *a: json.dumps({"nameWithOwner":a[2], "isPrivate":False}))
+    with pytest.raises(ValueError, match="non-private"):
+        archive.publish(output, "test-store")
+    with pytest.raises(ValueError, match="non-private"):
+        archive.publish_lfs(source, output, "test-store")

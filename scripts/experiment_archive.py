@@ -17,6 +17,7 @@ import tarfile
 import tempfile
 
 REPO = "g4nesh/td-model"
+PRIVATE_STORE = "g4nesh/td-model-artifacts"
 CHUNK = 16 * 1024 * 1024
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -71,15 +72,15 @@ def inventory(root):
             "file_count": len(rows), "total_bytes": sum(x["bytes"] for x in rows), "files": rows}
 
 
-def _write_snapshot(root, output, manifest, tag, parts, archive_bytes, archive_sha256):
+def _write_snapshot(root, output, manifest, tag, parts, archive_bytes, archive_sha256, repository=REPO):
     valid_tag(tag)
     index = root / "catalog" / "artifact_snapshots"
     files_name = f"{tag}.files.json"
     if (index / f"{tag}.json").exists():
         raise FileExistsError("Snapshot tags are immutable; choose a new tag")
     write_json(output / files_name, manifest)
-    snapshot = {"schema_version": 1, "tag": tag, "repository": REPO,
-                "release_url": f"https://github.com/{REPO}/releases/tag/{tag}",
+    snapshot = {"schema_version": 1, "tag": tag, "repository": repository,
+                "release_url": f"https://github.com/{repository}/releases/tag/{tag}",
                 "file_count": manifest["file_count"], "uncompressed_bytes": manifest["total_bytes"],
                 "archive_bytes": archive_bytes, "archive_sha256": archive_sha256,
                 "files_manifest": files_name, "files_manifest_sha256": sha(output / files_name),
@@ -159,7 +160,7 @@ def finalize(root, output, manifest, tag):
                            parts.total_bytes, parts.digest.hexdigest())
 
 
-def pack(root, output, tag):
+def pack(root, output, tag, *, repository=REPO):
     import zstandard
     valid_tag(tag)
     if (root / "catalog" / "artifact_snapshots" / f"{tag}.json").exists():
@@ -177,7 +178,7 @@ def pack(root, output, tag):
     if inventory(root)["files"] != manifest["files"]:
         raise RuntimeError("Artifacts changed during packing; use a fresh output and retry")
     return _write_snapshot(root, output, manifest, tag, parts.parts,
-                           parts.total_bytes, parts.digest.hexdigest())
+                           parts.total_bytes, parts.digest.hexdigest(), repository)
 
 
 def gh(*args):
@@ -187,19 +188,31 @@ def gh(*args):
     return proc.stdout
 
 
+def private_target(repo):
+    """Never infer artifact visibility from the source checkout."""
+    if repo not in (REPO, PRIVATE_STORE):
+        raise ValueError("Unexpected artifact repository")
+    meta = json.loads(gh("repo", "view", repo, "--json", "nameWithOwner,isPrivate,defaultBranchRef"))
+    if meta["nameWithOwner"] != repo or meta["isPrivate"] is not True:
+        raise ValueError("Refusing to upload experiment data to a non-private repository")
+    return meta["defaultBranchRef"]["name"]
+
+
 def publish(output, tag):
+    valid_tag(tag)
     snapshot = json.loads((output / f"{tag}.json").read_text())
     repo = snapshot["repository"]
+    branch = private_target(repo)
     check = subprocess.run(["gh", "release", "view", tag, "--repo", repo, "--json", "apiUrl,isDraft"], capture_output=True, text=True)
     if check.returncode:
         notes = output / "release-notes.md"
-        notes.write_text(f"Complete cloud experiment snapshot: {snapshot['file_count']} files, "
-                         f"{snapshot['uncompressed_bytes']:,} uncompressed bytes.\n\n"
-                         "Includes all data and runs, including superseded outputs, fitted models, and checkpoints. "
-                         "Credentials and virtual environments are excluded.\n\n"
-                         "Restore with scripts/local_handoff.py; every part and restored file is SHA256 checked. "
-                         "This archive does not imply that GPU training has run.\n")
-        target = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+        source = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+        notes.write_text(f"Experiment snapshot of {snapshot['file_count']} files "
+                         f"({snapshot['uncompressed_bytes']:,} uncompressed bytes).\n\n"
+                         f"Source commit [`{source[:10]}`](https://github.com/{REPO}/commit/{source}). "
+                         "The file manifest lists the exact contents. Restore from the source checkout "
+                         f"with `python -m scripts.experiment_archive restore --tag {tag}`.\n")
+        target = source if repo == REPO else branch
         gh("release", "create", tag, "--repo", repo, "--target", target, "--draft", "--title", tag, "--notes-file", str(notes))
         view = json.loads(gh("release", "view", tag, "--repo", repo, "--json", "apiUrl,isDraft"))
     else:
@@ -255,6 +268,7 @@ def publish_lfs(root, output, tag):
     snapshot = json.loads((output / f"{tag}.json").read_text())
     branch = f"artifacts/{tag}"
     repository = snapshot["repository"]
+    private_target(repository)
     repo_url = f"https://github.com/{repository}.git"
     staging = output / "git-lfs-publish"
     if not staging.exists():
@@ -472,10 +486,11 @@ def main():
     parser.add_argument("command", choices=("pack", "publish", "publish-lfs", "restore"))
     parser.add_argument("--tag", required=True, type=valid_tag)
     parser.add_argument("--directory", type=Path, help="Archive/cache directory; defaults to .artifacts/TAG")
+    parser.add_argument("--private-store", action="store_true", help="Pack for the separate private artifact repository")
     args = parser.parse_args()
     output = (args.directory or ROOT / ".artifacts" / args.tag).resolve()
     if args.command == "pack":
-        result = pack(ROOT, output, args.tag)
+        result = pack(ROOT, output, args.tag, repository=PRIVATE_STORE if args.private_store else REPO)
     elif args.command == "publish":
         result = publish(output, args.tag)
     elif args.command == "publish-lfs":

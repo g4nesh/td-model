@@ -264,7 +264,7 @@ def _training(root, kind, rows, books, source):
     for rid, row in expected.items():
         book = books[row["corpus"]]
         hashes = dict(train=book["train"][str(row["train_bytes"])], validation=book["validation"])
-        fresh = kind == "refit"
+        fresh = kind in ("refit", "extra", "repeat")
         if fresh:
             hashes["test"] = book["test"]
         raw = (root/kind/f"{rid}.json").read_bytes()

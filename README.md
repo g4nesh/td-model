@@ -1,16 +1,18 @@
 # TD Model
 
-**Two-page paper for review** — [Can a training dynamics model help an LLM choose better training recipes?](paper/trace-forecast.pdf) [Suggest edits in Word](paper/trace-forecast.docx), [read on GitHub](paper/trace-forecast.md) or [edit the LaTeX](paper/trace-forecast.tex).
+**Two-page paper for review** — [Can past experiments help an AI agent design a better training recipe?](paper/trace-forecast.pdf) [Suggest edits in Word](paper/trace-forecast.docx), [read on GitHub](paper/trace-forecast.md) or [edit the LaTeX](paper/trace-forecast.tex).
 
 We train a predictor on past runs and use the first 20% of a new run to forecast its final validation loss. Our goal is to find out whether an LLM with those forecasts can design better training recipes than the same LLM working alone on the same budget.
 
-We tested [giving predictions to Qwen](reports/gap-match-2026-12-27/README.md), [forecasting on new books](reports/reversal-2026-12-27/README.md) and [ranking Qwen’s proposals](reports/retrieval-2026-12-29/README.md). The clearest gains came from shortlisting learning rates. A cheaper grid nearly matched the combined ranking. Whether the forecasts help the agent propose better recipes is still open.
+In the [12-book recipe study](reports/recipe-2027-01-01/README.md), Qwen3-32B wrote stronger first drafts on average without forecasts. When asked to change the learning rate, Qwen did better with advice on every short extract and worse on every longer one. Advice based on the training settings alone produced the same recipe in 23 of 24 cases. [See the decisions and both fresh starts](reports/recipe-2027-01-01/stability.csv).
+
+Earlier work tested [giving predictions to Qwen](reports/gap-match-2026-12-27/README.md), [forecasting on new books](reports/reversal-2026-12-27/README.md) and [ranking Qwen’s proposals](reports/retrieval-2026-12-29/README.md). Helping Qwen narrow its list improved on Qwen alone, though a cheaper grid came close.
 
 **Earlier paper on experiment budgets** — [Compute-Efficient Experimental Search for AI Research Agents](paper/agent-search.pdf) covers optimizer search and the separate tests of reusing a recipe across jobs. [Word](paper/agent-search.docx) · [Overleaf](paper/agent-search.zip)
 
 **Detailed Qwen study** · [Compute-Efficient Experimental Search for AI Research Agents](paper/search-elimination-2026-12-29.pdf) reports what happened when Qwen3-32B had to decide which experiments to finish under a fixed training budget. [Editable LaTeX](paper/main.tex) · [Overleaf ZIP](paper/search-elimination-2026-12-29.zip) · [Original proposal](paper/proposal.pdf)
 
-**Latest study** · [When should a research agent reuse an optimizer recipe?](reports/firstjob-2026-12-31/README.md) One paid search followed by 23 single fits saved 54.14% of active GPU time against the fixed pair and 83.50% against six. The known default matched all 24 winners more cheaply. Under heavier reuse the pilot lost to that default on 11 of 12 books. [Two-page note](paper/firstjob.pdf) · [Explore the break-even point](reports/firstjob-2026-12-31/explorer.html) · [Private archive](https://github.com/g4nesh/td-model/releases/tag/firstjob-search-2026-12-31)
+**Previous optimizer study** · [When should a research agent reuse an optimizer recipe?](reports/firstjob-2026-12-31/README.md) One paid search followed by 23 single fits saved 54.14% of active GPU time against the fixed pair and 83.50% against six. The known default matched all 24 winners more cheaply. Under heavier reuse the pilot lost to that default on 11 of 12 books. [Two-page note](paper/firstjob.pdf) · [Explore the break-even point](reports/firstjob-2026-12-31/explorer.html) · [Private archive](https://github.com/g4nesh/td-model/releases/tag/firstjob-search-2026-12-31)
 
 **Previous study** · [When can one optimizer recipe replace six?](reports/matched-2026-12-30/README.md) On 24 fresh authors and two larger Transformers the frozen pair cut active search time by 54.46% and 63.57% versus six with averaging. It selected identical weights in all 96 comparisons. It cost more than the fixed pair, so the joint 50% target failed. The first choice alone retained all 96 winners. [Explore the ten methods](reports/matched-2026-12-30/explorer.html) · [Private snapshot](https://github.com/g4nesh/td-model/releases/tag/matched-search-2026-12-30)
 

@@ -1,0 +1,24 @@
+{
+  "archive_bytes": 8189488,
+  "archive_sha256": "99dfc321d73dfa384e5493769b831d335a9a45502d4c4bd0232b02a3c13b0bf7",
+  "contents": [
+    "data",
+    "runs"
+  ],
+  "file_count": 2763,
+  "files_manifest": "recipe-design-2027-01-01.files.json",
+  "files_manifest_sha256": "875bd0daa7619c876fc3af4752ce022438bd163ed585a75826e8690f3981822f",
+  "parts": [
+    {
+      "bytes": 8189488,
+      "name": "experiments.tar.zst.part-0000",
+      "sha256": "99dfc321d73dfa384e5493769b831d335a9a45502d4c4bd0232b02a3c13b0bf7"
+    }
+  ],
+  "publication_status": "prepared; verify release before claiming it is uploaded",
+  "release_url": "https://github.com/g4nesh/td-model-artifacts/releases/tag/recipe-design-2027-01-01",
+  "repository": "g4nesh/td-model-artifacts",
+  "schema_version": 1,
+  "tag": "recipe-design-2027-01-01",
+  "uncompressed_bytes": 35540006
+}

@@ -1,0 +1,62 @@
+{
+  "audit_sha256": "40b0ae48912f5fd84f62fcbf6f08f6854a2e08bd21432d5b083d6b1864cde48a",
+  "bank_runs": 480,
+  "books": 12,
+  "catalog_sha256": "687d75352985408c805d35ec2fafdfa199e33e2ddc67b2dae7cf513cd01cc309",
+  "decisions": 48,
+  "fresh_refits": 147,
+  "identity": {
+    "batch_size": 2,
+    "cuda": "12.9",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "model": "Qwen/Qwen3-32B",
+    "revision": "9216db5781bf21249d130ec9da846c4624c16137",
+    "rotations": 4,
+    "source_sha256": "ef4f7bff0c0e7cfdbaa19f3b0cdf97ba964093e6f2915a8330aaff6a37a78c7f",
+    "thinking": false,
+    "torch": "2.8.0+cu129",
+    "transformers": "4.57.3",
+    "weights_sha256": "d25ac502e6ac4a04bfd03c11120daf9be53c2c31190993e40fb735bafd66ecce"
+  },
+  "input_sha256": {
+    "bank": "740d4c015e0b70a8402c0eb840941a08273b65afae71242c630248583c9f72f0",
+    "bank.json": "97058fd6acefbe681aaa555ec84077d3c09aba81d129251d442928c2dd20e131",
+    "picks.json": "e53b9c48dae178260d3a11fc2db91adc2385898d1be03eca26c208b83cb8817e",
+    "refit": "b0c23580896a47df09ce3d23fdee445f744da14e6f2de048fb2eb50366a362e1",
+    "refit.json": "aa8222637d2c35891ecece7b465c517a23f7a340395a197b21879648f2d6515a",
+    "seal.json": "d686cd84394500abd162322bbc2801a850f96ab174fa52aaeb29b1bd496b5700"
+  },
+  "scope": "Reconstructed each prompt from permitted prefixes. Replayed saved responses and letter scores, finalists, refits and split hashes. Qwen inference was not rerun.",
+  "search_sha256": {
+    "frozen": "6666931dd964671533ea64aca6783f15e8dad342edf3ea13272871124dfc9089",
+    "recipe_forecast.py": "06bd65597a9eea9c9712822ea212a807518bacaa014c99a3dd2ba68455b94499",
+    "recipe_generate.py": "42086fed71c8df55437e74ae96ba1568cdf84e05bb46ec33a43c451edb24c56f",
+    "recipe_plan.py": "ab166dad59418e9d4d6db7ed59d76f2e36b4cf40ab68bdcabebafab15e5c5c63",
+    "recipe_propose.py": "ef4f7bff0c0e7cfdbaa19f3b0cdf97ba964093e6f2915a8330aaff6a37a78c7f",
+    "recipe_search.py": "89a8870ae18e9dbf7c2b968aabee2009f634ffc9f5ab9be12c47a2ea4c244447"
+  },
+  "tasks": 24,
+  "tokenization_replayed": true,
+  "totals": {
+    "fallbacks": 120,
+    "generated_responses": 120,
+    "input_tokens": 2573300,
+    "menu_prompts": 1728,
+    "output_tokens": 7266,
+    "policies": 384
+  },
+  "training_sha256": {
+    "scripts/agent_train.py": "293aedf516ad51c087b42df16d44619bd04630a07908a31419f38c67717d33bc",
+    "scripts/overnight_fit.py": "c27ce025cd57e456a5f969a3e88e46921d194957c0f18ba7b31b19318302302e",
+    "scripts/recipe_train.py": "47fa9467b7e61bf9bafcd6e547187faf11c15ae93ebdcd3170a0ce718e444587",
+    "scripts/retrieval_fast.py": "02619800968e7e3f2bd2fa1dd390be2bd86ccbfc707e69b8cf875b19f78c2901",
+    "scripts/scale_kernel.py": "6f2df943576ef179f411f6971283cf01eae6b3d77d692dadb5793dfff85c5635",
+    "tdmodel/architecture_collect.py": "e17365b2416d6af842b2a7a2c58d168a19eb43c1ad536c4f0f991ca93abf300b",
+    "tdmodel/branching.py": "3bf08c51de2bdde82a041fb2777d1974f56a841902c05fff5d05d806a2d0e360",
+    "tdmodel/horizon_collect.py": "f0c47bb7f0b225104ee922c6ac6f61b1cbb0fa6838d1c652d4a5c63811d68ed9",
+    "tdmodel/horizon_metrics.py": "fa537a1d46133869f790f80ea0dac10e3589fbda3d965296f758375c423d0b08",
+    "tdmodel/trajectory_collect.py": "bc57e11e52c4962d8edc4910be7a487f14d07f394078ba600a9b768972578560",
+    "tdmodel/transfer_engine.py": "dfdf47bd70f8c559eae7e59ce742e1a147dfb3717217d27ffd0b3ac92a5a4c39"
+  },
+  "verified": true
+}

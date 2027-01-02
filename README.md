@@ -1,6 +1,6 @@
 # TD Model
 
-**Two-page paper for review** — [Can past experiments help an AI agent design a better training recipe?](paper/trace-forecast.pdf) [Suggest edits in Word](paper/trace-forecast.docx), [read on GitHub](paper/trace-forecast.md) or [edit the LaTeX](paper/trace-forecast.tex).
+**Two-page research preprint** — [Can past experiments help an AI agent design a better training recipe?](paper/trace-forecast.pdf) [Suggest edits in Word](paper/trace-forecast.docx), [read on GitHub](paper/trace-forecast.md) or [edit in Overleaf](paper/trace-forecast.zip) using the included LaTeX and figures.
 
 We train a predictor on past runs and use the first 20% of a new run to forecast its final validation loss. Our goal is to find out whether an LLM with those forecasts can design better training recipes than the same LLM working alone on the same budget.
 

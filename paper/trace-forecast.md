@@ -2,50 +2,50 @@
 
 Ganesh Talluri
 
-We want to give an AI research agent a way to learn from past experiments. Say the agent has started four training runs and has enough time to finish one. It can see which run is ahead. Can it tell when a slower start is worth waiting for?
+## Abstract
 
-We gave [that decision](../reports/gap-match-2026-12-27/plan.json) to Qwen3-14B, a language model acting as our research agent. We were training a smaller model on *War and Peace*. Two runs differed only in how we adjusted the learning rate, which controls how big a change the model makes each time it learns from a batch of examples.
+We test whether forecasts learned from past runs help an AI agent design training recipes. On 12 books, Qwen wrote better first drafts on average without forecasts. Advice improved revisions on short, heavily repeated extracts and hurt on longer ones. Using only training settings to generate advice led to the same revision in 23 of 24 cases.
 
-After a short warmup, one recipe kept the rate steady and the other gradually lowered it. At step 960 of 4,800, the steady rate had a slight lead on passages the model hadn’t trained on. Qwen chose it.
+## 1   Introduction
 
-We asked again, adding a forecast of how each run would finish. [Qwen switched](../reports/gap-match-2026-12-27/gate.json) to the recipe that lowered the rate. By [the end of training](../reports/gap-match-2026-12-27/trajectories.json), that run was doing better on new passages. Both runs improved more than the forecast suggested. What made it useful was that it anticipated which one would pull ahead.
+We want to give an AI research agent a way to learn from past training run traces. Say we have an experiment where the agent has started four training runs and has enough time to finish one. It can see which run is ahead. Can it tell when a slower start is worth waiting for?
 
-## Where did the forecast come from?
+We wanted to see if we could design better training recipes natively with Qwen3-14B, a language model acting as our research agent. We started by asking it to [choose among four recipes](../reports/gap-match-2026-12-27/plan.json). We were training a smaller model on *War and Peace*. Two runs differed only in how we adjusted the learning rate, which controls how big a change the model makes each time it learns from a batch of examples.
 
-If you read the same chapter enough times, you might be able to finish whole sentences from memory. Would you be any better at guessing what comes next in a chapter you’ve never read?
+After a short warmup, one recipe had kept the rate steady and the other gradually lowered it. At step 960 of 4,800, the steady rate had a slight lead on passages the model hadn’t trained on. Qwen chose the steady rate.
 
-We track both kinds of progress as a model trains. We record how well it predicts the text it keeps seeing and how well it predicts passages we’ve set aside. That second measure is called validation loss. It falls as the model gets better at predicting new text.
+We asked again, adding a forecast of how each run would actually finish. [Qwen switched](../reports/gap-match-2026-12-27/gate.json) to the recipe that lowered the rate. By the end of training, that run was doing better on new passages. Both runs improved more than the forecast suggested. What made it useful was that it anticipated which one would pull ahead.
 
-Together, those records form a training trace. Our [first predictor](../tdmodel/gap_forecast.py) learned from 24 runs where we knew both the early results and the ending. It learned to estimate how much better the model would get on familiar text and how much of that improvement would carry over to new text. Given a recipe and the first 20% of a new run, it could then forecast the final validation loss.
+![The declining rate trails at the decision and finishes ahead.](generated/trace-reversal.png)
 
-## Did Qwen need the forecast?
+**Figure 1.** [Two runs on War and Peace](../reports/gap-match-2026-12-27/trajectories.json) with the same peak learning rate. Negative values favor cosine decay. The diamond marks the [forecast at step 960](../reports/gap-match-2026-12-27/issued.json) of the final difference, in nats per byte.
 
-Across [32 decisions on two books](../reports/gap-match-2026-12-27/README.md), Qwen did better on average with forecasts. But we could have done just as well by always choosing the higher learning rate and gradually lowering it.
+A training trace records prediction errors on familiar text and on new passages. We call the error on new passages validation loss. Our [first predictor](../tdmodel/gap_forecast.py) learned from 24 runs to forecast final validation loss from the first 20% of training. Across [32 decisions](../reports/gap-match-2026-12-27/README.md), always choosing the higher rate with cosine decay matched Qwen with forecasts. Could the forecasts help Qwen design its own recipes?
 
-On [six more books](../reports/retrieval-2026-12-29/README.md), Qwen suggested learning rates. When we used forecasts and similar past runs to decide which suggestions to finish, the resulting models did better on all six books than when Qwen made both decisions. Trying a fixed set of rates came very close and cost less.
+## 2   Testing recipe design
 
-So we had a way to narrow down a list. **Could the predictor help Qwen write a better recipe in the first place?**
+We trained a [new predictor](../reports/recipe-2027-01-01/frozen.json) on 1,536 traces from 40 books and froze it. For a run in progress, it predicts the change in validation loss after the first 20%. For a recipe nobody has tried, it starts with an estimate based on the settings and adjusts it according to how similar runs are doing.
 
-## Letting Qwen design the next experiment
+We tested on [12 new books](../catalog/recipe-20270101/sources.json), eight with an 11-million-parameter Transformer and four with a 40-million-parameter Transformer. For each book we used a short extract, then extended it to six times its length for a separate run. Over 1,600 steps the model saw the equivalent of 25 passes over the short extract or about four over the longer one.
 
-We trained a [new predictor](../reports/recipe-2027-01-01/frozen.json) on 1,536 traces from 40 books. We kept it fixed and tested on [12 new books](../catalog/recipe-20270101/sources.json), eight with an 11-million-parameter model and four with a 40-million-parameter model. For each book we tried a short extract and a longer one containing six times as much text. We gave both the same number of training steps. That meant roughly 25 passes over the short extract and four over the longer one.
+Qwen3-32B saw the first 20% of four runs. We asked it to write a recipe, try three of 16 recipes in sequence, or revise the learning rate in its own unaided draft. A recipe specifies an optimizer, learning rate, schedule and weight decay. Draft advice covered the four runs already underway. For the other tasks, we added estimates for untried recipes. We matched training budgets and token limits within tasks. We trained each distinct recommendation twice from scratch and scored it on separate test passages.
 
-We showed Qwen3-32B the first fifth of four runs and asked it to write a training recipe. Qwen chose the optimizer and learning rate. In practical terms, it decided how to update the model after each batch, how big a step to take, how to adjust that step over time and how strongly to discourage large weights.
+**Table 1.** Mean test loss in nats per byte. Lower is better. We subtract Qwen’s unaided loss within each task and bootstrap 95% intervals over books, averaging both lengths and seeds per book.
 
-We ran the same version of Qwen with and without forecasts, matching the training budget and the number of tokens it could use. We trained each distinct recommendation from scratch twice, then tested it on passages we had kept out of the search.
+| Task | Qwen alone | With forecasts | Change [95% interval] |
+| --- | ---: | ---: | ---: |
+| Write a recipe | **1.7173** | 1.8586 | +0.1413 [−0.0158, +0.3122] |
+| Try three recipes | **1.6209** | 1.8027 | +0.1818 [+0.0617, +0.3226] |
+| Revise the draft | 2.0053 | **1.7154** | −0.2899 [−0.4012, −0.1926] |
 
-Qwen wrote better first drafts on average without forecasts. It also did better unaided when we let it try three recipes from a list of 16. The draft comparison is exploratory. Our [scoring program](../reports/recipe-2027-01-01/README.md) rejected the formatting around every draft, so we stripped the formatting and scored the recipes as written.
+## 3   When did advice help?
 
-## What if Qwen already has a draft?
+![Each book shows a lower test loss with forecasts on short extracts and a higher loss on longer extracts.](generated/trace-revision.png)
 
-We gave both versions of Qwen the same unaided draft, showed them how it was doing and asked them to try a different learning rate. Both saw four possible changes. One version also got forecasts for the draft and the alternatives. The alternatives had no traces of their own yet, so the predictor had to rely on what it saw in similar runs.
+**Figure 2.** [Revision results by book](../reports/recipe-2027-01-01/stability.csv). Each line connects the two extracts of one book. Values left of zero favor assisted revision. The direction held on both fresh starts for every book.
 
-On *Sense and Sensibility*, Qwen on its own made the same small reduction for both extracts. With advice it cut the rate by a factor of eight for the short one, which helped the model predict new text. For the longer one it raised the rate, which made predictions worse.
+Qwen did better on average without forecasts when writing a recipe or trying three alternatives. When revising a draft, advice helped on all 12 short extracts and hurt on all 12 longer ones. The gains outweighed the losses, but keeping the draft unchanged scored 1.7173, almost identical to assisted revision at 1.7154.
 
-**Compared with revising alone, Qwen did better with advice on all 12 short extracts and worse on all 12 longer ones.** We had asked it to make a change. Across both lengths, simply keeping the first draft worked about as well as revising it with advice.
+To isolate what the traces added, we gave Qwen forecasts based only on the settings and the amount of text available. Qwen still saw the early curves. It wrote the same recipe in [23 of 24 cases](../reports/recipe-2027-01-01/extra_paired.csv). The simpler forecast did better in the remaining case. The traces helped us [anticipate how a run would finish](../reports/recipe-2027-01-01/diagnosis.json). We have yet to show that they improve the next recipe beyond what the settings alone tell us.
 
-## How much of that advice came from the traces?
-
-We tried a second predictor that knew the training settings, including how often the model would reread the text, but never saw how the new runs were going. Qwen still saw the early results. It wrote the same recipe with either predictor in [23 of 24 cases](../reports/recipe-2027-01-01/stability.csv). In the one case where the traces changed the recipe, it got worse.
-
-Watching a run start helped us [anticipate how it would finish](../reports/recipe-2027-01-01/diagnosis.json). We still need to show that the agent can use that information to design a better run. The next test should let Qwen keep its draft and ask when the first 20% reveals something surprising enough to justify changing it.
+**Limitations.** Draft and revision tests were [exploratory](../reports/recipe-2027-01-01/README.md). Our parser rejected the formatting of all 120 drafts. We removed that formatting and kept every recipe unchanged. Longer extracts change content as well as repetition.

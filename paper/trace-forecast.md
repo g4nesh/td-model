@@ -16,9 +16,9 @@ After a short warmup, one recipe had kept the rate steady and the other graduall
 
 We asked again, adding a forecast of how each run would actually finish. [Qwen switched](../reports/gap-match-2026-12-27/gate.json) to the recipe that lowered the rate. By the end of training, that run was doing better on new passages. Both runs improved more than the forecast suggested. What made it useful was that it anticipated which one would pull ahead.
 
-![The declining rate trails at the decision and finishes ahead.](generated/trace-reversal.png)
+![Training and validation loss for the steady and cosine schedules. Cosine finishes with lower loss on both.](generated/trace-reversal.png)
 
-**Figure 1.** [Two runs on War and Peace](../reports/gap-match-2026-12-27/trajectories.json) with the same peak learning rate. Negative values favor cosine decay. The diamond marks the [forecast at step 960](../reports/gap-match-2026-12-27/issued.json) of the final difference, in nats per byte.
+**Figure 1.** [Two runs on War and Peace](../reports/gap-match-2026-12-27/trajectories.json) at the same peak rate. As [forecast at step 960](../reports/gap-match-2026-12-27/issued.json), cosine decay finished with lower validation loss (1.536 vs. 1.570 nats per byte). Insets show the last 20% of training.
 
 A training trace records prediction errors on familiar text and on new passages. We call the error on new passages validation loss. Our [first predictor](../tdmodel/gap_forecast.py) learned from 24 runs to forecast final validation loss from the first 20% of training. Across [32 decisions](../reports/gap-match-2026-12-27/README.md), always choosing the higher rate with cosine decay matched Qwen with forecasts. Could the forecasts help Qwen design its own recipes?
 
@@ -40,11 +40,11 @@ Qwen3-32B saw the first 20% of four runs. We asked it to write a recipe, try thr
 
 ## 3   When did advice help?
 
-![Each book shows a lower test loss with forecasts on short extracts and a higher loss on longer extracts.](generated/trace-revision.png)
+![Validation loss for the original draft and Qwen revisions with and without forecasts. Assisted revision beats unaided revision on short extracts and trails on longer extracts.](generated/trace-revision.png)
 
-**Figure 2.** [Revision results by book](../reports/recipe-2027-01-01/stability.csv). Each line connects the two extracts of one book. Values left of zero favor assisted revision. The direction held on both fresh starts for every book.
+**Figure 2.** [Validation loss during retraining](../reports/recipe-2027-01-01/revision-validation.csv) for the original draft, Qwen’s unaided revision and its revision with forecasts. Shading shows one standard error above and below the mean across 12 books, after averaging two starts per book. Insets show the final 320 steps. Table 1 uses separate test passages.
 
-Qwen did better on average without forecasts when writing a recipe or trying three alternatives. When revising a draft, advice helped on all 12 short extracts and hurt on all 12 longer ones. The gains outweighed the losses, but keeping the draft unchanged scored 1.7173, almost identical to assisted revision at 1.7154.
+Qwen did better on average without forecasts when writing a recipe or trying three alternatives. When revising a draft, advice helped on [all 12 short extracts](../reports/recipe-2027-01-01/stability.csv) and hurt on all 12 longer ones. The gains outweighed the losses, but keeping the draft unchanged scored 1.7173, almost identical to assisted revision at 1.7154.
 
 To isolate what the traces added, we gave Qwen forecasts based only on the settings and the amount of text available. Qwen still saw the early curves. It wrote the same recipe in [23 of 24 cases](../reports/recipe-2027-01-01/extra_paired.csv). The simpler forecast did better in the remaining case. The traces helped us [anticipate how a run would finish](../reports/recipe-2027-01-01/diagnosis.json). We have yet to show that they improve the next recipe beyond what the settings alone tell us.
 

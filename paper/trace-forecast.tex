@@ -12,34 +12,36 @@
 \raggedbottom
 \begin{document}
 \maketitle
-\vspace{-8pt}
+\vspace{-16pt}
 \begin{abstract}
 We test whether forecasts learned from past runs help an AI agent design training recipes. On 12 books, Qwen wrote better first drafts on average without forecasts. Advice improved revisions on short, heavily repeated extracts and hurt on longer ones. Using only training settings to generate advice led to the same revision in 23 of 24 cases.
 \end{abstract}
-\vspace{-5pt}
+\vspace{-10pt}
+\setlength{\parskip}{4pt}
 
 \section{Introduction}
 
 We want to give an AI research agent a way to learn from past training run traces. Say we have an experiment where the agent has started four training runs and has enough time to finish one. It can see which run is ahead. Can it tell when a slower start is worth waiting for?
 
-We wanted to see if we could design better training recipes natively with Qwen3-14B, a language model acting as our research agent. We started by asking it to \href{https://github.com/g4nesh/td-model/blob/86e0d3f3058a62ee97e7b8ed79c5445f8003d420/reports/gap-match-2026-12-27/plan.json}{choose among four recipes}. We were training a smaller model on \emph{War and Peace}. Two runs differed only in how we adjusted the learning rate, which controls how big a change the model makes each time it learns from a batch of examples.
+We wanted to see if we could design better training recipes natively with Qwen3-14B, a language model acting as our research agent. We started by asking it to \href{https://github.com/g4nesh/td-model/blob/9fda48677c26f876e84684e607c76e7bd0175bad/reports/gap-match-2026-12-27/plan.json}{choose among four recipes}. We were training a smaller model on \emph{War and Peace}. Two runs differed only in how we adjusted the learning rate, which controls how big a change the model makes each time it learns from a batch of examples.
 
 After a short warmup, one recipe had kept the rate steady and the other gradually lowered it. At step 960 of 4,800, the steady rate had a slight lead on passages the model hadn't trained on. Qwen chose the steady rate.
 
-We asked again, adding a forecast of how each run would actually finish. \href{https://github.com/g4nesh/td-model/blob/86e0d3f3058a62ee97e7b8ed79c5445f8003d420/reports/gap-match-2026-12-27/gate.json}{Qwen switched} to the recipe that lowered the rate. By the end of training, that run was doing better on new passages. Both runs improved more than the forecast suggested. What made it useful was that it anticipated which one would pull ahead.
+We asked again, adding a forecast of how each run would actually finish. \href{https://github.com/g4nesh/td-model/blob/9fda48677c26f876e84684e607c76e7bd0175bad/reports/gap-match-2026-12-27/gate.json}{Qwen switched} to the recipe that lowered the rate. By the end of training, that run was doing better on new passages. Both runs improved more than the forecast suggested. What made it useful was that it anticipated which one would pull ahead.
 
-\noindent\includegraphics[width=\linewidth]{generated/trace-reversal.pdf}
+\noindent\includegraphics[width=\linewidth]{generated/trace-reversal.pdf}\par\vspace{-4pt}
 
-{\small \textbf{Figure 1.} \href{https://github.com/g4nesh/td-model/blob/86e0d3f3058a62ee97e7b8ed79c5445f8003d420/reports/gap-match-2026-12-27/trajectories.json}{Two runs on War and Peace} with the same peak learning rate. Negative values favor cosine decay. The diamond marks the \href{https://github.com/g4nesh/td-model/blob/86e0d3f3058a62ee97e7b8ed79c5445f8003d420/reports/gap-match-2026-12-27/issued.json}{forecast at step 960} of the final difference, in nats per byte.\par}
+{\small \textbf{Figure 1.} \href{https://github.com/g4nesh/td-model/blob/9fda48677c26f876e84684e607c76e7bd0175bad/reports/gap-match-2026-12-27/trajectories.json}{Two runs on War and Peace} at the same peak rate. As \href{https://github.com/g4nesh/td-model/blob/9fda48677c26f876e84684e607c76e7bd0175bad/reports/gap-match-2026-12-27/issued.json}{forecast at step 960}, cosine decay finished with lower validation loss (1.536 vs. 1.570 nats per byte). Insets show the last 20\% of training.\par}
 
-A training trace records prediction errors on familiar text and on new passages. We call the error on new passages validation loss. Our \href{https://github.com/g4nesh/td-model/blob/86e0d3f3058a62ee97e7b8ed79c5445f8003d420/tdmodel/gap_forecast.py}{first predictor} learned from 24 runs to forecast final validation loss from the first 20\% of training. Across \href{https://github.com/g4nesh/td-model/blob/86e0d3f3058a62ee97e7b8ed79c5445f8003d420/reports/gap-match-2026-12-27/README.md}{32 decisions}, always choosing the higher rate with cosine decay matched Qwen with forecasts. Could the forecasts help Qwen design its own recipes?
+A training trace records prediction errors on familiar text and on new passages. We call the error on new passages validation loss. Our \href{https://github.com/g4nesh/td-model/blob/9fda48677c26f876e84684e607c76e7bd0175bad/tdmodel/gap_forecast.py}{first predictor} learned from 24 runs to forecast final validation loss from the first 20\% of training. Across \href{https://github.com/g4nesh/td-model/blob/9fda48677c26f876e84684e607c76e7bd0175bad/reports/gap-match-2026-12-27/README.md}{32 decisions}, always choosing the higher rate with cosine decay matched Qwen with forecasts. Could the forecasts help Qwen design its own recipes?
 
 \newpage
+\setlength{\parskip}{5.5pt}
 \section{Testing recipe design}
 
-We trained a \href{https://github.com/g4nesh/td-model/blob/86e0d3f3058a62ee97e7b8ed79c5445f8003d420/reports/recipe-2027-01-01/frozen.json}{new predictor} on 1,536 traces from 40 books and froze it. For a run in progress, it predicts the change in validation loss after the first 20\%. For a recipe nobody has tried, it starts with an estimate based on the settings and adjusts it according to how similar runs are doing.
+We trained a \href{https://github.com/g4nesh/td-model/blob/9fda48677c26f876e84684e607c76e7bd0175bad/reports/recipe-2027-01-01/frozen.json}{new predictor} on 1,536 traces from 40 books and froze it. For a run in progress, it predicts the change in validation loss after the first 20\%. For a recipe nobody has tried, it starts with an estimate based on the settings and adjusts it according to how similar runs are doing.
 
-We tested on \href{https://github.com/g4nesh/td-model/blob/86e0d3f3058a62ee97e7b8ed79c5445f8003d420/catalog/recipe-20270101/sources.json}{12 new books}, eight with an 11-million-parameter Transformer and four with a 40-million-parameter Transformer. For each book we used a short extract, then extended it to six times its length for a separate run. Over 1,600 steps the model saw the equivalent of 25 passes over the short extract or about four over the longer one.
+We tested on \href{https://github.com/g4nesh/td-model/blob/9fda48677c26f876e84684e607c76e7bd0175bad/catalog/recipe-20270101/sources.json}{12 new books}, eight with an 11-million-parameter Transformer and four with a 40-million-parameter Transformer. For each book we used a short extract, then extended it to six times its length for a separate run. Over 1,600 steps the model saw the equivalent of 25 passes over the short extract or about four over the longer one.
 
 Qwen3-32B saw the first 20\% of four runs. We asked it to write a recipe, try three of 16 recipes in sequence, or revise the learning rate in its own unaided draft. A recipe specifies an optimizer, learning rate, schedule and weight decay. Draft advice covered the four runs already underway. For the other tasks, we added estimates for untried recipes. We matched training budgets and token limits within tasks. We trained each distinct recommendation twice from scratch and scored it on separate test passages.
 
@@ -60,14 +62,14 @@ Revise the draft & 2.0053 & \textbf{1.7154} & $-$0.2899 [$-$0.4012, $-$0.1926]\\
 
 \section{When did advice help?}
 
-\noindent\includegraphics[width=\linewidth]{generated/trace-revision.pdf}
+\noindent\includegraphics[width=\linewidth]{generated/trace-revision.pdf}\par\vspace{-4pt}
 
-{\small \textbf{Figure 2.} \href{https://github.com/g4nesh/td-model/blob/86e0d3f3058a62ee97e7b8ed79c5445f8003d420/reports/recipe-2027-01-01/stability.csv}{Revision results by book}. Each line connects the two extracts of one book. Values left of zero favor assisted revision. The direction held on both fresh starts for every book.\par}
+{\small \textbf{Figure 2.} \href{https://github.com/g4nesh/td-model/blob/9fda48677c26f876e84684e607c76e7bd0175bad/reports/recipe-2027-01-01/revision-validation.csv}{Validation loss during retraining} for the original draft, Qwen's unaided revision and its revision with forecasts. Shading shows one standard error above and below the mean across 12 books, after averaging two starts per book. Insets show the final 320 steps. Table 1 uses separate test passages.\par}
 
-Qwen did better on average without forecasts when writing a recipe or trying three alternatives. When revising a draft, advice helped on all 12 short extracts and hurt on all 12 longer ones. The gains outweighed the losses, but keeping the draft unchanged scored 1.7173, almost identical to assisted revision at 1.7154.
+Qwen did better on average without forecasts when writing a recipe or trying three alternatives. When revising a draft, advice helped on \href{https://github.com/g4nesh/td-model/blob/9fda48677c26f876e84684e607c76e7bd0175bad/reports/recipe-2027-01-01/stability.csv}{all 12 short extracts} and hurt on all 12 longer ones. The gains outweighed the losses, but keeping the draft unchanged scored 1.7173, almost identical to assisted revision at 1.7154.
 
-To isolate what the traces added, we gave Qwen forecasts based only on the settings and the amount of text available. Qwen still saw the early curves. It wrote the same recipe in \href{https://github.com/g4nesh/td-model/blob/86e0d3f3058a62ee97e7b8ed79c5445f8003d420/reports/recipe-2027-01-01/extra_paired.csv}{23 of 24 cases}. The simpler forecast did better in the remaining case. The traces helped us \href{https://github.com/g4nesh/td-model/blob/86e0d3f3058a62ee97e7b8ed79c5445f8003d420/reports/recipe-2027-01-01/diagnosis.json}{anticipate how a run would finish}. We have yet to show that they improve the next recipe beyond what the settings alone tell us.
+To isolate what the traces added, we gave Qwen forecasts based only on the settings and the amount of text available. Qwen still saw the early curves. It wrote the same recipe in \href{https://github.com/g4nesh/td-model/blob/9fda48677c26f876e84684e607c76e7bd0175bad/reports/recipe-2027-01-01/extra_paired.csv}{23 of 24 cases}. The simpler forecast did better in the remaining case. The traces helped us \href{https://github.com/g4nesh/td-model/blob/9fda48677c26f876e84684e607c76e7bd0175bad/reports/recipe-2027-01-01/diagnosis.json}{anticipate how a run would finish}. We have yet to show that they improve the next recipe beyond what the settings alone tell us.
 
-{\small \textbf{Limitations.} Draft and revision tests were \href{https://github.com/g4nesh/td-model/blob/86e0d3f3058a62ee97e7b8ed79c5445f8003d420/reports/recipe-2027-01-01/README.md}{exploratory}. Our parser rejected the formatting of all 120 drafts. We removed that formatting and kept every recipe unchanged. Longer extracts change content as well as repetition.\par}
+{\small \textbf{Limitations.} Draft and revision tests were \href{https://github.com/g4nesh/td-model/blob/9fda48677c26f876e84684e607c76e7bd0175bad/reports/recipe-2027-01-01/README.md}{exploratory}. Our parser rejected the formatting of all 120 drafts. We removed that formatting and kept every recipe unchanged. Longer extracts change content as well as repetition.\par}
 
 \end{document}
